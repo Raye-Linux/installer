@@ -89,6 +89,23 @@ def test_recovery_key_opens_the_disk_typed_with_or_without_dashes(enc, monkeypat
     assert len(typed[1]) == 48
 
 
+def test_recovery_key_slots_cost_no_waiting_at_the_boot_screen(enc, monkeypatch):
+    # every wrong password is tried against every key slot; a 48-digit
+    # random key is beyond guessing, so its slots skip the slow, memory
+    # hungry key derivation a chosen password needs
+    argvs = []
+
+    def run(argv, **kwargs):
+        argvs.append(argv)
+        return subprocess.CompletedProcess(argv, 0)
+    monkeypatch.setattr(enc.subprocess, "run", run)
+    enc.add_recovery_key("/dev/vda3", "secret", enc.new_recovery_key())
+    assert len(argvs) == 2
+    for argv in argvs:
+        assert argv[argv.index("--pbkdf") + 1] == "pbkdf2"
+        assert int(argv[argv.index("--pbkdf-force-iterations") + 1]) >= 1000
+
+
 class FakeStorage(dict):
     def value(self, key):
         return self.get(key)
