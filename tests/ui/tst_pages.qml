@@ -187,6 +187,45 @@ Item {
             verify(words.indexOf(S.t(page.lang, "connect")) < 0, "the key field is still open: " + words)
         }
 
+        // ---- network page: the key box hides while the connection is tried
+        // and comes back, marked, when the key is refused (2026-11-21)
+        function test_the_key_box_hides_while_connecting_and_returns_if_refused() {
+            const page = network(4, true, false, [wifiRow("Home", 0)])
+            page.asking = "Home"
+            wait(50)
+            const keyRow = named(page, "keyRow")
+            verify(keyRow && keyRow.visible, "the key box is not shown when asked")
+            named(page, "keyField").text = "hunter22hunter"
+            named(page, "joinButton").clicked()
+            wait(50)
+            verify(!named(page, "keyRow").visible, "the key box stays while connecting")
+            verify(named(page, "joiningLine").visible, "nothing says it is connecting")
+            compare(named(page, "nmHandler").joined.length, 1)
+            named(page, "nmHandler").connectionActivationFailed("/c/9", "bad key")
+            wait(50)
+            verify(named(page, "keyRow").visible, "the key box did not come back after a refusal")
+            verify(named(page, "keyField").error, "the key box is not marked")
+            verify(shown(page).indexOf(S.t(page.lang, "couldNotConnect", ["Home"])) >= 0, "no message about the refusal")
+        }
+
+        // ---- bottom bar: the accessibility icon sits in the middle of its
+        // square, and the square is what answers a click (2026-11-21 photo)
+        function test_the_accessibility_icon_is_centered_in_its_button() {
+            const bar = Qt.createComponent("../../etc/calamares/branding/raye/calamares-navigation.qml")
+            compare(bar.status, Component.Ready, bar.errorString())
+            const nav = bar.createObject(root, { width: 1280 })
+            wait(50)
+            const button = named(nav, "accessButton")
+            verify(button, "the accessibility button is not in the bar")
+            const icon = named(button, "accessIcon")
+            verify(icon, "the accessibility icon is not drawn")
+            const c = icon.mapToItem(button, icon.width / 2, icon.height / 2)
+            compare(c.x, button.width / 2, "icon off-center horizontally")
+            compare(c.y, button.height / 2, "icon off-center vertically")
+            verify(button.width === button.height, "the button is not a square")
+            nav.destroy()
+        }
+
         // ---- network page: never blank
 
         function test_online_by_cable_says_so_with_the_cable_in_the_model() {
@@ -199,8 +238,12 @@ Item {
                 return null
             if (item.objectName === name)
                 return item
-            for (let i = 0; i < item.children.length; ++i) {
-                const hit = named(item.children[i], name)
+            // data, not children: it also holds the non-visual objects
+            // (a handler) and, for a ColumnLayout inside a frame, the layout
+            if (item.data === undefined)
+                return null
+            for (let i = 0; i < item.data.length; ++i) {
+                const hit = named(item.data[i], name)
                 if (hit)
                     return hit
             }

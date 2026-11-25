@@ -38,6 +38,7 @@ RayeFrame {
     }
     property string asking: ""      // network waiting for its key
     property string failed: ""      // network that refused the key
+    property string joining: ""     // network being joined with a key just typed
     // the Wi-Fi network in use, "" when there is none. The model also lists
     // the cable's connection, with no SSID: taken for Wi-Fi, it hid the line
     // saying you are online, and a PC on a cable got an empty page.
@@ -59,7 +60,16 @@ RayeFrame {
     PlasmaNM.AvailableDevices { id: devices }
     PlasmaNM.Handler {
         id: handler
-        onConnectionActivationFailed: (path, message) => page.failed = page.asking !== "" ? page.asking : message
+        objectName: "nmHandler"
+        onConnectionActivationFailed: (path, message) => {
+            const name = page.asking !== "" ? page.asking : (page.joining !== "" ? page.joining : message)
+            page.failed = name
+            // the key was refused: ask for it again, the box back in view
+            if (page.joining !== "") {
+                page.asking = page.joining
+                page.joining = ""
+            }
+        }
     }
     PlasmaNM.AppletProxyModel {
         id: networks
@@ -173,23 +183,37 @@ RayeFrame {
                 readonly property bool connecting: connectionState === PlasmaNM.Enums.Activating
                 readonly property bool secured: securityType !== PlasmaNM.Enums.NoneSecurity
                                                 && securityType !== PlasmaNM.Enums.UnknownSecurity
+                readonly property bool joiningHere: page.joining === ssid && !connected
+                readonly property bool refusedHere: page.failed === ssid
+                // the key box goes away while the connection is tried, and
+                // comes back, marked, if the key is refused
                 readonly property bool askingHere: page.asking === ssid && !connected
+                readonly property bool keyBoxShown: askingHere && !joiningHere && !connecting
 
                 // only Wi-Fi networks: wired ones have no SSID
                 visible: ssid.length > 0
                 height: visible ? implicitHeight : 0
                 width: ListView.view.width
                 spacing: 6
-                onConnectedChanged: page.noteWifi(ssid, connected)
+                onConnectedChanged: {
+                    page.noteWifi(ssid, connected)
+                    if (connected && page.joining === ssid)
+                        page.joining = ""
+                }
                 Component.onCompleted: page.noteWifi(ssid, connected)
                 Component.onDestruction: if (connected) page.noteWifi(ssid, false)
 
                 function join(key) {
                     page.failed = ""
-                    if (connectionPath.length > 0)
+                    if (connectionPath.length > 0 && key.length === 0) {
                         handler.activateConnection(connectionPath, devicePath, specificPath)
-                    else
-                        handler.addAndActivateConnection(devicePath, specificPath, key)
+                        return
+                    }
+                    // a key typed again replaces the profile the refused one left
+                    if (connectionPath.length > 0)
+                        handler.removeConnection(connectionPath)
+                    page.joining = ssid
+                    handler.addAndActivateConnection(devicePath, specificPath, key)
                 }
 
                 ListRow {
@@ -232,19 +256,34 @@ RayeFrame {
                     }
                 }
 
+                Text {
+                    objectName: "joiningLine"
+                    visible: row.joiningHere || (row.askingHere && row.connecting)
+                    width: parent.width
+                    leftPadding: 14
+                    text: S.t(page.lang, "connecting")
+                    font: Theme.body
+                    color: Theme.textSecondary
+                }
+
                 RowLayout {
-                    visible: row.askingHere
+                    objectName: "keyRow"
+                    visible: row.keyBoxShown
                     width: parent.width
                     spacing: 8
                     PasswordField {
                         id: key
+                        objectName: "keyField"
                         Layout.fillWidth: true
                         placeholderText: S.t(page.lang, "wifiPassword")
+                        error: row.refusedHere
+                        errorText: S.t(page.lang, "couldNotConnect", [row.ssid])
                         Accessible.name: placeholderText
                         onAccepted: if (key.text.length >= 8) joinButton.clicked()
                     }
                     PrimaryButton {
                         id: joinButton
+                        objectName: "joinButton"
                         text: S.t(page.lang, "connect")
                         enabled: key.text.length >= 8
                         onClicked: {

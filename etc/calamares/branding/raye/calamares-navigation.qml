@@ -76,6 +76,7 @@ Rectangle {
 
     AbstractButton {
         id: access
+        objectName: "accessButton"
         anchors.left: parent.left
         anchors.leftMargin: bar.cardLeft
         anchors.verticalCenter: parent.verticalCenter
@@ -96,9 +97,15 @@ Rectangle {
             color: access.down ? Theme.controlFillPressed : access.hovered ? Theme.controlFillHover : "transparent"
         }
         // a person in a circle, drawn once
-        contentItem: Canvas {
-            implicitWidth: 20
-            implicitHeight: 20
+        // The button lays its content out over the whole square, so a bare
+        // canvas was stretched to 40x40 with the person drawn in its
+        // corner: the visible square was not centered on the icon.
+        contentItem: Item {
+          Canvas {
+            objectName: "accessIcon"
+            anchors.centerIn: parent
+            width: 20
+            height: 20
             onPaint: {
                 const c = getContext("2d")
                 c.reset()
@@ -115,6 +122,7 @@ Rectangle {
                 c.moveTo(10, 11.8); c.lineTo(12.6, 15.4)
                 c.stroke()
             }
+          }
         }
     }
 
