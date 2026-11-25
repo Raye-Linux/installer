@@ -1,3 +1,12 @@
+calamares-settings-raye (1.0~rc1) resolute; urgency=medium
+
+  * The installer shows the new logo.
+  * The accessibility button's icon is centered.
+  * The Wi-Fi password box hides while connecting and comes back marked if
+    the password is refused.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
 calamares-settings-raye (1.0~beta2) resolute; urgency=medium
 
   * Setup asks which desktop to use, KDE Plasma or Hyprland, and installs
