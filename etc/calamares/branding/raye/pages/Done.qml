@@ -1,6 +1,8 @@
 // Raye Setup, the last page: "Raye is installed", and the PC restarts by
 // itself after a short countdown (Restart now does it at once), like
-// Windows setup. If the install failed, plain words, what happened, and
+// Windows setup. With Secure Boot on, the restart shows the firmware's
+// blue screen to enroll the Raye key (raye-setup-kernel): the page then
+// shows the code and the steps, and waits for Restart now. If the install failed, plain words, what happened, and
 // Restart.
 
 import io.calamares.core 1.0
@@ -29,12 +31,19 @@ RayeFrame {
     property string keepText: ""
     // "plasma-fallback" when Hyprland could not be added (rayedesktop)
     property string desktopResult: ""
+    // six digits when the Raye key waits for the blue screen (raye-setup-kernel)
+    property string kernelCode: ""
+    // time to read and note the code: no restart by itself
+    onKernelCodeChanged: if (kernelCode !== "") countdown.running = false
 
     onShown: (backward) => {
         secondsLeft = countdownSeconds
         countdown.running = !config.failed
         Requests.readPrivate("keep-result", text => { if (text) page.keepText = text })
         Requests.readPrivate("desktop-result", text => { if (text.trim()) page.desktopResult = text.trim() })
+        Requests.readPrivate("kernel-code", text => {
+            if (/^[0-9]{6}$/.test(text.trim())) page.kernelCode = text.trim()
+        })
     }
     function restart() {
         countdown.running = false
@@ -57,7 +66,7 @@ RayeFrame {
         spacing: 16
 
         RowLayout {
-            visible: !config.failed
+            visible: !config.failed && page.kernelCode === ""
             spacing: 16
             ProgressRing {
                 size: 48
@@ -67,6 +76,34 @@ RayeFrame {
             Text {
                 text: S.t(page.lang, "restartIn", [page.secondsLeft])
                 font: Theme.bodyLarge
+                color: Theme.textPrimary
+            }
+        }
+
+        ColumnLayout {
+            objectName: "kernelSteps"
+            Layout.fillWidth: true
+            visible: !config.failed && page.kernelCode !== ""
+            spacing: 8
+            Text {
+                text: S.t(page.lang, "doneKernelTitle")
+                font: Theme.bodyStrong
+                color: Theme.textPrimary
+            }
+            Text {
+                Layout.fillWidth: true
+                text: S.t(page.lang, "doneKernelSteps")
+                font: Theme.body
+                color: Theme.textSecondary
+                wrapMode: Text.WordWrap
+            }
+            // big enough to read from across the room
+            Text {
+                objectName: "kernelCode"
+                Layout.alignment: Qt.AlignHCenter
+                text: page.kernelCode.split("").join(" ")
+                font.family: "Cascadia Mono"
+                font.pixelSize: 40
                 color: Theme.textPrimary
             }
         }

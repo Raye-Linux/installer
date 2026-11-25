@@ -422,6 +422,22 @@ Item {
             verify(shown(loader.item).indexOf("Hyprland") >= 0, "Hyprland picked, not on the summary")
             verify(shown(loader.item).indexOf(S.t("en", "readyDesktop")) >= 0)
         }
+        function test_done_shows_the_raye_key_code_and_waits() {
+            // Secure Boot on: the blue screen after the restart asks for
+            // this code, so the page stops its countdown and shows it
+            const page = load("Done.qml", "done")
+            page.lang = "fr"
+            verify(!findObject(page, "kernelSteps").visible)
+            verify(page.secondsLeft > 0)
+            page.kernelCode = "042137"
+            wait(50)
+            verify(findObject(page, "kernelSteps").visible)
+            verify(shown(page).indexOf(S.t("fr", "doneKernelSteps")) >= 0)
+            compare(findObject(page, "kernelCode").text, "0 4 2 1 3 7")
+            const left = page.secondsLeft
+            wait(2200)
+            compare(page.secondsLeft, left)
+        }
         function test_done_says_when_hyprland_could_not_be_added() {
             const page = load("Done.qml", "done")
             page.lang = "en"
