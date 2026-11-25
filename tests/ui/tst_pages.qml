@@ -219,6 +219,10 @@ Item {
             verify(button, "the accessibility button is not in the bar")
             const icon = named(button, "accessIcon")
             verify(icon, "the accessibility icon is not drawn")
+            // the person is drawn in a 20 x 20 box: a canvas stretched over
+            // the button would leave it in the corner
+            compare(icon.width, 20, "the canvas is not the size of the drawing")
+            compare(icon.height, 20, "the canvas is not the size of the drawing")
             const c = icon.mapToItem(button, icon.width / 2, icon.height / 2)
             compare(c.x, button.width / 2, "icon off-center horizontally")
             compare(c.y, button.height / 2, "icon off-center vertically")
