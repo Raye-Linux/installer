@@ -74,6 +74,21 @@ def test_recovery_key_is_eight_groups_of_six_digits(enc):
     assert all(len(g) == 6 and g.isdigit() for g in groups)
 
 
+def test_recovery_key_opens_the_disk_typed_with_or_without_dashes(enc, monkeypatch):
+    # the boot screen asks for "your 48-digit recovery key": a disk key is
+    # the text itself, so the digits alone need their own key slot
+    typed = []
+
+    def run(argv, **kwargs):
+        typed.append(pathlib.Path(argv[-1]).read_text())
+        return subprocess.CompletedProcess(argv, 0)
+    monkeypatch.setattr(enc.subprocess, "run", run)
+    enc.add_recovery_key("/dev/vda3", "secret", "123456-654321-111111-222222-333333-444444-555555-666666")
+    assert typed == ["123456-654321-111111-222222-333333-444444-555555-666666",
+                     "123456654321111111222222333333444444555555666666"]
+    assert len(typed[1]) == 48
+
+
 class FakeStorage(dict):
     def value(self, key):
         return self.get(key)

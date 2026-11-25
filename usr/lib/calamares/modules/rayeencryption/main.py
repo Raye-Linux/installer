@@ -92,6 +92,14 @@ def new_recovery_key():
 
 
 def add_recovery_key(device, passphrase, key):
+    """Two ways to type the same key open the disk: as it is written
+    (eight groups, with dashes) and as the 48 digits the boot screen asks
+    for. A disk key is the text itself, so each way is its own key slot."""
+    for typed in (key, key.replace("-", "")):
+        add_key_slot(device, passphrase, typed)
+
+
+def add_key_slot(device, passphrase, key):
     # the new key goes through a file in /run (tmpfs), never on a disk
     path = "/run/raye-recovery-key"
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
