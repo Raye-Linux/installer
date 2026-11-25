@@ -48,9 +48,10 @@ def without_comments(text, suffix):
     return re.sub(r"(?m)(^|\s)#.*$", "", text)
 
 
-def test_version_is_the_beta():
-    # the shape, so a half-edited VERSION ("0.2", "0.2 beta") is caught
-    assert re.fullmatch(r"\d+(?:\.\d+)+ Beta(?: \d+)?", VERSION), VERSION
+def test_version_has_the_release_shape():
+    # the shape, so a half-edited VERSION ("0.2 beta", "1.0 Beta x") is
+    # caught; a stable release is the bare number ("1.0")
+    assert re.fullmatch(r"\d+(?:\.\d+)+(?: Beta(?: \d+)?)?", VERSION), VERSION
 
 
 def release_name():
