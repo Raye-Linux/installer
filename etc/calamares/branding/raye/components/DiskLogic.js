@@ -13,7 +13,7 @@ function size(bytes, lang) {
     var gib = Number(bytes) / GIB
     var shown = gib >= 100 ? Math.round(gib) : Math.round(gib * 10) / 10
     var text = String(shown)
-    return S.t(lang, "diskSize", [lang === "fr" ? text.replace(".", ",") : text])
+    return S.t(lang, "diskSize", [S.decimalComma(lang) ? text.replace(".", ",") : text])
 }
 
 function diskLabel(disk) {
@@ -65,10 +65,11 @@ function deletes(option, disk) {
     return option.mode === "replace" || (option.mode === "erase" && !disk.empty)
 }
 
-// "1,204" in English, "1 204" in French, as Windows writes a count
+// "1,204" in English, "1 204" in French, "1.204" in German, as Windows
+// writes a count
 function count(number, lang) {
     var text = String(Math.round(Number(number)))
-    var group = lang === "fr" ? "\u202f" : ","
+    var group = S.groupSeparator(lang)
     return text.replace(/\B(?=(\d{3})+(?!\d))/g, group)
 }
 

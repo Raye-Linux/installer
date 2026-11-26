@@ -40,6 +40,10 @@ LIVE = "/"
 TEXT = {
     "en": {"name": "Bringing your files over"},
     "fr": {"name": "Transfert de vos fichiers"},
+    "es": {"name": "Trayendo tus archivos"},
+    "de": {"name": "Ihre Dateien werden übernommen"},
+    "pt_BR": {"name": "Trazendo seus arquivos"},
+    "it": {"name": "Trasferimento dei tuoi file"},
 }
 
 

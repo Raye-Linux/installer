@@ -161,8 +161,10 @@ Item {
         name: "FirstRunWords"
 
         function test_both_languages_carry_the_same_keys() {
-            compare(W.languages(), ["en", "fr"])
-            compare(W.keys("fr"), W.keys("en"))
+            compare(W.languages(), ["de", "en", "es", "fr", "it", "pt_BR"])
+            const langs = ["fr", "es", "de", "pt_BR", "it"]
+            for (var i = 0; i < langs.length; ++i)
+                compare(W.keys(langs[i]), W.keys("en"), langs[i])
             verify(W.keys("en").length >= 9)
         }
 
@@ -174,7 +176,8 @@ Item {
         }
 
         function test_an_unknown_key_falls_back_to_english_text() {
-            compare(W.t("de", "done"), W.t("en", "done"))
+            compare(W.t("ja", "done"), W.t("en", "done"))
+            compare(W.t("de", "done"), "Fertig")
             compare(W.t("en", "nosuchkey"), "")
         }
     }

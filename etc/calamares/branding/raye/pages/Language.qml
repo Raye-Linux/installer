@@ -31,8 +31,8 @@ RayeFrame {
     property var cpu: ({})
     readonly property var cpuNotice: S.cpuNotice(cpu.verdict)
     // Every language Calamares is translated into, with a search box. Off
-    // for the beta (the owner's call): English and French only until the
-    // language packs and the rest of Raye's words are ready.
+    // (the owner's call): only the languages Raye is written in, whose
+    // language packs come with the image.
     readonly property bool everyLanguage: false
     Component.onCompleted: {
         Requests.preflight(found => findings = found)
@@ -40,7 +40,7 @@ RayeFrame {
     }
     // Raye's own words exist in English and French; Setup is in English
     // for the rest, apart from what Calamares translates itself
-    readonly property bool rayeWords: lang === "fr" || code === "en"
+    readonly property bool rayeWords: lang !== "en" || code === "en"
     property string code: S.code(Qt.locale())
 
     function choose(index) {
@@ -80,7 +80,7 @@ RayeFrame {
                 required property int index
                 required property string label
                 required property string englishLabel
-                readonly property bool offered: page.everyLanguage || englishLabel === "English" || englishLabel === "French"
+                readonly property bool offered: page.everyLanguage || S.offeredLanguage(englishLabel)
                 readonly property bool matches: offered && (search.text === ""
                     || Countries.plain(label).indexOf(Countries.plain(search.text)) >= 0
                     || Countries.plain(englishLabel).indexOf(Countries.plain(search.text)) >= 0)

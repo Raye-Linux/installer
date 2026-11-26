@@ -67,6 +67,38 @@ TEXT = {
            "notice": ("Votre disque est chiffré. {unlocked} S’il ne peut plus être "
                       "déverrouillé, cette clé de récupération l’ouvre : {key}. "
                       "Notez-la et gardez-la ailleurs que sur cet ordinateur.")},
+    "es": {"name": "Configurando el cifrado del disco",
+           "failed": "No se pudo agregar la clave de recuperación",
+           "failed_detail": "El disco está cifrado, pero no se pudo agregar la clave de recuperación.",
+           "tpm": "Este equipo desbloquea su disco por sí solo.",
+           "password": "El disco pide su contraseña cuando se inicia el equipo.",
+           "notice": ("Tu disco está cifrado. {unlocked} Si alguna vez no se puede desbloquear, "
+                      "esta clave de recuperación lo abre: {key}. Anótala y guárdala "
+                      "en otro lugar que no sea este equipo.")},
+    "de": {"name": "Datenträgerverschlüsselung wird eingerichtet",
+           "failed": "Der Wiederherstellungsschlüssel konnte nicht hinzugefügt werden",
+           "failed_detail": "Der Datenträger ist verschlüsselt, aber der Wiederherstellungsschlüssel konnte nicht hinzugefügt werden.",
+           "tpm": "Dieser Computer entsperrt seinen Datenträger selbst.",
+           "password": "Der Datenträger fragt beim Start des Computers nach seinem Kennwort.",
+           "notice": ("Ihr Datenträger ist verschlüsselt. {unlocked} Falls er sich einmal nicht "
+                      "entsperren lässt, öffnet ihn dieser Wiederherstellungsschlüssel: {key}. "
+                      "Schreiben Sie ihn auf, und bewahren Sie ihn nicht auf diesem Computer auf.")},
+    "pt_BR": {"name": "Configurando a criptografia do disco",
+              "failed": "Não foi possível adicionar a chave de recuperação",
+              "failed_detail": "O disco está criptografado, mas não foi possível adicionar a chave de recuperação.",
+              "tpm": "Este computador desbloqueia o disco sozinho.",
+              "password": "O disco pede a senha quando o computador inicia.",
+              "notice": ("Seu disco está criptografado. {unlocked} Se algum dia ele não puder ser "
+                         "desbloqueado, esta chave de recuperação o abre: {key}. Anote-a e "
+                         "guarde-a em outro lugar que não seja este computador.")},
+    "it": {"name": "Configurazione della crittografia del disco",
+           "failed": "Impossibile aggiungere la chiave di ripristino",
+           "failed_detail": "Il disco è crittografato, ma non è stato possibile aggiungere la chiave di ripristino.",
+           "tpm": "Questo computer sblocca il disco da solo.",
+           "password": "Il disco chiede la password all'avvio del computer.",
+           "notice": ("Il disco è crittografato. {unlocked} Se un giorno non si potesse "
+                      "sbloccare, questa chiave di ripristino lo apre: {key}. Annotala e "
+                      "conservala in un posto diverso da questo computer.")},
 }
 
 

@@ -67,6 +67,10 @@ DEFAULT_KEYBOARD = (
 NAMES = {
     "en": "Setting up the keyboard and clock",
     "fr": "Configuration du clavier et de l'horloge",
+    "es": "Configurando el teclado y el reloj",
+    "de": "Tastatur und Uhr werden eingerichtet",
+    "pt_BR": "Configurando o teclado e o relógio",
+    "it": "Configurazione di tastiera e orologio",
 }
 
 
@@ -368,7 +372,7 @@ def write_windows_files(root, username, answer):
 
 
 # languages whose support is in the image (language-pack-*, kde, hunspell)
-IMAGE_LANGUAGES = ("en", "fr")
+IMAGE_LANGUAGES = ("en", "fr", "es", "de", "pt", "it")
 LANG_VALUE = re.compile(r"([a-z]{2,3})(?:_([A-Z]{2}))?(?:\.[A-Za-z0-9-]+)?(?:@[a-z]+)?")
 LANGUAGE_UNIT = """[Unit]
 Description=Language support for the language chosen in Raye Setup

@@ -137,7 +137,9 @@ def test_nothing_moves_the_log_out_from_under_the_page():
 # updates" looks like the translation stopped halfway. One entry per picture
 # in show.qml, one folder per language strings.js knows.
 SLIDE = re.compile(r'\{ name: "(\w+)", key: "(\w+)" \}')
-LANGUAGES = re.findall(r"^    ([a-z]{2}): \{$", STRINGS, re.M)
+LANGUAGES = re.findall(r"^    ([a-z]{2}(?:_[A-Z]{2})?): \{$", STRINGS, re.M)
+# the languages with screenshots of their own; the others show English ones
+PICTURE_LANGUAGES = ["en", "fr"]
 SLIDES = BRANDING / "slides"
 
 
@@ -158,7 +160,7 @@ def jpeg_size(path):
 def test_the_slideshow_has_a_tip_for_every_picture():
     slides = SLIDE.findall(CODE)
     assert len(slides) >= 3, slides
-    assert sorted(LANGUAGES) == ["en", "fr"], LANGUAGES
+    assert sorted(LANGUAGES) == ["de", "en", "es", "fr", "it", "pt_BR"], LANGUAGES
     for _, key in slides:
         for lang in LANGUAGES:
             block = re.search(r"^    %s: \{\n(.*?)^    \}" % lang, STRINGS, re.S | re.M).group(1)
@@ -168,7 +170,8 @@ def test_the_slideshow_has_a_tip_for_every_picture():
 def test_every_language_has_its_own_pictures():
     names = sorted(name for name, _ in SLIDE.findall(CODE))
     assert names, "no picture found in show.qml"
-    for lang in LANGUAGES:
+    assert re.search(r'pictureLanguages: \["en", "fr"\]', CODE), "show.qml must know which languages have pictures"
+    for lang in PICTURE_LANGUAGES:
         have = sorted(p.stem for p in (SLIDES / lang).glob("*.jpg"))
         assert have == names, (
             f"slides/{lang}/ holds {have}, the slideshow shows {names}: "
@@ -178,12 +181,13 @@ def test_every_language_has_its_own_pictures():
             # the frame is 16:9; 960x540 is what every picture was made at
             assert jpeg_size(SLIDES / lang / f"{name}.jpg") == (960, 540), (lang, name)
     folders = sorted(p.name for p in SLIDES.iterdir() if p.is_dir())
-    assert folders == sorted(LANGUAGES), f"slides/ has folders {folders}"
+    assert folders == sorted(PICTURE_LANGUAGES), f"slides/ has folders {folders}"
+    assert set(PICTURE_LANGUAGES) <= set(LANGUAGES)
     assert not list(SLIDES.glob("*.jpg")), "a picture outside a language folder"
 
 
 def test_the_picture_follows_the_language():
     # the path is built from show.lang, the same value the tip under it uses
-    assert re.search(r'"slides/"\s*\+\s*show\.lang\s*\+\s*"/"', CODE), (
+    assert re.search(r'pictureLanguages\.indexOf\(show\.lang\) >= 0 \? show\.lang : "en"', CODE), (
         "show.qml no longer picks the pictures by language"
     )

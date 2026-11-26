@@ -15,7 +15,7 @@ def table(lang):
     # the words object is plain JSON once its keys are quoted
     text = STRINGS.read_text(encoding="utf-8")
     block = text[text.index("var words = ") + len("var words = "):text.index("\n}\n") + 2]
-    block = re.sub(r"^(\s+)([A-Za-z]+):", r'\1"\2":', block, flags=re.M)
+    block = re.sub(r"^(\s+)([A-Za-z_]+):", r'\1"\2":', block, flags=re.M)
     return json.loads(block)[lang]
 
 

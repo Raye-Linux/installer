@@ -39,7 +39,12 @@ Item {
         { name: "files", key: "tipFiles" },
         { name: "update", key: "tipUpdate" }
     ]
-    function picture(name) { return "slides/" + show.lang + "/" + name + ".jpg" }
+    // the languages with screenshots of their own; the rest show English ones
+    readonly property var pictureLanguages: ["en", "fr"]
+    function picture(name) {
+        var dir = pictureLanguages.indexOf(show.lang) >= 0 ? show.lang : "en"
+        return "slides/" + dir + "/" + name + ".jpg"
+    }
 
     // slideshow API 2: Calamares calls these when the install starts and ends
     function onActivate() { activatedInCalamares = true; readLog() }

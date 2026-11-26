@@ -39,8 +39,10 @@ NETWORK_TIMEOUT = 1800
 POOL_TIMEOUT = 600
 
 NAMES = {
-    "plasma": {"en": "KDE Plasma desktop", "fr": "Bureau KDE Plasma"},
-    "hyprland": {"en": "Adding Hyprland", "fr": "Ajout de Hyprland"},
+    "plasma": {"en": "KDE Plasma desktop", "fr": "Bureau KDE Plasma", "es": "Escritorio KDE Plasma",
+               "de": "KDE-Plasma-Desktop", "pt_BR": "Área de trabalho KDE Plasma", "it": "Desktop KDE Plasma"},
+    "hyprland": {"en": "Adding Hyprland", "fr": "Ajout de Hyprland", "es": "Agregando Hyprland",
+                 "de": "Hyprland wird hinzugefügt", "pt_BR": "Adicionando o Hyprland", "it": "Aggiunta di Hyprland"},
 }
 
 

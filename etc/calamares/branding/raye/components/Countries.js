@@ -3,6 +3,7 @@
 // countries with several get a second list. A country missing here can
 // still be set with "My country isn't listed" (every time zone).
 .pragma library
+.import "CountryNames.js" as Names
 
 var list = [
     { code: "AL", en: "Albania", fr: "Albanie", zones: [["Europe/Tirane"]] },
@@ -190,12 +191,20 @@ var list = [
     { code: "VN", en: "Vietnam", fr: "Viêt Nam", zones: [["Asia/Ho_Chi_Minh"]] }
 ]
 
+// A country's name in one of Raye's languages; English for the rest
+function nameIn(country, lang) {
+    if (lang === "fr")
+        return country.fr
+    var table = Names.names[lang]
+    return (table && table[country.code]) || country.en
+}
+
 // The countries in the page's language, sorted, matching a search.
 function sorted(lang, search) {
-    var key = lang === "fr" ? "fr" : "en"
     var needle = plain(search)
-    return list.filter(function (c) { return needle === "" || plain(c[key]).indexOf(needle) >= 0 })
-               .sort(function (a, b) { return a[key].localeCompare(b[key], key) })
+    var locale = String(lang).replace("_", "-")
+    return list.filter(function (c) { return needle === "" || plain(nameIn(c, lang)).indexOf(needle) >= 0 })
+               .sort(function (a, b) { return nameIn(a, lang).localeCompare(nameIn(b, lang), locale) })
 }
 
 // the country a time zone belongs to, or null

@@ -125,6 +125,8 @@ Item {
             compare(Theme.text("showPassword"), "Show password")
             compare(dots.Accessible.name, "Step 2 of 5")
             Theme.language = "de"
+            compare(Theme.text("showPassword"), "Kennwort anzeigen")
+            Theme.language = "ja"
             compare(Theme.text("busy"), "Working", "an unknown language falls back to English")
             Theme.language = "en"
         }

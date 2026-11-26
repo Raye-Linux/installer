@@ -27,7 +27,9 @@ BROWSER_LOCKS = {"lock", "SingletonLock", "SingletonCookie", "SingletonSocket"}
 PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".jxl", ".avif", ".heic", ".svg", ".gif", ".tif", ".tiff")
 WALLPAPER_LIMIT = 64 * 1024 * 1024
 WINDOWS_WALLPAPER = "AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
-WINDOWS_WALLPAPER_NAME = {"en": "Windows wallpaper", "fr": "Fond d'écran Windows"}
+WINDOWS_WALLPAPER_NAME = {"en": "Windows wallpaper", "fr": "Fond d'écran Windows",
+                          "es": "Fondo de pantalla de Windows", "de": "Windows-Hintergrundbild",
+                          "pt_BR": "Tela de fundo do Windows", "it": "Sfondo di Windows"}
 DCONF_KEYS = ("/org/gnome/desktop/background/picture-uri", "/org/gnome/desktop/background/picture-uri-dark",
               "/org/cinnamon/desktop/background/picture-uri", "/org/mate/desktop/background/picture-filename")
 FLATPAK_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}")
@@ -419,6 +421,18 @@ WORDS = {
     "fr": {"title": "Vos applis sont de retour",
            "back": "Applis de votre ancien système réinstallées\u00a0: %s.",
            "missing": "Absentes de la boutique\u00a0: %s."},
+    "es": {"title": "Tus aplicaciones han vuelto",
+           "back": "Aplicaciones de tu sistema anterior instaladas de nuevo: %s.",
+           "missing": "No están en Store: %s."},
+    "de": {"title": "Ihre Apps sind zurück",
+           "back": "Apps aus Ihrem alten System wurden neu installiert: %s.",
+           "missing": "Nicht im Store: %s."},
+    "pt_BR": {"title": "Seus aplicativos voltaram",
+              "back": "Aplicativos do seu sistema antigo instalados novamente: %s.",
+              "missing": "Não estão na Store: %s."},
+    "it": {"title": "Le tue app sono tornate",
+           "back": "App del tuo sistema precedente installate di nuovo: %s.",
+           "missing": "Non presenti nello Store: %s."},
 }
 SCRIPT = r"""#!/bin/sh
 # After the first sign-in: what Raye kept from the system it replaced,

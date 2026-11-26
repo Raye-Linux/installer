@@ -37,7 +37,7 @@ Rectangle {
 
     // Raye's words in English and French; in other languages Calamares'
     // own translated labels (without their & shortcut marks)
-    readonly property bool rayeWords: { step; ViewManager.nextLabel; return S.current(Qt.locale()) === "fr" || S.code(Qt.locale()) === "en" }
+    readonly property bool rayeWords: { step; ViewManager.nextLabel; return S.hasWords(Qt.locale()) }
     function t(key) { return S.t(lang, key) }
     function calamares(label) { return label.replace("&", "") }
     function backText() { return rayeWords ? t("back") : calamares(ViewManager.backLabel) }

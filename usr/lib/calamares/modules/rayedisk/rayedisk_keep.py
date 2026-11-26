@@ -30,7 +30,15 @@ ENGLISH = {"desktop": "Desktop", "documents": "Documents", "downloads": "Downloa
 # the names xdg-user-dirs gives them in each language Raye speaks
 FOLDERS = {"en": ENGLISH,
            "fr": {"desktop": "Bureau", "documents": "Documents", "downloads": "Téléchargements",
-                  "music": "Musique", "pictures": "Images", "videos": "Vidéos"}}
+                  "music": "Musique", "pictures": "Images", "videos": "Vidéos"},
+           "es": {"desktop": "Escritorio", "documents": "Documentos", "downloads": "Descargas",
+                  "music": "Música", "pictures": "Imágenes", "videos": "Vídeos"},
+           "de": {"desktop": "Schreibtisch", "documents": "Dokumente", "downloads": "Downloads",
+                  "music": "Musik", "pictures": "Bilder", "videos": "Videos"},
+           "pt_BR": {"desktop": "Área de trabalho", "documents": "Documentos", "downloads": "Downloads",
+                     "music": "Música", "pictures": "Imagens", "videos": "Vídeos"},
+           "it": {"desktop": "Scrivania", "documents": "Documenti", "downloads": "Scaricati",
+                  "music": "Musica", "pictures": "Immagini", "videos": "Video"}}
 # Browser profiles keep their place in the home: that is where the browser
 # looks. One account's only, even when several are kept.
 PROFILES = {"firefox": ".mozilla/firefox", "chrome": ".config/google-chrome", "chromium": ".config/chromium"}

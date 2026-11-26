@@ -1,4 +1,5 @@
-// Words of the welcome after the first sign-in, English and French. The
+// Words of the welcome after the first sign-in: English, French, Spanish,
+// German, Brazilian Portuguese and Italian. The
 // pages read them through t(); tst_firstrun.qml checks both languages
 // carry the same keys and that none is left untranslated.
 //
@@ -39,6 +40,58 @@ var words = {
         done: "Terminé",
         later: "Plus tard",
         fileKind: "Fichier texte (*.txt)"
+    },
+    es: {
+        heading: "Anota tu clave de recuperación",
+        why: "Tu disco está cifrado. Si olvidas su contraseña o pasas el disco a otro "
+             + "PC, esta clave es la única forma de abrirlo. Guárdala en otro lugar que "
+             + "no sea este PC.",
+        copy: "Copiar",
+        copied: "Copiada",
+        save: "Guardar una copia…",
+        savedBox: "Guardé mi clave de recuperación",
+        done: "Listo",
+        later: "Más tarde",
+        fileKind: "Archivo de texto (*.txt)"
+    },
+    de: {
+        heading: "Notieren Sie Ihren Wiederherstellungsschlüssel",
+        why: "Ihr Datenträger ist verschlüsselt. Wenn Sie sein Kennwort vergessen oder den "
+             + "Datenträger in einen anderen PC einbauen, ist dieser Schlüssel die einzige "
+             + "Möglichkeit, ihn zu öffnen. Bewahren Sie ihn nicht auf diesem PC auf.",
+        copy: "Kopieren",
+        copied: "Kopiert",
+        save: "Kopie speichern…",
+        savedBox: "Ich habe meinen Wiederherstellungsschlüssel gespeichert",
+        done: "Fertig",
+        later: "Später",
+        fileKind: "Textdatei (*.txt)"
+    },
+    pt_BR: {
+        heading: "Anote sua chave de recuperação",
+        why: "Seu disco está criptografado. Se você esquecer a senha ou levar o disco para "
+             + "outro PC, esta chave é a única forma de abri-lo. Guarde-a em outro lugar "
+             + "que não seja este PC.",
+        copy: "Copiar",
+        copied: "Copiada",
+        save: "Salvar uma cópia…",
+        savedBox: "Salvei minha chave de recuperação",
+        done: "Concluído",
+        later: "Mais tarde",
+        fileKind: "Arquivo de texto (*.txt)"
+    },
+    it: {
+        heading: "Annota la chiave di ripristino",
+        why: "Il disco è crittografato. Se dimentichi la password o sposti il disco su un "
+             + "altro PC, questa chiave è l'unico modo per aprirlo. Conservala in un posto "
+             + "diverso da questo PC.",
+        copy: "Copia",
+        copied: "Copiata",
+        save: "Salva una copia…",
+        savedBox: "Ho salvato la chiave di ripristino",
+        done: "Fatto",
+        later: "Più tardi",
+        fileKind: "File di testo (*.txt)"
     }
 };
 

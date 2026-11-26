@@ -5,8 +5,16 @@
 Type=Application
 Name=Raye welcome
 Name[fr]=Bienvenue dans Raye
+Name[es]=Bienvenida a Raye
+Name[de]=Willkommen bei Raye
+Name[pt_BR]=Boas-vindas ao Raye
+Name[it]=Benvenuto in Raye
 Comment=Hands over the disk recovery key after the first sign-in
 Comment[fr]=Remet la clé de récupération du disque après la première connexion
+Comment[es]=Entrega la clave de recuperación del disco después del primer inicio de sesión
+Comment[de]=Übergibt nach der ersten Anmeldung den Wiederherstellungsschlüssel des Datenträgers
+Comment[pt_BR]=Entrega a chave de recuperação do disco após a primeira entrada
+Comment[it]=Consegna la chiave di ripristino del disco dopo il primo accesso
 Exec=/usr/bin/raye-first-run
 Icon=raye-eye
 NoDisplay=true

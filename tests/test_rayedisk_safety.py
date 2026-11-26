@@ -204,9 +204,9 @@ def test_every_reason_a_disk_is_blocked_has_words_in_both_languages():
     logic = (ROOT / "etc/calamares/branding/raye/components/DiskLogic.js").read_text()
     strings = (ROOT / "etc/calamares/branding/raye/strings.js").read_text()
     assert 'case "unreadable": return S.t(lang, "diskBlockedUnreadable")' in logic
-    assert strings.count("diskBlockedUnreadable:") == 2
+    assert strings.count("diskBlockedUnreadable:") == 6
     job = (FOLDER / "main.py").read_text()
-    assert job.count('"unreadable":') == 2 and job.count('"unsafe-folder":') == 2
+    assert job.count('"unreadable":') == 6 and job.count('"unsafe-folder":') == 6
 
 
 # ---- telling two disks apart -----------------------------------------------

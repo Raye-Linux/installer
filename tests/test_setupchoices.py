@@ -380,15 +380,16 @@ def test_language_support_code(sc):
 
 def test_image_languages_need_nothing(sc, tmp_path):
     root = make_root(tmp_path)
-    for lang in ("en_US.UTF-8", "en_CA.UTF-8", "fr_CA.UTF-8", "fr_FR.UTF-8"):
+    for lang in ("en_US.UTF-8", "en_CA.UTF-8", "fr_CA.UTF-8", "fr_FR.UTF-8", "es_MX.UTF-8",
+                 "de_DE.UTF-8", "pt_BR.UTF-8", "it_IT.UTF-8"):
         assert sc.queue_language_pack(str(root), lang) is False
     assert not (root / "etc/systemd/system/raye-language-pack.service").exists()
 
 
 def test_other_language_is_queued_for_the_first_online_boot(sc, tmp_path):
     root = make_root(tmp_path)
-    assert sc.queue_language_pack(str(root), "es_MX.UTF-8") is True
-    assert (root / "var/lib/raye/language-pack-pending").read_text() == "es\n"
+    assert sc.queue_language_pack(str(root), "nl_NL.UTF-8") is True
+    assert (root / "var/lib/raye/language-pack-pending").read_text() == "nl\n"
     unit = (root / "etc/systemd/system/raye-language-pack.service").read_text()
     assert "check-language-support -l" in unit
     assert "ConditionPathExists=/var/lib/raye/language-pack-pending" in unit
@@ -399,8 +400,8 @@ def test_other_language_is_queued_for_the_first_online_boot(sc, tmp_path):
 
 def test_job_queues_the_language_from_calamares(sc, monkeypatch, tmp_path):
     root, _ = run_job(sc, monkeypatch, tmp_path, None,
-                      {"keyboardLayout": "es", "localeConf": {"LANG": "es_ES.UTF-8"}})
-    assert (root / "var/lib/raye/language-pack-pending").read_text() == "es\n"
+                      {"keyboardLayout": "nl", "localeConf": {"LANG": "nl_NL.UTF-8"}})
+    assert (root / "var/lib/raye/language-pack-pending").read_text() == "nl\n"
 
 
 def test_unit_hands_dollars_to_the_shell_not_to_systemd(sc):

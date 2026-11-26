@@ -30,7 +30,7 @@ function zoneName(zone, lang) {
 
 function countryName(zone, lang) {
     const country = Countries.ofZone(zone)
-    return country ? (lang === "fr" ? country.fr : country.en) : ""
+    return country ? Countries.nameIn(country, lang) : ""
 }
 
 // the session the account signs in to; KDE Plasma unless Hyprland was picked

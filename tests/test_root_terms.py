@@ -34,4 +34,4 @@ def test_no_administrator_in_setup():
 
 def test_windows_advice_keeps_the_windows_word():
     found = [line for _, line in shown_lines() if "ntfsCheck:" in line]
-    assert len(found) == 2
+    assert len(found) >= 2

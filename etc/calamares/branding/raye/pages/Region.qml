@@ -41,8 +41,8 @@ RayeFrame {
         return Qt.locale(name).name === name
     }
     function nameOf(c) {
-        if (lang === "fr")
-            return c.fr
+        if (lang !== "en")
+            return Countries.nameIn(c, lang)
         if (code !== "en" && spoken(c)) {
             const ownName = Qt.locale(code + "_" + c.code).nativeTerritoryName
             if (ownName)
