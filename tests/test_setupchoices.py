@@ -223,14 +223,24 @@ def test_job_with_windows(sc, monkeypatch, tmp_path):
 def test_job_without_windows_leaves_the_clock_alone(sc, monkeypatch, tmp_path):
     root, calls = run_job(sc, monkeypatch, tmp_path, "layout=fr\nwindows=no\n")
     assert (root / "etc/adjtime").read_text() == "0.0 0 0.0\n0\nUTC\n"
-    assert calls == []
+    assert not [c for c in calls if c[0] == "hwclock"]
 
 
 def test_owner_choice_is_one_switch(sc, monkeypatch, tmp_path):
     monkeypatch.setattr(sc, "RTC_LOCAL_WITH_WINDOWS", False)
     root, calls = run_job(sc, monkeypatch, tmp_path, "layout=fr\nwindows=yes\n")
     assert (root / "etc/adjtime").read_text() == "0.0 0 0.0\n0\nUTC\n"
-    assert calls == []
+    assert not [c for c in calls if c[0] == "hwclock"]
+
+
+# The disk password prompt at boot types with the console keymap cached in
+# /etc/console-setup (cached_*.kmap.gz), copied into the initramfs. Measured
+# on an encrypted install: /etc/default/keyboard said French while the cache
+# from the live image still typed QWERTY. The cache is made again here,
+# before the initramfs step builds the boot image.
+def test_job_rebuilds_the_console_keymap_for_the_disk_prompt(sc, monkeypatch, tmp_path):
+    root, calls = run_job(sc, monkeypatch, tmp_path, "layout=fr\nwindows=no\n")
+    assert ["setupcon", "--force", "--save-only"] in calls
 
 
 def test_job_falls_back_to_the_installer_keyboard_page(sc, monkeypatch, tmp_path):

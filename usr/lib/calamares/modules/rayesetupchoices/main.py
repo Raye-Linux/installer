@@ -4,7 +4,7 @@
 # Carries what the person chose in Raye Setup to the new system.
 #
 #  - keyboard: /etc/default/keyboard (console, disk password prompt at
-#    boot, sign-in screen) and the person's own kxkbrc for the desktop,
+#    boot, sign-in screen), its console keymap cache made again, and the person's own kxkbrc for the desktop,
 #    with the second layout of the keyboard page when there is one.
 #  - clock: when Windows is on the disk, the hardware clock keeps local
 #    time like Windows does, so Windows' clock is right after Raye ran.
@@ -468,6 +468,11 @@ def run():
     username = gs.value("username")
     if layout:
         write_default_keyboard(root, layout, variant)
+        # the console keymap cache (/etc/console-setup/cached_*.kmap.gz) is
+        # what the disk password prompt types with: made again from the new
+        # file, before the initramfs step copies it into the boot image
+        if libcalamares.utils.target_env_call(["setupcon", "--force", "--save-only"]) != 0:
+            libcalamares.utils.warning("setupchoices: the console keymap was not made again")
         try:
             where = write_kxkbrc(root, username, layout, variant, second)
             libcalamares.utils.debug(f"setupchoices: kxkbrc in {where}")
