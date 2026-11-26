@@ -92,6 +92,21 @@ def new_recovery_key():
 
 
 def add_recovery_key(device, passphrase, key):
+    """Two ways to type the same key open the disk: as it is written
+    (eight groups, with dashes) and as the 48 digits the boot screen asks
+    for. A disk key is the text itself, so each way is its own key slot."""
+    for typed in (key, key.replace("-", "")):
+        add_key_slot(device, passphrase, typed)
+
+
+# A recovery key is 48 random digits (about 159 bits): no number of
+# guesses reaches it, so its slots need no slow key derivation. A slow one
+# would cost every wrong password at the boot screen a few more seconds,
+# once per recovery slot. 1000 is the least cryptsetup takes.
+RECOVERY_ITERATIONS = "1000"
+
+
+def add_key_slot(device, passphrase, key):
     # the new key goes through a file in /run (tmpfs), never on a disk
     path = "/run/raye-recovery-key"
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -100,7 +115,9 @@ def add_recovery_key(device, passphrase, key):
     finally:
         os.close(fd)
     try:
-        subprocess.run(["cryptsetup", "luksAddKey", "--key-file=-", device, path],
+        subprocess.run(["cryptsetup", "luksAddKey", "--key-file=-",
+                        "--pbkdf", "pbkdf2", "--pbkdf-force-iterations", RECOVERY_ITERATIONS,
+                        device, path],
                        input=passphrase.encode(), check=True, capture_output=True)
     finally:
         os.unlink(path)
