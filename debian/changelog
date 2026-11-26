@@ -1,3 +1,16 @@
+calamares-settings-raye (1.0~rc3) resolute; urgency=medium
+
+  * With Secure Boot on, the last page of Setup shows the code for the blue
+    screen after the restart and waits for Restart now.
+  * On a PC that starts in its old BIOS mode, Raye now keeps the boot loader
+    up to date when GRUB is updated.
+  * The recovery key now opens the disk typed with or without its dashes,
+    and a wrong password at startup is refused faster.
+  * The disk password screen at startup types with the keyboard layout
+    picked in Setup.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
 calamares-settings-raye (1.0~rc2) resolute; urgency=medium
 
   * The installer says Raye Linux 1.0.
