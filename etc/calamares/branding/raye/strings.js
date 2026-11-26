@@ -1721,7 +1721,8 @@ function hasWords(locale) {
 // The rows of the language page: the languages Raye is written in, whose
 // language packs come with the image. Calamares names them in English;
 // Brazil's Portuguese is the only Portuguese offered.
-var offeredLanguages = ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian"]
+var offeredLanguages = ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian",
+                        "Italian (Italy)"]
 function offeredLanguage(englishLabel) {
     return offeredLanguages.indexOf(String(englishLabel)) >= 0
 }

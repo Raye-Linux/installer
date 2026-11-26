@@ -67,7 +67,8 @@ def test_first_run_words(lang):
 
 def test_language_page_offers_the_six_languages():
     offered = re.search(r"var offeredLanguages = (\[[^\]]*\])", STRINGS).group(1)
-    assert json.loads(offered) == ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian"]
+    assert json.loads(offered) == ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian",
+                                   "Italian (Italy)"]
     page = (BRANDING / "pages/Language.qml").read_text(encoding="utf-8")
     assert "S.offeredLanguage(englishLabel)" in page
     assert json.loads(re.search(r"var languages = (\[[^\]]*\])", STRINGS).group(1)) == ALL
@@ -128,3 +129,11 @@ def test_desktop_entries(path):
     for key in re.findall(r"^(Name|GenericName|Comment)\[fr\]=", text, re.M):
         for lang in NEW:
             assert re.search(rf"^{key}\[{lang}\]=.+", text, re.M), f"{path}: {key}[{lang}]"
+
+
+def test_italian_row_is_offered_under_calamares_english_label():
+    # Calamares only has an it_IT translation, and Italian is spoken in
+    # several countries, so its English label carries the country: the
+    # filter must know that label or Italian never shows on the first page.
+    offered = json.loads(re.search(r"var offeredLanguages = (\[[^\]]*\])", STRINGS).group(1))
+    assert "Italian (Italy)" in offered
