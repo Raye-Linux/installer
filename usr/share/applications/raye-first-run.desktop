@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[fr]=Bienvenue
+Name[es]=Bienvenida
+Name[de]=Willkommen
+Name[pt_BR]=Boas-vindas
+Name[it]=Benvenuto
+Exec=/usr/bin/raye-first-run --welcome
+Icon=raye-eye
+Terminal=false
+Categories=System;

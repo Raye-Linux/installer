@@ -289,6 +289,7 @@ SPEC_PATHS = {
     "usr/lib/x86_64-linux-gnu/qt6/qml/org/raye/setup": "qml6-module-org-raye-setup",
     "usr/bin/raye-first-run": "raye-first-run",
     "etc/xdg/autostart/raye-first-run.desktop": "raye-first-run",
+    "usr/share/applications/raye-first-run.desktop": "raye-first-run",
 }
 
 

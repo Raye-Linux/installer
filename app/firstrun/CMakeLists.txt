@@ -1,5 +1,5 @@
 # raye-first-run: the welcome after the first sign-in (see main.cpp for
-# what it replaces). The two QML files are built into the binary, so the
+# what it replaces). The QML files are built into the binary, so the
 # package ships one file in /usr/bin and nothing else of its own; the look
 # comes from the installed org.raye.setup at run time.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Qml Quick)
@@ -14,5 +14,11 @@ target_link_libraries(raye-first-run PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
 qt_add_resources(raye-first-run "firstrun"
     PREFIX /raye/firstrun
     BASE qml
-    FILES qml/Main.qml qml/RecoveryKeyPage.qml qml/words.js)
+    FILES qml/Main.qml qml/RecoveryKeyPage.qml qml/WelcomePage.qml qml/words.js)
 install(TARGETS raye-first-run RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+if(BUILD_TESTING)
+    add_executable(tst_welcome_stamp tst_welcome_stamp.cpp)
+    target_link_libraries(tst_welcome_stamp PRIVATE Qt6::Core)
+    add_test(NAME welcome-stamp COMMAND tst_welcome_stamp)
+endif()

@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// raye-first-run: the welcome after the first sign-in. Today it owns one
-// page, the one that hands over the disk recovery key of an encrypted
-// install.
+// raye-first-run: the welcome after the first sign-in, including the
+// disk recovery key on an encrypted install.
 //
 // Why this program exists at all. The installer's encryption job
 // (usr/lib/calamares/modules/rayeencryption/main.py) shows the key itself
@@ -22,11 +21,14 @@
 #include <QDir>
 #include <QFile>
 #include <QQmlApplicationEngine>
-#include <QQmlContext>
+#include <QProcess>
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
+#include <QVariant>
+
+#include "stamps.h"
 
 namespace {
 
@@ -37,15 +39,6 @@ QString keyPath()
     return QDir::homePath() + QStringLiteral("/.local/share/raye/recovery-key");
 }
 
-// Written once the person says the key is written down. Its presence is
-// what keeps the welcome from coming back.
-QString stampPath()
-{
-    const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
-    return (config.isEmpty() ? QDir::homePath() + QStringLiteral("/.config") : config)
-           + QStringLiteral("/raye-first-run");
-}
-
 class Keeper : public QObject
 {
     Q_OBJECT
@@ -53,8 +46,8 @@ public:
     using QObject::QObject;
 
     // The key as the installer wrote it, or empty when there is none --
-    // an install that was not encrypted, or a key already dealt with.
-    Q_INVOKABLE QString readKey() const
+    // an install that was not encrypted.
+    QString readKey() const
     {
         QFile file(keyPath());
         if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
@@ -89,14 +82,19 @@ public:
         return out.status() == QTextStream::Ok && file.commit();
     }
 
-    Q_INVOKABLE void markSaved() const
+    Q_INVOKABLE bool markSaved() const
     {
-        QDir().mkpath(QFileInfo(stampPath()).path());
-        QSaveFile stamp(stampPath());
-        if (stamp.open(QIODevice::WriteOnly | QIODevice::Text)) {
-            stamp.write("[First run]\nRecoveryKey=saved\n");
-            stamp.commit();
-        }
+        return FirstRun::writeStamp(FirstRun::recoveryStamp(), "[First run]\nRecoveryKey=saved\n");
+    }
+
+    Q_INVOKABLE bool markWelcomeDone() const
+    {
+        return FirstRun::markWelcomeDone();
+    }
+
+    Q_INVOKABLE bool openApp(const QString &app, const QStringList &args) const
+    {
+        return QProcess::startDetached(app, args);
     }
 };
 
@@ -108,18 +106,19 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationName(QStringLiteral("raye-first-run"));
     QGuiApplication::setDesktopFileName(QStringLiteral("raye-first-run"));
 
-    Keeper keeper;
-    // Already done, so nothing to show. No window is ever created: the
-    // autostart entry can stay in place without costing a flash of night.
-    if (QFile::exists(stampPath()))
-        return 0;
-    // Nothing to hand over -- an install that was not encrypted. No stamp
-    // either, so the day the welcome grows its other pages it still runs.
-    if (keeper.readKey().isEmpty())
+    const bool manual = app.arguments().contains(QStringLiteral("--welcome"));
+    // The autostart entry can stay in place without creating a window.
+    if (!manual && QFile::exists(FirstRun::welcomeStamp()))
         return 0;
 
+    Keeper keeper;
+    const QString key = manual || QFile::exists(FirstRun::recoveryStamp()) ? QString() : keeper.readKey();
+
     QQmlApplicationEngine engine;
-    engine.rootContext()->setContextProperty(QStringLiteral("Keeper"), &keeper);
+    engine.setInitialProperties({
+        {QStringLiteral("keeper"), QVariant::fromValue(&keeper)},
+        {QStringLiteral("recoveryKey"), key},
+    });
     engine.load(QUrl(QStringLiteral("qrc:/raye/firstrun/Main.qml")));
     if (engine.rootObjects().isEmpty())
         return 1;

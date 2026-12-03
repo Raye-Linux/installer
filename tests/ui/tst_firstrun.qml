@@ -18,9 +18,11 @@
 // The key below is a FAKE of the right shape. The real one is never read
 // by a test, never printed and never copied anywhere.
 import QtQuick
+import QtQuick.Window
 import QtTest
 import org.raye.setup
 
+import "../../app/firstrun/qml" as FirstRun
 import "../../app/firstrun/qml/words.js" as W
 
 Item {
@@ -153,6 +155,119 @@ Item {
         }
     }
 
+    QtObject {
+        id: keeper
+        property int doneWrites: 0
+        property int recoveryWrites: 0
+        property bool canWrite: true
+        property var launched: []
+
+        function markWelcomeDone() {
+            ++doneWrites
+            return canWrite
+        }
+
+        function markSaved() {
+            ++recoveryWrites
+            return true
+        }
+
+        function openApp(app, args) {
+            launched = [app, args]
+            return true
+        }
+
+        function documentsFolder() { return "file:///tmp" }
+        function suggestedName() { return "test.txt" }
+    }
+
+    Component {
+        id: welcomeWindow
+        FirstRun.Main { visibility: Window.Windowed; width: 1280; height: 800 }
+    }
+
+    TestCase {
+        name: "Welcome"
+        when: windowShown
+
+        function click(window, name) {
+            const button = findByName(window.contentItem, name)
+            verify(button && button.visible, name)
+            waitForRendering(window.contentItem)
+            mouseClick(button)
+        }
+
+        function init() {
+            keeper.doneWrites = 0
+            keeper.recoveryWrites = 0
+            keeper.canWrite = true
+            keeper.launched = []
+        }
+
+        function test_steps_and_launches() {
+            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
+            verify(window)
+            tryCompare(window, "visible", true)
+            const page = findByName(window.contentItem, "welcomePage")
+            const steps = ["welcome", "drivers", "updates", "apps", "account", "look", "help"]
+            const launches = [
+                ["raye-settings", ["update/drivers"]],
+                ["raye-settings", ["update"]],
+                ["raye-store", []],
+                ["raye-settings", ["accounts/raye-account"]],
+                ["raye-settings", ["personalization/themes"]]
+            ]
+            for (let i = 0; i < steps.length; ++i) {
+                compare(page.current.name, steps[i])
+                if (i > 0 && i < steps.length - 1) {
+                    click(window, "openButton")
+                    compare(keeper.launched, launches[i - 1])
+                    verify(window.visible)
+                    compare(page.current.name, steps[i])
+                }
+                if (i === 2) {
+                    click(window, "backButton")
+                    compare(page.current.name, "drivers")
+                    click(window, "skipButton")
+                    compare(page.current.name, "updates")
+                }
+                click(window, "nextButton")
+            }
+            compare(keeper.doneWrites, 1)
+            tryCompare(window, "visible", false)
+        }
+
+        function test_skip_all_waits_for_the_done_flag() {
+            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
+            verify(window)
+            tryCompare(window, "visible", true)
+            keeper.canWrite = false
+            click(window, "skipAllButton")
+            compare(keeper.doneWrites, 1)
+            verify(window.visible)
+            compare(window.errorKey, "welcomeSaveError")
+            keeper.canWrite = true
+            click(window, "skipAllButton")
+            compare(keeper.doneWrites, 2)
+            tryCompare(window, "visible", false)
+        }
+
+        function test_recovery_comes_first() {
+            const window = createTemporaryObject(welcomeWindow, root,
+                                                 { keeper: keeper, recoveryKey: root.fakeKey })
+            verify(window)
+            tryCompare(window, "visible", true)
+            const page = findByName(window.contentItem, "welcomePage")
+            verify(!page.visible)
+            click(window, "savedCheck")
+            click(window, "doneButton")
+            compare(keeper.recoveryWrites, 1)
+            compare(keeper.doneWrites, 0)
+            verify(page.visible)
+            compare(page.current.name, "welcome")
+        }
+    }
+
     // The words of the page, both languages. t() falls back to English on
     // a key the table does not carry, so a forgotten French line reads as
     // an English sentence and never as "heading" -- which means nothing
@@ -162,9 +277,10 @@ Item {
 
         function test_both_languages_carry_the_same_keys() {
             compare(W.languages(), ["de", "en", "es", "fr", "it", "pt_BR"])
-            const langs = ["fr", "es", "de", "pt_BR", "it"]
-            for (var i = 0; i < langs.length; ++i)
-                compare(W.keys(langs[i]), W.keys("en"), langs[i])
+            compare(W.keys("fr"), W.keys("en"))
+            const recoveryKeys = W.keys("de")
+            for (const lang of ["es", "pt_BR", "it"])
+                compare(W.keys(lang), recoveryKeys, lang)
             verify(W.keys("en").length >= 9)
         }
 
@@ -178,6 +294,7 @@ Item {
         function test_an_unknown_key_falls_back_to_english_text() {
             compare(W.t("ja", "done"), W.t("en", "done"))
             compare(W.t("de", "done"), "Fertig")
+            compare(W.t("de", "welcomeBody"), W.t("en", "welcomeBody"))
             compare(W.t("en", "nosuchkey"), "")
         }
     }

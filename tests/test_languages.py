@@ -65,6 +65,12 @@ def test_first_run_words(lang):
     check_table(words["en"], words[lang], f"words.js {lang}")
 
 
+def test_welcome_words():
+    source = (ROOT / "app/firstrun/qml/words.js").read_text(encoding="utf-8")
+    words = js_object(source, "var welcomeWords = ")
+    check_table(words["en"], words["fr"], "Welcome words.js fr")
+
+
 def test_language_page_offers_the_six_languages():
     offered = re.search(r"var offeredLanguages = (\[[^\]]*\])", STRINGS).group(1)
     assert json.loads(offered) == ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian",

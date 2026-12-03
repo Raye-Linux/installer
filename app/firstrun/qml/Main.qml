@@ -1,10 +1,4 @@
-// The window of raye-first-run: full screen, the Raye night behind it,
-// and today one page -- the disk recovery key. The other pages of the
-// welcome (privacy, look, account picture) land later; this file is where
-// they are strung together.
-//
-// Nothing here reads or writes a file: Keeper does, so the page and this
-// window can be opened with a fake key and no home folder.
+// The first sign-in window. Keeper handles the files and starts other apps.
 import QtQuick
 import QtQuick.Window
 import QtQuick.Dialogs
@@ -15,34 +9,72 @@ import "words.js" as W
 Window {
     id: window
 
+    required property var keeper
+    property string recoveryKey: ""
+    property bool recoveryPending: recoveryKey !== ""
+    property string errorKey: ""
+
     visibility: Window.FullScreen
-    visible: true
     color: Theme.backgroundTop
-    title: W.t(page.lang, "heading")
+    title: W.t(Theme.language, recoveryPending ? "heading" : "welcomeHeading")
+
+    function finish() {
+        if (keeper.markWelcomeDone())
+            close()
+        else
+            errorKey = "welcomeSaveError"
+    }
 
     RecoveryKeyPage {
         id: page
         anchors.fill: parent
-        key: Keeper.readKey()
+        visible: window.recoveryPending
+        key: window.recoveryKey
 
         onSaveWanted: save.open()
         onFinished: {
-            Keeper.markSaved()
-            Qt.quit()
+            if (window.keeper.markSaved()) {
+                window.recoveryPending = false
+                window.recoveryKey = ""
+                window.errorKey = ""
+            } else {
+                window.errorKey = "welcomeSaveError"
+            }
         }
-        // Not stamped: the page comes back at the next sign-in, which is
-        // the point of "Later".
-        onPostponed: Qt.quit()
+        onPostponed: window.close()
+    }
+
+    WelcomePage {
+        anchors.fill: parent
+        visible: !window.recoveryPending
+        onFinished: window.finish()
+        onStepChanged: window.errorKey = ""
+        onAppWanted: (app, args) => {
+            window.errorKey = window.keeper.openApp(app, args) ? "" : "welcomeOpenError"
+        }
+        onLinkWanted: url => {
+            window.errorKey = Qt.openUrlExternally(url) ? "" : "welcomeOpenError"
+        }
+    }
+
+    Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 22
+        visible: window.errorKey !== ""
+        color: Theme.textPrimary
+        font: Theme.body
+        text: W.t(Theme.language, window.errorKey)
     }
 
     FileDialog {
         id: save
         title: W.t(page.lang, "save")
         fileMode: FileDialog.SaveFile
-        currentFolder: Keeper.documentsFolder()
-        selectedFile: Keeper.documentsFolder() + "/" + Keeper.suggestedName()
+        currentFolder: window.keeper.documentsFolder()
+        selectedFile: window.keeper.documentsFolder() + "/" + window.keeper.suggestedName()
         nameFilters: [W.t(page.lang, "fileKind")]
         defaultSuffix: "txt"
-        onAccepted: Keeper.saveCopy(selectedFile, page.grouped, W.t(page.lang, "why"))
+        onAccepted: window.keeper.saveCopy(selectedFile, page.grouped, W.t(page.lang, "why"))
     }
 }

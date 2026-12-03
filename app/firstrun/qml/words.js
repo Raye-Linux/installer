@@ -1,7 +1,7 @@
 // Words of the welcome after the first sign-in: English, French, Spanish,
 // German, Brazilian Portuguese and Italian. The
-// pages read them through t(); tst_firstrun.qml checks both languages
-// carry the same keys and that none is left untranslated.
+// pages read them through t(); new Welcome steps have English and French
+// translations. Other languages fall back to English for these steps.
 //
 //   import "words.js" as W
 //   Text { text: W.t(page.lang, "heading") }
@@ -95,6 +95,65 @@ var words = {
     }
 };
 
+var welcomeWords = {
+    en: {
+        welcomeHeading: "Welcome to Raye",
+        welcomeBody: "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks.",
+        driversHeading: "Drivers",
+        driversBody: "Check for optional drivers for your hardware, such as your graphics card.",
+        updatesHeading: "Updates",
+        updatesBody: "Check for updates to keep your PC secure and up to date.",
+        appsHeading: "Apps",
+        appsBody: "Open the Store to find and install apps.",
+        accountHeading: "Raye account",
+        accountBody: "Open Settings to sign in or create a Raye account.",
+        lookHeading: "Make Raye yours",
+        lookBody: "Choose light or dark mode and a Windows 11 or Windows 10 look in Settings.",
+        helpHeading: "Get help",
+        helpBody: "Find guides in the handbook or ask the Raye community on Discord.",
+        helpDiscord: "Join the Raye Discord",
+        helpWebsite: "Visit the Raye website",
+        helpHandbook: "Read the handbook",
+        openSettings: "Open Settings",
+        openStore: "Open the Store",
+        welcomeBack: "Back",
+        welcomeNext: "Next",
+        welcomeSkip: "Skip",
+        welcomeSkipAll: "Skip all",
+        welcomeFinish: "Finish",
+        welcomeSaveError: "Couldn’t save your progress. Please try again.",
+        welcomeOpenError: "Couldn’t open that destination."
+    },
+    fr: {
+        welcomeHeading: "Bienvenue dans Raye",
+        welcomeBody: "Terminons la configuration de votre PC. Vous pouvez rechercher des pilotes et des mises à jour, installer des applications, configurer un compte Raye et choisir l’apparence de votre bureau.",
+        driversHeading: "Pilotes",
+        driversBody: "Recherchez des pilotes facultatifs pour votre matériel, par exemple pour votre carte graphique.",
+        updatesHeading: "Mises à jour",
+        updatesBody: "Recherchez les mises à jour pour protéger votre PC et le maintenir à jour.",
+        appsHeading: "Applications",
+        appsBody: "Ouvrez la boutique pour trouver et installer des applications.",
+        accountHeading: "Compte Raye",
+        accountBody: "Ouvrez les paramètres pour vous connecter ou créer un compte Raye.",
+        lookHeading: "Personnalisez Raye",
+        lookBody: "Choisissez le mode clair ou sombre et une apparence Windows 11 ou Windows 10 dans les paramètres.",
+        helpHeading: "Obtenir de l’aide",
+        helpBody: "Consultez les guides du manuel ou posez vos questions à la communauté Raye sur Discord.",
+        helpDiscord: "Rejoindre le serveur Discord de Raye",
+        helpWebsite: "Visiter le site de Raye",
+        helpHandbook: "Lire le manuel",
+        openSettings: "Ouvrir les paramètres",
+        openStore: "Ouvrir la boutique",
+        welcomeBack: "Retour",
+        welcomeNext: "Suivant",
+        welcomeSkip: "Passer",
+        welcomeSkipAll: "Tout passer",
+        welcomeFinish: "Terminer",
+        welcomeSaveError: "Impossible d’enregistrer votre progression. Réessayez.",
+        welcomeOpenError: "Impossible d’ouvrir cette destination."
+    }
+};
+
 // The word for key in lang, falling back to English rather than showing
 // the key name: a missing translation must read as a sentence, not as
 // "heading". tst_firstrun.qml is what keeps the two tables level.
@@ -102,11 +161,14 @@ function t(lang, key) {
     var table = words[lang] || words.en;
     if (table[key] !== undefined)
         return table[key];
-    return words.en[key] !== undefined ? words.en[key] : "";
+    var welcome = welcomeWords[lang] || welcomeWords.en;
+    if (welcome[key] !== undefined)
+        return welcome[key];
+    return words.en[key] || welcomeWords.en[key] || "";
 }
 
 function keys(lang) {
-    return Object.keys(words[lang] || {}).sort();
+    return Object.keys(words[lang] || {}).concat(Object.keys(welcomeWords[lang] || {})).sort();
 }
 
 function languages() {
