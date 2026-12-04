@@ -80,15 +80,11 @@ Item {
             compare(title.color, Theme.textPrimary)
         }
 
-        function test_the_key_is_shown_in_groups_of_six() {
-            compare(page.grouped, "111111 222222 333333 444444 555555 666666 777777 888888")
+        // A message box gives one OK button. These two are the point.
+        function test_the_key_is_shown_and_copied_as_enrolled() {
             const shown = findByName(page, "keyText")
             verify(shown, "the key is not shown")
-            compare(shown.text, page.grouped)
-        }
-
-        // A message box gives one OK button. These two are the point.
-        function test_the_key_can_be_copied_and_kept() {
+            compare(shown.text, root.fakeKey)
             const copy = findByName(page, "copyButton")
             const save = findByName(page, "saveButton")
             verify(copy, "no way to copy the recovery key")
@@ -99,7 +95,7 @@ Item {
             page.copyWanted.connect(function () { copied += 1 })
             mouseClick(copy)
             compare(copied, 1)
-            compare(page.handedToClipboard, page.grouped)
+            compare(page.handedToClipboard, root.fakeKey)
         }
 
         function test_it_says_why_the_key_matters() {

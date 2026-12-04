@@ -21,4 +21,17 @@ if(BUILD_TESTING)
     add_executable(tst_welcome_stamp tst_welcome_stamp.cpp)
     target_link_libraries(tst_welcome_stamp PRIVATE Qt6::Core)
     add_test(NAME welcome-stamp COMMAND tst_welcome_stamp)
+
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+    qt_add_executable(firstrun-test-app main.cpp)
+    set_target_properties(firstrun-test-app PROPERTIES AUTOMOC ON)
+    target_link_libraries(firstrun-test-app PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
+    qt_add_resources(firstrun-test-app "firstrun_test"
+        PREFIX /raye/firstrun BASE tests FILES tests/Main.qml)
+
+    add_executable(tst_recovery tests/tst_recovery.cpp)
+    set_target_properties(tst_recovery PROPERTIES AUTOMOC ON)
+    target_link_libraries(tst_recovery PRIVATE Qt6::Test)
+    add_dependencies(tst_recovery firstrun-test-app)
+    add_test(NAME first-run-recovery COMMAND tst_recovery)
 endif()

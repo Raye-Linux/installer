@@ -26,6 +26,7 @@ var words = {
         savedBox: "I saved my recovery key",
         done: "Done",
         later: "Later",
+        copySaveError: "Couldn’t save a copy of the recovery key.",
         fileKind: "Text file (*.txt)"
     },
     fr: {
@@ -39,6 +40,7 @@ var words = {
         savedBox: "J'ai noté ma clé de récupération",
         done: "Terminé",
         later: "Plus tard",
+        copySaveError: "Impossible d’enregistrer une copie de la clé de récupération.",
         fileKind: "Fichier texte (*.txt)"
     },
     es: {
@@ -52,6 +54,7 @@ var words = {
         savedBox: "Guardé mi clave de recuperación",
         done: "Listo",
         later: "Más tarde",
+        copySaveError: "No se pudo guardar una copia de la clave de recuperación.",
         fileKind: "Archivo de texto (*.txt)"
     },
     de: {
@@ -65,6 +68,7 @@ var words = {
         savedBox: "Ich habe meinen Wiederherstellungsschlüssel gespeichert",
         done: "Fertig",
         later: "Später",
+        copySaveError: "Eine Kopie des Wiederherstellungsschlüssels konnte nicht gespeichert werden.",
         fileKind: "Textdatei (*.txt)"
     },
     pt_BR: {
@@ -78,6 +82,7 @@ var words = {
         savedBox: "Salvei minha chave de recuperação",
         done: "Concluído",
         later: "Mais tarde",
+        copySaveError: "Não foi possível salvar uma cópia da chave de recuperação.",
         fileKind: "Arquivo de texto (*.txt)"
     },
     it: {
@@ -91,6 +96,7 @@ var words = {
         savedBox: "Ho salvato la chiave di ripristino",
         done: "Fatto",
         later: "Più tardi",
+        copySaveError: "Non è stato possibile salvare una copia della chiave di ripristino.",
         fileKind: "File di testo (*.txt)"
     },
     uk: {

@@ -27,11 +27,7 @@ FocusScope {
     // digits joined by "-". Empty until the app hands it over.
     property string key: ""
 
-    // The same key laid out the way a person reads it back, in groups.
-    readonly property string grouped: key.split("-").filter(function (g) { return g !== "" }).join(" ")
-
-    // What was last handed to the clipboard. The test reads it; nothing
-    // else does. Never the raw key: what is copied is what is shown.
+    // What was last handed to the clipboard, for the test.
     property string handedToClipboard: ""
 
     // Asked for by the buttons; the app does the file work.
@@ -90,7 +86,7 @@ FocusScope {
                 TextMetrics {
                     id: fourGroups
                     font: digits.font
-                    text: "000000 000000 000000 000000 "
+                    text: "000000-000000-000000-000000-"
                 }
                 TextEdit {
                     id: digits
@@ -105,7 +101,7 @@ FocusScope {
                     color: Theme.textPrimary
                     selectionColor: Theme.accent
                     selectedTextColor: Theme.textOnAccent
-                    text: page.grouped
+                    text: page.key
                     Accessible.role: Accessible.StaticText
                     Accessible.name: W.t(page.lang, "heading")
                 }

@@ -75,6 +75,9 @@ Window {
         selectedFile: window.keeper.documentsFolder() + "/" + window.keeper.suggestedName()
         nameFilters: [W.t(page.lang, "fileKind")]
         defaultSuffix: "txt"
-        onAccepted: window.keeper.saveCopy(selectedFile, page.grouped, W.t(page.lang, "why"))
+        onAccepted: {
+            const saved = window.keeper.saveCopy(selectedFile, page.key, W.t(page.lang, "why"))
+            window.errorKey = saved ? "" : "copySaveError"
+        }
     }
 }

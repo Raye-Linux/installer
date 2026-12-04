@@ -79,6 +79,7 @@ public:
         file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
         QTextStream out(&file);
         out << key << "\n\n" << why << "\n";
+        out.flush();
         return out.status() == QTextStream::Ok && file.commit();
     }
 
@@ -107,12 +108,10 @@ int main(int argc, char *argv[])
     QGuiApplication::setDesktopFileName(QStringLiteral("raye-first-run"));
 
     const bool manual = app.arguments().contains(QStringLiteral("--welcome"));
-    // The autostart entry can stay in place without creating a window.
-    if (!manual && QFile::exists(FirstRun::welcomeStamp()))
-        return 0;
-
     Keeper keeper;
     const QString key = manual || QFile::exists(FirstRun::recoveryStamp()) ? QString() : keeper.readKey();
+    if (!manual && key.isEmpty() && QFile::exists(FirstRun::welcomeStamp()))
+        return 0;
 
     QQmlApplicationEngine engine;
     engine.setInitialProperties({
