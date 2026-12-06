@@ -160,7 +160,7 @@ def jpeg_size(path):
 def test_the_slideshow_has_a_tip_for_every_picture():
     slides = SLIDE.findall(CODE)
     assert len(slides) >= 3, slides
-    assert sorted(LANGUAGES) == ["de", "en", "es", "fr", "it", "pt_BR"], LANGUAGES
+    assert sorted(LANGUAGES) == ["de", "en", "es", "fr", "it", "pt_BR", "uk"], LANGUAGES
     for _, key in slides:
         for lang in LANGUAGES:
             block = re.search(r"^    %s: \{\n(.*?)^    \}" % lang, STRINGS, re.S | re.M).group(1)

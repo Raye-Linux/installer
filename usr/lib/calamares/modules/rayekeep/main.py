@@ -44,6 +44,7 @@ TEXT = {
     "de": {"name": "Ihre Dateien werden übernommen"},
     "pt_BR": {"name": "Trazendo seus arquivos"},
     "it": {"name": "Trasferimento dei tuoi file"},
+    "uk": {"name": "Перенесення ваших файлів"},
 }
 
 
