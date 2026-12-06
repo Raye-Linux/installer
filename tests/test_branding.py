@@ -273,5 +273,5 @@ def test_no_finding_is_listed_that_raye_preflight_never_prints():
 def test_slideshow_does_not_say_updates_wait_for_a_restart():
     # since 0.3 most updates install while the PC is in use
     tips = re.findall(r'tipUpdate: "([^"]*)"', STRINGS)
-    assert len(tips) == 6
+    assert len(tips) == 7
     assert not any("when you restart" in t or "au redémarrage" in t for t in tips)

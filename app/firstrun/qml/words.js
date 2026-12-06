@@ -92,6 +92,17 @@ var words = {
         done: "Fatto",
         later: "Più tardi",
         fileKind: "File di testo (*.txt)"
+    },
+    uk: {
+        heading: "Запишіть свій ключ відновлення",
+        why: "Ваш диск зашифровано. Якщо ви забудете пароль або перенесете диск на інший ПК, цей ключ — єдиний спосіб відкрити його. Зберігайте його окремо від цього ПК.",
+        copy: "Копіювати",
+        copied: "Скопійовано",
+        save: "Зберегти копію…",
+        savedBox: "Я зберіг(ла) ключ відновлення",
+        done: "Готово",
+        later: "Пізніше",
+        fileKind: "Текстовий файл (*.txt)"
     }
 };
 
@@ -151,6 +162,34 @@ var welcomeWords = {
         welcomeFinish: "Terminer",
         welcomeSaveError: "Impossible d’enregistrer votre progression. Réessayez.",
         welcomeOpenError: "Impossible d’ouvrir cette destination."
+    },
+    uk: {
+        welcomeHeading: "Ласкаво просимо до Raye",
+        welcomeBody: "Завершімо налаштування вашого ПК. Ви можете перевірити драйвери й оновлення, встановити програми, налаштувати обліковий запис Raye та обрати вигляд стільниці.",
+        driversHeading: "Драйвери",
+        driversBody: "Перевірте наявність додаткових драйверів для вашого обладнання, наприклад для відеокарти.",
+        updatesHeading: "Оновлення",
+        updatesBody: "Перевірте наявність оновлень, щоб ваш ПК залишався захищеним і актуальним.",
+        appsHeading: "Програми",
+        appsBody: "Відкрийте Крамницю, щоб знайти та встановити програми.",
+        accountHeading: "Обліковий запис Raye",
+        accountBody: "Відкрийте Параметри, щоб увійти або створити обліковий запис Raye.",
+        lookHeading: "Зробіть Raye своїм",
+        lookBody: "Оберіть світлу або темну тему та вигляд у стилі Windows 11 або Windows 10 у Параметрах.",
+        helpHeading: "Допомога",
+        helpBody: "Знаходьте посібники в довіднику або запитуйте спільноту Raye у Discord.",
+        helpDiscord: "Приєднатися до Discord Raye",
+        helpWebsite: "Відвідати сайт Raye",
+        helpHandbook: "Читати довідник",
+        openSettings: "Відкрити Параметри",
+        openStore: "Відкрити Крамницю",
+        welcomeBack: "Назад",
+        welcomeNext: "Далі",
+        welcomeSkip: "Пропустити",
+        welcomeSkipAll: "Пропустити все",
+        welcomeFinish: "Завершити",
+        welcomeSaveError: "Не вдалося зберегти поступ. Спробуйте ще раз.",
+        welcomeOpenError: "Не вдалося відкрити це призначення."
     }
 };
 

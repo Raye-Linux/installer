@@ -29,7 +29,7 @@ WALLPAPER_LIMIT = 64 * 1024 * 1024
 WINDOWS_WALLPAPER = "AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
 WINDOWS_WALLPAPER_NAME = {"en": "Windows wallpaper", "fr": "Fond d'écran Windows",
                           "es": "Fondo de pantalla de Windows", "de": "Windows-Hintergrundbild",
-                          "pt_BR": "Tela de fundo do Windows", "it": "Sfondo di Windows"}
+                          "pt_BR": "Tela de fundo do Windows", "it": "Sfondo di Windows", "uk": "Шпалери Windows"}
 DCONF_KEYS = ("/org/gnome/desktop/background/picture-uri", "/org/gnome/desktop/background/picture-uri-dark",
               "/org/cinnamon/desktop/background/picture-uri", "/org/mate/desktop/background/picture-filename")
 FLATPAK_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}")
@@ -433,6 +433,9 @@ WORDS = {
     "it": {"title": "Le tue app sono tornate",
            "back": "App del tuo sistema precedente installate di nuovo: %s.",
            "missing": "Non presenti nello Store: %s."},
+    "uk": {"title": "Ваші програми повернулися",
+           "back": "Програми зі старої системи встановлено знову: %s.",
+           "missing": "Немає в Крамниці: %s."},
 }
 SCRIPT = r"""#!/bin/sh
 # After the first sign-in: what Raye kept from the system it replaced,

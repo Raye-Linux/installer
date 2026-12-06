@@ -381,7 +381,7 @@ def test_language_support_code(sc):
 def test_image_languages_need_nothing(sc, tmp_path):
     root = make_root(tmp_path)
     for lang in ("en_US.UTF-8", "en_CA.UTF-8", "fr_CA.UTF-8", "fr_FR.UTF-8", "es_MX.UTF-8",
-                 "de_DE.UTF-8", "pt_BR.UTF-8", "it_IT.UTF-8"):
+                 "de_DE.UTF-8", "pt_BR.UTF-8", "it_IT.UTF-8", "uk_UA.UTF-8"):
         assert sc.queue_language_pack(str(root), lang) is False
     assert not (root / "etc/systemd/system/raye-language-pack.service").exists()
 

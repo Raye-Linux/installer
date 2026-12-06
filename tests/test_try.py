@@ -313,7 +313,7 @@ def test_quit_box_goes_back_to_the_desktop():
     assert 'Requests.send("close")' in bar
     strings = (REPO / "etc/calamares/branding/raye/strings.js").read_text()
     for key in ("quitTextDesktop", "quitClose"):
-        assert strings.count(f"{key}:") == 6, key
+        assert strings.count(f"{key}:") == 7, key
 
 
 # ---------------------------------------------------------------- swap

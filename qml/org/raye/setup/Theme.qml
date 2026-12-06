@@ -27,9 +27,9 @@ QtObject {
     // Fades only, no slide. Follows "no animations"; the accessibility
     // menu of setup can turn it on too.
     property bool reducedMotion: Tokens.animationsOff
-    // "en", "fr", "es", "de", "pt_BR" or "it": the few words the module
+    // "en", "fr", "es", "de", "pt_BR", "it" or "uk": the few words the module
     // itself shows or reads out; any other language reads English
-    property string language: ({ fr: "fr", es: "es", de: "de", pt: "pt_BR", it: "it" })[Qt.locale().name.split("_")[0]] || "en"
+    property string language: ({ fr: "fr", es: "es", de: "de", pt: "pt_BR", it: "it", uk: "uk" })[Qt.locale().name.split("_")[0]] || "en"
 
     // --- pictures -------------------------------------------------------
     readonly property var illustrationNames: ["language", "keyboard", "choose", "network", "disk", "account", "summary", "install", "done", "error", "key", "privacy", "look", "usb", "apps", "desktop"]
@@ -141,6 +141,12 @@ QtObject {
             hidePassword: "Nascondi password",
             step: "Passaggio %1 di %2",
             busy: "Operazione in corso"
+        },
+        uk: {
+            showPassword: "Показати пароль",
+            hidePassword: "Приховати пароль",
+            step: "Крок %1 з %2",
+            busy: "Виконується"
         }
     })
 

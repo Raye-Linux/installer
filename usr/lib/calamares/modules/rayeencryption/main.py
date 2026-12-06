@@ -99,6 +99,14 @@ TEXT = {
            "notice": ("Il disco è crittografato. {unlocked} Se un giorno non si potesse "
                       "sbloccare, questa chiave di ripristino lo apre: {key}. Annotala e "
                       "conservala in un posto diverso da questo computer.")},
+    "uk": {"name": "Налаштування шифрування диска",
+           "failed": "Не вдалося додати ключ відновлення",
+           "failed_detail": "Диск зашифровано, але не вдалося додати ключ відновлення.",
+           "tpm": "Цей комп’ютер розблоковує свій диск самостійно.",
+           "password": "Диск запитує пароль під час запуску комп’ютера.",
+           "notice": ("Ваш диск зашифровано. {unlocked} Якщо його колись не вдасться розблокувати, "
+                      "цей ключ відновлення відкриє його: {key}. Запишіть його та зберігайте "
+                      "окремо від цього комп’ютера.")},
 }
 
 

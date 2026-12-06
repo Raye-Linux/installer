@@ -18,7 +18,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRANDING = ROOT / "etc/calamares/branding/raye"
 STRINGS = (BRANDING / "strings.js").read_text(encoding="utf-8")
-NEW = ["es", "de", "pt_BR", "it"]
+NEW = ["es", "de", "pt_BR", "it", "uk"]
 ALL = ["en", "fr"] + NEW
 PLACE = re.compile(r"%\d|%s|\{[a-z_]+\}")
 
@@ -74,7 +74,7 @@ def test_welcome_words():
 def test_language_page_offers_the_six_languages():
     offered = re.search(r"var offeredLanguages = (\[[^\]]*\])", STRINGS).group(1)
     assert json.loads(offered) == ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian",
-                                   "Italian (Italy)"]
+                                   "Italian (Italy)", "Ukrainian", "Ukrainian (Ukraine)"]
     page = (BRANDING / "pages/Language.qml").read_text(encoding="utf-8")
     assert "S.offeredLanguage(englishLabel)" in page
     assert json.loads(re.search(r"var languages = (\[[^\]]*\])", STRINGS).group(1)) == ALL
@@ -125,7 +125,7 @@ def test_image_carries_the_language_support():
     tree = ast.parse((ROOT / "usr/lib/calamares/modules/rayesetupchoices/main.py").read_text(encoding="utf-8"))
     langs = next(ast.literal_eval(n.value) for n in tree.body
                  if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "IMAGE_LANGUAGES")
-    assert set(langs) >= {"en", "fr", "es", "de", "pt", "it"}
+    assert set(langs) >= {"en", "fr", "es", "de", "pt", "it", "uk"}
 
 
 @pytest.mark.parametrize("path", sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("**/*.desktop")
