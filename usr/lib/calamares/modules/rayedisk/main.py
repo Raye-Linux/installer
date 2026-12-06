@@ -225,13 +225,6 @@ TEXT["it"] = {"name": "Preparazione del disco",
               "keep-unreadable": "Alcuni dei file che Raye doveva mantenere non si possono leggere.",
               "keep-copy": "Raye non è riuscito a copiare tutti i tuoi file, quindi si è fermato prima di eliminare qualsiasi cosa. L'altro sistema c'è ancora, solo più piccolo.",
               "failed": "Un comando del disco non è riuscito:"}
-# what the windows findings say comes from the page's own strings; here the
-# install only has to say it stopped
-for words in TEXT.values():
-    for code in ("bitlocker", "hibernated", "ntfs-dirty", "ntfs-check", "ntfs-busy", "ntfs-unknown"):
-        words[code] = words["cannot-shrink"]
-
-
 TEXT["uk"] = {
               "name": "Підготовка диска",
               "title": "Raye не вдалося підготувати диск",
@@ -265,6 +258,11 @@ TEXT["uk"] = {
               "keep-copy": "Raye не зміг скопіювати всі ваші файли, тому зупинився до видалення будь-чого. Інша система досі на місці, лише менша.",
               "failed": "Команда роботи з диском завершилася помилкою:"
 }
+# what the windows findings say comes from the page's own strings; here the
+# install only has to say it stopped
+for words in TEXT.values():
+    for code in ("bitlocker", "hibernated", "ntfs-dirty", "ntfs-check", "ntfs-busy", "ntfs-unknown"):
+        words[code] = words["cannot-shrink"]
 
 def chosen_lang():
     try:

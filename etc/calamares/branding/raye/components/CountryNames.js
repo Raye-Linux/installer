@@ -567,8 +567,7 @@ var names = {
         US: "Stati Uniti",
         UY: "Uruguay",
         VN: "Vietnam"
-    }
-,
+    },
     uk: {
         AL: "Албанія",
         AD: "Андорра",
