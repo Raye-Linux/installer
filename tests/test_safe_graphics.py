@@ -132,3 +132,21 @@ def test_a_normal_start_never_touches_the_ladder(tmp_path):
     r, root, runs = run(tmp_path, LIVE_NORMAL, fs="ext4")
     assert r.returncode == 0
     assert not (tmp_path / "grubenv-args").exists()
+
+
+def test_compatibility_mode_keeps_iommu_and_intremap_flags(tmp_path):
+    # Intel MacBook Pro 2016-2017 (A1708) boots with Compatibility mode
+    # (nomodeset intel_iommu=off intremap=off) and must keep the IOMMU flags
+    # on the installed system so it does not freeze at "Loading initial ramdisk".
+    live = ("BOOT_IMAGE=/casper/vmlinuz boot=casper noprompt "
+            "nomodeset intel_iommu=off intremap=off ---")
+    r, root, runs = run(tmp_path, live, fs="ext4")
+    assert r.returncode == 0, r.stderr
+    assert (root / DROPIN).exists()
+    assert runs == 1
+    after = cmdline_after(root, "quiet splash loglevel=3")
+    assert "intel_iommu=off" in after
+    assert "intremap=off" in after
+    assert (tmp_path / "grubenv-args").read_text().split() == [
+        str(root / "boot/grub/grubenv"), "set", "raye_gfx_level=1", "raye_gfx_fails=0"]
+

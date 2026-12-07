@@ -9,39 +9,86 @@
 # acceleration). If that start does not reach the desktop twice, the boot
 # menu goes on to nomodeset by itself.
 #
+# A person who started the install USB with "Compatibility mode"
+# (intel_iommu=off / intremap=off, needed on Intel MacBook Pro 2016-2017 and
+# other firmware with broken DMAR tables) must keep those flags on the
+# installed system too, or the first boot freezes at "Loading initial ramdisk".
+#
 # The ladder needs GRUB to write its state on /boot (ext4 or FAT, which is
 # what Raye's installer makes). Anywhere else nomodeset is kept for good, as
 # before: a drop-in after 50-raye.cfg, then update-grub writes the menu again.
 #
-# A live session started without nomodeset changes nothing.
+# A live session started without nomodeset or IOMMU overrides changes nothing.
 
 set -u
 root=${RAYE_ROOT:-}
 cmdline=${RAYE_CMDLINE:-/proc/cmdline}
 dropin=$root/etc/default/grub.d/90-raye-safe-graphics.cfg
 
-case " $(cat "$cmdline" 2>/dev/null) " in
-    *" nomodeset "*) ;;
-    *) exit 0 ;;
-esac
+live=" $(cat "$cmdline" 2>/dev/null) "
+has_nomodeset=0
+has_no_iommu=0
+has_no_intremap=0
+case $live in *" nomodeset "*) has_nomodeset=1 ;; esac
+case $live in *" intel_iommu=off "*) has_no_iommu=1 ;; esac
+case $live in *" intremap=off "*) has_no_intremap=1 ;; esac
 
-fs=$(${RAYE_GRUB_PROBE:-grub-probe} --target=fs "$root/boot" 2>/dev/null || true)
-case $fs in
-ext2|ext3|ext4|fat)
-    exec ${RAYE_GRUB_EDITENV:-grub-editenv} "$root/boot/grub/grubenv" set raye_gfx_level=1 raye_gfx_fails=0 ;;
-esac
+if [ "$has_nomodeset" = 0 ] && [ "$has_no_iommu" = 0 ] && [ "$has_no_intremap" = 0 ]; then
+    exit 0
+fi
 
-mkdir -p "${dropin%/*}" || exit 1
-cat > "$dropin" <<'CFG' || exit 1
-# Written by the installer: this computer was installed from the
-# "Safe graphics" entry of the install USB, so it starts with nomodeset
-# too. With a working graphics driver, delete this file and run
-# "sudo update-grub".
-case " $GRUB_CMDLINE_LINUX_DEFAULT " in
-    *" nomodeset "*) ;;
-    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT nomodeset" ;;
-esac
-CFG
-chmod 644 "$dropin"
+wrote_dropin=0
+if [ "$has_no_iommu" = 1 ] || [ "$has_no_intremap" = 1 ]; then
+    mkdir -p "${dropin%/*}" || exit 1
+    {
+        echo '# Written by the installer: this computer was installed from the'
+        echo '# compatibility boot entry, so its kernel boot flags are kept here.'
+        if [ "$has_no_iommu" = 1 ]; then
+            echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+            echo '    *" intel_iommu=off "*) ;;'
+            echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT intel_iommu=off" ;;'
+            echo 'esac'
+        fi
+        if [ "$has_no_intremap" = 1 ]; then
+            echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+            echo '    *" intremap=off "*) ;;'
+            echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT intremap=off" ;;'
+            echo 'esac'
+        fi
+    } > "$dropin" || exit 1
+    chmod 644 "$dropin"
+    wrote_dropin=1
+fi
 
-${RAYE_UPDATE_GRUB:-update-grub}
+if [ "$has_nomodeset" = 1 ]; then
+    fs=$(${RAYE_GRUB_PROBE:-grub-probe} --target=fs "$root/boot" 2>/dev/null || true)
+    case $fs in
+    ext2|ext3|ext4|fat)
+        ${RAYE_GRUB_EDITENV:-grub-editenv} "$root/boot/grub/grubenv" set raye_gfx_level=1 raye_gfx_fails=0 || exit 1
+        if [ "$wrote_dropin" = 1 ]; then
+            exec ${RAYE_UPDATE_GRUB:-update-grub}
+        fi
+        exit 0
+        ;;
+    esac
+
+    mkdir -p "${dropin%/*}" || exit 1
+    {
+        if [ "$wrote_dropin" = 0 ]; then
+            echo '# Written by the installer: this computer was installed from the'
+            echo '# "Safe graphics" entry of the install USB, so it starts with nomodeset'
+            echo '# too. With a working graphics driver, delete this file and run'
+            echo '# "sudo update-grub".'
+        fi
+        echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+        echo '    *" nomodeset "*) ;;'
+        echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT nomodeset" ;;'
+        echo 'esac'
+    } >> "$dropin" || exit 1
+    chmod 644 "$dropin"
+    wrote_dropin=1
+fi
+
+if [ "$wrote_dropin" = 1 ]; then
+    ${RAYE_UPDATE_GRUB:-update-grub}
+fi
