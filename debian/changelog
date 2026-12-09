@@ -2,7 +2,9 @@ calamares-settings-raye (1.0.4) resolute; urgency=medium
 
   * A PC installed in Compatibility mode keeps intel_iommu=off and
     intremap=off after the installation.
-  * The build installs the YAML module its tests read.
+  * The build installs the YAML and imaging modules its tests read.
+  * First Run in Ukrainian says when the copy of the recovery key could not
+    be saved, as it did in 1.0.3.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 13:30:00 +0000
 

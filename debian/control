@@ -11,6 +11,7 @@ Build-Depends: debhelper-compat (= 13),
                libkf6solid-dev,
                python3-pytest <!nocheck>,
                python3-yaml <!nocheck>,
+               python3-pil <!nocheck>,
                fdisk <!nocheck>,
                ntfs-3g <!nocheck>,
                e2fsprogs <!nocheck>
