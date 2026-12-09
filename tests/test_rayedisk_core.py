@@ -329,3 +329,42 @@ def test_reading_what_ntfsresize_said():
             "You might resize at 8589934592 bytes or 8590 MB (freeing 91 GB).\n")
     assert core.bytes_of_ntfsresize(text) == 8589934592
     assert core.bytes_of_ntfsresize("nothing to see") is None
+
+
+# D3: reinstalling over Raye made a second EFI partition, and the disk's
+# fallback path kept starting the old GRUB, which looked for a root that was gone
+def raye_installed(other_on_same_esp=False):
+    esp = part(1, 2048, 1, core.ESP_TYPE, "vfat", label="EFI", uuid="AAAA-1111",
+               findings=["shared-efi"])
+    boot = part(2, align(2048 + sectors(1)), 2, core.LINUX_TYPE, "ext4", label="raye_boot",
+                uuid="b007")
+    root = part(3, align(2048 + sectors(3)), 60, core.LINUX_TYPE, "btrfs", label="raye",
+                uuid="r007", keep={"name": "Raye Linux", "root": "@", "efi": "UUID=AAAA-1111",
+                                   "boot": "UUID=b007", "home": {"on": "self", "path": "@home"}})
+    parts = [esp, boot, root]
+    if other_on_same_esp:
+        parts.append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, "ext4", uuid="u0b",
+                          keep={"name": "Ubuntu", "root": "", "efi": "UUID=aaaa-1111",
+                                "home": {"on": "self", "path": "home"}}))
+    return disk(parts)
+
+
+def test_replacing_raye_reuses_its_own_efi_partition():
+    d = raye_installed()
+    result = core.plan(d, "efi", answer("replace", partition="/dev/sda3"), False, disks=[d])
+    assert result["reuse_esp"] == "/dev/sda1"
+    assert [p for p in result["add"] if p["role"] == "esp"] == []
+
+
+def test_an_efi_partition_another_system_also_uses_is_still_not_shared():
+    d = raye_installed(other_on_same_esp=True)
+    result = core.plan(d, "efi", answer("replace", partition="/dev/sda3"), False, disks=[d])
+    assert result["reuse_esp"] is None
+    assert [p for p in result["add"] if p["role"] == "esp"]
+
+
+def test_the_owner_of_an_efi_partition_is_read_from_its_fstab():
+    d = raye_installed()
+    assert core.owned_esp(d, d["parts"][2], [d])["node"] == "/dev/sda1"
+    d["parts"][2]["keep"]["efi"] = None
+    assert core.owned_esp(d, d["parts"][2], [d]) is None

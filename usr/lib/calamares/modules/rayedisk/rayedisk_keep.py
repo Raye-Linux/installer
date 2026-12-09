@@ -534,7 +534,11 @@ def look_linux(top, fstype, uuid):
         place = {"on": "self", "path": "home"}
     else:
         place = {"on": "other", "spec": home[0], "fstype": home[2], "options": home[3]}
-    return {"name": name, "root": root, "home": place}
+    # where it mounts its EFI partition and /boot: the installer reuses the EFI
+    # partition of the system it replaces (rayedisk_core.owned_esp)
+    efi, boot = fstab_entry(entries, "/boot/efi"), fstab_entry(entries, "/boot")
+    return {"name": name, "root": root, "home": place,
+            "efi": efi[0] if efi else None, "boot": boot[0] if boot else None}
 
 
 def _same_volume(spec, uuid):

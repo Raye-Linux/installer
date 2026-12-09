@@ -149,6 +149,45 @@ def esp_to_share(disk):
     return esp
 
 
+def resolve_spec(spec, parts):
+    """The partition an fstab spec names (UUID=, PARTUUID=, LABEL= or a node);
+    the same rule as rayedisk_keep.resolve_spec, which this module cannot import."""
+    key, sep, value = spec.partition("=")
+    value = value.strip("\"'")
+    wanted = {"UUID": "uuid", "LABEL": "label", "PARTUUID": "partuuid"}.get(key.upper())
+    for part in parts:
+        if not sep and spec == part["node"]:
+            return part
+        if sep and wanted and value and str(part.get(wanted) or "").lower() == value.lower():
+            return part
+    return None
+
+
+def owned_esp(disk, part, disks=None):
+    """The EFI partition of this disk that the system on `part` mounts on
+    /boot/efi, when no other system found mounts it too; else None.
+
+    Replacing that system (or keeping its files) reuses it: making a second
+    one left the disk's fallback path on the old GRUB, which then looked for a
+    root that no longer exists and rebooted in a loop (D3, 2026-12-09)."""
+    spec = (part.get("keep") or {}).get("efi")
+    if not spec:
+        return None
+    esp = resolve_spec(spec, disk["parts"])
+    if esp is None or esp["type"].upper() != ESP_TYPE or esp.get("mounted"):
+        return None
+    if esp["sectors"] * disk["sector"] < ESP_MINIMUM:
+        return None
+    for other_disk in disks or [disk]:
+        for other in other_disk["parts"]:
+            if other is part or other.get("node") == part.get("node"):
+                continue
+            other_spec = (other.get("keep") or {}).get("efi")
+            if other_spec and resolve_spec(other_spec, disk["parts"]) is esp:
+                return None
+    return esp
+
+
 def has_bios_boot(disk):
     return any(p["type"].upper() == BIOS_BOOT_TYPE for p in disk["parts"])
 
@@ -504,6 +543,11 @@ def plan(disk, firmware, answer, encrypt_passphrase_given, disks=None):
     part = _partition(disk, answer.get("partition"))
     if part["type"].upper() in HIDDEN_TYPES:
         raise Refused("not-offered", part["node"])
+    if mode in ("replace", "keep") and firmware == "efi" and extra == "esp":
+        mine = owned_esp(disk, part, disks)
+        if mine is not None:
+            extra = None
+            result["reuse_esp"] = mine["node"]
 
     if mode == "keep":
         return _plan_keep(disk, firmware, part, extra, label, result, disks)

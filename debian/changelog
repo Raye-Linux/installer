@@ -2,6 +2,9 @@ calamares-settings-raye (1.0.5) resolute; urgency=medium
 
   * The install slideshow shows the same screenshots of the real system as
     the website: Start, File Explorer and Raye Update in Settings.
+  * Reinstalling over Raye (Replace, or Keep my files) reuses the EFI
+    partition of the system it replaces instead of making a second one, so
+    the PC no longer reboots in a loop when its boot entries are reset.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 20:15:07 +0000
 
