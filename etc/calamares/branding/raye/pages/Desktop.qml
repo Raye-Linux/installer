@@ -48,6 +48,8 @@ RayeFrame {
         id: card
         property string name
         property string line
+        // a line of its own under the two pictures: no picture
+        property bool compact: false
         default property alias preview: screen.data
 
         checkable: true
@@ -76,6 +78,7 @@ RayeFrame {
             // a small picture of the desktop, 16:10 like most screens
             Rectangle {
                 id: screen
+                visible: !card.compact
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.round(width * 10 / 16)
                 radius: 6
@@ -269,13 +272,25 @@ RayeFrame {
             }
         }
 
+        // KDE Plasma as KDE ships it: offered, not pushed, under the two
+        DesktopCard {
+            objectName: "standardCard"
+            Layout.columnSpan: parent.columns
+            Layout.fillWidth: true
+            compact: true
+            name: "plasma-standard"
+            text: S.t(page.lang, "desktopStandard")
+            line: S.t(page.lang, "desktopStandardLine")
+        }
+
         Text {
             objectName: "afterLine"
             Layout.columnSpan: parent.columns
             Layout.fillWidth: true
-            visible: page.choice === "hyprland"
-            text: S.t(page.lang, "desktopBoth")
-                  + (page.offline === "0" ? " " + S.t(page.lang, "desktopDownload") : "")
+            visible: page.choice !== "plasma"
+            text: page.choice === "hyprland"
+                  ? S.t(page.lang, "desktopBoth") + (page.offline === "0" ? " " + S.t(page.lang, "desktopDownload") : "")
+                  : S.t(page.lang, "desktopKeepRaye")
             font: Theme.body
             color: Theme.textSecondary
             wrapMode: Text.WordWrap

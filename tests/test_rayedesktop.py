@@ -100,7 +100,9 @@ class Target:
         verb = "install" if "install" in cmd else "update" if "update" in cmd else "other"
         code = self.codes.get(verb, 0)
         if verb == "install" and code == 0 and self.lands:
-            (self.root / SESSION.lstrip("/")).write_text("[Desktop Entry]\nName=Hyprland\n")
+            # each desktop package brings the session of its own name
+            session = f"/usr/share/wayland-sessions/{cmd[-1]}.desktop"
+            (self.root / session.lstrip("/")).write_text("[Desktop Entry]\nName=Desktop\n")
         return code
 
 
@@ -153,7 +155,7 @@ def test_job_name_never_moves_the_progress_line(rd, tmp_path, monkeypatch):
     words = [w for block in re.findall(r"words: \[(.*?)\]", rules, re.S)
              for w in re.findall(r'"([^"]+)"', block)]
     assert len(words) > 20
-    for choice in ("plasma", "hyprland"):
+    for choice in ("plasma", "hyprland", "plasma-standard"):
         answer(tmp_path, choice)
         for lang in ("en", "fr"):
             monkeypatch.setattr(rd, "read_lang", lambda lang=lang: lang)
@@ -178,6 +180,23 @@ def test_pool_without_the_package(rd, tmp_path):
 
 def test_no_pool(rd, tmp_path):
     assert not rd.pool_offers(str(tmp_path / "nothing"), "raye-hyprland")
+
+
+def test_standard_plasma_answer(rd, tmp_path):
+    answer(tmp_path, "plasma-standard\n")
+    assert rd.read_choice() == "plasma-standard"
+
+
+def test_standard_plasma_is_added_and_becomes_the_session(rd, tmp_path, chowns):
+    root = make_root(tmp_path)
+    answer(tmp_path, "plasma-standard")
+    target = Target(root)
+    pool = make_pool(tmp_path, entries=POOL_ENTRY + "Package: raye-plasma-standard\nVersion: 1\n\n")
+    run(rd, root, target, pool=pool)
+    assert target.calls[-1][-1] == "raye-plasma-standard"
+    assert ini(root / "var/lib/sddm/state.conf")["Last"]["Session"] == \
+        "/usr/share/wayland-sessions/raye-plasma-standard.desktop"
+    assert not os.path.exists(rd.RESULT)
 
 
 # --- KDE Plasma: nothing happens ----------------------------------------------

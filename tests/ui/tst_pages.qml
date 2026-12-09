@@ -407,6 +407,17 @@ Item {
             page.offline = "1"
             verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
         }
+        function test_picking_standard_plasma_says_raye_stays() {
+            const page = desktop("fr")
+            mouseClick(card(page, "standardCard"))
+            compare(page.choice, "plasma-standard")
+            verify(!card(page, "plasmaCard").checked)
+            const line = findObject(page, "afterLine").text
+            compare(line, S.t("fr", "desktopKeepRaye"))
+            page.offline = "0"
+            verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
+            verify(shown(page).indexOf(S.t("fr", "desktopStandardLine")) >= 0)
+        }
         function test_the_keyboard_picks_a_desktop_too() {
             const page = desktop("en")
             const hypr = card(page, "hyprlandCard")

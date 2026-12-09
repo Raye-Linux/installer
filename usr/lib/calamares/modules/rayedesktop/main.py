@@ -11,6 +11,8 @@
 #    KDE Plasma stays installed and can be picked on the sign-in screen.
 #    When Hyprland cannot be added nothing is switched, and the last page
 #    says the PC starts with KDE Plasma (desktop-result).
+#  - KDE Plasma (standard): the same, with raye-plasma-standard, KDE Plasma
+#    as KDE ships it on the same Raye system.
 #
 # The pool is a flat apt folder (the .debs and their Packages index) at
 # /cdrom/raye/desktops; mount.conf binds /cdrom into the new system, so the
@@ -29,9 +31,18 @@ ANSWERS = "/run/raye-setup"
 CHOICES = "/run/raye-setup/choices"
 RESULT = "/run/raye-setup-root/desktop-result"
 POOL = "/cdrom/raye/desktops"
+# the desktops added to the image's KDE Plasma: their package, whose name
+# is also their session's; set for the one picked, by use()
+DESKTOPS = ("hyprland", "plasma-standard")
 PACKAGE = "raye-hyprland"
 SESSION_NAME = "raye-hyprland"
 SESSION_FILE = "/usr/share/wayland-sessions/raye-hyprland.desktop"
+
+
+def use(choice):
+    global PACKAGE, SESSION_NAME, SESSION_FILE
+    PACKAGE = SESSION_NAME = "raye-" + choice
+    SESSION_FILE = f"/usr/share/wayland-sessions/{SESSION_NAME}.desktop"
 # inside the new system, removed when the job ends
 WORK = "/var/tmp/raye-desktop"
 USER_NAME = re.compile(r"[a-z_][a-z0-9_.-]{0,31}")
@@ -43,6 +54,10 @@ NAMES = {
                "de": "KDE-Plasma-Desktop", "pt_BR": "Área de trabalho KDE Plasma", "it": "Desktop KDE Plasma", "uk": "Стільниця KDE Plasma"},
     "hyprland": {"en": "Adding Hyprland", "fr": "Ajout de Hyprland", "es": "Agregando Hyprland",
                  "de": "Hyprland wird hinzugefügt", "pt_BR": "Adicionando o Hyprland", "it": "Aggiunta di Hyprland", "uk": "Додавання Hyprland"},
+    "plasma-standard": {"en": "Adding KDE Plasma (standard)", "fr": "Ajout de KDE Plasma (standard)",
+                        "es": "Agregando KDE Plasma (estándar)", "de": "KDE Plasma (Standard) wird hinzugefügt",
+                        "pt_BR": "Adicionando o KDE Plasma (padrão)", "it": "Aggiunta di KDE Plasma (versione standard)",
+                        "uk": "Додавання KDE Plasma (стандартний)"},
 }
 
 
@@ -59,13 +74,13 @@ def read_lang():
 
 
 def read_choice():
-    """"hyprland" when the page said so, "plasma" for anything else."""
+    """The desktop the page picked among DESKTOPS, "plasma" for anything else."""
     try:
         with open(os.path.join(ANSWERS, "answer-desktop"), encoding="utf-8", errors="replace") as f:
             text = f.read(64).strip()
     except OSError:
         return "plasma"
-    return "hyprland" if text == "hyprland" else "plasma"
+    return text if text in DESKTOPS else "plasma"
 
 
 def pretty_name():
@@ -239,8 +254,10 @@ def leave_result(text):
 
 def run():
     root = libcalamares.globalstorage.value("rootMountPoint")
-    if not root or read_choice() != "hyprland":
+    choice = read_choice()
+    if not root or choice == "plasma":
         return None
+    use(choice)
     call = libcalamares.utils.target_env_call
     pool = (libcalamares.job.configuration or {}).get("pool", POOL)
 
@@ -254,7 +271,7 @@ def run():
     libcalamares.utils.debug(f"desktop: {PACKAGE} from {where}: {'done' if ok else 'failed'}")
 
     if not ok or not os.path.isfile(os.path.join(root, SESSION_FILE.lstrip("/"))):
-        libcalamares.utils.warning("desktop: Hyprland could not be added, KDE Plasma stays the session")
+        libcalamares.utils.warning(f"desktop: {PACKAGE} could not be added, KDE Plasma stays the session")
         leave_result("plasma-fallback")
         return None
 
