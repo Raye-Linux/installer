@@ -10,6 +10,7 @@ Build-Depends: debhelper-compat (= 13),
                qt6-declarative-dev-tools,
                libkf6solid-dev,
                python3-pytest <!nocheck>,
+               python3-yaml <!nocheck>,
                fdisk <!nocheck>,
                ntfs-3g <!nocheck>,
                e2fsprogs <!nocheck>
