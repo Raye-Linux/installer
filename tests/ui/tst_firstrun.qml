@@ -272,8 +272,9 @@ Item {
         name: "FirstRunWords"
 
         function test_both_languages_carry_the_same_keys() {
-            compare(W.languages(), ["de", "en", "es", "fr", "it", "pt_BR", "uk"])
+            compare(W.languages(), ["de", "en", "es", "fr", "it", "pt_BR", "ru", "uk"])
             compare(W.keys("fr"), W.keys("en"))
+            compare(W.keys("ru"), W.keys("en"))
             compare(W.keys("uk"), W.keys("en"))
             const recoveryKeys = W.keys("de")
             for (const lang of ["es", "pt_BR", "it"])

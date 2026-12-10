@@ -2159,7 +2159,7 @@ var installStageRules = [
     // install, and the page spent all of it still saying "Getting the disk
     // ready". "filling" rather than "filesystem": umount says "Unmount
     // file systems", which would have landed here.
-    { key: "installCopy", words: ["filling", "remplir", "unpack", "extract", "décompress", "copie", "заповнен", "розпакув", "копію", "витяг"] },
+    { key: "installCopy", words: ["filling", "remplir", "unpack", "extract", "décompress", "copie", "заповнен", "розпакув", "копію", "витяг", "заполнен", "распаков", "копиров", "извлеч"] },
     { key: "installDownload", words: ["package", "paquet", "пакет", "пакун"] },
     { key: "installDrivers", words: ["driver", "pilote", "драйвер"] },
     // "log" was in this list and had to go. It was meant for
@@ -2172,7 +2172,7 @@ var installStageRules = [
     { key: "installFinish", words: ["bootloader", "initramfs", "grub", "unmount", "démont", "chargeur", "завантажувач", "відмонтув", "демонтув", "загрузчик", "размонтир", "отмонтир"] },
     { key: "installSetup", words: ["user", "utilisateur", "locale", "keyboard", "clavier", "hostname", "machine",
                                    "fstab", "configur", "setting", "réglage", "network", "réseau", "clock",
-                                   "horloge", "display", "affichage", "encrypt", "chiffr", "користувач", "локаль", "клавіатур", "хост", "вузл", "налаштув", "параметр", "мереж", "годинник", "екран", "дисплей", "шифрув", "пользовател", "локаль", "клавиатур", "хост", "узел", "настрой", "параметр", "сет", "час", "экран", "дисплей", "шифр"] },
+                                   "horloge", "display", "affichage", "encrypt", "chiffr", "користувач", "локаль", "клавіатур", "хост", "вузл", "налаштув", "параметр", "мереж", "годинник", "екран", "дисплей", "шифрув", "пользовател", "клавиатур", "узел", "настрой", "сеть", "сетев", "часов", "часы", "экран", "шифр"] },
     { key: "installDisk", words: ["partition", "format", "mount", "flag", "luks", "disk", "disque", "розділ", "форматув", "монтув", "прапор", "диск", "раздел", "формат", "монтир", "флаг"] }
 ]
 
