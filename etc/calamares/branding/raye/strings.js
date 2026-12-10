@@ -2169,11 +2169,11 @@ var installStageRules = [
     // real false one: the French name of the clock job, "Configuration de
     // l'horloge matériel.", holds l-o-g inside hor-LOG-e. The middle of a
     // French install therefore announced the LAST stage, then went back.
-    { key: "installFinish", words: ["bootloader", "initramfs", "grub", "unmount", "démont", "chargeur", "завантажувач", "відмонтув", "демонтув"] },
+    { key: "installFinish", words: ["bootloader", "initramfs", "grub", "unmount", "démont", "chargeur", "завантажувач", "відмонтув", "демонтув", "загрузчик", "размонтир", "отмонтир"] },
     { key: "installSetup", words: ["user", "utilisateur", "locale", "keyboard", "clavier", "hostname", "machine",
                                    "fstab", "configur", "setting", "réglage", "network", "réseau", "clock",
-                                   "horloge", "display", "affichage", "encrypt", "chiffr", "користувач", "локаль", "клавіатур", "хост", "вузл", "налаштув", "параметр", "мереж", "годинник", "екран", "дисплей", "шифрув"] },
-    { key: "installDisk", words: ["partition", "format", "mount", "flag", "luks", "disk", "disque", "розділ", "форматув", "монтув", "прапор", "диск"] }
+                                   "horloge", "display", "affichage", "encrypt", "chiffr", "користувач", "локаль", "клавіатур", "хост", "вузл", "налаштув", "параметр", "мереж", "годинник", "екран", "дисплей", "шифрув", "пользовател", "локаль", "клавиатур", "хост", "узел", "настрой", "параметр", "сет", "час", "экран", "дисплей", "шифр"] },
+    { key: "installDisk", words: ["partition", "format", "mount", "flag", "luks", "disk", "disque", "розділ", "форматув", "монтув", "прапор", "диск", "раздел", "формат", "монтир", "флаг"] }
 ]
 
 // The stage a job name belongs to, "" when no rule knows it. The caller
