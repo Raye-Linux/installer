@@ -12,10 +12,10 @@ navigation: qml,bottom
 strings:
     productName:         Raye Linux
     shortProductName:    Raye
-    version:             1.0
-    shortVersion:        1.0
-    versionedName:       Raye Linux 1.0
-    shortVersionedName:  Raye 1.0
+    version:             2.0
+    shortVersion:        2.0
+    versionedName:       Raye Linux 2.0
+    shortVersionedName:  Raye 2.0
     bootloaderEntryName: Raye Linux
     productUrl:          https://github.com/Raye-Linux
     supportUrl:          https://github.com/Raye-Linux/handbook
