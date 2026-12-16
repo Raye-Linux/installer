@@ -4,6 +4,8 @@ cut triangle (blue to violet, no scanline slices)."""
 import hashlib
 import pathlib
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OLD = {
     "etc/calamares/branding/raye/icon.png": "97597976898498fe8a32b0805b2a58798658c83a141c4475ea7b43b18c455d8d",
@@ -25,7 +27,7 @@ def test_the_old_eye_is_not_referenced_any_more():
 
 
 def test_the_pictures_are_the_new_logo():
-    from PIL import Image
+    Image = pytest.importorskip("PIL.Image")
     for rel in OLD:
         if not rel.endswith(".png") or "illustrations" in rel:
             continue
@@ -40,7 +42,7 @@ def test_the_pictures_are_the_new_logo():
 
 
 def test_the_pictures_of_the_setup_pages_carry_the_new_logo():
-    from PIL import Image
+    Image = pytest.importorskip("PIL.Image")
     for name in ("choose", "install", "apps"):
         im = Image.open(ROOT / "assets" / "illustrations" / (name + "@2x.png")).convert("RGBA")
         blue = [p for p in im.getdata() if p[3] > 200 and p[2] > p[0] + 90 and p[2] > 200]
