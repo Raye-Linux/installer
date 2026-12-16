@@ -46,6 +46,7 @@ ACCENT_LINE = (0xa6, 0x82, 0xff)    # the accent where it is a line, lifted to r
 WHITE = (0xf6, 0xf4, 0xfa, 255)
 AMBER = (0xe0, 0xa4, 0x58, 255)
 INK = (0x12, 0x10, 0x18, 255)
+LOGO = Path(__file__).resolve().parent.parent / "etc" / "calamares" / "branding" / "raye" / "logo.png"
 
 
 def px(v):
@@ -151,30 +152,14 @@ class Sketch:
     def polygon_fill(self, points, colour):
         ImageDraw.Draw(self.fill).polygon([(px(x), px(y)) for x, y in points], fill=colour)
 
-    def eye(self, cx, cy, a, b, line=LINE):
-        """The Raye eye, flat: an almond outline, a violet iris, a dark
-        pupil and one small white highlight."""
-        r = (a * a + b * b) / (2 * b)
-        size = (G * S, G * S)
-        m1 = Image.new("L", size, 0)
-        m2 = Image.new("L", size, 0)
-        ImageDraw.Draw(m1).ellipse((px(cx - r), px(cy - b + r - r), px(cx + r), px(cy - b + r + r)), fill=255)
-        ImageDraw.Draw(m2).ellipse((px(cx - r), px(cy + b - r - r), px(cx + r), px(cy + b - r + r)), fill=255)
-        outer = ImageChops.multiply(m1, m2)
-        inner = erode(outer, line)
-        self.main.paste(255, mask=ImageChops.subtract(outer, inner))
-        inside = Image.new("RGBA", size, (0, 0, 0, 0))
-        di = ImageDraw.Draw(inside)
-        di.rectangle((0, 0) + size, fill=INK)
-        ir = b * 0.74
-        di.ellipse((px(cx - ir), px(cy - ir), px(cx + ir), px(cy + ir)), fill=ACCENT)
-        pr = b * 0.32
-        di.ellipse((px(cx - pr), px(cy - pr), px(cx + pr), px(cy + pr)), fill=INK)
-        hr = b * 0.11
-        hx, hy = cx - b * 0.18, cy - b * 0.18
-        di.ellipse((px(hx - hr), px(hy - hr), px(hx + hr), px(hy + hr)), fill=WHITE)
-        inside.putalpha(ImageChops.multiply(inside.getchannel("A"), inner))
-        self.top.alpha_composite(inside)
+    def logo(self, cx, cy, size):
+        """The Raye logo, the cut triangle in its own colours, size px wide,
+        from the picture the installer already ships."""
+        pic = Image.open(LOGO).convert("RGBA")
+        pic = pic.crop(pic.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
+        k = px(size) / max(pic.size)
+        pic = pic.resize((max(1, round(pic.width * k)), max(1, round(pic.height * k))), Image.LANCZOS)
+        self.top.alpha_composite(pic, (round(px(cx) - pic.width / 2), round(px(cy) - pic.height / 2)))
 
     # --- output ---------------------------------------------------------
 
@@ -234,11 +219,11 @@ def keyboard(k):
 
 
 def choose(k):
-    # behind: "try" (a window with a play mark), in front: "install" with the eye
+    # behind: "try" (a window with a play mark), in front: "install" with the logo
     k.rrect((150, 70, 282, 176), 12, width=THIN, layer="detail", fill=SHAPE_DEEP)
     k.stroke([(204, 106), (204, 140), (232, 123)], width=THIN, layer="detail", closed=True)
     k.rrect((40, 128, 190, 248), 14, fill=SHAPE)
-    k.eye(115, 184, 46, 22)
+    k.logo(115, 184, 72)
     k.stroke([(80, 226), (150, 226)], width=THIN, layer="detail")
 
 
@@ -287,9 +272,9 @@ def summary(k):
 
 
 def install(k):
-    # a screen with the eye, the bar filling under it
+    # a screen with the logo, the bar filling under it
     k.rrect((48, 66, 272, 202), 12, fill=SHAPE)
-    k.eye(160, 124, 54, 26)
+    k.logo(160, 124, 84)
     k.rrect((96, 174, 224, 182), 4, width=0, fill=SHAPE_DEEP)
     k.rrect((96, 174, 186, 182), 4, width=0, fill=ACCENT)
     k.stroke([(132, 202), (126, 234), (194, 234), (188, 202)], width=THIN, layer="detail")
@@ -371,7 +356,7 @@ def apps(k):
             x, y = x0 + c * (size + gap), y0 + r * (size + gap)
             if (r, c) == (1, 1):
                 k.rrect((x, y, x + size, y + size), 12, fill=SHAPE)
-                k.eye(x + size / 2, y + size / 2, 20, 10, line=THIN)
+                k.logo(x + size / 2, y + size / 2, 32)
             else:
                 k.rrect((x, y, x + size, y + size), 12, width=THIN, layer="detail",
                         fill=SHAPE if (r + c) % 2 == 0 else SHAPE_DEEP)
