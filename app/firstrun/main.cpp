@@ -28,6 +28,7 @@
 #include <QUrl>
 #include <QVariant>
 
+#include "look.h"
 #include "stamps.h"
 
 namespace {
@@ -91,6 +92,26 @@ public:
     Q_INVOKABLE bool markWelcomeDone() const
     {
         return FirstRun::markWelcomeDone();
+    }
+
+    // rayeshellrc [Appearance] Look as the shell reads it (the user's file
+    // over /etc/xdg); Windows 11 when it cannot be read
+    Q_INVOKABLE QString currentLook() const
+    {
+        QProcess read;
+        read.start(QStringLiteral("kreadconfig6"), FirstRun::lookKey());
+        if (!read.waitForFinished(3000) || read.exitCode() != 0)
+            return FirstRun::normalizeLook(QString());
+        return FirstRun::normalizeLook(QString::fromUtf8(read.readAllStandardOutput()));
+    }
+
+    Q_INVOKABLE bool setLook(const QString &look) const
+    {
+        const QString value = FirstRun::knownLook(look);
+        if (value.isEmpty())
+            return false;
+        return QProcess::execute(QStringLiteral("kwriteconfig6"), FirstRun::writeLookArgs(value)) == 0
+            && currentLook() == value;
     }
 
     Q_INVOKABLE bool openApp(const QString &app, const QStringList &args) const

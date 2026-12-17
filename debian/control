@@ -65,6 +65,9 @@ Architecture: any
 Depends: qml6-module-org-raye-setup (= ${binary:Version}),
          qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-dialogs,
          qrencode, accountsservice,
+# kreadconfig6/kwriteconfig6: the Windows 11 or Windows 10 look of the
+# look step (rayeshellrc [Appearance] Look)
+         libkf6config-bin,
          ${shlibs:Depends}, ${misc:Depends}
 Description: Raye Linux welcome after the first sign-in
  Shown once per person after the first sign-in: save the disk recovery

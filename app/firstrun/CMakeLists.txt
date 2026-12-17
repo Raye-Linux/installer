@@ -22,6 +22,10 @@ if(BUILD_TESTING)
     target_link_libraries(tst_welcome_stamp PRIVATE Qt6::Core)
     add_test(NAME welcome-stamp COMMAND tst_welcome_stamp)
 
+    add_executable(tst_look tst_look.cpp)
+    target_link_libraries(tst_look PRIVATE Qt6::Core)
+    add_test(NAME first-run-look COMMAND tst_look)
+
     find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
     qt_add_executable(firstrun-test-app main.cpp)
     set_target_properties(firstrun-test-app PROPERTIES AUTOMOC ON)

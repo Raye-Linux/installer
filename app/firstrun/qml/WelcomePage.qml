@@ -19,8 +19,11 @@ SetupFrame {
     ]
     readonly property var current: steps[step]
     readonly property bool last: step === steps.length - 1
+    // rayeshellrc [Appearance] Look as saved: "windows11" or "windows10"
+    property string look: "windows11"
 
     signal appWanted(string app, var args)
+    signal lookWanted(string look)
     signal linkWanted(url url)
     signal finished()
 
@@ -46,6 +49,29 @@ SetupFrame {
             font: Theme.body
             lineHeight: 1.35
             text: W.t(Theme.language, page.current.name + "Body")
+        }
+
+        // the one switch every Raye app follows (Settings > Personalization >
+        // Desktop style says the same)
+        Repeater {
+            model: page.current.name === "look" ? [
+                { look: "windows11", name: "lookWindows11", label: "lookEleven", line: "lookElevenLine" },
+                { look: "windows10", name: "lookWindows10", label: "lookTen", line: "lookTenLine" }
+            ] : []
+
+            ChoiceCard {
+                objectName: modelData.name
+                width: parent.width
+                checkable: true
+                showRadio: true
+                checked: page.look === modelData.look
+                title: W.t(Theme.language, modelData.label)
+                description: W.t(Theme.language, modelData.line)
+                onClicked: {
+                    page.lookWanted(modelData.look)
+                    checked = Qt.binding(() => page.look === modelData.look)
+                }
+            }
         }
 
         SubtleButton {

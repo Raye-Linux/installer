@@ -47,6 +47,12 @@ Window {
     WelcomePage {
         anchors.fill: parent
         visible: !window.recoveryPending
+        look: window.keeper.currentLook()
+        onLookWanted: (wanted) => {
+            const saved = window.keeper.setLook(wanted)
+            window.errorKey = saved ? "" : "welcomeSaveError"
+            look = window.keeper.currentLook()
+        }
         onFinished: window.finish()
         onStepChanged: window.errorKey = ""
         onAppWanted: (app, args) => {

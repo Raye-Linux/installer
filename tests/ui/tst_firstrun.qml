@@ -157,6 +157,17 @@ Item {
         property int recoveryWrites: 0
         property bool canWrite: true
         property var launched: []
+        property string savedLook: "windows11"
+        property var lookWrites: []
+
+        function currentLook() { return savedLook }
+
+        function setLook(look) {
+            lookWrites = lookWrites.concat([look])
+            if (canWrite)
+                savedLook = look
+            return canWrite
+        }
 
         function markWelcomeDone() {
             ++doneWrites
@@ -198,6 +209,52 @@ Item {
             keeper.recoveryWrites = 0
             keeper.canWrite = true
             keeper.launched = []
+            keeper.savedLook = "windows11"
+            keeper.lookWrites = []
+        }
+
+        function goToLook(window) {
+            const page = findByName(window.contentItem, "welcomePage")
+            while (page.current.name !== "look")
+                click(window, "skipButton")
+            return page
+        }
+
+        function test_look_step_offers_windows11_and_windows10() {
+            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
+            verify(window)
+            tryCompare(window, "visible", true)
+            const page = goToLook(window)
+            const eleven = findByName(window.contentItem, "lookWindows11")
+            const ten = findByName(window.contentItem, "lookWindows10")
+            verify(eleven && eleven.visible && ten && ten.visible)
+            // Windows 11 is the default, as on a fresh install
+            verify(eleven.checked && !ten.checked)
+            click(window, "lookWindows10")
+            compare(keeper.lookWrites, ["windows10"])
+            compare(keeper.savedLook, "windows10")
+            verify(ten.checked && !eleven.checked)
+            compare(window.errorKey, "")
+            click(window, "lookWindows11")
+            compare(keeper.lookWrites, ["windows10", "windows11"])
+            verify(eleven.checked && !ten.checked)
+            // the cards are only on the look step
+            click(window, "nextButton")
+            const gone = findByName(window.contentItem, "lookWindows10")
+            verify(!gone || !gone.visible)
+        }
+
+        function test_a_look_that_cannot_be_saved_says_so() {
+            const window = createTemporaryObject(welcomeWindow, root,
+                                                 { keeper: keeper })
+            verify(window)
+            tryCompare(window, "visible", true)
+            goToLook(window)
+            keeper.canWrite = false
+            click(window, "lookWindows10")
+            compare(window.errorKey, "welcomeSaveError")
+            // the card shows what is really saved
+            verify(findByName(window.contentItem, "lookWindows11").checked)
         }
 
         function test_steps_and_launches() {
