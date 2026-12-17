@@ -1,3 +1,11 @@
+calamares-settings-raye (1.0.7) resolute; urgency=medium
+
+  * Raye 2.5: the first-run welcome offers the Windows 11 or Windows 10 style
+    on its look step.
+  * Setup says what happens below 2 GB of memory (perf-compat, ec07a06).
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 22:21:47 +0000
+
 calamares-settings-raye (1.0.6) resolute; urgency=medium
 
   * Raye 2.5: the installer's icon, its welcome picture and the pictures of the Install, Choose and Apps pages show the new cut-triangle logo instead of the old eye.
