@@ -128,9 +128,11 @@ RayeFrame {
                 Repeater {
                     model: config.unsatisfiedRequirements
                     Text {
+                        required property string name
                         required property string negatedText
                         Layout.fillWidth: true
-                        text: "• " + negatedText
+                        // memory: Raye's words, what really happens below 2 GB
+                        text: "• " + (name === "ram" ? S.t(page.lang, "lowMemory") : negatedText)
                         font: Theme.body
                         color: Theme.textPrimary
                         wrapMode: Text.WordWrap
