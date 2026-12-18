@@ -266,6 +266,15 @@ fn amd64v3_apt_config_written_only_on_v3_compatible_cpus() -> Result<(), Box<dyn
     let conf_text = String::from_utf8_lossy(&conf.content);
     assert!(conf_text.contains("APT::Architecture-Variants \"amd64v3\";"));
 
+    let fstab = sys_v3
+        .recorded_file("/target/etc/fstab")?
+        .ok_or("expected /target/etc/fstab")?;
+    let fstab_text = String::from_utf8_lossy(&fstab.content);
+    assert!(
+        fstab_text.contains("btrfs defaults,noatime,compress=zstd:1,discard=async,space_cache=v2 0 0"),
+        "unexpected fstab: {fstab_text}"
+    );
+
     // 2) Legacy x86-64-v2 CPU -> does NOT write 99enable-amd64v3 (keeps amd64 fallback safe)
     let sys_v2 = FakeSystem::realistic_uefi_fixture();
     sys_v2.set_preflight(PreflightReport {

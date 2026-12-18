@@ -150,9 +150,10 @@ def test_the_root_is_mounted_with_compression_and_no_access_times():
     )
     assert block, "mount.conf says nothing about btrfs"
     options = block.group(1)
-    assert "compress=zstd" in options
+    assert "compress=zstd:1" in options
     assert "noatime" in options
     assert "discard=async" in options, "an SSD should trim itself"
+    assert "space_cache=v2" in options, "use btrfs free-space tree v2"
 
 
 def test_a_snapshot_of_the_system_leaves_the_rest_alone():
