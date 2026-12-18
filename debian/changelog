@@ -1,3 +1,14 @@
+calamares-settings-raye (3.0.0~alpha2) resolute; urgency=medium
+
+  * Raye 3.0: Setup asks how to sign in (password or PIN) and three security
+    questions, and keeps only their hashes in the new system.
+  * Raye 3.0: "Sign in with my Raye account" now signs in during Setup, in the
+    browser. An account that already has security questions brings them
+    along, and answers chosen in Setup are saved to an account without
+    any.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 18 Dec 2026 03:36:21 +0000
+
 calamares-settings-raye (3.0.0~alpha1) resolute; urgency=medium
 
   * Raye 3.0: build and ship the Rust installer backend daemon
