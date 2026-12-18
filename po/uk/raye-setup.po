@@ -1,0 +1,1390 @@
+# uk translation of raye-setup.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-setup\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. setupName
+msgctxt "words:setupName"
+msgid "Raye Setup"
+msgstr "Встановлення Raye"
+
+#. quit
+msgctxt "words:quit"
+msgid "Close Setup"
+msgstr "Закрити встановлення"
+
+#. back
+msgctxt "words:back"
+msgid "Back"
+msgstr "Назад"
+
+#. next
+msgctxt "words:next"
+msgid "Next"
+msgstr "Далі"
+
+#. accept
+msgctxt "words:accept"
+msgid "Accept"
+msgstr "Прийняти"
+
+#. install
+msgctxt "words:install"
+msgid "Install"
+msgstr "Встановити"
+
+#. restartNow
+msgctxt "words:restartNow"
+msgid "Restart now"
+msgstr "Перезавантажити зараз"
+
+#. skip
+msgctxt "words:skip"
+msgid "Skip for now"
+msgstr "Поки що пропустити"
+
+#. change
+msgctxt "words:change"
+msgid "Change"
+msgstr "Змінити"
+
+#. done
+msgctxt "words:done"
+msgid "Done"
+msgstr "Готово"
+
+#. search
+msgctxt "words:search"
+msgid "Search"
+msgstr "Пошук"
+
+#. stageRegion
+msgctxt "words:stageRegion"
+msgid "Region"
+msgstr "Регіон"
+
+#. stageNetwork
+msgctxt "words:stageNetwork"
+msgid "Network"
+msgstr "Мережа"
+
+#. stageDisk
+msgctxt "words:stageDisk"
+msgid "Disk"
+msgstr "Диск"
+
+#. stageAccount
+msgctxt "words:stageAccount"
+msgid "Account"
+msgstr "Обліковий запис"
+
+#. stagePrivacy
+msgctxt "words:stagePrivacy"
+msgid "Privacy"
+msgstr "Конфіденційність"
+
+#. stageDesktop
+msgctxt "words:stageDesktop"
+msgid "Desktop"
+msgstr "Стільниця"
+
+#. stageInstall
+msgctxt "words:stageInstall"
+msgid "Install"
+msgstr "Встановлення"
+
+#. stageOf
+msgctxt "words:stageOf"
+msgid "Step %1 of %2: %3"
+msgstr "Крок %1 з %2: %3"
+
+#. quitTitle
+msgctxt "words:quitTitle"
+msgid "Quit Setup?"
+msgstr "Вийти зі встановлення?"
+
+#. quitText
+msgctxt "words:quitText"
+msgid "Raye isn't installed yet. Your PC will restart, and nothing on it has been changed."
+msgstr "Raye ще не встановлено. Комп’ютер перезавантажиться, а на ньому нічого не було змінено."
+
+#. quitRestart
+msgctxt "words:quitRestart"
+msgid "Restart"
+msgstr "Перезавантажити"
+
+#. quitShutDown
+msgctxt "words:quitShutDown"
+msgid "Shut down"
+msgstr "Вимкнути"
+
+#. quitTextDesktop
+msgctxt "words:quitTextDesktop"
+msgid "Raye isn't installed yet, and nothing on your PC has been changed. You'll go back to the desktop."
+msgstr "Raye ще не встановлено, і на комп’ютері нічого не було змінено. Ви повернетеся на стільницю."
+
+#. quitClose
+msgctxt "words:quitClose"
+msgid "Quit Setup"
+msgstr "Вийти зі встановлення"
+
+#. accessibility
+msgctxt "words:accessibility"
+msgid "Accessibility"
+msgstr "Спеціальні можливості"
+
+#. onScreenKeyboard
+msgctxt "words:onScreenKeyboard"
+msgid "On-screen keyboard"
+msgstr "Екранна клавіатура"
+
+#. screenReader
+msgctxt "words:screenReader"
+msgid "Screen reader"
+msgstr "Читач екрана"
+
+#. screenReaderHint
+msgctxt "words:screenReaderHint"
+msgid "Windows key + Alt + S"
+msgstr "Клавіша Windows + Alt + S"
+
+#. languageTitle
+msgctxt "words:languageTitle"
+msgid "Choose your language"
+msgstr "Оберіть мову"
+
+#. languageText
+msgctxt "words:languageText"
+msgid "You can add more languages later in Settings."
+msgstr "Інші мови можна додати пізніше в Параметрах."
+
+#. languageSearch
+msgctxt "words:languageSearch"
+msgid "Search for a language"
+msgstr "Пошук мови"
+
+#. notReadyTitle
+msgctxt "words:notReadyTitle"
+msgid "This PC can't run Raye"
+msgstr "Цей ПК не може запустити Raye"
+
+#. lowMemory
+msgctxt "words:lowMemory"
+msgid "This PC has less than 2 GB of memory. Raye installs and runs in light mode, but apps open slowly. 2 GB or more is better."
+msgstr "Цей ПК має менше 2 ГБ пам'яті. Raye встановлюється й працює в легкому режимі, але застосунки відкриваються повільно. Краще мати 2 ГБ або більше."
+
+#. notReadyLine
+msgctxt "words:notReadyLine"
+msgid "Fix this, then start Setup again:"
+msgstr "Виправте це, а потім запустіть встановлення знову:"
+
+#. cpuOldTitle
+msgctxt "words:cpuOldTitle"
+msgid "This PC's processor is on the older side"
+msgstr "Процесор цього ПК дещо застарілий"
+
+#. cpuOldText
+msgctxt "words:cpuOldText"
+msgid "Raye Linux runs on it, but some apps and games need a newer processor and won't open."
+msgstr "Raye Linux працюватиме на ньому, але деяким програмам та іграм потрібен новіший процесор, тож вони не відкриються."
+
+#. cpuTooOldTitle
+msgctxt "words:cpuTooOldTitle"
+msgid "This PC's processor is too old for Raye Linux"
+msgstr "Процесор цього ПК занадто старий для Raye Linux"
+
+#. cpuTooOldText
+msgctxt "words:cpuTooOldText"
+msgid "Raye needs a 64-bit processor with SSE2. It won't start on this one."
+msgstr "Raye потрібен 64-розрядний процесор із підтримкою SSE2. На цьому процесорі система не запуститься."
+
+#. beforeTitle
+msgctxt "words:beforeTitle"
+msgid "Before you install next to Windows"
+msgstr "Перед встановленням поруч із Windows"
+
+#. beforeTitleDisk
+msgctxt "words:beforeTitleDisk"
+msgid "Before you install"
+msgstr "Перед встановленням"
+
+#. bitlocker
+msgctxt "words:bitlocker"
+msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
+msgstr "Windows зашифровано за допомогою BitLocker. Щоб встановити Raye поруч, запустіть Windows, відкрийте «Керування BitLocker» і виберіть «Призупинити захист», а потім поверніться сюди. Тримайте ключ відновлення BitLocker під рукою."
+
+#. hibernated
+msgctxt "words:hibernated"
+msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
+msgstr "Windows не вимкнено повністю (швидкий запуск або гібернація). У Windows відкрийте Панель керування > Електроживлення > Дії кнопок живлення, зніміть прапорець «Увімкнути швидкий запуск» і вимкніть комп’ютер."
+
+#. ntfsDirty
+msgctxt "words:ntfsDirty"
+msgid "Windows wasn't shut down properly, so Raye can't make room next to it. Start Windows, then shut it down from the Start menu -- not Sleep, not Restart -- and come back."
+msgstr "Windows було завершено некоректно, тому Raye не може звільнити місце поруч із нею. Запустіть Windows, вимкніть її через меню «Пуск» — не «Сон» і не «Перезавантаження» — і поверніться сюди."
+
+#. ntfsCheck
+msgctxt "words:ntfsCheck"
+msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
+msgstr "Windows вимагає перевірити цей диск, перш ніж щось інше його змінюватиме. Запустіть Windows, відкрийте командний рядок від імені адміністратора, виконайте chkdsk /f і перезавантажте Windows двічі, щоб перевірка завершилася."
+
+#. ntfsBusy
+msgctxt "words:ntfsBusy"
+msgid "Something else is holding this Windows volume -- another system that is still running, or a RAID set the firmware set up. Raye can't make room next to it."
+msgstr "Цей том Windows зайнятий чимось іншим — іншою запущеною системою або масивом RAID, налаштованим у прошивці. Raye не може звільнити місце поруч із ним."
+
+#. ntfsUnknown
+msgctxt "words:ntfsUnknown"
+msgid "Raye couldn't make sense of the Windows volume on this disk, so it won't try to resize it. Erase the disk or pick another one."
+msgstr "Raye не зміг розпізнати том Windows на цьому диску, тому не намагатиметься змінити його розмір. Очистіть диск або виберіть інший."
+
+#. sharedEfi
+msgctxt "words:sharedEfi"
+msgid "Another Linux system starts from this disk. Raye gets a boot partition of its own next to it, so that system keeps starting the way it does now."
+msgstr "Із цього диска запускається інша система Linux. Raye створить власний завантажувальний розділ поруч із нею, щоб та система й надалі запускалася як раніше."
+
+#. linuxHibernated
+msgctxt "words:linuxHibernated"
+msgid "A Linux system on this disk is hibernated. Start it, shut it down normally, then come back."
+msgstr "Система Linux на цьому диску перебуває в режимі гібернації. Запустіть її, вимкніть у звичайний спосіб і поверніться сюди."
+
+#. linuxCheck
+msgctxt "words:linuxCheck"
+msgid "%1 wasn't shut down properly, so Raye won't resize it. Start it, shut it down normally, then come back."
+msgstr "Систему %1 було завершено некоректно, тому Raye не змінюватиме її розмір. Запустіть її, вимкніть у звичайний спосіб і поверніться сюди."
+
+#. linuxUnknown
+msgctxt "words:linuxUnknown"
+msgid "Raye couldn't read %1 well enough to resize it safely."
+msgstr "Raye не зміг достатньо надійно прочитати %1, щоб безпечно змінити розмір."
+
+#. btrfsMulti
+msgctxt "words:btrfsMulti"
+msgid "%1 spans more than one disk, so Raye can't make it smaller."
+msgstr "%1 охоплює кілька дисків, тому Raye не може зменшити цей том."
+
+#. xfs
+msgctxt "words:xfs"
+msgid "%1 uses XFS, which can't be made smaller. You can still replace it or use free space."
+msgstr "%1 використовує XFS, яку неможливо зменшити. Ви все одно можете замінити її або використати вільне місце."
+
+#. encrypted
+msgctxt "words:encrypted"
+msgid "%1 is encrypted, so Raye can't make it smaller. You can still replace it or use free space."
+msgstr "%1 зашифровано, тому Raye не може зменшити цей том. Ви все одно можете замінити його або використати вільне місце."
+
+#. lvm
+msgctxt "words:lvm"
+msgid "%1 uses LVM, so Raye can't make it smaller. You can still replace it or use free space."
+msgstr "%1 використовує LVM, який Raye не може зменшити. Ви все одно можете замінити його або використати вільне місце."
+
+#. fullTable
+msgctxt "words:fullTable"
+msgid "This disk's older layout already holds as many partitions as it can, so Raye can only be installed on it by erasing it."
+msgstr "Старіша таблиця розділів цього диска вже містить максимальну кількість розділів, тому Raye можна встановити лише очистивши диск."
+
+#. eraseStillFine
+msgctxt "words:eraseStillFine"
+msgid "You can still go on if you mean to erase the disk."
+msgstr "Ви можете продовжити, якщо плануєте очистити диск."
+
+#. regionTitle
+msgctxt "words:regionTitle"
+msgid "Is this the right country or region?"
+msgstr "Це правильна країна чи регіон?"
+
+#. regionText
+msgctxt "words:regionText"
+msgid "This sets your time zone and the way dates and numbers look."
+msgstr "Це визначає ваш часовий пояс, а також формат дат і чисел."
+
+#. regionSearch
+msgctxt "words:regionSearch"
+msgid "Search for a country or region"
+msgstr "Пошук країни чи регіону"
+
+#. timeZone
+msgctxt "words:timeZone"
+msgid "Time zone"
+msgstr "Часовий пояс"
+
+#. notListed
+msgctxt "words:notListed"
+msgid "My country isn't listed"
+msgstr "Моєї країни немає у списку"
+
+#. pickZone
+msgctxt "words:pickZone"
+msgid "Pick your time zone"
+msgstr "Оберіть часовий пояс"
+
+#. zoneArea
+msgctxt "words:zoneArea"
+msgid "Area"
+msgstr "Регіон"
+
+#. zoneCity
+msgctxt "words:zoneCity"
+msgid "City"
+msgstr "Місто"
+
+#. backToList
+msgctxt "words:backToList"
+msgid "Back to the list"
+msgstr "Назад до списку"
+
+#. keyboardTitle
+msgctxt "words:keyboardTitle"
+msgid "Is this the right keyboard layout?"
+msgstr "Це правильна розкладка клавіатури?"
+
+#. keyboardText
+msgctxt "words:keyboardText"
+msgid "If you also use another layout, you can add it below."
+msgstr "Якщо ви також користуєтеся іншою розкладкою, додайте її нижче."
+
+#. keyboardSearch
+msgctxt "words:keyboardSearch"
+msgid "Search for a layout"
+msgstr "Пошук розкладки"
+
+#. variant
+msgctxt "words:variant"
+msgid "Type"
+msgstr "Тип"
+
+#. variantDefault
+msgctxt "words:variantDefault"
+msgid "Default"
+msgstr "Типова"
+
+#. addSecond
+msgctxt "words:addSecond"
+msgid "Add a second layout"
+msgstr "Додати другу розкладку"
+
+#. secondLayout
+msgctxt "words:secondLayout"
+msgid "Second layout"
+msgstr "Друга розкладка"
+
+#. remove
+msgctxt "words:remove"
+msgid "Remove"
+msgstr "Вилучити"
+
+#. switchHint
+msgctxt "words:switchHint"
+msgid "Switch layouts with Windows key + Space."
+msgstr "Перемикайте розкладки комбінацією клавіша Windows + Пробіл."
+
+#. tryKeyboard
+msgctxt "words:tryKeyboard"
+msgid "Type here to try your keyboard"
+msgstr "Надрукуйте тут, щоб перевірити клавіатуру"
+
+#. chooseSecond
+msgctxt "words:chooseSecond"
+msgid "Choose the second layout"
+msgstr "Оберіть другу розкладку"
+
+#. networkTitle
+msgctxt "words:networkTitle"
+msgid "Let's connect you to a network"
+msgstr "Підключімося до мережі"
+
+#. networkText
+msgctxt "words:networkText"
+msgid "Raye uses the internet to set the clock and get the latest fixes after setup."
+msgstr "Raye використовує інтернет, щоб налаштувати годинник і отримати останні виправлення після встановлення."
+
+#. connectedTo
+msgctxt "words:connectedTo"
+msgid "Connected to %1"
+msgstr "Підключено до %1"
+
+#. wiredConnected
+msgctxt "words:wiredConnected"
+msgid "Connected with a cable"
+msgstr "Підключено кабелем"
+
+#. online
+msgctxt "words:online"
+msgid "You're online."
+msgstr "Ви в мережі."
+
+#. wifiPassword
+msgctxt "words:wifiPassword"
+msgid "Network security key"
+msgstr "Ключ безпеки мережі"
+
+#. connect
+msgctxt "words:connect"
+msgid "Connect"
+msgstr "Підключитися"
+
+#. connecting
+msgctxt "words:connecting"
+msgid "Connecting…"
+msgstr "Підключення…"
+
+#. connected
+msgctxt "words:connected"
+msgid "Connected"
+msgstr "Підключено"
+
+#. secured
+msgctxt "words:secured"
+msgid "Secured"
+msgstr "Захищено"
+
+#. open
+msgctxt "words:open"
+msgid "Open"
+msgstr "Відкрита"
+
+#. couldNotConnect
+msgctxt "words:couldNotConnect"
+msgid "Couldn't connect to %1. Check the key and try again."
+msgstr "Не вдалося підключитися до %1. Перевірте ключ і спробуйте знову."
+
+#. noInternet
+msgctxt "words:noInternet"
+msgid "I don't have internet"
+msgstr "У мене немає інтернету"
+
+#. signInPage
+msgctxt "words:signInPage"
+msgid "This network wants you to sign in on a web page. Use another network, or continue without the internet."
+msgstr "Ця мережа вимагає входу на вебсторінці. Скористайтеся іншою мережею або продовжуйте без інтернету."
+
+#. limited
+msgctxt "words:limited"
+msgid "Connected to the network, but the internet can't be reached."
+msgstr "Підключено до мережі, але доступу до інтернету немає."
+
+#. noCard
+msgctxt "words:noCard"
+msgid "No network card was found on this PC. You can continue without the internet."
+msgstr "На цьому ПК не знайдено мережевої карти. Можна продовжити без інтернету."
+
+#. noWifi
+msgctxt "words:noWifi"
+msgid "No Wi-Fi card was found. Plug in a network cable, or continue without the internet."
+msgstr "Не знайдено Wi-Fi-адаптера. Підключіть мережевий кабель або продовжуйте без інтернету."
+
+#. scanning
+msgctxt "words:scanning"
+msgid "Looking for networks…"
+msgstr "Пошук мереж…"
+
+#. diskTitle
+msgctxt "words:diskTitle"
+msgid "Where do you want to install Raye?"
+msgstr "Куди ви хочете встановити Raye?"
+
+#. diskText
+msgctxt "words:diskText"
+msgid "Choose how Raye uses this disk."
+msgstr "Оберіть, як Raye використовуватиме цей диск."
+
+#. diskScanning
+msgctxt "words:diskScanning"
+msgid "Checking your disks…"
+msgstr "Перевірка дисків…"
+
+#. diskNone
+msgctxt "words:diskNone"
+msgid "Raye can't find a disk to install on."
+msgstr "Raye не може знайти диск для встановлення."
+
+#. diskBlockedLive
+msgctxt "words:diskBlockedLive"
+msgid "this is the USB stick Raye started from."
+msgstr "це USB-накопичувач, із якого запущено Raye."
+
+#. diskBlockedSmall
+msgctxt "words:diskBlockedSmall"
+msgid "too small. Raye needs at least 28 GB."
+msgstr "замалий. Raye потрібно щонайменше 28 ГБ."
+
+#. diskBlockedInUse
+msgctxt "words:diskBlockedInUse"
+msgid "something on it is in use, so Raye won't touch it."
+msgstr "щось на ньому зараз використовується, тому Raye його не чіпатиме."
+
+#. diskBlockedUnreadable
+msgctxt "words:diskBlockedUnreadable"
+msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
+msgstr "Raye не зміг його прочитати, тому не чіпатиме. Перевірте кабель або перезавантажте ПК і спробуйте знову."
+
+#. diskSize
+msgctxt "words:diskSize"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+#. diskShare
+msgctxt "words:diskShare"
+msgid "%1: %2"
+msgstr ""
+
+#. diskThisPartition
+msgctxt "words:diskThisPartition"
+msgid "this partition"
+msgstr "цей розділ"
+
+#. diskThisVolume
+msgctxt "words:diskThisVolume"
+msgid "this partition"
+msgstr "цей розділ"
+
+#. diskShrinkTitle
+msgctxt "words:diskShrinkTitle"
+msgid "Install next to %1"
+msgstr "Встановити поруч із %1"
+
+#. diskShrinkLine
+msgctxt "words:diskShrinkLine"
+msgid "%1 and your files stay. Raye takes room from its volume."
+msgstr "%1 та ваші файли залишаться. Raye виділить місце з його тому."
+
+#. diskShrinkNote
+msgctxt "words:diskShrinkNote"
+msgid "Windows may check its disk the first time it starts afterwards. Let it finish."
+msgstr "Під час першого наступного запуску Windows може перевірити свій диск. Дайте їй завершити перевірку."
+
+#. diskShrinkNoteLinux
+msgctxt "words:diskShrinkNoteLinux"
+msgid "Raye checks the volume first and stops if anything looks wrong. Back up anything you can't lose before you go on."
+msgstr "Raye спочатку перевірить том і зупиниться, якщо щось буде не так. Зробіть резервну копію важливих даних перед продовженням."
+
+#. diskReplacePartition
+msgctxt "words:diskReplacePartition"
+msgid "partition %1 (%2)"
+msgstr "розділ %1 (%2)"
+
+#. confirmCancel
+msgctxt "words:confirmCancel"
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. confirmEraseTitle
+msgctxt "words:confirmEraseTitle"
+msgid "Erase this disk?"
+msgstr "Очистити цей диск?"
+
+#. confirmEraseText
+msgctxt "words:confirmEraseText"
+msgid "Everything on %1 will be deleted: files, apps, settings and any other system on it. This can't be undone."
+msgstr "Усе на %1 буде видалено: файли, програми, налаштування та будь-які інші системи. Це не можна скасувати."
+
+#. confirmErase
+msgctxt "words:confirmErase"
+msgid "Erase"
+msgstr "Очистити"
+
+#. confirmReplaceTitle
+msgctxt "words:confirmReplaceTitle"
+msgid "Delete %1?"
+msgstr "Видалити %1?"
+
+#. confirmReplaceText
+msgctxt "words:confirmReplaceText"
+msgid "Everything on %1 (%2) will be deleted, including the files on it. The rest of the disk stays as it is. This can't be undone."
+msgstr "Усе на %1 (%2) буде видалено, включно з файлами на ньому. Решта диска залишиться без змін. Це не можна скасувати."
+
+#. confirmReplace
+msgctxt "words:confirmReplace"
+msgid "Delete"
+msgstr "Видалити"
+
+#. confirmShrinkTitle
+msgctxt "words:confirmShrinkTitle"
+msgid "Make %1 smaller?"
+msgstr "Зменшити %1?"
+
+#. confirmShrinkText
+msgctxt "words:confirmShrinkText"
+msgid "Raye checks %1, then makes it smaller to make room. Its files stay, but a power cut in the middle can damage them, so back up anything important first."
+msgstr "Raye перевірить %1, а потім зменшить його, щоб звільнити місце. Файли збережуться, але збій живлення під час процесу може їх пошкодити, тож спершу збережіть важливе."
+
+#. confirmShrink
+msgctxt "words:confirmShrink"
+msgid "Continue"
+msgstr "Продовжити"
+
+#. diskSlider
+msgctxt "words:diskSlider"
+msgid "How much room each system gets"
+msgstr "Скільки місця отримає кожна система"
+
+#. diskFreeTitle
+msgctxt "words:diskFreeTitle"
+msgid "Use the free space"
+msgstr "Використати вільне місце"
+
+#. diskFreeLine
+msgctxt "words:diskFreeLine"
+msgid "%1 not used by anything. Nothing else on the disk changes."
+msgstr "%1 не використовується. Нічого іншого на диску не зміниться."
+
+#. diskReplaceTitle
+msgctxt "words:diskReplaceTitle"
+msgid "Replace %1"
+msgstr "Замінити %1"
+
+#. diskReplaceLine
+msgctxt "words:diskReplaceLine"
+msgid "Everything on %1 (%2) will be deleted."
+msgstr "Усе на %1 (%2) буде видалено."
+
+#. diskEraseTitle
+msgctxt "words:diskEraseTitle"
+msgid "Erase this disk"
+msgstr "Очистити цей диск"
+
+#. diskEraseLine
+msgctxt "words:diskEraseLine"
+msgid "Everything on this disk will be deleted."
+msgstr "Усе на цьому диску буде видалено."
+
+#. diskEmptyTitle
+msgctxt "words:diskEmptyTitle"
+msgid "Use this disk"
+msgstr "Використати цей диск"
+
+#. diskEmptyLine
+msgctxt "words:diskEmptyLine"
+msgid "This disk is empty. Raye will use all of it."
+msgstr "Цей диск порожній. Raye використає його повністю."
+
+#. diskOldTable
+msgctxt "words:diskOldTable"
+msgid "This disk uses an older layout, so Raye can only be installed on it by erasing it."
+msgstr "Цей диск має старішу таблицю розділів, тому Raye можна встановити на нього лише очистивши диск."
+
+#. diskNow
+msgctxt "words:diskNow"
+msgid "Now"
+msgstr "Зараз"
+
+#. diskAfter
+msgctxt "words:diskAfter"
+msgid "After the install"
+msgstr "Після встановлення"
+
+#. diskFreeWord
+msgctxt "words:diskFreeWord"
+msgid "Free space"
+msgstr "Вільне місце"
+
+#. diskWindowsFiles
+msgctxt "words:diskWindowsFiles"
+msgid "Bring my files from Windows after setup"
+msgstr "Перенести мої файли з Windows після встановлення"
+
+#. diskWindowsFilesLine
+msgctxt "words:diskWindowsFilesLine"
+msgid "Windows stays as it is. You'll pick the folders to copy after you first sign in."
+msgstr "Windows залишиться без змін. Ви оберете теки для копіювання після першого входу."
+
+#. diskEncrypt
+msgctxt "words:diskEncrypt"
+msgid "Encrypt Raye with a password"
+msgstr "Зашифрувати Raye паролем"
+
+#. diskEncryptLine
+msgctxt "words:diskEncryptLine"
+msgid "If this PC is lost or stolen, nobody can read your files without this password."
+msgstr "Якщо цей ПК загубиться або його вкрадуть, ніхто не зможе прочитати ваші файли без цього пароля."
+
+#. diskPassLabel
+msgctxt "words:diskPassLabel"
+msgid "Disk password"
+msgstr "Пароль диска"
+
+#. diskPassAgainLabel
+msgctxt "words:diskPassAgainLabel"
+msgid "Confirm disk password"
+msgstr "Підтвердьте пароль диска"
+
+#. diskPassShort
+msgctxt "words:diskPassShort"
+msgid "Use at least %1 characters."
+msgstr "Використайте щонайменше %1 символів."
+
+#. diskPassMismatch
+msgctxt "words:diskPassMismatch"
+msgid "The passwords don't match."
+msgstr "Паролі не збігаються."
+
+#. diskLookAgain
+msgctxt "words:diskLookAgain"
+msgid "Refresh"
+msgstr "Оновити"
+
+#. diskDetailErase
+msgctxt "words:diskDetailErase"
+msgid "Everything on %1 is deleted."
+msgstr "Усе на %1 буде видалено."
+
+#. diskDetailShrink
+msgctxt "words:diskDetailShrink"
+msgid "%1 keeps %2."
+msgstr "%1 збереже %2."
+
+#. diskDetailRaye
+msgctxt "words:diskDetailRaye"
+msgid "Raye gets %1."
+msgstr "Raye отримає %1."
+
+#. diskDetailReplace
+msgctxt "words:diskDetailReplace"
+msgid "%1 (%2) is deleted. Everything else stays."
+msgstr "%1 (%2) буде видалено. Усе інше залишиться."
+
+#. diskDetailEncrypted
+msgctxt "words:diskDetailEncrypted"
+msgid "Raye is encrypted."
+msgstr "Raye буде зашифровано."
+
+#. folderDesktop
+msgctxt "words:folderDesktop"
+msgid "Desktop"
+msgstr "Стільниця"
+
+#. folderDocuments
+msgctxt "words:folderDocuments"
+msgid "Documents"
+msgstr "Документи"
+
+#. folderDownloads
+msgctxt "words:folderDownloads"
+msgid "Downloads"
+msgstr "Завантаження"
+
+#. folderMusic
+msgctxt "words:folderMusic"
+msgid "Music"
+msgstr "Музика"
+
+#. folderPictures
+msgctxt "words:folderPictures"
+msgid "Pictures"
+msgstr "Зображення"
+
+#. folderVideos
+msgctxt "words:folderVideos"
+msgid "Videos"
+msgstr "Відео"
+
+#. folderFirefox
+msgctxt "words:folderFirefox"
+msgid "Firefox profile"
+msgstr "Профіль Firefox"
+
+#. folderChrome
+msgctxt "words:folderChrome"
+msgid "Chrome profile"
+msgstr "Профіль Chrome"
+
+#. folderChromium
+msgctxt "words:folderChromium"
+msgid "Chromium profile"
+msgstr "Профіль Chromium"
+
+#. keptWallpaper
+msgctxt "words:keptWallpaper"
+msgid "Your wallpaper"
+msgstr "Ваші шпалери"
+
+#. keptWifi
+msgctxt "words:keptWifi"
+msgid "Saved Wi-Fi networks"
+msgstr "Збережені мережі Wi-Fi"
+
+#. keptWifiCount
+msgctxt "words:keptWifiCount"
+msgid "%1 networks"
+msgstr "Мереж: %1"
+
+#. keptApps
+msgctxt "words:keptApps"
+msgid "Your apps, reinstalled from the Store"
+msgstr "Ваші програми, перевстановлені з Крамниці"
+
+#. keptAppsCount
+msgctxt "words:keptAppsCount"
+msgid "%1 apps"
+msgstr "Програм: %1"
+
+#. diskKeepTitle
+msgctxt "words:diskKeepTitle"
+msgid "Replace %1 and keep my files"
+msgstr "Замінити %1 і зберегти мої файли"
+
+#. diskKeepLine
+msgctxt "words:diskKeepLine"
+msgid "Your Desktop, Documents, Downloads, Music, Pictures and Videos come with you (%2). Everything else on %1 is deleted."
+msgstr "Ваші Стільниця, Документи, Завантаження, Музика, Зображення та Відео перенесуться з вами (%2). Усе інше на %1 буде видалено."
+
+#. diskKeepRoom
+msgctxt "words:diskKeepRoom"
+msgid "Raye can't keep your files from %1 here: copying them safely takes %2 on this disk, and there's %3. Copy them to a USB drive first, or free up some space in it."
+msgstr "Raye не може зберегти ваші файли з %1 тут: для безпечного копіювання потрібно %2 на цьому диску, а доступно %3. Спершу скопіюйте їх на USB-накопичувач або звільніть трохи місця."
+
+#. diskKeepUnreadable
+msgctxt "words:diskKeepUnreadable"
+msgid "Some of your files on %1 can't be read, so Raye can't promise to keep them. Copy them to a USB drive first."
+msgstr "Деякі з ваших файлів на %1 не вдається прочитати, тому Raye не може гарантувати їх збереження. Спершу скопіюйте їх на USB-накопичувач."
+
+#. confirmKeepTitle
+msgctxt "words:confirmKeepTitle"
+msgid "Replace %1 and keep your files?"
+msgstr "Замінити %1 і зберегти ваші файли?"
+
+#. confirmKeepStage
+msgctxt "words:confirmKeepStage"
+msgid "Raye copies these folders into your new account and checks every file. Then %1 is deleted, with its apps, settings and every other file."
+msgstr "Raye скопіює ці теки до вашого нового облікового запису й перевірить кожен файл. Потім %1 буде видалено разом із програмами, налаштуваннями та рештою файлів."
+
+#. confirmKeepHome
+msgctxt "words:confirmKeepHome"
+msgid "These folders move into your new account. The partition they're on stays as it is. %1 is deleted, with its apps and settings."
+msgstr "Ці теки перемістяться до вашого нового облікового запису. Розділ, на якому вони лежать, залишиться без змін. %1 буде видалено разом із програмами та налаштуваннями."
+
+#. confirmKeepSafe
+msgctxt "words:confirmKeepSafe"
+msgid "If a single file can't be copied, %1 isn't deleted."
+msgstr "Якщо хоча б один файл не вдасться скопіювати, %1 не буде видалено."
+
+#. confirmKeepFolder
+msgctxt "words:confirmKeepFolder"
+msgid "%1 (%2)"
+msgstr ""
+
+#. confirmKeepFiles
+msgctxt "words:confirmKeepFiles"
+msgid "%1 · %2 files"
+msgstr "%1 · %2 файлів"
+
+#. confirmKeep
+msgctxt "words:confirmKeep"
+msgid "Replace and keep"
+msgstr "Замінити та зберегти"
+
+#. diskDetailKeep
+msgctxt "words:diskDetailKeep"
+msgid "%1 is replaced by Raye. Your folders (%2) come to your new account first."
+msgstr "%1 буде замінено на Raye. Ваші теки (%2) спершу перенесуться до нового облікового запису."
+
+#. keepDone
+msgctxt "words:keepDone"
+msgid "Your files from %1 are in your folders."
+msgstr "Ваші файли з %1 уже у ваших теках."
+
+#. keepLeft
+msgctxt "words:keepLeft"
+msgid "Some of your files couldn't be copied. Nothing was lost: all of them are still on this PC, in the partition named raye_files."
+msgstr "Деякі файли не вдалося скопіювати. Нічого не втрачено: усі вони досі на цьому ПК у розділі з назвою raye_files."
+
+#. keepNotMoved
+msgctxt "words:keepNotMoved"
+msgid "Some of your folders couldn't be moved. Nothing was deleted: they're still in your Home folder."
+msgstr "Деякі теки не вдалося перемістити. Нічого не видалено: вони досі у вашій домашній теці."
+
+#. doneDesktopFallback
+msgctxt "words:doneDesktopFallback"
+msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
+msgstr "Не вдалося встановити Hyprland, тому Raye запуститься з KDE Plasma."
+
+#. deviceTitle
+msgctxt "words:deviceTitle"
+msgid "Let's name your device"
+msgstr "Назвімо ваш пристрій"
+
+#. deviceText
+msgctxt "words:deviceText"
+msgid "A name makes it easier to recognize this PC on your network and when you share files."
+msgstr "Назва допоможе легше розпізнавати цей ПК у мережі та під час обміну файлами."
+
+#. deviceName
+msgctxt "words:deviceName"
+msgid "Device name"
+msgstr "Назва пристрою"
+
+#. deviceRules
+msgctxt "words:deviceRules"
+msgid "Letters, numbers and hyphens, up to 63 characters. No spaces."
+msgstr "Літери, цифри та дефіси, до 63 символів. Без пробілів."
+
+#. deviceSkip
+msgctxt "words:deviceSkip"
+msgid "Leave it empty and Raye picks one from your name."
+msgstr "Залиште поле порожнім, і Raye підбере назву за вашим іменем."
+
+#. accountTitle
+msgctxt "words:accountTitle"
+msgid "Sign in with your Raye account"
+msgstr "Увійдіть за допомогою облікового запису Raye"
+
+#. accountText
+msgctxt "words:accountText"
+msgid "Bring your settings, wallpaper and Store apps with you. You'll finish signing in on the account website after Raye starts."
+msgstr "Перенесіть свої налаштування, шпалери та програми з Крамниці. Ви завершите вхід на вебсайті облікового запису після запуску Raye."
+
+#. accountSignIn
+msgctxt "words:accountSignIn"
+msgid "Sign in with my Raye account"
+msgstr "Увійти в обліковий запис Raye"
+
+#. accountLocal
+msgctxt "words:accountLocal"
+msgid "Use a local account instead"
+msgstr "Використати локальний обліковий запис"
+
+#. accountLater
+msgctxt "words:accountLater"
+msgid "Sign in later"
+msgstr "Увійти пізніше"
+
+#. accountChosen
+msgctxt "words:accountChosen"
+msgid "After setup, Raye opens the account website so you can sign in."
+msgstr "Після встановлення Raye відкриє вебсайт облікового запису, щоб ви могли увійти."
+
+#. userTitle
+msgctxt "words:userTitle"
+msgid "Who's going to use this PC?"
+msgstr "Хто користуватиметься цим ПК?"
+
+#. userText
+msgctxt "words:userText"
+msgid "You'll use this name and password to sign in to this PC."
+msgstr "Ви використовуватимете це ім’я та пароль для входу на цей ПК."
+
+#. fullName
+msgctxt "words:fullName"
+msgid "Name"
+msgstr "Ім’я"
+
+#. userName
+msgctxt "words:userName"
+msgid "Account name"
+msgstr "Ім’я облікового запису"
+
+#. userNameLine
+msgctxt "words:userNameLine"
+msgid "Account name: %1"
+msgstr "Ім’я облікового запису: %1"
+
+#. password
+msgctxt "words:password"
+msgid "Password"
+msgstr "Пароль"
+
+#. confirmPassword
+msgctxt "words:confirmPassword"
+msgid "Confirm password"
+msgstr "Підтвердьте пароль"
+
+#. passwordsDiffer
+msgctxt "words:passwordsDiffer"
+msgid "The passwords don't match."
+msgstr "Паролі не збігаються."
+
+#. hint
+msgctxt "words:hint"
+msgid "Password hint (optional)"
+msgstr "Підказка для пароля (необов’язково)"
+
+#. hintLine
+msgctxt "words:hintLine"
+msgid "Shown on the sign-in screen if you forget your password."
+msgstr "Показується на екрані входу, якщо ви забудете пароль."
+
+#. hintHasPassword
+msgctxt "words:hintHasPassword"
+msgid "The hint can't contain your password."
+msgstr "Підказка не може містити сам пароль."
+
+#. privacyTitle
+msgctxt "words:privacyTitle"
+msgid "Choose privacy settings for your device"
+msgstr "Оберіть параметри конфіденційності для пристрою"
+
+#. privacyText
+msgctxt "words:privacyText"
+msgid "Raye sends nothing about you: no ads, no tracking. You can change these at any time in Settings > Privacy & security."
+msgstr "Raye нічого про вас не надсилає: жодної реклами, жодного стеження. Ви можете змінити це будь-коли в Параметри > Конфіденційність і безпека."
+
+#. location
+msgctxt "words:location"
+msgid "Location"
+msgstr "Розташування"
+
+#. locationOn
+msgctxt "words:locationOn"
+msgid "Apps can ask to know where you are, for weather or maps. Raye asks you before each app gets it."
+msgstr "Програми можуть запитувати ваше розташування для погоди чи карт. Raye питатиме дозволу для кожної програми окремо."
+
+#. locationOff
+msgctxt "words:locationOff"
+msgid "No app can know where you are."
+msgstr "Жодна програма не зможе дізнатися ваше розташування."
+
+#. diagnostics
+msgctxt "words:diagnostics"
+msgid "Usage statistics"
+msgstr "Статистика використання"
+
+#. diagnosticsOn
+msgctxt "words:diagnosticsOn"
+msgid "Send anonymous statistics to KDE, who make the desktop Raye is built on. Nothing that identifies you."
+msgstr "Надсилати анонімну статистику до KDE — розробників стільниці, на якій побудовано Raye. Нічого, що ідентифікує вас."
+
+#. diagnosticsOff
+msgctxt "words:diagnosticsOff"
+msgid "Nothing is sent."
+msgstr "Нічого не надсилається."
+
+#. history
+msgctxt "words:history"
+msgid "Activity history"
+msgstr "Історія активності"
+
+#. historyOn
+msgctxt "words:historyOn"
+msgid "Raye remembers the files and apps you use, so you can find them again quickly."
+msgstr "Raye запам’ятовує файли та програми, якими ви користуєтеся, щоб ви могли швидко знаходити їх знову."
+
+#. historyOff
+msgctxt "words:historyOff"
+msgid "Raye doesn't remember the files and apps you use."
+msgstr "Raye не запам’ятовує файли та програми, якими ви користуєтеся."
+
+#. on
+msgctxt "words:on"
+msgid "On"
+msgstr "Увімкнено"
+
+#. off
+msgctxt "words:off"
+msgid "Off"
+msgstr "Вимкнено"
+
+#. desktopTitle
+msgctxt "words:desktopTitle"
+msgid "Choose your desktop"
+msgstr "Оберіть стільницю"
+
+#. desktopText
+msgctxt "words:desktopText"
+msgid "This is what you'll see after you sign in. If you're not sure, keep the one we recommend."
+msgstr "Саме її ви побачите після входу. Якщо не впевнені, залиште рекомендований варіант."
+
+#. desktopPlasma
+msgctxt "words:desktopPlasma"
+msgid "Raye (recommended)"
+msgstr "Raye (рекомендовано)"
+
+#. desktopPlasmaLine
+msgctxt "words:desktopPlasmaLine"
+msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
+msgstr "Повноцінна стільниця Raye, створена подібно до Windows: панель завдань, меню «Пуск», вікна, які можна перетягувати та прикріплювати."
+
+#. desktopHyprland
+msgctxt "words:desktopHyprland"
+msgid "Hyprland"
+msgstr ""
+
+#. desktopHyprlandLine
+msgctxt "words:desktopHyprlandLine"
+msgid "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland."
+msgstr "Тайлінгова стільниця: вікна самі шикуються поруч одне з одним, а більшість дій виконується з клавіатури. Для тих, хто вже знайомий із Hyprland."
+
+#. desktopBoth
+msgctxt "words:desktopBoth"
+msgid "KDE Plasma stays installed too. You can switch between the two on the sign-in screen."
+msgstr "KDE Plasma також залишиться встановленою. Ви зможете перемикатися між ними на екрані входу."
+
+#. desktopStandard
+msgctxt "words:desktopStandard"
+msgid "KDE Plasma (standard)"
+msgstr "KDE Plasma (стандартна)"
+
+#. desktopStandardLine
+msgctxt "words:desktopStandardLine"
+msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
+msgstr "KDE Plasma такою, якою її робить KDE: власний вигляд, панель завдань і скорочення, на тій самій швидкій системі Raye."
+
+#. desktopKeepRaye
+msgctxt "words:desktopKeepRaye"
+msgid "The Raye desktop stays installed too. You can switch between the two on the sign-in screen."
+msgstr "Стільниця Raye також залишиться встановленою. Ви зможете перемикатися між ними на екрані входу."
+
+#. desktopDownload
+msgctxt "words:desktopDownload"
+msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
+msgstr "Raye завантажить Hyprland під час встановлення, тож залишайтеся підключеними до інтернету."
+
+#. readyTitle
+msgctxt "words:readyTitle"
+msgid "Ready to install"
+msgstr "Усе готово до встановлення"
+
+#. readyText
+msgctxt "words:readyText"
+msgid "Check these choices. Raye starts installing when you select Install."
+msgstr "Перевірте ці параметри. Raye почне встановлення, коли ви натиснете «Встановити»."
+
+#. readyErase
+msgctxt "words:readyErase"
+msgid "Everything on this disk will be deleted, including your files, apps and settings."
+msgstr "Усе на цьому диску буде видалено, включно з вашими файлами, програмами та налаштуваннями."
+
+#. readyRegionCard
+msgctxt "words:readyRegionCard"
+msgid "Language and region"
+msgstr "Мова та регіон"
+
+#. readyLanguage
+msgctxt "words:readyLanguage"
+msgid "Language"
+msgstr "Мова"
+
+#. readyCountry
+msgctxt "words:readyCountry"
+msgid "Country or region"
+msgstr "Країна чи регіон"
+
+#. readyKeyboard
+msgctxt "words:readyKeyboard"
+msgid "Keyboard"
+msgstr "Клавіатура"
+
+#. readyDiskCard
+msgctxt "words:readyDiskCard"
+msgid "Disk"
+msgstr "Диск"
+
+#. readyDisk
+msgctxt "words:readyDisk"
+msgid "Drive"
+msgstr "Накопичувач"
+
+#. readyWhat
+msgctxt "words:readyWhat"
+msgid "What happens"
+msgstr "Що станеться"
+
+#. readyWhatErase
+msgctxt "words:readyWhatErase"
+msgid "Erase the whole disk and install Raye"
+msgstr "Очистити весь диск і встановити Raye"
+
+#. readyWhatAlongside
+msgctxt "words:readyWhatAlongside"
+msgid "Install Raye next to what's already on the disk"
+msgstr "Встановити Raye поруч із тим, що вже є на диску"
+
+#. readyWhatReplace
+msgctxt "words:readyWhatReplace"
+msgid "Replace one partition with Raye"
+msgstr "Замінити один розділ на Raye"
+
+#. readyWhatOther
+msgctxt "words:readyWhatOther"
+msgid "Install Raye on this disk"
+msgstr "Встановити Raye на цей диск"
+
+#. readyEncryption
+msgctxt "words:readyEncryption"
+msgid "Encryption"
+msgstr "Шифрування"
+
+#. readyEncrypted
+msgctxt "words:readyEncrypted"
+msgid "On. You'll get a recovery key after setup."
+msgstr "Увімкнено. Ви отримаєте ключ відновлення після встановлення."
+
+#. readyNotEncrypted
+msgctxt "words:readyNotEncrypted"
+msgid "Off"
+msgstr "Вимкнено"
+
+#. readyAccountCard
+msgctxt "words:readyAccountCard"
+msgid "Account"
+msgstr "Обліковий запис"
+
+#. readyName
+msgctxt "words:readyName"
+msgid "Name"
+msgstr "Ім’я"
+
+#. readyPcName
+msgctxt "words:readyPcName"
+msgid "PC name"
+msgstr "Назва ПК"
+
+#. readyDesktop
+msgctxt "words:readyDesktop"
+msgid "Desktop"
+msgstr "Стільниця"
+
+#. readyDetailsShow
+msgctxt "words:readyDetailsShow"
+msgid "Show disk details"
+msgstr "Показати деталі диска"
+
+#. readyDetailsHide
+msgctxt "words:readyDetailsHide"
+msgid "Hide disk details"
+msgstr "Сховати деталі диска"
+
+#. installingTitle
+msgctxt "words:installingTitle"
+msgid "Installing Raye"
+msgstr "Встановлення Raye"
+
+#. installingText
+msgctxt "words:installingText"
+msgid "This takes a few minutes. You can leave your PC alone."
+msgstr "Це триватиме кілька хвилин. Можете залишити ПК без нагляду."
+
+#. installStarting
+msgctxt "words:installStarting"
+msgid "Getting ready"
+msgstr "Підготовка"
+
+#. installStepOf
+msgctxt "words:installStepOf"
+msgid "Step %1 of %2"
+msgstr "Крок %1 з %2"
+
+#. installDisk
+msgctxt "words:installDisk"
+msgid "Getting the disk ready"
+msgstr "Підготовка диска"
+
+#. installCopy
+msgctxt "words:installCopy"
+msgid "Copying Raye"
+msgstr "Копіювання Raye"
+
+#. installDownload
+msgctxt "words:installDownload"
+msgid "Downloading updates and language packs"
+msgstr "Завантаження оновлень і мовних пакетів"
+
+#. installDrivers
+msgctxt "words:installDrivers"
+msgid "Installing drivers"
+msgstr "Встановлення драйверів"
+
+#. installSetup
+msgctxt "words:installSetup"
+msgid "Setting things up"
+msgstr "Налаштування системи"
+
+#. installFinish
+msgctxt "words:installFinish"
+msgid "Finishing up"
+msgstr "Завершення"
+
+#. showDetails
+msgctxt "words:showDetails"
+msgid "Show details"
+msgstr "Показати деталі"
+
+#. hideDetails
+msgctxt "words:hideDetails"
+msgid "Hide details"
+msgstr "Сховати деталі"
+
+#. tipStart
+msgctxt "words:tipStart"
+msgid "Press the Windows key to open Start: your apps, files and settings in one place."
+msgstr "Натисніть клавішу Windows, щоб відкрити меню «Пуск»: ваші програми, файли та налаштування в одному місці."
+
+#. tipStore
+msgctxt "words:tipStore"
+msgid "Get apps and games in one click from Raye Store."
+msgstr "Отримуйте програми та ігри в один клік із Крамниці Raye."
+
+#. tipFiles
+msgctxt "words:tipFiles"
+msgid "Your files have a home in Files, with Documents, Pictures and Downloads ready."
+msgstr "Ваші файли мають дім у «Файлах» — із готовими теками Документи, Зображення та Завантаження."
+
+#. tipUpdate
+msgctxt "words:tipUpdate"
+msgid "Updates install while you work. Only the few that need a restart wait for one."
+msgstr "Оновлення встановлюються, поки ви працюєте. Лише ті нечисленні, яким потрібне перезавантаження, чекатимуть на нього."
+
+#. doneTitle
+msgctxt "words:doneTitle"
+msgid "Raye is installed"
+msgstr "Raye встановлено"
+
+#. doneText
+msgctxt "words:doneText"
+msgid "Your PC restarts to finish. Take out the USB stick when the screen goes dark."
+msgstr "Ваш ПК перезавантажиться для завершення. Вийміть USB-накопичувач, коли екран згасне."
+
+#. restartIn
+msgctxt "words:restartIn"
+msgid "Restarting in %1 s"
+msgstr "Перезавантаження за %1 с"
+
+#. doneKernelTitle
+msgctxt "words:doneKernelTitle"
+msgid "One last step after the restart"
+msgstr "Останній крок після перезавантаження"
+
+#. doneKernelSteps
+msgctxt "words:doneKernelSteps"
+msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. If you miss it, Raye starts as usual and asks again later."
+msgstr "На 10 секунд з’явиться синій екран. Натисніть будь-яку клавішу, оберіть Enroll MOK, далі Continue, потім Yes і введіть цей код. Якщо пропустите, Raye запуститься як зазвичай і запитає знову пізніше."
+
+#. failedTitle
+msgctxt "words:failedTitle"
+msgid "Something went wrong"
+msgstr "Щось пішло не так"
+
+#. failedText
+msgctxt "words:failedText"
+msgid "Raye couldn't be installed."
+msgstr "Не вдалося встановити Raye."
+
+#. failedDetails
+msgctxt "words:failedDetails"
+msgid "What happened"
+msgstr "Що сталося"
+
+#. failedRestart
+msgctxt "words:failedRestart"
+msgid "Restart your PC and try again. If it happens again, the details below help find out why."
+msgstr "Перезавантажте ПК і спробуйте знову. Якщо це повториться, деталі нижче допоможуть з’ясувати причину."
+
+#. failedMedium
+msgctxt "words:failedMedium"
+msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
+msgstr "Raye не зміг прочитати USB-накопичувач, із якого запустився: можливо, образ записано з помилками або накопичувач зношений. Запишіть образ наново, за можливості на інший накопичувач, і почніть знову."
+
+#. licences
+msgctxt "words:licences"
+msgid "Licenses"
+msgstr "Ліцензії"
+
+#. licenceText
+msgctxt "words:licenceText"
+msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
+msgstr "Встановлення Raye використовує Calamares — вільне програмне забезпечення під ліцензією GNU GPL 3.0 або пізнішою. © 2014–2017 Teo Mrnjavac, © 2017–2024 Adriaan de Groot та команда Calamares."

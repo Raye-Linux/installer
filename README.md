@@ -26,3 +26,26 @@ GPL-3.0-or-later (`LICENSE`), artwork CC BY-SA 4.0.
 
 - Website: https://rayelinux.com
 - Discord: https://discord.gg/rayelinux (questions, bug reports, news)
+
+## Translations
+
+Setup (`etc/calamares/branding/raye/strings.js`) and the first-run welcome
+(`app/firstrun/qml/words.js`) keep their words in JavaScript dictionaries.
+For translators they are exported as gettext catalogues, one folder per
+language (`de es fr hu it pt_BR ru uk`):
+
+- `po/<lang>/raye-setup.po` — Setup (Calamares) pages
+- `po/<lang>/raye-first-run.po` — first-run welcome
+
+Each message has `msgctxt` = `<dictionary>:<key>` and the English text as
+`msgid`; an empty `msgstr` means "not translated yet" (the screen then shows
+English). Translate the `msgstr`, then run from the repository root:
+
+    tools/po-sync.py import    # catalogues -> JavaScript
+    tools/po-sync.py export    # JavaScript -> catalogues (after adding keys)
+
+`import` writes only non-empty, changed `msgstr`. Hungarian (and Russian in
+Setup) are not carried by the JavaScript yet: their catalogues are ready, but
+the language must be registered (languages list and tests) before its words
+can be imported. `tests/test_po_catalogues.py` fails when a catalogue is out
+of step with the JavaScript.

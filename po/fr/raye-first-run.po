@@ -1,0 +1,210 @@
+# fr translation of raye-first-run.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-first-run\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. heading
+msgctxt "words:heading"
+msgid "Write down your recovery key"
+msgstr "Notez votre clé de récupération"
+
+#. why
+msgctxt "words:why"
+msgid "Your disk is encrypted. If you forget its password or move the disk to another PC, this key is the only way to open it. Keep it somewhere other than this PC."
+msgstr "Votre disque est chiffré. Si vous oubliez son mot de passe ou si vous déplacez le disque dans un autre PC, cette clé est le seul moyen de l'ouvrir. Gardez-la ailleurs que sur ce PC."
+
+#. copy
+msgctxt "words:copy"
+msgid "Copy"
+msgstr "Copier"
+
+#. copied
+msgctxt "words:copied"
+msgid "Copied"
+msgstr "Copiée"
+
+#. save
+msgctxt "words:save"
+msgid "Save a copy…"
+msgstr "Enregistrer une copie…"
+
+#. savedBox
+msgctxt "words:savedBox"
+msgid "I saved my recovery key"
+msgstr "J'ai noté ma clé de récupération"
+
+#. done
+msgctxt "words:done"
+msgid "Done"
+msgstr "Terminé"
+
+#. later
+msgctxt "words:later"
+msgid "Later"
+msgstr "Plus tard"
+
+#. copySaveError
+msgctxt "words:copySaveError"
+msgid "Couldn’t save a copy of the recovery key."
+msgstr "Impossible d’enregistrer une copie de la clé de récupération."
+
+#. fileKind
+msgctxt "words:fileKind"
+msgid "Text file (*.txt)"
+msgstr "Fichier texte (*.txt)"
+
+#. welcomeHeading
+msgctxt "welcomeWords:welcomeHeading"
+msgid "Welcome to Raye"
+msgstr "Bienvenue dans Raye"
+
+#. welcomeBody
+msgctxt "welcomeWords:welcomeBody"
+msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
+msgstr "Terminons la configuration de votre PC. Vous pouvez rechercher des pilotes et des mises à jour, installer des applications, configurer un compte Raye et choisir l’apparence de votre bureau."
+
+#. driversHeading
+msgctxt "welcomeWords:driversHeading"
+msgid "Drivers"
+msgstr "Pilotes"
+
+#. driversBody
+msgctxt "welcomeWords:driversBody"
+msgid "Check for optional drivers for your hardware, such as your graphics card."
+msgstr "Recherchez des pilotes facultatifs pour votre matériel, par exemple pour votre carte graphique."
+
+#. updatesHeading
+msgctxt "welcomeWords:updatesHeading"
+msgid "Updates"
+msgstr "Mises à jour"
+
+#. updatesBody
+msgctxt "welcomeWords:updatesBody"
+msgid "Check for updates to keep your PC secure and up to date."
+msgstr "Recherchez les mises à jour pour protéger votre PC et le maintenir à jour."
+
+#. appsHeading
+msgctxt "welcomeWords:appsHeading"
+msgid "Apps"
+msgstr "Applications"
+
+#. appsBody
+msgctxt "welcomeWords:appsBody"
+msgid "Open the Store to find and install apps."
+msgstr "Ouvrez la boutique pour trouver et installer des applications."
+
+#. accountHeading
+msgctxt "welcomeWords:accountHeading"
+msgid "Raye account"
+msgstr "Compte Raye"
+
+#. accountBody
+msgctxt "welcomeWords:accountBody"
+msgid "Open Settings to sign in or create a Raye account."
+msgstr "Ouvrez les paramètres pour vous connecter ou créer un compte Raye."
+
+#. lookHeading
+msgctxt "welcomeWords:lookHeading"
+msgid "Make Raye yours"
+msgstr "Personnalisez Raye"
+
+#. lookBody
+msgctxt "welcomeWords:lookBody"
+msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
+msgstr "Choisissez la disposition de votre bureau. Vous pourrez la changer, ainsi que le mode clair ou sombre, à tout moment dans les paramètres."
+
+#. lookEleven
+msgctxt "welcomeWords:lookEleven"
+msgid "Windows 11 style"
+msgstr "Style Windows 11"
+
+#. lookElevenLine
+msgctxt "welcomeWords:lookElevenLine"
+msgid "Centered taskbar, rounded corners, Settings with a side list"
+msgstr "Barre des tâches centrée, coins arrondis, paramètres avec une liste latérale"
+
+#. lookTen
+msgctxt "welcomeWords:lookTen"
+msgid "Windows 10 style"
+msgstr "Style Windows 10"
+
+#. lookTenLine
+msgctxt "welcomeWords:lookTenLine"
+msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
+msgstr "Barre des tâches à gauche, coins carrés, menu Démarrer avec des vignettes, onglets dans le Gestionnaire des tâches"
+
+#. helpHeading
+msgctxt "welcomeWords:helpHeading"
+msgid "Get help"
+msgstr "Obtenir de l’aide"
+
+#. helpBody
+msgctxt "welcomeWords:helpBody"
+msgid "Find guides in the handbook or ask the Raye community on Discord."
+msgstr "Consultez les guides du manuel ou posez vos questions à la communauté Raye sur Discord."
+
+#. helpDiscord
+msgctxt "welcomeWords:helpDiscord"
+msgid "Join the Raye Discord"
+msgstr "Rejoindre le serveur Discord de Raye"
+
+#. helpWebsite
+msgctxt "welcomeWords:helpWebsite"
+msgid "Visit the Raye website"
+msgstr "Visiter le site de Raye"
+
+#. helpHandbook
+msgctxt "welcomeWords:helpHandbook"
+msgid "Read the handbook"
+msgstr "Lire le manuel"
+
+#. openSettings
+msgctxt "welcomeWords:openSettings"
+msgid "Open Settings"
+msgstr "Ouvrir les paramètres"
+
+#. openStore
+msgctxt "welcomeWords:openStore"
+msgid "Open the Store"
+msgstr "Ouvrir la boutique"
+
+#. welcomeBack
+msgctxt "welcomeWords:welcomeBack"
+msgid "Back"
+msgstr "Retour"
+
+#. welcomeNext
+msgctxt "welcomeWords:welcomeNext"
+msgid "Next"
+msgstr "Suivant"
+
+#. welcomeSkip
+msgctxt "welcomeWords:welcomeSkip"
+msgid "Skip"
+msgstr "Passer"
+
+#. welcomeSkipAll
+msgctxt "welcomeWords:welcomeSkipAll"
+msgid "Skip all"
+msgstr "Tout passer"
+
+#. welcomeFinish
+msgctxt "welcomeWords:welcomeFinish"
+msgid "Finish"
+msgstr "Terminer"
+
+#. welcomeSaveError
+msgctxt "welcomeWords:welcomeSaveError"
+msgid "Couldn’t save your progress. Please try again."
+msgstr "Impossible d’enregistrer votre progression. Réessayez."
+
+#. welcomeOpenError
+msgctxt "welcomeWords:welcomeOpenError"
+msgid "Couldn’t open that destination."
+msgstr "Impossible d’ouvrir cette destination."

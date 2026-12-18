@@ -1,0 +1,210 @@
+# uk translation of raye-first-run.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-first-run\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. heading
+msgctxt "words:heading"
+msgid "Write down your recovery key"
+msgstr "Запишіть свій ключ відновлення"
+
+#. why
+msgctxt "words:why"
+msgid "Your disk is encrypted. If you forget its password or move the disk to another PC, this key is the only way to open it. Keep it somewhere other than this PC."
+msgstr "Ваш диск зашифровано. Якщо ви забудете пароль або перенесете диск на інший ПК, цей ключ — єдиний спосіб відкрити його. Зберігайте його окремо від цього ПК."
+
+#. copy
+msgctxt "words:copy"
+msgid "Copy"
+msgstr "Копіювати"
+
+#. copied
+msgctxt "words:copied"
+msgid "Copied"
+msgstr "Скопійовано"
+
+#. save
+msgctxt "words:save"
+msgid "Save a copy…"
+msgstr "Зберегти копію…"
+
+#. savedBox
+msgctxt "words:savedBox"
+msgid "I saved my recovery key"
+msgstr "Я зберіг(ла) ключ відновлення"
+
+#. done
+msgctxt "words:done"
+msgid "Done"
+msgstr "Готово"
+
+#. later
+msgctxt "words:later"
+msgid "Later"
+msgstr "Пізніше"
+
+#. copySaveError
+msgctxt "words:copySaveError"
+msgid "Couldn’t save a copy of the recovery key."
+msgstr "Не вдалося зберегти копію ключа відновлення."
+
+#. fileKind
+msgctxt "words:fileKind"
+msgid "Text file (*.txt)"
+msgstr "Текстовий файл (*.txt)"
+
+#. welcomeHeading
+msgctxt "welcomeWords:welcomeHeading"
+msgid "Welcome to Raye"
+msgstr "Ласкаво просимо до Raye"
+
+#. welcomeBody
+msgctxt "welcomeWords:welcomeBody"
+msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
+msgstr "Завершімо налаштування вашого ПК. Ви можете перевірити драйвери й оновлення, встановити програми, налаштувати обліковий запис Raye та обрати вигляд стільниці."
+
+#. driversHeading
+msgctxt "welcomeWords:driversHeading"
+msgid "Drivers"
+msgstr "Драйвери"
+
+#. driversBody
+msgctxt "welcomeWords:driversBody"
+msgid "Check for optional drivers for your hardware, such as your graphics card."
+msgstr "Перевірте наявність додаткових драйверів для вашого обладнання, наприклад для відеокарти."
+
+#. updatesHeading
+msgctxt "welcomeWords:updatesHeading"
+msgid "Updates"
+msgstr "Оновлення"
+
+#. updatesBody
+msgctxt "welcomeWords:updatesBody"
+msgid "Check for updates to keep your PC secure and up to date."
+msgstr "Перевірте наявність оновлень, щоб ваш ПК залишався захищеним і актуальним."
+
+#. appsHeading
+msgctxt "welcomeWords:appsHeading"
+msgid "Apps"
+msgstr "Програми"
+
+#. appsBody
+msgctxt "welcomeWords:appsBody"
+msgid "Open the Store to find and install apps."
+msgstr "Відкрийте Крамницю, щоб знайти та встановити програми."
+
+#. accountHeading
+msgctxt "welcomeWords:accountHeading"
+msgid "Raye account"
+msgstr "Обліковий запис Raye"
+
+#. accountBody
+msgctxt "welcomeWords:accountBody"
+msgid "Open Settings to sign in or create a Raye account."
+msgstr "Відкрийте Параметри, щоб увійти або створити обліковий запис Raye."
+
+#. lookHeading
+msgctxt "welcomeWords:lookHeading"
+msgid "Make Raye yours"
+msgstr "Зробіть Raye своїм"
+
+#. lookBody
+msgctxt "welcomeWords:lookBody"
+msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
+msgstr "Оберіть вигляд робочого столу. Його, як і світлу чи темну тему, можна будь-коли змінити в Параметрах."
+
+#. lookEleven
+msgctxt "welcomeWords:lookEleven"
+msgid "Windows 11 style"
+msgstr "Стиль Windows 11"
+
+#. lookElevenLine
+msgctxt "welcomeWords:lookElevenLine"
+msgid "Centered taskbar, rounded corners, Settings with a side list"
+msgstr "Панель завдань по центру, заокруглені кути, Параметри з бічним списком"
+
+#. lookTen
+msgctxt "welcomeWords:lookTen"
+msgid "Windows 10 style"
+msgstr "Стиль Windows 10"
+
+#. lookTenLine
+msgctxt "welcomeWords:lookTenLine"
+msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
+msgstr "Панель завдань ліворуч, прямі кути, меню «Пуск» із плитками, вкладки в Диспетчері завдань"
+
+#. helpHeading
+msgctxt "welcomeWords:helpHeading"
+msgid "Get help"
+msgstr "Допомога"
+
+#. helpBody
+msgctxt "welcomeWords:helpBody"
+msgid "Find guides in the handbook or ask the Raye community on Discord."
+msgstr "Знаходьте посібники в довіднику або запитуйте спільноту Raye у Discord."
+
+#. helpDiscord
+msgctxt "welcomeWords:helpDiscord"
+msgid "Join the Raye Discord"
+msgstr "Приєднатися до Discord Raye"
+
+#. helpWebsite
+msgctxt "welcomeWords:helpWebsite"
+msgid "Visit the Raye website"
+msgstr "Відвідати сайт Raye"
+
+#. helpHandbook
+msgctxt "welcomeWords:helpHandbook"
+msgid "Read the handbook"
+msgstr "Читати довідник"
+
+#. openSettings
+msgctxt "welcomeWords:openSettings"
+msgid "Open Settings"
+msgstr "Відкрити Параметри"
+
+#. openStore
+msgctxt "welcomeWords:openStore"
+msgid "Open the Store"
+msgstr "Відкрити Крамницю"
+
+#. welcomeBack
+msgctxt "welcomeWords:welcomeBack"
+msgid "Back"
+msgstr "Назад"
+
+#. welcomeNext
+msgctxt "welcomeWords:welcomeNext"
+msgid "Next"
+msgstr "Далі"
+
+#. welcomeSkip
+msgctxt "welcomeWords:welcomeSkip"
+msgid "Skip"
+msgstr "Пропустити"
+
+#. welcomeSkipAll
+msgctxt "welcomeWords:welcomeSkipAll"
+msgid "Skip all"
+msgstr "Пропустити все"
+
+#. welcomeFinish
+msgctxt "welcomeWords:welcomeFinish"
+msgid "Finish"
+msgstr "Завершити"
+
+#. welcomeSaveError
+msgctxt "welcomeWords:welcomeSaveError"
+msgid "Couldn’t save your progress. Please try again."
+msgstr "Не вдалося зберегти поступ. Спробуйте ще раз."
+
+#. welcomeOpenError
+msgctxt "welcomeWords:welcomeOpenError"
+msgid "Couldn’t open that destination."
+msgstr "Не вдалося відкрити це призначення."

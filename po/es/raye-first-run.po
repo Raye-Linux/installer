@@ -1,0 +1,210 @@
+# es translation of raye-first-run.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-first-run\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. heading
+msgctxt "words:heading"
+msgid "Write down your recovery key"
+msgstr "Anota tu clave de recuperación"
+
+#. why
+msgctxt "words:why"
+msgid "Your disk is encrypted. If you forget its password or move the disk to another PC, this key is the only way to open it. Keep it somewhere other than this PC."
+msgstr "Tu disco está cifrado. Si olvidas su contraseña o pasas el disco a otro PC, esta clave es la única forma de abrirlo. Guárdala en otro lugar que no sea este PC."
+
+#. copy
+msgctxt "words:copy"
+msgid "Copy"
+msgstr "Copiar"
+
+#. copied
+msgctxt "words:copied"
+msgid "Copied"
+msgstr "Copiada"
+
+#. save
+msgctxt "words:save"
+msgid "Save a copy…"
+msgstr "Guardar una copia…"
+
+#. savedBox
+msgctxt "words:savedBox"
+msgid "I saved my recovery key"
+msgstr "Guardé mi clave de recuperación"
+
+#. done
+msgctxt "words:done"
+msgid "Done"
+msgstr "Listo"
+
+#. later
+msgctxt "words:later"
+msgid "Later"
+msgstr "Más tarde"
+
+#. copySaveError
+msgctxt "words:copySaveError"
+msgid "Couldn’t save a copy of the recovery key."
+msgstr "No se pudo guardar una copia de la clave de recuperación."
+
+#. fileKind
+msgctxt "words:fileKind"
+msgid "Text file (*.txt)"
+msgstr "Archivo de texto (*.txt)"
+
+#. welcomeHeading
+msgctxt "welcomeWords:welcomeHeading"
+msgid "Welcome to Raye"
+msgstr ""
+
+#. welcomeBody
+msgctxt "welcomeWords:welcomeBody"
+msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
+msgstr ""
+
+#. driversHeading
+msgctxt "welcomeWords:driversHeading"
+msgid "Drivers"
+msgstr ""
+
+#. driversBody
+msgctxt "welcomeWords:driversBody"
+msgid "Check for optional drivers for your hardware, such as your graphics card."
+msgstr ""
+
+#. updatesHeading
+msgctxt "welcomeWords:updatesHeading"
+msgid "Updates"
+msgstr ""
+
+#. updatesBody
+msgctxt "welcomeWords:updatesBody"
+msgid "Check for updates to keep your PC secure and up to date."
+msgstr ""
+
+#. appsHeading
+msgctxt "welcomeWords:appsHeading"
+msgid "Apps"
+msgstr ""
+
+#. appsBody
+msgctxt "welcomeWords:appsBody"
+msgid "Open the Store to find and install apps."
+msgstr ""
+
+#. accountHeading
+msgctxt "welcomeWords:accountHeading"
+msgid "Raye account"
+msgstr ""
+
+#. accountBody
+msgctxt "welcomeWords:accountBody"
+msgid "Open Settings to sign in or create a Raye account."
+msgstr ""
+
+#. lookHeading
+msgctxt "welcomeWords:lookHeading"
+msgid "Make Raye yours"
+msgstr ""
+
+#. lookBody
+msgctxt "welcomeWords:lookBody"
+msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
+msgstr ""
+
+#. lookEleven
+msgctxt "welcomeWords:lookEleven"
+msgid "Windows 11 style"
+msgstr ""
+
+#. lookElevenLine
+msgctxt "welcomeWords:lookElevenLine"
+msgid "Centered taskbar, rounded corners, Settings with a side list"
+msgstr ""
+
+#. lookTen
+msgctxt "welcomeWords:lookTen"
+msgid "Windows 10 style"
+msgstr ""
+
+#. lookTenLine
+msgctxt "welcomeWords:lookTenLine"
+msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
+msgstr ""
+
+#. helpHeading
+msgctxt "welcomeWords:helpHeading"
+msgid "Get help"
+msgstr ""
+
+#. helpBody
+msgctxt "welcomeWords:helpBody"
+msgid "Find guides in the handbook or ask the Raye community on Discord."
+msgstr ""
+
+#. helpDiscord
+msgctxt "welcomeWords:helpDiscord"
+msgid "Join the Raye Discord"
+msgstr ""
+
+#. helpWebsite
+msgctxt "welcomeWords:helpWebsite"
+msgid "Visit the Raye website"
+msgstr ""
+
+#. helpHandbook
+msgctxt "welcomeWords:helpHandbook"
+msgid "Read the handbook"
+msgstr ""
+
+#. openSettings
+msgctxt "welcomeWords:openSettings"
+msgid "Open Settings"
+msgstr ""
+
+#. openStore
+msgctxt "welcomeWords:openStore"
+msgid "Open the Store"
+msgstr ""
+
+#. welcomeBack
+msgctxt "welcomeWords:welcomeBack"
+msgid "Back"
+msgstr ""
+
+#. welcomeNext
+msgctxt "welcomeWords:welcomeNext"
+msgid "Next"
+msgstr ""
+
+#. welcomeSkip
+msgctxt "welcomeWords:welcomeSkip"
+msgid "Skip"
+msgstr ""
+
+#. welcomeSkipAll
+msgctxt "welcomeWords:welcomeSkipAll"
+msgid "Skip all"
+msgstr ""
+
+#. welcomeFinish
+msgctxt "welcomeWords:welcomeFinish"
+msgid "Finish"
+msgstr ""
+
+#. welcomeSaveError
+msgctxt "welcomeWords:welcomeSaveError"
+msgid "Couldn’t save your progress. Please try again."
+msgstr ""
+
+#. welcomeOpenError
+msgctxt "welcomeWords:welcomeOpenError"
+msgid "Couldn’t open that destination."
+msgstr ""

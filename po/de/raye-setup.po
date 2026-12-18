@@ -1,0 +1,1390 @@
+# de translation of raye-setup.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-setup\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. setupName
+msgctxt "words:setupName"
+msgid "Raye Setup"
+msgstr "Raye-Setup"
+
+#. quit
+msgctxt "words:quit"
+msgid "Close Setup"
+msgstr "Setup schließen"
+
+#. back
+msgctxt "words:back"
+msgid "Back"
+msgstr "Zurück"
+
+#. next
+msgctxt "words:next"
+msgid "Next"
+msgstr "Weiter"
+
+#. accept
+msgctxt "words:accept"
+msgid "Accept"
+msgstr "Annehmen"
+
+#. install
+msgctxt "words:install"
+msgid "Install"
+msgstr "Installieren"
+
+#. restartNow
+msgctxt "words:restartNow"
+msgid "Restart now"
+msgstr "Jetzt neu starten"
+
+#. skip
+msgctxt "words:skip"
+msgid "Skip for now"
+msgstr "Vorerst überspringen"
+
+#. change
+msgctxt "words:change"
+msgid "Change"
+msgstr "Ändern"
+
+#. done
+msgctxt "words:done"
+msgid "Done"
+msgstr "Fertig"
+
+#. search
+msgctxt "words:search"
+msgid "Search"
+msgstr "Suchen"
+
+#. stageRegion
+msgctxt "words:stageRegion"
+msgid "Region"
+msgstr ""
+
+#. stageNetwork
+msgctxt "words:stageNetwork"
+msgid "Network"
+msgstr "Netzwerk"
+
+#. stageDisk
+msgctxt "words:stageDisk"
+msgid "Disk"
+msgstr "Datenträger"
+
+#. stageAccount
+msgctxt "words:stageAccount"
+msgid "Account"
+msgstr "Konto"
+
+#. stagePrivacy
+msgctxt "words:stagePrivacy"
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#. stageDesktop
+msgctxt "words:stageDesktop"
+msgid "Desktop"
+msgstr ""
+
+#. stageInstall
+msgctxt "words:stageInstall"
+msgid "Install"
+msgstr "Installation"
+
+#. stageOf
+msgctxt "words:stageOf"
+msgid "Step %1 of %2: %3"
+msgstr "Schritt %1 von %2: %3"
+
+#. quitTitle
+msgctxt "words:quitTitle"
+msgid "Quit Setup?"
+msgstr "Setup beenden?"
+
+#. quitText
+msgctxt "words:quitText"
+msgid "Raye isn't installed yet. Your PC will restart, and nothing on it has been changed."
+msgstr "Raye ist noch nicht installiert. Der PC wird neu gestartet, und es wurde nichts darauf geändert."
+
+#. quitRestart
+msgctxt "words:quitRestart"
+msgid "Restart"
+msgstr "Neu starten"
+
+#. quitShutDown
+msgctxt "words:quitShutDown"
+msgid "Shut down"
+msgstr "Herunterfahren"
+
+#. quitTextDesktop
+msgctxt "words:quitTextDesktop"
+msgid "Raye isn't installed yet, and nothing on your PC has been changed. You'll go back to the desktop."
+msgstr "Raye ist noch nicht installiert, und auf dem PC wurde nichts geändert. Sie kehren zum Desktop zurück."
+
+#. quitClose
+msgctxt "words:quitClose"
+msgid "Quit Setup"
+msgstr "Setup beenden"
+
+#. accessibility
+msgctxt "words:accessibility"
+msgid "Accessibility"
+msgstr "Barrierefreiheit"
+
+#. onScreenKeyboard
+msgctxt "words:onScreenKeyboard"
+msgid "On-screen keyboard"
+msgstr "Bildschirmtastatur"
+
+#. screenReader
+msgctxt "words:screenReader"
+msgid "Screen reader"
+msgstr "Sprachausgabe"
+
+#. screenReaderHint
+msgctxt "words:screenReaderHint"
+msgid "Windows key + Alt + S"
+msgstr "Windows-Taste + Alt + S"
+
+#. languageTitle
+msgctxt "words:languageTitle"
+msgid "Choose your language"
+msgstr "Wählen Sie Ihre Sprache aus"
+
+#. languageText
+msgctxt "words:languageText"
+msgid "You can add more languages later in Settings."
+msgstr "Weitere Sprachen können Sie später in den Einstellungen hinzufügen."
+
+#. languageSearch
+msgctxt "words:languageSearch"
+msgid "Search for a language"
+msgstr "Nach einer Sprache suchen"
+
+#. notReadyTitle
+msgctxt "words:notReadyTitle"
+msgid "This PC can't run Raye"
+msgstr "Raye kann auf diesem PC nicht ausgeführt werden"
+
+#. lowMemory
+msgctxt "words:lowMemory"
+msgid "This PC has less than 2 GB of memory. Raye installs and runs in light mode, but apps open slowly. 2 GB or more is better."
+msgstr "Dieser PC hat weniger als 2 GB Arbeitsspeicher. Raye lässt sich installieren und läuft im Sparmodus, aber Apps öffnen sich langsam. 2 GB oder mehr sind besser."
+
+#. notReadyLine
+msgctxt "words:notReadyLine"
+msgid "Fix this, then start Setup again:"
+msgstr "Beheben Sie dieses Problem, und starten Sie Setup erneut:"
+
+#. cpuOldTitle
+msgctxt "words:cpuOldTitle"
+msgid "This PC's processor is on the older side"
+msgstr "Der Prozessor dieses PCs ist schon etwas älter"
+
+#. cpuOldText
+msgctxt "words:cpuOldText"
+msgid "Raye Linux runs on it, but some apps and games need a newer processor and won't open."
+msgstr "Raye Linux läuft darauf, aber einige Apps und Spiele benötigen einen neueren Prozessor und lassen sich nicht öffnen."
+
+#. cpuTooOldTitle
+msgctxt "words:cpuTooOldTitle"
+msgid "This PC's processor is too old for Raye Linux"
+msgstr "Der Prozessor dieses PCs ist zu alt für Raye Linux"
+
+#. cpuTooOldText
+msgctxt "words:cpuTooOldText"
+msgid "Raye needs a 64-bit processor with SSE2. It won't start on this one."
+msgstr "Raye benötigt einen 64-Bit-Prozessor mit SSE2. Auf diesem Prozessor startet es nicht."
+
+#. beforeTitle
+msgctxt "words:beforeTitle"
+msgid "Before you install next to Windows"
+msgstr "Vor der Installation neben Windows"
+
+#. beforeTitleDisk
+msgctxt "words:beforeTitleDisk"
+msgid "Before you install"
+msgstr "Vor der Installation"
+
+#. bitlocker
+msgctxt "words:bitlocker"
+msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
+msgstr "Windows ist mit BitLocker verschlüsselt. Um Raye daneben zu installieren, starten Sie Windows, öffnen Sie „BitLocker verwalten“, wählen Sie „Schutz anhalten“, und kehren Sie dann zurück. Halten Sie Ihren BitLocker-Wiederherstellungsschlüssel bereit."
+
+#. hibernated
+msgctxt "words:hibernated"
+msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
+msgstr "Windows ist nicht vollständig heruntergefahren (Schnellstart oder Ruhezustand). Öffnen Sie in Windows „Systemsteuerung > Energieoptionen > Auswählen, was beim Drücken von Netzschaltern geschehen soll“, deaktivieren Sie „Schnellstart aktivieren“, und fahren Sie dann herunter."
+
+#. ntfsDirty
+msgctxt "words:ntfsDirty"
+msgid "Windows wasn't shut down properly, so Raye can't make room next to it. Start Windows, then shut it down from the Start menu -- not Sleep, not Restart -- and come back."
+msgstr "Windows wurde nicht ordnungsgemäß heruntergefahren, daher kann Raye daneben keinen Platz schaffen. Starten Sie Windows, fahren Sie es über das Startmenü herunter (nicht Energie sparen, nicht Neu starten), und kehren Sie dann zurück."
+
+#. ntfsCheck
+msgctxt "words:ntfsCheck"
+msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
+msgstr "Windows möchte diesen Datenträger prüfen, bevor etwas anderes darauf zugreift. Starten Sie Windows, öffnen Sie eine Eingabeaufforderung als Administrator, führen Sie chkdsk /f aus, und starten Sie Windows zweimal neu, damit die Prüfung abgeschlossen wird."
+
+#. ntfsBusy
+msgctxt "words:ntfsBusy"
+msgid "Something else is holding this Windows volume -- another system that is still running, or a RAID set the firmware set up. Raye can't make room next to it."
+msgstr "Etwas anderes belegt dieses Windows-Volume: ein anderes System, das noch läuft, oder ein von der Firmware eingerichtetes RAID. Raye kann daneben keinen Platz schaffen."
+
+#. ntfsUnknown
+msgctxt "words:ntfsUnknown"
+msgid "Raye couldn't make sense of the Windows volume on this disk, so it won't try to resize it. Erase the disk or pick another one."
+msgstr "Raye konnte das Windows-Volume auf diesem Datenträger nicht auswerten und versucht daher nicht, seine Größe zu ändern. Löschen Sie den Datenträger, oder wählen Sie einen anderen aus."
+
+#. sharedEfi
+msgctxt "words:sharedEfi"
+msgid "Another Linux system starts from this disk. Raye gets a boot partition of its own next to it, so that system keeps starting the way it does now."
+msgstr "Ein anderes Linux-System startet von diesem Datenträger. Raye erhält daneben eine eigene Startpartition, damit dieses System weiterhin wie bisher startet."
+
+#. linuxHibernated
+msgctxt "words:linuxHibernated"
+msgid "A Linux system on this disk is hibernated. Start it, shut it down normally, then come back."
+msgstr "Ein Linux-System auf diesem Datenträger befindet sich im Ruhezustand. Starten Sie es, fahren Sie es normal herunter, und kehren Sie dann zurück."
+
+#. linuxCheck
+msgctxt "words:linuxCheck"
+msgid "%1 wasn't shut down properly, so Raye won't resize it. Start it, shut it down normally, then come back."
+msgstr "%1 wurde nicht ordnungsgemäß heruntergefahren, daher ändert Raye seine Größe nicht. Starten Sie es, fahren Sie es normal herunter, und kehren Sie dann zurück."
+
+#. linuxUnknown
+msgctxt "words:linuxUnknown"
+msgid "Raye couldn't read %1 well enough to resize it safely."
+msgstr "Raye konnte %1 nicht gut genug lesen, um die Größe sicher zu ändern."
+
+#. btrfsMulti
+msgctxt "words:btrfsMulti"
+msgid "%1 spans more than one disk, so Raye can't make it smaller."
+msgstr "%1 erstreckt sich über mehrere Datenträger, daher kann Raye es nicht verkleinern."
+
+#. xfs
+msgctxt "words:xfs"
+msgid "%1 uses XFS, which can't be made smaller. You can still replace it or use free space."
+msgstr "%1 verwendet XFS, das nicht verkleinert werden kann. Sie können es trotzdem ersetzen oder freien Speicher verwenden."
+
+#. encrypted
+msgctxt "words:encrypted"
+msgid "%1 is encrypted, so Raye can't make it smaller. You can still replace it or use free space."
+msgstr "%1 ist verschlüsselt, daher kann Raye es nicht verkleinern. Sie können es trotzdem ersetzen oder freien Speicher verwenden."
+
+#. lvm
+msgctxt "words:lvm"
+msgid "%1 uses LVM, so Raye can't make it smaller. You can still replace it or use free space."
+msgstr "%1 verwendet LVM, daher kann Raye es nicht verkleinern. Sie können es trotzdem ersetzen oder freien Speicher verwenden."
+
+#. fullTable
+msgctxt "words:fullTable"
+msgid "This disk's older layout already holds as many partitions as it can, so Raye can only be installed on it by erasing it."
+msgstr "Das ältere Layout dieses Datenträgers enthält bereits die maximale Anzahl an Partitionen, daher kann Raye nur installiert werden, indem er gelöscht wird."
+
+#. eraseStillFine
+msgctxt "words:eraseStillFine"
+msgid "You can still go on if you mean to erase the disk."
+msgstr "Sie können fortfahren, wenn Sie den Datenträger löschen möchten."
+
+#. regionTitle
+msgctxt "words:regionTitle"
+msgid "Is this the right country or region?"
+msgstr "Ist dies das richtige Land bzw. die richtige Region?"
+
+#. regionText
+msgctxt "words:regionText"
+msgid "This sets your time zone and the way dates and numbers look."
+msgstr "Dadurch werden Ihre Zeitzone und das Format von Datum und Zahlen festgelegt."
+
+#. regionSearch
+msgctxt "words:regionSearch"
+msgid "Search for a country or region"
+msgstr "Nach einem Land oder einer Region suchen"
+
+#. timeZone
+msgctxt "words:timeZone"
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#. notListed
+msgctxt "words:notListed"
+msgid "My country isn't listed"
+msgstr "Mein Land ist nicht aufgeführt"
+
+#. pickZone
+msgctxt "words:pickZone"
+msgid "Pick your time zone"
+msgstr "Wählen Sie Ihre Zeitzone aus"
+
+#. zoneArea
+msgctxt "words:zoneArea"
+msgid "Area"
+msgstr "Gebiet"
+
+#. zoneCity
+msgctxt "words:zoneCity"
+msgid "City"
+msgstr "Stadt"
+
+#. backToList
+msgctxt "words:backToList"
+msgid "Back to the list"
+msgstr "Zurück zur Liste"
+
+#. keyboardTitle
+msgctxt "words:keyboardTitle"
+msgid "Is this the right keyboard layout?"
+msgstr "Ist dies das richtige Tastaturlayout?"
+
+#. keyboardText
+msgctxt "words:keyboardText"
+msgid "If you also use another layout, you can add it below."
+msgstr "Wenn Sie noch ein weiteres Layout verwenden, können Sie es unten hinzufügen."
+
+#. keyboardSearch
+msgctxt "words:keyboardSearch"
+msgid "Search for a layout"
+msgstr "Nach einem Layout suchen"
+
+#. variant
+msgctxt "words:variant"
+msgid "Type"
+msgstr "Typ"
+
+#. variantDefault
+msgctxt "words:variantDefault"
+msgid "Default"
+msgstr "Standard"
+
+#. addSecond
+msgctxt "words:addSecond"
+msgid "Add a second layout"
+msgstr "Zweites Layout hinzufügen"
+
+#. secondLayout
+msgctxt "words:secondLayout"
+msgid "Second layout"
+msgstr "Zweites Layout"
+
+#. remove
+msgctxt "words:remove"
+msgid "Remove"
+msgstr "Entfernen"
+
+#. switchHint
+msgctxt "words:switchHint"
+msgid "Switch layouts with Windows key + Space."
+msgstr "Wechseln Sie das Layout mit Windows-Taste + Leertaste."
+
+#. tryKeyboard
+msgctxt "words:tryKeyboard"
+msgid "Type here to try your keyboard"
+msgstr "Geben Sie hier Text ein, um die Tastatur zu testen"
+
+#. chooseSecond
+msgctxt "words:chooseSecond"
+msgid "Choose the second layout"
+msgstr "Zweites Layout auswählen"
+
+#. networkTitle
+msgctxt "words:networkTitle"
+msgid "Let's connect you to a network"
+msgstr "Stellen wir eine Verbindung mit einem Netzwerk her"
+
+#. networkText
+msgctxt "words:networkText"
+msgid "Raye uses the internet to set the clock and get the latest fixes after setup."
+msgstr "Raye nutzt das Internet, um die Uhr zu stellen und nach dem Setup die neuesten Korrekturen herunterzuladen."
+
+#. connectedTo
+msgctxt "words:connectedTo"
+msgid "Connected to %1"
+msgstr "Verbunden mit %1"
+
+#. wiredConnected
+msgctxt "words:wiredConnected"
+msgid "Connected with a cable"
+msgstr "Über ein Kabel verbunden"
+
+#. online
+msgctxt "words:online"
+msgid "You're online."
+msgstr "Sie sind online."
+
+#. wifiPassword
+msgctxt "words:wifiPassword"
+msgid "Network security key"
+msgstr "Netzwerksicherheitsschlüssel"
+
+#. connect
+msgctxt "words:connect"
+msgid "Connect"
+msgstr "Verbinden"
+
+#. connecting
+msgctxt "words:connecting"
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt…"
+
+#. connected
+msgctxt "words:connected"
+msgid "Connected"
+msgstr "Verbunden"
+
+#. secured
+msgctxt "words:secured"
+msgid "Secured"
+msgstr "Gesichert"
+
+#. open
+msgctxt "words:open"
+msgid "Open"
+msgstr "Offen"
+
+#. couldNotConnect
+msgctxt "words:couldNotConnect"
+msgid "Couldn't connect to %1. Check the key and try again."
+msgstr "Keine Verbindung mit %1 möglich. Überprüfen Sie den Schlüssel, und versuchen Sie es erneut."
+
+#. noInternet
+msgctxt "words:noInternet"
+msgid "I don't have internet"
+msgstr "Ich habe kein Internet"
+
+#. signInPage
+msgctxt "words:signInPage"
+msgid "This network wants you to sign in on a web page. Use another network, or continue without the internet."
+msgstr "Für dieses Netzwerk ist eine Anmeldung auf einer Webseite erforderlich. Verwenden Sie ein anderes Netzwerk, oder fahren Sie ohne Internet fort."
+
+#. limited
+msgctxt "words:limited"
+msgid "Connected to the network, but the internet can't be reached."
+msgstr "Mit dem Netzwerk verbunden, aber das Internet ist nicht erreichbar."
+
+#. noCard
+msgctxt "words:noCard"
+msgid "No network card was found on this PC. You can continue without the internet."
+msgstr "Auf diesem PC wurde keine Netzwerkkarte gefunden. Sie können ohne Internet fortfahren."
+
+#. noWifi
+msgctxt "words:noWifi"
+msgid "No Wi-Fi card was found. Plug in a network cable, or continue without the internet."
+msgstr "Keine WLAN-Karte gefunden. Schließen Sie ein Netzwerkkabel an, oder fahren Sie ohne Internet fort."
+
+#. scanning
+msgctxt "words:scanning"
+msgid "Looking for networks…"
+msgstr "Netzwerke werden gesucht…"
+
+#. diskTitle
+msgctxt "words:diskTitle"
+msgid "Where do you want to install Raye?"
+msgstr "Wo möchten Sie Raye installieren?"
+
+#. diskText
+msgctxt "words:diskText"
+msgid "Choose how Raye uses this disk."
+msgstr "Wählen Sie aus, wie Raye diesen Datenträger verwendet."
+
+#. diskScanning
+msgctxt "words:diskScanning"
+msgid "Checking your disks…"
+msgstr "Datenträger werden überprüft…"
+
+#. diskNone
+msgctxt "words:diskNone"
+msgid "Raye can't find a disk to install on."
+msgstr "Raye findet keinen Datenträger für die Installation."
+
+#. diskBlockedLive
+msgctxt "words:diskBlockedLive"
+msgid "this is the USB stick Raye started from."
+msgstr "dies ist der USB-Stick, von dem Raye gestartet wurde."
+
+#. diskBlockedSmall
+msgctxt "words:diskBlockedSmall"
+msgid "too small. Raye needs at least 28 GB."
+msgstr "zu klein. Raye benötigt mindestens 28 GB."
+
+#. diskBlockedInUse
+msgctxt "words:diskBlockedInUse"
+msgid "something on it is in use, so Raye won't touch it."
+msgstr "etwas darauf wird verwendet, daher verändert Raye ihn nicht."
+
+#. diskBlockedUnreadable
+msgctxt "words:diskBlockedUnreadable"
+msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
+msgstr "Raye konnte ihn nicht lesen und verändert ihn daher nicht. Überprüfen Sie das Kabel, oder starten Sie den PC neu und versuchen Sie es erneut."
+
+#. diskSize
+msgctxt "words:diskSize"
+msgid "%1 GB"
+msgstr ""
+
+#. diskShare
+msgctxt "words:diskShare"
+msgid "%1: %2"
+msgstr ""
+
+#. diskThisPartition
+msgctxt "words:diskThisPartition"
+msgid "this partition"
+msgstr "diese Partition"
+
+#. diskThisVolume
+msgctxt "words:diskThisVolume"
+msgid "this partition"
+msgstr "diese Partition"
+
+#. diskShrinkTitle
+msgctxt "words:diskShrinkTitle"
+msgid "Install next to %1"
+msgstr "Neben %1 installieren"
+
+#. diskShrinkLine
+msgctxt "words:diskShrinkLine"
+msgid "%1 and your files stay. Raye takes room from its volume."
+msgstr "%1 und Ihre Dateien bleiben erhalten. Raye nimmt Platz von seinem Volume."
+
+#. diskShrinkNote
+msgctxt "words:diskShrinkNote"
+msgid "Windows may check its disk the first time it starts afterwards. Let it finish."
+msgstr "Windows prüft beim nächsten Start möglicherweise seinen Datenträger. Lassen Sie es fertig werden."
+
+#. diskShrinkNoteLinux
+msgctxt "words:diskShrinkNoteLinux"
+msgid "Raye checks the volume first and stops if anything looks wrong. Back up anything you can't lose before you go on."
+msgstr "Raye prüft zuerst das Volume und hält an, wenn etwas falsch aussieht. Sichern Sie alles, was Sie nicht verlieren dürfen, bevor Sie fortfahren."
+
+#. diskReplacePartition
+msgctxt "words:diskReplacePartition"
+msgid "partition %1 (%2)"
+msgstr "Partition %1 (%2)"
+
+#. confirmCancel
+msgctxt "words:confirmCancel"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. confirmEraseTitle
+msgctxt "words:confirmEraseTitle"
+msgid "Erase this disk?"
+msgstr "Diesen Datenträger löschen?"
+
+#. confirmEraseText
+msgctxt "words:confirmEraseText"
+msgid "Everything on %1 will be deleted: files, apps, settings and any other system on it. This can't be undone."
+msgstr "Alles auf %1 wird gelöscht: Dateien, Apps, Einstellungen und jedes andere System darauf. Dies kann nicht rückgängig gemacht werden."
+
+#. confirmErase
+msgctxt "words:confirmErase"
+msgid "Erase"
+msgstr "Löschen"
+
+#. confirmReplaceTitle
+msgctxt "words:confirmReplaceTitle"
+msgid "Delete %1?"
+msgstr "%1 löschen?"
+
+#. confirmReplaceText
+msgctxt "words:confirmReplaceText"
+msgid "Everything on %1 (%2) will be deleted, including the files on it. The rest of the disk stays as it is. This can't be undone."
+msgstr "Alles auf %1 (%2) wird gelöscht, auch die Dateien darauf. Der Rest des Datenträgers bleibt unverändert. Dies kann nicht rückgängig gemacht werden."
+
+#. confirmReplace
+msgctxt "words:confirmReplace"
+msgid "Delete"
+msgstr "Löschen"
+
+#. confirmShrinkTitle
+msgctxt "words:confirmShrinkTitle"
+msgid "Make %1 smaller?"
+msgstr "%1 verkleinern?"
+
+#. confirmShrinkText
+msgctxt "words:confirmShrinkText"
+msgid "Raye checks %1, then makes it smaller to make room. Its files stay, but a power cut in the middle can damage them, so back up anything important first."
+msgstr "Raye prüft %1 und verkleinert es dann, um Platz zu schaffen. Die Dateien bleiben erhalten, aber ein Stromausfall mittendrin kann sie beschädigen. Sichern Sie deshalb vorher alles Wichtige."
+
+#. confirmShrink
+msgctxt "words:confirmShrink"
+msgid "Continue"
+msgstr "Weiter"
+
+#. diskSlider
+msgctxt "words:diskSlider"
+msgid "How much room each system gets"
+msgstr "Wie viel Platz jedes System erhält"
+
+#. diskFreeTitle
+msgctxt "words:diskFreeTitle"
+msgid "Use the free space"
+msgstr "Freien Speicher verwenden"
+
+#. diskFreeLine
+msgctxt "words:diskFreeLine"
+msgid "%1 not used by anything. Nothing else on the disk changes."
+msgstr "%1 nicht belegt. Sonst ändert sich nichts auf dem Datenträger."
+
+#. diskReplaceTitle
+msgctxt "words:diskReplaceTitle"
+msgid "Replace %1"
+msgstr "%1 ersetzen"
+
+#. diskReplaceLine
+msgctxt "words:diskReplaceLine"
+msgid "Everything on %1 (%2) will be deleted."
+msgstr "Alles auf %1 (%2) wird gelöscht."
+
+#. diskEraseTitle
+msgctxt "words:diskEraseTitle"
+msgid "Erase this disk"
+msgstr "Diesen Datenträger löschen"
+
+#. diskEraseLine
+msgctxt "words:diskEraseLine"
+msgid "Everything on this disk will be deleted."
+msgstr "Alles auf diesem Datenträger wird gelöscht."
+
+#. diskEmptyTitle
+msgctxt "words:diskEmptyTitle"
+msgid "Use this disk"
+msgstr "Diesen Datenträger verwenden"
+
+#. diskEmptyLine
+msgctxt "words:diskEmptyLine"
+msgid "This disk is empty. Raye will use all of it."
+msgstr "Dieser Datenträger ist leer. Raye verwendet ihn vollständig."
+
+#. diskOldTable
+msgctxt "words:diskOldTable"
+msgid "This disk uses an older layout, so Raye can only be installed on it by erasing it."
+msgstr "Dieser Datenträger verwendet ein älteres Layout, daher kann Raye nur installiert werden, indem er gelöscht wird."
+
+#. diskNow
+msgctxt "words:diskNow"
+msgid "Now"
+msgstr "Jetzt"
+
+#. diskAfter
+msgctxt "words:diskAfter"
+msgid "After the install"
+msgstr "Nach der Installation"
+
+#. diskFreeWord
+msgctxt "words:diskFreeWord"
+msgid "Free space"
+msgstr "Freier Speicher"
+
+#. diskWindowsFiles
+msgctxt "words:diskWindowsFiles"
+msgid "Bring my files from Windows after setup"
+msgstr "Meine Dateien nach dem Setup aus Windows übernehmen"
+
+#. diskWindowsFilesLine
+msgctxt "words:diskWindowsFilesLine"
+msgid "Windows stays as it is. You'll pick the folders to copy after you first sign in."
+msgstr "Windows bleibt unverändert. Nach der ersten Anmeldung wählen Sie die zu kopierenden Ordner aus."
+
+#. diskEncrypt
+msgctxt "words:diskEncrypt"
+msgid "Encrypt Raye with a password"
+msgstr "Raye mit einem Kennwort verschlüsseln"
+
+#. diskEncryptLine
+msgctxt "words:diskEncryptLine"
+msgid "If this PC is lost or stolen, nobody can read your files without this password."
+msgstr "Wenn dieser PC verloren geht oder gestohlen wird, kann niemand ohne dieses Kennwort Ihre Dateien lesen."
+
+#. diskPassLabel
+msgctxt "words:diskPassLabel"
+msgid "Disk password"
+msgstr "Datenträgerkennwort"
+
+#. diskPassAgainLabel
+msgctxt "words:diskPassAgainLabel"
+msgid "Confirm disk password"
+msgstr "Datenträgerkennwort bestätigen"
+
+#. diskPassShort
+msgctxt "words:diskPassShort"
+msgid "Use at least %1 characters."
+msgstr "Verwenden Sie mindestens %1 Zeichen."
+
+#. diskPassMismatch
+msgctxt "words:diskPassMismatch"
+msgid "The passwords don't match."
+msgstr "Die Kennwörter stimmen nicht überein."
+
+#. diskLookAgain
+msgctxt "words:diskLookAgain"
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#. diskDetailErase
+msgctxt "words:diskDetailErase"
+msgid "Everything on %1 is deleted."
+msgstr "Alles auf %1 wird gelöscht."
+
+#. diskDetailShrink
+msgctxt "words:diskDetailShrink"
+msgid "%1 keeps %2."
+msgstr "%1 behält %2."
+
+#. diskDetailRaye
+msgctxt "words:diskDetailRaye"
+msgid "Raye gets %1."
+msgstr "Raye erhält %1."
+
+#. diskDetailReplace
+msgctxt "words:diskDetailReplace"
+msgid "%1 (%2) is deleted. Everything else stays."
+msgstr "%1 (%2) wird gelöscht. Alles andere bleibt erhalten."
+
+#. diskDetailEncrypted
+msgctxt "words:diskDetailEncrypted"
+msgid "Raye is encrypted."
+msgstr "Raye ist verschlüsselt."
+
+#. folderDesktop
+msgctxt "words:folderDesktop"
+msgid "Desktop"
+msgstr ""
+
+#. folderDocuments
+msgctxt "words:folderDocuments"
+msgid "Documents"
+msgstr "Dokumente"
+
+#. folderDownloads
+msgctxt "words:folderDownloads"
+msgid "Downloads"
+msgstr ""
+
+#. folderMusic
+msgctxt "words:folderMusic"
+msgid "Music"
+msgstr "Musik"
+
+#. folderPictures
+msgctxt "words:folderPictures"
+msgid "Pictures"
+msgstr "Bilder"
+
+#. folderVideos
+msgctxt "words:folderVideos"
+msgid "Videos"
+msgstr ""
+
+#. folderFirefox
+msgctxt "words:folderFirefox"
+msgid "Firefox profile"
+msgstr "Firefox-Profil"
+
+#. folderChrome
+msgctxt "words:folderChrome"
+msgid "Chrome profile"
+msgstr "Chrome-Profil"
+
+#. folderChromium
+msgctxt "words:folderChromium"
+msgid "Chromium profile"
+msgstr "Chromium-Profil"
+
+#. keptWallpaper
+msgctxt "words:keptWallpaper"
+msgid "Your wallpaper"
+msgstr "Ihr Hintergrundbild"
+
+#. keptWifi
+msgctxt "words:keptWifi"
+msgid "Saved Wi-Fi networks"
+msgstr "Gespeicherte WLAN-Netzwerke"
+
+#. keptWifiCount
+msgctxt "words:keptWifiCount"
+msgid "%1 networks"
+msgstr "%1 Netzwerke"
+
+#. keptApps
+msgctxt "words:keptApps"
+msgid "Your apps, reinstalled from the Store"
+msgstr "Ihre Apps, aus dem Store neu installiert"
+
+#. keptAppsCount
+msgctxt "words:keptAppsCount"
+msgid "%1 apps"
+msgstr "%1 Apps"
+
+#. diskKeepTitle
+msgctxt "words:diskKeepTitle"
+msgid "Replace %1 and keep my files"
+msgstr "%1 ersetzen und meine Dateien behalten"
+
+#. diskKeepLine
+msgctxt "words:diskKeepLine"
+msgid "Your Desktop, Documents, Downloads, Music, Pictures and Videos come with you (%2). Everything else on %1 is deleted."
+msgstr "Ihre Ordner Desktop, Dokumente, Downloads, Musik, Bilder und Videos kommen mit (%2). Alles andere auf %1 wird gelöscht."
+
+#. diskKeepRoom
+msgctxt "words:diskKeepRoom"
+msgid "Raye can't keep your files from %1 here: copying them safely takes %2 on this disk, and there's %3. Copy them to a USB drive first, or free up some space in it."
+msgstr "Raye kann Ihre Dateien von %1 hier nicht behalten: Zum sicheren Kopieren sind %2 auf diesem Datenträger nötig, verfügbar sind %3. Kopieren Sie sie zuerst auf ein USB-Laufwerk, oder geben Sie Speicherplatz frei."
+
+#. diskKeepUnreadable
+msgctxt "words:diskKeepUnreadable"
+msgid "Some of your files on %1 can't be read, so Raye can't promise to keep them. Copy them to a USB drive first."
+msgstr "Einige Ihrer Dateien auf %1 können nicht gelesen werden, daher kann Raye nicht garantieren, dass sie erhalten bleiben. Kopieren Sie sie zuerst auf ein USB-Laufwerk."
+
+#. confirmKeepTitle
+msgctxt "words:confirmKeepTitle"
+msgid "Replace %1 and keep your files?"
+msgstr "%1 ersetzen und Ihre Dateien behalten?"
+
+#. confirmKeepStage
+msgctxt "words:confirmKeepStage"
+msgid "Raye copies these folders into your new account and checks every file. Then %1 is deleted, with its apps, settings and every other file."
+msgstr "Raye kopiert diese Ordner in Ihr neues Konto und überprüft jede Datei. Danach wird %1 gelöscht, mit seinen Apps, Einstellungen und allen anderen Dateien."
+
+#. confirmKeepHome
+msgctxt "words:confirmKeepHome"
+msgid "These folders move into your new account. The partition they're on stays as it is. %1 is deleted, with its apps and settings."
+msgstr "Diese Ordner werden in Ihr neues Konto verschoben. Die Partition, auf der sie liegen, bleibt unverändert. %1 wird mit seinen Apps und Einstellungen gelöscht."
+
+#. confirmKeepSafe
+msgctxt "words:confirmKeepSafe"
+msgid "If a single file can't be copied, %1 isn't deleted."
+msgstr "Wenn auch nur eine Datei nicht kopiert werden kann, wird %1 nicht gelöscht."
+
+#. confirmKeepFolder
+msgctxt "words:confirmKeepFolder"
+msgid "%1 (%2)"
+msgstr ""
+
+#. confirmKeepFiles
+msgctxt "words:confirmKeepFiles"
+msgid "%1 · %2 files"
+msgstr "%1 · %2 Dateien"
+
+#. confirmKeep
+msgctxt "words:confirmKeep"
+msgid "Replace and keep"
+msgstr "Ersetzen und behalten"
+
+#. diskDetailKeep
+msgctxt "words:diskDetailKeep"
+msgid "%1 is replaced by Raye. Your folders (%2) come to your new account first."
+msgstr "%1 wird durch Raye ersetzt. Ihre Ordner (%2) kommen zuerst in Ihr neues Konto."
+
+#. keepDone
+msgctxt "words:keepDone"
+msgid "Your files from %1 are in your folders."
+msgstr "Ihre Dateien von %1 sind in Ihren Ordnern."
+
+#. keepLeft
+msgctxt "words:keepLeft"
+msgid "Some of your files couldn't be copied. Nothing was lost: all of them are still on this PC, in the partition named raye_files."
+msgstr "Einige Ihrer Dateien konnten nicht kopiert werden. Nichts ging verloren: Alle befinden sich noch auf diesem PC, in der Partition namens raye_files."
+
+#. keepNotMoved
+msgctxt "words:keepNotMoved"
+msgid "Some of your folders couldn't be moved. Nothing was deleted: they're still in your Home folder."
+msgstr "Einige Ihrer Ordner konnten nicht verschoben werden. Es wurde nichts gelöscht: Sie befinden sich noch in Ihrem persönlichen Ordner."
+
+#. doneDesktopFallback
+msgctxt "words:doneDesktopFallback"
+msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
+msgstr "Hyprland konnte nicht installiert werden, daher startet Raye mit KDE Plasma."
+
+#. deviceTitle
+msgctxt "words:deviceTitle"
+msgid "Let's name your device"
+msgstr "Benennen wir Ihr Gerät"
+
+#. deviceText
+msgctxt "words:deviceText"
+msgid "A name makes it easier to recognize this PC on your network and when you share files."
+msgstr "Mit einem Namen ist dieser PC im Netzwerk und beim Teilen von Dateien leichter zu erkennen."
+
+#. deviceName
+msgctxt "words:deviceName"
+msgid "Device name"
+msgstr "Gerätename"
+
+#. deviceRules
+msgctxt "words:deviceRules"
+msgid "Letters, numbers and hyphens, up to 63 characters. No spaces."
+msgstr "Buchstaben, Ziffern und Bindestriche, bis zu 63 Zeichen. Keine Leerzeichen."
+
+#. deviceSkip
+msgctxt "words:deviceSkip"
+msgid "Leave it empty and Raye picks one from your name."
+msgstr "Lassen Sie das Feld leer, dann wählt Raye einen Namen anhand Ihres Namens."
+
+#. accountTitle
+msgctxt "words:accountTitle"
+msgid "Sign in with your Raye account"
+msgstr "Mit Ihrem Raye-Konto anmelden"
+
+#. accountText
+msgctxt "words:accountText"
+msgid "Bring your settings, wallpaper and Store apps with you. You'll finish signing in on the account website after Raye starts."
+msgstr "Nehmen Sie Ihre Einstellungen, Ihr Hintergrundbild und Ihre Store-Apps mit. Die Anmeldung schließen Sie nach dem Start von Raye auf der Konto-Website ab."
+
+#. accountSignIn
+msgctxt "words:accountSignIn"
+msgid "Sign in with my Raye account"
+msgstr "Mit meinem Raye-Konto anmelden"
+
+#. accountLocal
+msgctxt "words:accountLocal"
+msgid "Use a local account instead"
+msgstr "Stattdessen ein lokales Konto verwenden"
+
+#. accountLater
+msgctxt "words:accountLater"
+msgid "Sign in later"
+msgstr "Später anmelden"
+
+#. accountChosen
+msgctxt "words:accountChosen"
+msgid "After setup, Raye opens the account website so you can sign in."
+msgstr "Nach dem Setup öffnet Raye die Konto-Website, damit Sie sich anmelden können."
+
+#. userTitle
+msgctxt "words:userTitle"
+msgid "Who's going to use this PC?"
+msgstr "Wer wird diesen PC verwenden?"
+
+#. userText
+msgctxt "words:userText"
+msgid "You'll use this name and password to sign in to this PC."
+msgstr "Mit diesem Namen und Kennwort melden Sie sich an diesem PC an."
+
+#. fullName
+msgctxt "words:fullName"
+msgid "Name"
+msgstr ""
+
+#. userName
+msgctxt "words:userName"
+msgid "Account name"
+msgstr "Kontoname"
+
+#. userNameLine
+msgctxt "words:userNameLine"
+msgid "Account name: %1"
+msgstr "Kontoname: %1"
+
+#. password
+msgctxt "words:password"
+msgid "Password"
+msgstr "Kennwort"
+
+#. confirmPassword
+msgctxt "words:confirmPassword"
+msgid "Confirm password"
+msgstr "Kennwort bestätigen"
+
+#. passwordsDiffer
+msgctxt "words:passwordsDiffer"
+msgid "The passwords don't match."
+msgstr "Die Kennwörter stimmen nicht überein."
+
+#. hint
+msgctxt "words:hint"
+msgid "Password hint (optional)"
+msgstr "Kennworthinweis (optional)"
+
+#. hintLine
+msgctxt "words:hintLine"
+msgid "Shown on the sign-in screen if you forget your password."
+msgstr "Wird auf dem Anmeldebildschirm angezeigt, wenn Sie Ihr Kennwort vergessen."
+
+#. hintHasPassword
+msgctxt "words:hintHasPassword"
+msgid "The hint can't contain your password."
+msgstr "Der Hinweis darf Ihr Kennwort nicht enthalten."
+
+#. privacyTitle
+msgctxt "words:privacyTitle"
+msgid "Choose privacy settings for your device"
+msgstr "Datenschutzeinstellungen für Ihr Gerät auswählen"
+
+#. privacyText
+msgctxt "words:privacyText"
+msgid "Raye sends nothing about you: no ads, no tracking. You can change these at any time in Settings > Privacy & security."
+msgstr "Raye sendet nichts über Sie: keine Werbung, keine Nachverfolgung. Sie können dies jederzeit unter „Einstellungen > Datenschutz und Sicherheit“ ändern."
+
+#. location
+msgctxt "words:location"
+msgid "Location"
+msgstr "Standort"
+
+#. locationOn
+msgctxt "words:locationOn"
+msgid "Apps can ask to know where you are, for weather or maps. Raye asks you before each app gets it."
+msgstr "Apps können Ihren Standort anfordern, etwa für Wetter oder Karten. Raye fragt Sie, bevor eine App ihn erhält."
+
+#. locationOff
+msgctxt "words:locationOff"
+msgid "No app can know where you are."
+msgstr "Keine App kann Ihren Standort erfahren."
+
+#. diagnostics
+msgctxt "words:diagnostics"
+msgid "Usage statistics"
+msgstr "Nutzungsstatistik"
+
+#. diagnosticsOn
+msgctxt "words:diagnosticsOn"
+msgid "Send anonymous statistics to KDE, who make the desktop Raye is built on. Nothing that identifies you."
+msgstr "Anonyme Statistiken an KDE senden, die Entwickler des Desktops, auf dem Raye aufbaut. Nichts, was Sie identifiziert."
+
+#. diagnosticsOff
+msgctxt "words:diagnosticsOff"
+msgid "Nothing is sent."
+msgstr "Es wird nichts gesendet."
+
+#. history
+msgctxt "words:history"
+msgid "Activity history"
+msgstr "Aktivitätsverlauf"
+
+#. historyOn
+msgctxt "words:historyOn"
+msgid "Raye remembers the files and apps you use, so you can find them again quickly."
+msgstr "Raye merkt sich die von Ihnen verwendeten Dateien und Apps, damit Sie sie schnell wiederfinden."
+
+#. historyOff
+msgctxt "words:historyOff"
+msgid "Raye doesn't remember the files and apps you use."
+msgstr "Raye merkt sich die von Ihnen verwendeten Dateien und Apps nicht."
+
+#. on
+msgctxt "words:on"
+msgid "On"
+msgstr "Ein"
+
+#. off
+msgctxt "words:off"
+msgid "Off"
+msgstr "Aus"
+
+#. desktopTitle
+msgctxt "words:desktopTitle"
+msgid "Choose your desktop"
+msgstr "Wählen Sie Ihren Desktop aus"
+
+#. desktopText
+msgctxt "words:desktopText"
+msgid "This is what you'll see after you sign in. If you're not sure, keep the one we recommend."
+msgstr "Das sehen Sie nach der Anmeldung. Wenn Sie unsicher sind, behalten Sie den empfohlenen."
+
+#. desktopPlasma
+msgctxt "words:desktopPlasma"
+msgid "Raye (recommended)"
+msgstr "Raye (empfohlen)"
+
+#. desktopPlasmaLine
+msgctxt "words:desktopPlasmaLine"
+msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
+msgstr "Der vollständige Raye-Desktop, der wie Windows funktioniert: Taskleiste, Startmenü, Fenster zum Ziehen und Andocken."
+
+#. desktopHyprland
+msgctxt "words:desktopHyprland"
+msgid "Hyprland"
+msgstr ""
+
+#. desktopHyprlandLine
+msgctxt "words:desktopHyprlandLine"
+msgid "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland."
+msgstr "Ein Kachel-Desktop: Fenster ordnen sich selbst nebeneinander an, und fast alles wird über die Tastatur gesteuert. Für alle, die Hyprland bereits kennen."
+
+#. desktopBoth
+msgctxt "words:desktopBoth"
+msgid "KDE Plasma stays installed too. You can switch between the two on the sign-in screen."
+msgstr "KDE Plasma bleibt ebenfalls installiert. Sie können auf dem Anmeldebildschirm zwischen beiden wechseln."
+
+#. desktopStandard
+msgctxt "words:desktopStandard"
+msgid "KDE Plasma (standard)"
+msgstr "KDE Plasma (Standard)"
+
+#. desktopStandardLine
+msgctxt "words:desktopStandardLine"
+msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
+msgstr "KDE Plasma so, wie KDE es macht: eigenes Aussehen, eigene Taskleiste und Tastenkürzel, auf demselben schnellen Raye-System."
+
+#. desktopKeepRaye
+msgctxt "words:desktopKeepRaye"
+msgid "The Raye desktop stays installed too. You can switch between the two on the sign-in screen."
+msgstr "Der Raye-Desktop bleibt ebenfalls installiert. Sie können auf dem Anmeldebildschirm zwischen beiden wechseln."
+
+#. desktopDownload
+msgctxt "words:desktopDownload"
+msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
+msgstr "Raye lädt Hyprland während der Installation herunter. Bleiben Sie also mit dem Internet verbunden."
+
+#. readyTitle
+msgctxt "words:readyTitle"
+msgid "Ready to install"
+msgstr "Bereit zur Installation"
+
+#. readyText
+msgctxt "words:readyText"
+msgid "Check these choices. Raye starts installing when you select Install."
+msgstr "Überprüfen Sie diese Auswahl. Raye beginnt mit der Installation, wenn Sie „Installieren“ auswählen."
+
+#. readyErase
+msgctxt "words:readyErase"
+msgid "Everything on this disk will be deleted, including your files, apps and settings."
+msgstr "Alles auf diesem Datenträger wird gelöscht, auch Ihre Dateien, Apps und Einstellungen."
+
+#. readyRegionCard
+msgctxt "words:readyRegionCard"
+msgid "Language and region"
+msgstr "Sprache und Region"
+
+#. readyLanguage
+msgctxt "words:readyLanguage"
+msgid "Language"
+msgstr "Sprache"
+
+#. readyCountry
+msgctxt "words:readyCountry"
+msgid "Country or region"
+msgstr "Land oder Region"
+
+#. readyKeyboard
+msgctxt "words:readyKeyboard"
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#. readyDiskCard
+msgctxt "words:readyDiskCard"
+msgid "Disk"
+msgstr "Datenträger"
+
+#. readyDisk
+msgctxt "words:readyDisk"
+msgid "Drive"
+msgstr "Laufwerk"
+
+#. readyWhat
+msgctxt "words:readyWhat"
+msgid "What happens"
+msgstr "Was passiert"
+
+#. readyWhatErase
+msgctxt "words:readyWhatErase"
+msgid "Erase the whole disk and install Raye"
+msgstr "Gesamten Datenträger löschen und Raye installieren"
+
+#. readyWhatAlongside
+msgctxt "words:readyWhatAlongside"
+msgid "Install Raye next to what's already on the disk"
+msgstr "Raye neben dem vorhandenen Inhalt installieren"
+
+#. readyWhatReplace
+msgctxt "words:readyWhatReplace"
+msgid "Replace one partition with Raye"
+msgstr "Eine Partition durch Raye ersetzen"
+
+#. readyWhatOther
+msgctxt "words:readyWhatOther"
+msgid "Install Raye on this disk"
+msgstr "Raye auf diesem Datenträger installieren"
+
+#. readyEncryption
+msgctxt "words:readyEncryption"
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#. readyEncrypted
+msgctxt "words:readyEncrypted"
+msgid "On. You'll get a recovery key after setup."
+msgstr "Ein. Nach dem Setup erhalten Sie einen Wiederherstellungsschlüssel."
+
+#. readyNotEncrypted
+msgctxt "words:readyNotEncrypted"
+msgid "Off"
+msgstr "Aus"
+
+#. readyAccountCard
+msgctxt "words:readyAccountCard"
+msgid "Account"
+msgstr "Konto"
+
+#. readyName
+msgctxt "words:readyName"
+msgid "Name"
+msgstr ""
+
+#. readyPcName
+msgctxt "words:readyPcName"
+msgid "PC name"
+msgstr "PC-Name"
+
+#. readyDesktop
+msgctxt "words:readyDesktop"
+msgid "Desktop"
+msgstr ""
+
+#. readyDetailsShow
+msgctxt "words:readyDetailsShow"
+msgid "Show disk details"
+msgstr "Datenträgerdetails anzeigen"
+
+#. readyDetailsHide
+msgctxt "words:readyDetailsHide"
+msgid "Hide disk details"
+msgstr "Datenträgerdetails ausblenden"
+
+#. installingTitle
+msgctxt "words:installingTitle"
+msgid "Installing Raye"
+msgstr "Raye wird installiert"
+
+#. installingText
+msgctxt "words:installingText"
+msgid "This takes a few minutes. You can leave your PC alone."
+msgstr "Dies dauert einige Minuten. Sie müssen nichts tun."
+
+#. installStarting
+msgctxt "words:installStarting"
+msgid "Getting ready"
+msgstr "Vorbereitung"
+
+#. installStepOf
+msgctxt "words:installStepOf"
+msgid "Step %1 of %2"
+msgstr "Schritt %1 von %2"
+
+#. installDisk
+msgctxt "words:installDisk"
+msgid "Getting the disk ready"
+msgstr "Datenträger wird vorbereitet"
+
+#. installCopy
+msgctxt "words:installCopy"
+msgid "Copying Raye"
+msgstr "Raye wird kopiert"
+
+#. installDownload
+msgctxt "words:installDownload"
+msgid "Downloading updates and language packs"
+msgstr "Updates und Sprachpakete werden heruntergeladen"
+
+#. installDrivers
+msgctxt "words:installDrivers"
+msgid "Installing drivers"
+msgstr "Treiber werden installiert"
+
+#. installSetup
+msgctxt "words:installSetup"
+msgid "Setting things up"
+msgstr "Einstellungen werden vorgenommen"
+
+#. installFinish
+msgctxt "words:installFinish"
+msgid "Finishing up"
+msgstr "Abschluss"
+
+#. showDetails
+msgctxt "words:showDetails"
+msgid "Show details"
+msgstr "Details anzeigen"
+
+#. hideDetails
+msgctxt "words:hideDetails"
+msgid "Hide details"
+msgstr "Details ausblenden"
+
+#. tipStart
+msgctxt "words:tipStart"
+msgid "Press the Windows key to open Start: your apps, files and settings in one place."
+msgstr "Drücken Sie die Windows-Taste, um Start zu öffnen: Ihre Apps, Dateien und Einstellungen an einem Ort."
+
+#. tipStore
+msgctxt "words:tipStore"
+msgid "Get apps and games in one click from Raye Store."
+msgstr "Holen Sie sich Apps und Spiele mit einem Klick aus dem Raye Store."
+
+#. tipFiles
+msgctxt "words:tipFiles"
+msgid "Your files have a home in Files, with Documents, Pictures and Downloads ready."
+msgstr "Ihre Dateien haben ein Zuhause in „Dateien“, mit fertigen Ordnern für Dokumente, Bilder und Downloads."
+
+#. tipUpdate
+msgctxt "words:tipUpdate"
+msgid "Updates install while you work. Only the few that need a restart wait for one."
+msgstr "Updates werden installiert, während Sie arbeiten. Nur die wenigen, die einen Neustart benötigen, warten darauf."
+
+#. doneTitle
+msgctxt "words:doneTitle"
+msgid "Raye is installed"
+msgstr "Raye ist installiert"
+
+#. doneText
+msgctxt "words:doneText"
+msgid "Your PC restarts to finish. Take out the USB stick when the screen goes dark."
+msgstr "Ihr PC wird zum Abschluss neu gestartet. Entfernen Sie den USB-Stick, wenn der Bildschirm dunkel wird."
+
+#. restartIn
+msgctxt "words:restartIn"
+msgid "Restarting in %1 s"
+msgstr "Neustart in %1 s"
+
+#. doneKernelTitle
+msgctxt "words:doneKernelTitle"
+msgid "One last step after the restart"
+msgstr "Ein letzter Schritt nach dem Neustart"
+
+#. doneKernelSteps
+msgctxt "words:doneKernelSteps"
+msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. If you miss it, Raye starts as usual and asks again later."
+msgstr "Ein blauer Bildschirm erscheint 10 Sekunden lang. Drücken Sie eine beliebige Taste, wählen Sie „Enroll MOK“, dann „Continue“, dann „Yes“, und geben Sie diesen Code ein. Wenn Sie ihn verpassen, startet Raye normal und fragt später erneut."
+
+#. failedTitle
+msgctxt "words:failedTitle"
+msgid "Something went wrong"
+msgstr "Ein Fehler ist aufgetreten"
+
+#. failedText
+msgctxt "words:failedText"
+msgid "Raye couldn't be installed."
+msgstr "Raye konnte nicht installiert werden."
+
+#. failedDetails
+msgctxt "words:failedDetails"
+msgid "What happened"
+msgstr "Was passiert ist"
+
+#. failedRestart
+msgctxt "words:failedRestart"
+msgid "Restart your PC and try again. If it happens again, the details below help find out why."
+msgstr "Starten Sie den PC neu, und versuchen Sie es erneut. Wenn es wieder passiert, helfen die Details unten, die Ursache zu finden."
+
+#. failedMedium
+msgctxt "words:failedMedium"
+msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
+msgstr "Raye konnte den USB-Stick, von dem es gestartet wurde, nicht lesen: Er wurde möglicherweise fehlerhaft beschrieben oder ist abgenutzt. Beschreiben Sie den Stick erneut, möglichst einen anderen, und beginnen Sie von vorn."
+
+#. licences
+msgctxt "words:licences"
+msgid "Licenses"
+msgstr "Lizenzen"
+
+#. licenceText
+msgctxt "words:licenceText"
+msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
+msgstr "Raye-Setup verwendet Calamares, freie Software unter der GNU GPL 3.0 oder neuer. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot und das Calamares-Team."
