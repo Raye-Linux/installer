@@ -9,6 +9,156 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. accountFailed
+msgctxt "words:accountFailed"
+msgid "Signing in didn't work. Try again, or sign in later from Settings."
+msgstr "La connexion n'a pas fonctionné. Réessayez, ou connectez-vous plus tard depuis les Paramètres."
+
+#. accountSignedIn
+msgctxt "words:accountSignedIn"
+msgid "Signed in as %1."
+msgstr "Connecté en tant que %1."
+
+#. accountWaiting
+msgctxt "words:accountWaiting"
+msgid "Finish signing in in your browser. This page waits for you."
+msgstr "Terminez la connexion dans votre navigateur. Cette page vous attend."
+
+#. signinTitle
+msgctxt "words:signinTitle"
+msgid "How do you want to sign in?"
+msgstr "Comment voulez-vous vous connecter ?"
+
+#. signinText
+msgctxt "words:signinText"
+msgid "Your password always works, and changes to the system (sudo) still ask for it. A PIN is a quicker way to sign in and unlock this PC."
+msgstr "Votre mot de passe fonctionne toujours, et les changements au système (sudo) le demandent toujours. Un NIP est une façon plus rapide de vous connecter et de déverrouiller ce PC."
+
+#. signinPassword
+msgctxt "words:signinPassword"
+msgid "Password"
+msgstr "Mot de passe"
+
+#. signinPasswordLine
+msgctxt "words:signinPasswordLine"
+msgid "Sign in with the password you just chose."
+msgstr "Connectez-vous avec le mot de passe que vous venez de choisir."
+
+#. signinPin
+msgctxt "words:signinPin"
+msgid "PIN"
+msgstr "NIP"
+
+#. signinPinLine
+msgctxt "words:signinPinLine"
+msgid "Sign in and unlock with a short number. Your password still works."
+msgstr "Connectez-vous et déverrouillez avec un court numéro. Votre mot de passe fonctionne toujours."
+
+#. pin
+msgctxt "words:pin"
+msgid "PIN"
+msgstr "NIP"
+
+#. confirmPin
+msgctxt "words:confirmPin"
+msgid "Confirm the PIN"
+msgstr "Confirmez le NIP"
+
+#. pinLength
+msgctxt "words:pinLength"
+msgid "A PIN has 4 to 12 digits."
+msgstr "Un NIP a de 4 à 12 chiffres."
+
+#. pinDigits
+msgctxt "words:pinDigits"
+msgid "A PIN has digits only."
+msgstr "Un NIP ne contient que des chiffres."
+
+#. pinSimple
+msgctxt "words:pinSimple"
+msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
+msgstr "Ce NIP est trop facile à deviner. Évitez les chiffres répétés ou qui se suivent."
+
+#. pinsDiffer
+msgctxt "words:pinsDiffer"
+msgid "The two PINs don't match."
+msgstr "Les deux NIP ne correspondent pas."
+
+#. pinWallet
+msgctxt "words:pinWallet"
+msgid "Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
+msgstr "Les applications qui gardent des mots de passe dans KDE Wallet (Wi-Fi, navigateurs) demandent votre mot de passe une fois après une connexion avec un NIP."
+
+#. questionsTitle
+msgctxt "words:questionsTitle"
+msgid "Create security questions"
+msgstr "Créez vos questions de sécurité"
+
+#. questionsText
+msgctxt "words:questionsText"
+msgid "If you forget your PIN or password, answer these on the sign-in or lock screen to set a new one. Pick questions only you can answer."
+msgstr "Si vous oubliez votre NIP ou votre mot de passe, répondez-y sur l'écran de connexion ou de verrouillage pour en choisir un nouveau. Choisissez des questions auxquelles vous seul pouvez répondre."
+
+#. questionLabel
+msgctxt "words:questionLabel"
+msgid "Security question %1"
+msgstr "Question de sécurité %1"
+
+#. answerLabel
+msgctxt "words:answerLabel"
+msgid "Your answer"
+msgstr "Votre réponse"
+
+#. questionsSame
+msgctxt "words:questionsSame"
+msgid "Choose three different questions."
+msgstr "Choisissez trois questions différentes."
+
+#. questionsNote
+msgctxt "words:questionsNote"
+msgid "Answers ignore capitals, accents and punctuation. Raye keeps only a scrambled check of them, never the text."
+msgstr "Les réponses ne tiennent pas compte des majuscules, des accents ni de la ponctuation. Raye n'en garde qu'une vérification brouillée, jamais le texte."
+
+#. question_pet
+msgctxt "words:question_pet"
+msgid "What was the name of your first pet?"
+msgstr "Quel était le nom de votre premier animal de compagnie ?"
+
+#. question_city
+msgctxt "words:question_city"
+msgid "In what city were you born?"
+msgstr "Dans quelle ville êtes-vous né ou née ?"
+
+#. question_teacher
+msgctxt "words:question_teacher"
+msgid "What was the name of your favorite teacher?"
+msgstr "Quel était le nom de votre enseignant ou enseignante préféré ?"
+
+#. question_street
+msgctxt "words:question_street"
+msgid "What was the name of the street you grew up on?"
+msgstr "Dans quelle rue avez-vous grandi ?"
+
+#. question_friend
+msgctxt "words:question_friend"
+msgid "What is the first name of your childhood best friend?"
+msgstr "Quel est le prénom de votre meilleur ami ou meilleure amie d'enfance ?"
+
+#. question_food
+msgctxt "words:question_food"
+msgid "What was your favorite food as a child?"
+msgstr "Quel était votre plat préféré quand vous étiez enfant ?"
+
+#. question_car
+msgctxt "words:question_car"
+msgid "What was the make of your first car?"
+msgstr "Quelle était la marque de votre première voiture ?"
+
+#. question_school
+msgctxt "words:question_school"
+msgid "What was the name of your first school?"
+msgstr "Quel était le nom de votre première école ?"
+
 #. setupName
 msgctxt "words:setupName"
 msgid "Raye Setup"
@@ -936,8 +1086,8 @@ msgstr "Connectez-vous avec votre compte Raye"
 
 #. accountText
 msgctxt "words:accountText"
-msgid "Bring your settings, wallpaper and Store apps with you. You'll finish signing in on the account website after Raye starts."
-msgstr "Retrouvez vos paramètres, votre fond d'écran et vos applications du Store. Vous terminerez la connexion sur le site du compte après le démarrage de Raye."
+msgid "Bring your settings, wallpaper, Store apps and security questions with you. You sign in on the account website, in your browser."
+msgstr "Retrouvez vos paramètres, votre fond d'écran, vos applications du Store et vos questions de sécurité. Vous vous connectez sur le site du compte, dans votre navigateur."
 
 #. accountSignIn
 msgctxt "words:accountSignIn"

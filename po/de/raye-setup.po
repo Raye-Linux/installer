@@ -9,6 +9,156 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. accountFailed
+msgctxt "words:accountFailed"
+msgid "Signing in didn't work. Try again, or sign in later from Settings."
+msgstr "Die Anmeldung hat nicht geklappt. Versuchen Sie es erneut oder melden Sie sich später in den Einstellungen an."
+
+#. accountSignedIn
+msgctxt "words:accountSignedIn"
+msgid "Signed in as %1."
+msgstr "Angemeldet als %1."
+
+#. accountWaiting
+msgctxt "words:accountWaiting"
+msgid "Finish signing in in your browser. This page waits for you."
+msgstr "Schließen Sie die Anmeldung in Ihrem Browser ab. Diese Seite wartet auf Sie."
+
+#. signinTitle
+msgctxt "words:signinTitle"
+msgid "How do you want to sign in?"
+msgstr "Wie möchten Sie sich anmelden?"
+
+#. signinText
+msgctxt "words:signinText"
+msgid "Your password always works, and changes to the system (sudo) still ask for it. A PIN is a quicker way to sign in and unlock this PC."
+msgstr "Ihr Passwort funktioniert immer, und Änderungen am System (sudo) fragen weiterhin danach. Eine PIN ist ein schnellerer Weg, sich an diesem PC anzumelden und ihn zu entsperren."
+
+#. signinPassword
+msgctxt "words:signinPassword"
+msgid "Password"
+msgstr "Passwort"
+
+#. signinPasswordLine
+msgctxt "words:signinPasswordLine"
+msgid "Sign in with the password you just chose."
+msgstr "Mit dem gerade gewählten Passwort anmelden."
+
+#. signinPin
+msgctxt "words:signinPin"
+msgid "PIN"
+msgstr ""
+
+#. signinPinLine
+msgctxt "words:signinPinLine"
+msgid "Sign in and unlock with a short number. Your password still works."
+msgstr "Mit einer kurzen Zahl anmelden und entsperren. Ihr Passwort funktioniert weiterhin."
+
+#. pin
+msgctxt "words:pin"
+msgid "PIN"
+msgstr ""
+
+#. confirmPin
+msgctxt "words:confirmPin"
+msgid "Confirm the PIN"
+msgstr "PIN bestätigen"
+
+#. pinLength
+msgctxt "words:pinLength"
+msgid "A PIN has 4 to 12 digits."
+msgstr "Eine PIN hat 4 bis 12 Ziffern."
+
+#. pinDigits
+msgctxt "words:pinDigits"
+msgid "A PIN has digits only."
+msgstr "Eine PIN besteht nur aus Ziffern."
+
+#. pinSimple
+msgctxt "words:pinSimple"
+msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
+msgstr "Diese PIN ist zu leicht zu erraten. Vermeiden Sie wiederholte oder aufeinanderfolgende Ziffern."
+
+#. pinsDiffer
+msgctxt "words:pinsDiffer"
+msgid "The two PINs don't match."
+msgstr "Die beiden PINs stimmen nicht überein."
+
+#. pinWallet
+msgctxt "words:pinWallet"
+msgid "Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
+msgstr "Apps, die Passwörter in KDE Wallet speichern (WLAN, Browser), fragen nach einer Anmeldung mit PIN einmal nach Ihrem Passwort."
+
+#. questionsTitle
+msgctxt "words:questionsTitle"
+msgid "Create security questions"
+msgstr "Sicherheitsfragen erstellen"
+
+#. questionsText
+msgctxt "words:questionsText"
+msgid "If you forget your PIN or password, answer these on the sign-in or lock screen to set a new one. Pick questions only you can answer."
+msgstr "Wenn Sie Ihre PIN oder Ihr Passwort vergessen, beantworten Sie diese Fragen auf dem Anmelde- oder Sperrbildschirm, um ein neues festzulegen. Wählen Sie Fragen, die nur Sie beantworten können."
+
+#. questionLabel
+msgctxt "words:questionLabel"
+msgid "Security question %1"
+msgstr "Sicherheitsfrage %1"
+
+#. answerLabel
+msgctxt "words:answerLabel"
+msgid "Your answer"
+msgstr "Ihre Antwort"
+
+#. questionsSame
+msgctxt "words:questionsSame"
+msgid "Choose three different questions."
+msgstr "Wählen Sie drei verschiedene Fragen."
+
+#. questionsNote
+msgctxt "words:questionsNote"
+msgid "Answers ignore capitals, accents and punctuation. Raye keeps only a scrambled check of them, never the text."
+msgstr "Groß- und Kleinschreibung, Akzente und Satzzeichen spielen keine Rolle. Raye speichert nur eine verschlüsselte Prüfung, nie den Text."
+
+#. question_pet
+msgctxt "words:question_pet"
+msgid "What was the name of your first pet?"
+msgstr "Wie hieß Ihr erstes Haustier?"
+
+#. question_city
+msgctxt "words:question_city"
+msgid "In what city were you born?"
+msgstr "In welcher Stadt wurden Sie geboren?"
+
+#. question_teacher
+msgctxt "words:question_teacher"
+msgid "What was the name of your favorite teacher?"
+msgstr "Wie hieß Ihre Lieblingslehrkraft?"
+
+#. question_street
+msgctxt "words:question_street"
+msgid "What was the name of the street you grew up on?"
+msgstr "In welcher Straße sind Sie aufgewachsen?"
+
+#. question_friend
+msgctxt "words:question_friend"
+msgid "What is the first name of your childhood best friend?"
+msgstr "Wie heißt Ihr bester Freund oder Ihre beste Freundin aus der Kindheit?"
+
+#. question_food
+msgctxt "words:question_food"
+msgid "What was your favorite food as a child?"
+msgstr "Was war als Kind Ihr Lieblingsessen?"
+
+#. question_car
+msgctxt "words:question_car"
+msgid "What was the make of your first car?"
+msgstr "Welche Marke hatte Ihr erstes Auto?"
+
+#. question_school
+msgctxt "words:question_school"
+msgid "What was the name of your first school?"
+msgstr "Wie hieß Ihre erste Schule?"
+
 #. setupName
 msgctxt "words:setupName"
 msgid "Raye Setup"
@@ -936,8 +1086,8 @@ msgstr "Mit Ihrem Raye-Konto anmelden"
 
 #. accountText
 msgctxt "words:accountText"
-msgid "Bring your settings, wallpaper and Store apps with you. You'll finish signing in on the account website after Raye starts."
-msgstr "Nehmen Sie Ihre Einstellungen, Ihr Hintergrundbild und Ihre Store-Apps mit. Die Anmeldung schließen Sie nach dem Start von Raye auf der Konto-Website ab."
+msgid "Bring your settings, wallpaper, Store apps and security questions with you. You sign in on the account website, in your browser."
+msgstr "Nehmen Sie Ihre Einstellungen, Ihr Hintergrundbild, Ihre Store-Apps und Ihre Sicherheitsfragen mit. Sie melden sich auf der Konto-Website in Ihrem Browser an."
 
 #. accountSignIn
 msgctxt "words:accountSignIn"
