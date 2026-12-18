@@ -539,11 +539,97 @@ def write_signin(root, username):
     except (ValueError, TypeError, KeyError):
         pass
     if not files:
-        return
+        return None
     folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
     for name, text in files.items():
         core.write_private(os.path.join(folder, name), text)
     libcalamares.utils.debug(f"setupchoices: sign-in {', '.join(sorted(files))} written")
+    return {"ids": ids, "answers": [str(a) for a in answers]} if "questions" in files else None
+
+
+def live_account_file():
+    """Where the live session's sign-in left the account (raye-accountd
+    --setup-signin): the live account's own runtime folder."""
+    try:
+        live_uid = os.stat(ANSWERS).st_uid
+    except OSError:
+        return None
+    return os.path.join("/run/user", str(live_uid), "raye-setup-account.json")
+
+
+def read_live_account():
+    """The file, only when it is the live account's own and private."""
+    path = live_account_file()
+    if not path:
+        return None
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        ok = st.st_mode & 0o077 == 0 and st.st_uid == os.stat(os.path.dirname(path)).st_uid
+        data = os.read(fd, 65536) if ok else b""
+    finally:
+        os.close(fd)
+        os.unlink(path)
+    try:
+        account = json.loads(data.decode("utf-8")) if data else None
+    except ValueError:
+        return None
+    return account if isinstance(account, dict) and isinstance(account.get("secrets"), dict) else None
+
+
+def upload_questions(server, token, body):
+    """PUT the answers chosen in Setup to an account that has none yet. The
+    server hashes them; nothing here keeps them."""
+    import urllib.request
+    request = urllib.request.Request(server.rstrip("/") + "/v1/me/recovery-questions", method="PUT",
+                                     data=json.dumps(body).encode("utf-8"),
+                                     headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=10):
+        pass
+
+
+def hand_over_account(root, username, local_questions, upload=upload_questions):
+    """The Raye account signed in during Setup goes to the new person: its
+    device secrets for raye-accountd (imported into the keyring at the first
+    start, then deleted), and the security questions one way or the other."""
+    account = read_live_account()
+    if account is None or read_answer("account") != "signin":
+        return False
+    uid = uid_in(root, username)
+    home = os.path.join(root, "home", username)
+    if uid is None or not os.path.isdir(home) or os.path.islink(home):
+        return False
+    import sys
+    if SIGNIN_LIB not in sys.path:
+        sys.path.insert(0, SIGNIN_LIB)
+    import raye_signin as core
+    config = home
+    for name in (".config", "raye-account"):
+        config = os.path.join(config, name)
+        if os.path.islink(config):
+            return False
+        if not os.path.isdir(config):
+            os.mkdir(config, 0o700)
+            os.chown(config, uid, uid)
+    handed = os.path.join(config, "setup-signin.json")
+    core.write_private(handed, json.dumps({"server": account.get("server"), "secrets": account["secrets"]}))
+    os.chown(handed, uid, uid)
+    theirs = account.get("questions")
+    if read_answer("questions") == "account" and isinstance(theirs, dict):
+        ids, verifier = theirs.get("ids"), theirs.get("verifier")
+        if (isinstance(ids, list) and len(ids) == 3 and len(set(ids)) == 3
+                and all(i in SIGNIN_QUESTIONS for i in ids) and core.acceptable_hash(verifier)):
+            folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
+            core.write_private(os.path.join(folder, "questions"), json.dumps({"ids": ids, "verifier": verifier}))
+    elif local_questions and not theirs and account.get("access_token") and account.get("server"):
+        try:
+            upload(account["server"], account["access_token"], local_questions)
+        except Exception as e:  # offline, refused: the website can take them later
+            libcalamares.utils.warning(f"setupchoices: questions not sent to the account: {type(e).__name__}")
+    return True
 
 
 def run():
@@ -590,12 +676,19 @@ def run():
     try:
         write_password_hint(root, username, clean_hint(read_answer("password-hint")))
         write_privacy(root, username, parse_privacy(read_answer("privacy")))
+        local_questions = None
         try:
-            write_signin(root, username)
+            local_questions = write_signin(root, username)
         except (OSError, ImportError, RuntimeError, ValueError) as e:
             # the password still works: only the PIN or questions are missing
             libcalamares.utils.warning(f"setupchoices: sign-in options not written: {type(e).__name__}")
-        if read_answer("account") == "signin":
+        handed = False
+        try:
+            handed = hand_over_account(root, username, local_questions)
+        except (OSError, ImportError, ValueError) as e:
+            libcalamares.utils.warning(f"setupchoices: Raye account not handed over: {type(e).__name__}")
+        # signed in already: no "finish signing in" at the first start
+        if read_answer("account") == "signin" and not handed:
             write_account_wish(root, username)
         if (gs.value("partitionChoices") or {}).get("install") == "alongside":
             write_windows_files(root, username, read_answer("windows-files"))

@@ -10,6 +10,9 @@
 
 var words = {
     en: {
+        accountFailed: "Signing in didn't work. Try again, or sign in later from Settings.",
+        accountSignedIn: "Signed in as %1.",
+        accountWaiting: "Finish signing in in your browser. This page waits for you.",
         signinTitle: "How do you want to sign in?",
         signinText: "Your password always works, and changes to the system (sudo) still ask for it. A PIN is a quicker way to sign in and unlock this PC.",
         signinPassword: "Password",
@@ -232,7 +235,7 @@ var words = {
         deviceSkip: "Leave it empty and Raye picks one from your name.",
 
         accountTitle: "Sign in with your Raye account",
-        accountText: "Bring your settings, wallpaper and Store apps with you. You'll finish signing in on the account website after Raye starts.",
+        accountText: "Bring your settings, wallpaper, Store apps and security questions with you. You sign in on the account website, in your browser.",
         accountSignIn: "Sign in with my Raye account",
         accountLocal: "Use a local account instead",
         accountLater: "Sign in later",
@@ -344,6 +347,9 @@ var words = {
         diskProbeEmpty: "Empty"
     },
     fr: {
+        accountFailed: "La connexion n'a pas fonctionné. Réessayez, ou connectez-vous plus tard depuis les Paramètres.",
+        accountSignedIn: "Connecté en tant que %1.",
+        accountWaiting: "Terminez la connexion dans votre navigateur. Cette page vous attend.",
         signinTitle: "Comment voulez-vous vous connecter ?",
         signinText: "Votre mot de passe fonctionne toujours, et les changements au système (sudo) le demandent toujours. Un NIP est une façon plus rapide de vous connecter et de déverrouiller ce PC.",
         signinPassword: "Mot de passe",
@@ -566,7 +572,7 @@ var words = {
         deviceSkip: "Laissez vide et Raye en choisira un d'après votre nom.",
 
         accountTitle: "Connectez-vous avec votre compte Raye",
-        accountText: "Retrouvez vos paramètres, votre fond d'écran et vos applications du Store. Vous terminerez la connexion sur le site du compte après le démarrage de Raye.",
+        accountText: "Retrouvez vos paramètres, votre fond d'écran, vos applications du Store et vos questions de sécurité. Vous vous connectez sur le site du compte, dans votre navigateur.",
         accountSignIn: "Me connecter avec mon compte Raye",
         accountLocal: "Utiliser plutôt un compte local",
         accountLater: "Me connecter plus tard",
@@ -678,6 +684,9 @@ var words = {
         diskProbeEmpty: "Vide"
     },
     es: {
+        accountFailed: "No se pudo iniciar sesión. Vuelve a intentarlo o inicia sesión más tarde desde Configuración.",
+        accountSignedIn: "Sesión iniciada como %1.",
+        accountWaiting: "Termina de iniciar sesión en tu navegador. Esta página te espera.",
         question_school: "¿Cómo se llamaba tu primera escuela?",
         question_car: "¿De qué marca era tu primer coche?",
         question_food: "¿Cuál era tu comida favorita de niño?",
@@ -890,7 +899,7 @@ var words = {
         deviceRules: "Letras, números y guiones, hasta 63 caracteres. Sin espacios.",
         deviceSkip: "Déjalo vacío y Raye elegirá uno a partir de tu nombre.",
         accountTitle: "Inicia sesión con tu cuenta de Raye",
-        accountText: "Lleva contigo tu configuración, tu fondo de pantalla y tus aplicaciones de Store. Terminarás de iniciar sesión en el sitio web de la cuenta cuando Raye se inicie.",
+        accountText: "Lleva contigo tu configuración, tu fondo de pantalla, tus aplicaciones de la Store y tus preguntas de seguridad. Inicias sesión en el sitio web de la cuenta, en tu navegador.",
         accountSignIn: "Iniciar sesión con mi cuenta de Raye",
         accountLocal: "Usar una cuenta local",
         accountLater: "Iniciar sesión más tarde",
@@ -996,6 +1005,9 @@ var words = {
         diskProbeEmpty: "Vacío"
     },
     de: {
+        accountFailed: "Die Anmeldung hat nicht geklappt. Versuchen Sie es erneut oder melden Sie sich später in den Einstellungen an.",
+        accountSignedIn: "Angemeldet als %1.",
+        accountWaiting: "Schließen Sie die Anmeldung in Ihrem Browser ab. Diese Seite wartet auf Sie.",
         question_school: "Wie hieß Ihre erste Schule?",
         question_car: "Welche Marke hatte Ihr erstes Auto?",
         question_food: "Was war als Kind Ihr Lieblingsessen?",
@@ -1208,7 +1220,7 @@ var words = {
         deviceRules: "Buchstaben, Ziffern und Bindestriche, bis zu 63 Zeichen. Keine Leerzeichen.",
         deviceSkip: "Lassen Sie das Feld leer, dann wählt Raye einen Namen anhand Ihres Namens.",
         accountTitle: "Mit Ihrem Raye-Konto anmelden",
-        accountText: "Nehmen Sie Ihre Einstellungen, Ihr Hintergrundbild und Ihre Store-Apps mit. Die Anmeldung schließen Sie nach dem Start von Raye auf der Konto-Website ab.",
+        accountText: "Nehmen Sie Ihre Einstellungen, Ihr Hintergrundbild, Ihre Store-Apps und Ihre Sicherheitsfragen mit. Sie melden sich auf der Konto-Website in Ihrem Browser an.",
         accountSignIn: "Mit meinem Raye-Konto anmelden",
         accountLocal: "Stattdessen ein lokales Konto verwenden",
         accountLater: "Später anmelden",
@@ -1314,6 +1326,9 @@ var words = {
         diskProbeEmpty: "Leer"
     },
     pt_BR: {
+        accountFailed: "Não foi possível entrar. Tente de novo ou entre mais tarde pelas Configurações.",
+        accountSignedIn: "Conectado como %1.",
+        accountWaiting: "Termine de entrar no seu navegador. Esta página espera por você.",
         question_school: "Qual era o nome da sua primeira escola?",
         question_car: "Qual era a marca do seu primeiro carro?",
         question_food: "Qual era sua comida favorita quando criança?",
@@ -1526,7 +1541,7 @@ var words = {
         deviceRules: "Letras, números e hifens, até 63 caracteres. Sem espaços.",
         deviceSkip: "Deixe vazio e o Raye escolherá um a partir do seu nome.",
         accountTitle: "Entre com sua conta Raye",
-        accountText: "Leve suas configurações, tela de fundo e aplicativos da Store com você. Você concluirá a entrada no site da conta depois que o Raye iniciar.",
+        accountText: "Leve com você suas configurações, seu papel de parede, seus apps da Store e suas perguntas de segurança. Você entra no site da conta, no seu navegador.",
         accountSignIn: "Entrar com minha conta Raye",
         accountLocal: "Usar uma conta local",
         accountLater: "Entrar mais tarde",
@@ -1632,6 +1647,9 @@ var words = {
         diskProbeEmpty: "Vazio"
     },
     it: {
+        accountFailed: "L'accesso non è riuscito. Riprova, oppure accedi più tardi dalle Impostazioni.",
+        accountSignedIn: "Accesso eseguito come %1.",
+        accountWaiting: "Completa l'accesso nel browser. Questa pagina ti aspetta.",
         question_school: "Come si chiamava la tua prima scuola?",
         question_car: "Di che marca era la tua prima auto?",
         question_food: "Qual era il tuo cibo preferito da bambino?",
@@ -1844,7 +1862,7 @@ var words = {
         deviceRules: "Lettere, numeri e trattini, fino a 63 caratteri. Senza spazi.",
         deviceSkip: "Lascialo vuoto e Raye ne sceglierà uno in base al tuo nome.",
         accountTitle: "Accedi con il tuo account Raye",
-        accountText: "Porta con te le impostazioni, lo sfondo e le app dello Store. Completerai l'accesso sul sito web dell'account dopo l'avvio di Raye.",
+        accountText: "Porta con te impostazioni, sfondo, app dello Store e domande di sicurezza. Accedi sul sito dell'account, nel browser.",
         accountSignIn: "Accedi con il mio account Raye",
         accountLocal: "Usa invece un account locale",
         accountLater: "Accedi più tardi",
@@ -1950,6 +1968,9 @@ var words = {
         diskProbeEmpty: "Vuoto"
     },
     uk: {
+        accountFailed: "Не вдалося ввійти. Спробуйте ще раз або ввійдіть пізніше в Параметрах.",
+        accountSignedIn: "Ви ввійшли як %1.",
+        accountWaiting: "Завершіть вхід у браузері. Ця сторінка чекає на вас.",
         question_school: "Як називалася ваша перша школа?",
         question_car: "Якої марки був ваш перший автомобіль?",
         question_food: "Яка їжа була вашою улюбленою в дитинстві?",
@@ -2162,7 +2183,7 @@ var words = {
         deviceRules: "Літери, цифри та дефіси, до 63 символів. Без пробілів.",
         deviceSkip: "Залиште поле порожнім, і Raye підбере назву за вашим іменем.",
         accountTitle: "Увійдіть за допомогою облікового запису Raye",
-        accountText: "Перенесіть свої налаштування, шпалери та програми з Крамниці. Ви завершите вхід на вебсайті облікового запису після запуску Raye.",
+        accountText: "Перенесіть свої налаштування, шпалери, програми з Store і контрольні запитання. Ви входите на сайті облікового запису у своєму браузері.",
         accountSignIn: "Увійти в обліковий запис Raye",
         accountLocal: "Використати локальний обліковий запис",
         accountLater: "Увійти пізніше",

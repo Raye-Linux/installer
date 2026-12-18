@@ -183,7 +183,12 @@ def test_secrets_go_to_the_root_only_folder():
         text = (BRANDING / "pages" / page).read_text()
         for name in names:
             assert f'Requests.secret("{name}"' in text
-            assert f'Requests.write("{name}"' not in text and f'Requests.answer("{name[7:]}"' not in text
+            assert f'Requests.write("{name}"' not in text and f'Requests.answer("{name}"' not in text
+    # the answers themselves only ever travel through Requests.secret
+    questions = (BRANDING / "pages" / "Questions.qml").read_text()
+    for line in questions.splitlines():
+        if "row1.answer" in line and "answers:" in line:
+            assert "Requests.secret(" in line
 
 
 def test_next_waits_for_both_pages():
@@ -205,3 +210,105 @@ def test_the_question_ids_are_the_shared_catalog():
             assert f'question_{q["id"]}: "{q[lang]}"' in block
     assert set(MODULE.read_text().split("SIGNIN_QUESTIONS = (", 1)[1].split(")", 1)[0].replace('"', "").replace(",", " ").split()) \
         == {q["id"] for q in catalog}
+
+
+# -- the Raye account, signed in during Setup ------------------------------
+def live(tmp_path, sc, monkeypatch, data, mode=0o600):
+    run_dir = tmp_path / "runuser"
+    run_dir.mkdir(exist_ok=True)
+    f = run_dir / "raye-setup-account.json"
+    f.write_text(json.dumps(data))
+    os.chmod(f, mode)
+    monkeypatch.setattr(sc, "live_account_file", lambda: str(f))
+    return f
+
+
+ACCOUNT = {"server": "https://account.rayelinux.com", "secrets": {"refresh": "r-token", "device": "d"},
+           "access_token": "a-token", "questions": None, "display_name": "Ana"}
+
+
+@needs_core
+def test_the_account_is_handed_to_the_new_person_and_wiped(sc, tmp_path, monkeypatch):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    chowned = {}
+    monkeypatch.setattr(sc.os, "chown", lambda p, u, g: chowned.__setitem__(str(p), (u, g)))
+    f = live(tmp_path, sc, monkeypatch, ACCOUNT)
+    (tmp_path / "answers/answer-account").write_text("signin")
+    sc.hand_over_account(str(root), "ana", None, upload=lambda *a: None)
+    handed = root / "home/ana/.config/raye-account/setup-signin.json"
+    data = json.loads(handed.read_text())
+    assert data == {"server": ACCOUNT["server"], "secrets": ACCOUNT["secrets"]}
+    assert handed.stat().st_mode & 0o777 == 0o600 and chowned[str(handed)] == (1000, 1000)
+    assert not f.exists()
+
+
+@needs_core
+def test_the_accounts_questions_are_used_when_setup_skipped_them(sc, tmp_path, monkeypatch):
+    sys.path.insert(0, CORE)
+    import raye_signin
+    v = raye_signin.hash_answers(["Rex", "Laval", "Ste-Marie"], raye_signin.Cost(1024, 1))
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    live(tmp_path, sc, monkeypatch, dict(ACCOUNT, questions={"ids": ["pet", "city", "school"], "verifier": v}))
+    (tmp_path / "answers/answer-account").write_text("signin")
+    (tmp_path / "answers/answer-questions").write_text("account")
+    sc.hand_over_account(str(root), "ana", None, upload=lambda *a: None)
+    q = json.loads((root / "var/lib/raye-signin/1000/questions").read_text())
+    assert q == {"ids": ["pet", "city", "school"], "verifier": v}
+
+
+@needs_core
+def test_answers_from_setup_go_to_an_account_without_questions(sc, tmp_path, monkeypatch):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    live(tmp_path, sc, monkeypatch, ACCOUNT)
+    (tmp_path / "answers/answer-account").write_text("signin")
+    sent = []
+    sc.hand_over_account(str(root), "ana", {"ids": ["pet", "city", "school"], "answers": ["a", "b", "c"]},
+                         upload=lambda server, token, body: sent.append((server, token, body)))
+    assert sent == [("https://account.rayelinux.com", "a-token", {"ids": ["pet", "city", "school"], "answers": ["a", "b", "c"]})]
+
+
+@needs_core
+def test_a_failed_upload_never_stops_the_install(sc, tmp_path, monkeypatch):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    live(tmp_path, sc, monkeypatch, ACCOUNT)
+    (tmp_path / "answers/answer-account").write_text("signin")
+    def boom(*a):
+        raise OSError("offline")
+    sc.hand_over_account(str(root), "ana", {"ids": ["pet", "city", "school"], "answers": ["a", "b", "c"]}, upload=boom)
+    assert (root / "home/ana/.config/raye-account/setup-signin.json").exists()
+
+
+@needs_core
+@pytest.mark.parametrize("why", ["not-signed-in", "world-readable", "bad-json", "bad-verifier"])
+def test_nothing_doubtful_is_handed_over(sc, tmp_path, monkeypatch, why):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    data = dict(ACCOUNT, questions={"ids": ["pet", "city", "school"], "verifier": "$argon2id$nope"})
+    f = live(tmp_path, sc, monkeypatch, data, 0o644 if why == "world-readable" else 0o600)
+    if why == "bad-json":
+        f.write_text("{oops")
+    (tmp_path / "answers/answer-account").write_text("later" if why == "not-signed-in" else "signin")
+    (tmp_path / "answers/answer-questions").write_text("account")
+    sc.hand_over_account(str(root), "ana", None, upload=lambda *a: None)
+    assert not (root / "var/lib/raye-signin/1000/questions").exists()
+    if why != "bad-verifier":
+        assert not (root / "home/ana/.config/raye-account/setup-signin.json").exists()
+
+
+def test_setup_asks_the_live_session_to_sign_in():
+    run = (REPO / "usr/libexec/raye-setup-run").read_text()
+    assert "account-signin) account_signin" in run
+    assert "raye-accountd setup-signin --server" in run and "--status /run/raye-setup/account-status" in run
+    assert "--setup-signin" not in run
+    page = (BRANDING / "pages/Account.qml").read_text()
+    assert 'Requests.send("account-signin")' in page and '"account-status"' in page
+    questions = (BRANDING / "pages/Questions.qml").read_text()
+    assert '"account-status"' in questions and 'Requests.answer("questions", "account")' in questions

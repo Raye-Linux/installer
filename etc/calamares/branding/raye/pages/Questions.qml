@@ -28,12 +28,33 @@ RayeFrame {
     readonly property bool distinct: new Set(chosen).size === 3
     readonly property bool ready: distinct && [row1, row2, row3].every(r => r.answer.trim() !== "")
 
+    // a Raye account signed in on the account page that already has its
+    // questions: this PC takes them (the job writes the account's check),
+    // and the page steps aside the way it was reached
+    property bool fromAccount: false
+    Component.onCompleted: Requests.read("account-status", text => {
+        page.fromAccount = /^state=signed-in$/m.test(text) && /^questions=yes$/m.test(text)
+        page.save()
+        if (page.fromAccount)
+            Qt.callLater(() => ViewManager.next())
+    })
+    onShown: (backward) => {
+        save()
+        if (fromAccount)
+            Qt.callLater(() => backward ? ViewManager.back() : ViewManager.next())
+    }
+
     function save() {
+        if (fromAccount) {
+            Requests.answer("questions", "account")
+            Requests.secret("answer-questions", "")
+            Requests.write("questions-ready", "1")
+            return
+        }
+        Requests.answer("questions", "")
         Requests.secret("answer-questions", ready ? JSON.stringify({ ids: chosen, answers: [row1.answer, row2.answer, row3.answer] }) : "")
         Requests.write("questions-ready", ready ? "1" : "0")
     }
-    Component.onCompleted: save()
-    onShown: save()
     onReadyChanged: save()
 
     component QuestionRow: ColumnLayout {

@@ -5,9 +5,12 @@
 // the service answers. Otherwise it steps aside on its own, the way it was
 // reached, and nothing is ever sent anywhere.
 //
-// Signing in never happens here: like Settings, it opens the account
-// website after Raye starts. This page only remembers the wish
-// (answer-account: signin, local or later).
+// Raye 3.0: "Sign in" happens here. raye-setup-run starts raye-accountd's
+// browser sign-in in the live session (the password is typed on the account
+// website only) and writes account-status (state=working|signed-in|failed|
+// cancelled, name=, questions=yes|no). The device secrets stay in the live
+// account's private runtime folder until the rayesetupchoices job hands them
+// to the new person. answer-account says signin only once signed in.
 
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
@@ -73,11 +76,38 @@ RayeFrame {
             Qt.callLater(() => backward ? ViewManager.back() : ViewManager.next())
     }
 
+    // account-status, read while signing in
+    property string state: ""
+    property string accountName: ""
+    function readStatus() {
+        Requests.read("account-status", text => {
+            const lines = {}
+            String(text).split("\n").forEach(l => { const i = l.indexOf("="); if (i > 0) lines[l.slice(0, i)] = l.slice(i + 1) })
+            page.state = lines.state || ""
+            page.accountName = (lines.name || "").slice(0, 64)
+            if (page.state === "signed-in")
+                Requests.answer("account", "signin")
+        })
+    }
+    Timer {
+        running: page.chosen === "signin" && (page.state === "" || page.state === "working")
+        interval: 500
+        repeat: true
+        onTriggered: page.readStatus()
+    }
+
     function choose(what) {
         chosen = what
+        if (what === "signin") {
+            state = "working"
+            Requests.answer("account", "later")
+            Requests.send("account-signin")
+            return
+        }
+        if (state === "working")
+            Requests.send("account-cancel")
         Requests.answer("account", what)
-        if (what !== "signin")
-            ViewManager.next()
+        ViewManager.next()
     }
 
     ColumnLayout {
@@ -96,10 +126,14 @@ RayeFrame {
         }
         Text {
             Layout.fillWidth: true
+            objectName: "accountState"
             visible: page.chosen === "signin"
-            text: S.t(page.lang, "accountChosen")
+            text: page.state === "signed-in" ? S.t(page.lang, "accountSignedIn", [page.accountName])
+                : page.state === "failed" || page.state === "cancelled" ? S.t(page.lang, "accountFailed")
+                : S.t(page.lang, "accountWaiting")
             font: Theme.body
-            color: Theme.success
+            color: page.state === "signed-in" ? Theme.success
+                 : page.state === "failed" || page.state === "cancelled" ? Theme.error : Theme.textSecondary
             wrapMode: Text.WordWrap
         }
         RowLayout {

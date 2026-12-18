@@ -131,6 +131,22 @@ osk() {
     busctl --user set-property org.kde.KWin /VirtualKeyboard org.kde.kwin.VirtualKeyboard active b "$on"
 }
 
+# "Sign in with my Raye account": the browser sign-in of raye-accountd
+# (PKCE, the password is typed on the account website only), run as the
+# live account. The device secrets go to its private runtime folder for the
+# rayesetupchoices job; the pages only read account-status (state, name,
+# whether the account has security questions).
+account_signin() {
+    pkill -u "$(id -u)" -f -- 'raye-accountd setup-signin' 2>/dev/null
+    printf 'state=working\n' >/run/raye-setup/account-status
+    /usr/libexec/raye-accountd setup-signin --server "$(account_server)" \
+        --device-name "$(head -c 64 /run/raye-setup/answer-hostname 2>/dev/null)" \
+        --out "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/raye-setup-account.json" \
+        --status /run/raye-setup/account-status ||
+        grep -q '^state=signed-in' /run/raye-setup/account-status ||
+        printf 'state=failed\n' >/run/raye-setup/account-status
+}
+
 reader() {
     if pkill -u "$(id -u)" -x orca; then
         return
@@ -148,6 +164,11 @@ serve() {
             osk) osk "$a" >/dev/null 2>&1 ;;
             reader) reader ;;
             disks) read_disks & ;;
+            account-signin) account_signin & ;;
+            account-cancel)
+                pkill -u "$(id -u)" -f -- 'raye-accountd setup-signin'
+                printf 'state=cancelled\n' >/run/raye-setup/account-status
+                ;;
             close)
                 [ "$desktop" = 1 ] && sudo -n pkill -TERM -x calamares
                 ;;
