@@ -87,6 +87,10 @@ def producing_part(root, source: str) -> str | None:
             continue
         if re.search(r"install\s*\(\s*TARGETS\s+%s\b" % re.escape(name), text):
             return part
+    # Rust workspace binary built in backend/ and staged into debian/tmp.
+    rust_manifest = root / "backend" / "crates" / name / "Cargo.toml"
+    if rust_manifest.is_file():
+        return "backend"
     return None
 
 
