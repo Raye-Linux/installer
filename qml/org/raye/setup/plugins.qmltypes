@@ -1,0 +1,61 @@
+import QtQuick.tooling 1.2
+
+// Type metadata for qmllint and Qt Creator describing the C++ plugin
+// librayesetupplugin.so shipped in qml6-module-org-raye-setup.
+Module {
+    Component {
+        file: "installerdaemonbridge.h"
+        name: "InstallerDaemonBridge"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["org.raye.setup/InstallerDaemonBridge 1.0"]
+        exportMetaObjectRevisions: [256]
+        Property { name: "daemonAvailable"; type: "bool"; isReadonly: true; notify: "daemonAvailableChanged" }
+        Property { name: "amd64v3Supported"; type: "bool"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "cpuLevel"; type: "int"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "uefiMode"; type: "bool"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "probedDisks"; type: "QVariantList"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "preflightVerdict"; type: "QString"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "installStageMessage"; type: "QString"; isReadonly: true; notify: "installProgressChanged" }
+        Property { name: "installStage"; type: "QString"; isReadonly: true; notify: "installProgressChanged" }
+        Property { name: "installPhase"; type: "QString"; isReadonly: true; notify: "installProgressChanged" }
+        Property { name: "installProgress"; type: "int"; isReadonly: true; notify: "installProgressChanged" }
+        Property { name: "memoryMib"; type: "qlonglong"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "onAcPower"; type: "bool"; isReadonly: true; notify: "probeDataChanged" }
+        Property { name: "probing"; type: "bool"; isReadonly: true; notify: "probingChanged" }
+        Property { name: "installing"; type: "bool"; isReadonly: true; notify: "installingChanged" }
+        Property { name: "dryRun"; type: "bool"; notify: "dryRunChanged" }
+        Property { name: "lastError"; type: "QString"; isReadonly: true; notify: "lastErrorChanged" }
+        Property { name: "lastErrorCode"; type: "QString"; isReadonly: true; notify: "lastErrorChanged" }
+        Signal { name: "daemonAvailableChanged" }
+        Signal { name: "probeDataChanged" }
+        Signal { name: "installProgressChanged" }
+        Signal { name: "probingChanged" }
+        Signal { name: "installingChanged" }
+        Signal { name: "dryRunChanged" }
+        Signal { name: "lastErrorChanged" }
+        Signal {
+            name: "probeFinished"
+            Parameter { name: "ok"; type: "bool" }
+        }
+        Signal {
+            name: "installEvent"
+            Parameter { name: "phase"; type: "QString" }
+            Parameter { name: "stage"; type: "QString" }
+            Parameter { name: "progress"; type: "int" }
+            Parameter { name: "message"; type: "QString" }
+        }
+        Signal {
+            name: "installFinished"
+            Parameter { name: "ok"; type: "bool" }
+            Parameter { name: "report"; type: "QVariantMap" }
+        }
+        Method { name: "probe" }
+        Method {
+            name: "startInstall"
+            Parameter { name: "spec"; type: "QVariantMap" }
+        }
+        Method { name: "cancelInstall" }
+        Method { name: "refreshAvailability" }
+    }
+}

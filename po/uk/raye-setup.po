@@ -1388,3 +1388,68 @@ msgstr "Ліцензії"
 msgctxt "words:licenceText"
 msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
 msgstr "Встановлення Raye використовує Calamares — вільне програмне забезпечення під ліцензією GNU GPL 3.0 або пізнішою. © 2014–2017 Teo Mrnjavac, © 2017–2024 Adriaan de Groot та команда Calamares."
+
+#. hardwareSummaryTitle
+msgctxt "words:hardwareSummaryTitle"
+msgid "Hardware check"
+msgstr "Перевірка обладнання"
+
+#. hardwareSummaryLine
+msgctxt "words:hardwareSummaryLine"
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#. firmwareUefi
+msgctxt "words:firmwareUefi"
+msgid "UEFI"
+msgstr ""
+
+#. firmwareBios
+msgctxt "words:firmwareBios"
+msgid "BIOS"
+msgstr ""
+
+#. cpuOptimizedReady
+msgctxt "words:cpuOptimizedReady"
+msgid "x86-64-v3 optimized"
+msgstr "Оптимізовано для x86-64-v3"
+
+#. cpuLevelLabel
+msgctxt "words:cpuLevelLabel"
+msgid "x86-64-v%1"
+msgstr ""
+
+#. diskCountOne
+msgctxt "words:diskCountOne"
+msgid "1 drive detected"
+msgstr "Виявлено 1 диск"
+
+#. diskCountMany
+msgctxt "words:diskCountMany"
+msgid "%1 drives detected"
+msgstr "Виявлено %1 дисків"
+
+#. diskProbeSummaryTitle
+msgctxt "words:diskProbeSummaryTitle"
+msgid "Detected drives"
+msgstr "Виявлені диски"
+
+#. diskProbeEntry
+msgctxt "words:diskProbeEntry"
+msgid "%1 (%2 · %3)"
+msgstr ""
+
+#. diskProbePartitions
+msgctxt "words:diskProbePartitions"
+msgid "%1 partitions"
+msgstr "%1 розділів"
+
+#. diskProbeOnePartition
+msgctxt "words:diskProbeOnePartition"
+msgid "1 partition"
+msgstr "1 розділ"
+
+#. diskProbeEmpty
+msgctxt "words:diskProbeEmpty"
+msgid "Empty"
+msgstr "Порожній"

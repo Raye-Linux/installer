@@ -1,4 +1,7 @@
 module org.raye.setup
+classname RayeSetupQmlPlugin
+plugin rayesetupplugin
+typeinfo plugins.qmltypes
 singleton Theme 1.0 Theme.qml
 SetupBackground 1.0 SetupBackground.qml
 SetupFrame 1.0 SetupFrame.qml

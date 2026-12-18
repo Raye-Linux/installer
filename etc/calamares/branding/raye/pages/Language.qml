@@ -30,6 +30,8 @@ RayeFrame {
     property var findings: []
     property var cpu: ({})
     readonly property var cpuNotice: S.cpuNotice(cpu.verdict)
+    readonly property alias daemonBridge: daemonBridge
+    readonly property int probedTargetDiskCount: daemonBridge.probedDisks.filter(d => !d.isLiveMedia).length
     // Every language Calamares is translated into, with a search box. Off
     // (the owner's call): only the languages Raye is written in, whose
     // language packs come with the image.
@@ -37,6 +39,16 @@ RayeFrame {
     Component.onCompleted: {
         Requests.preflight(found => findings = found)
         Requests.cpu(found => { if (found.verdict) cpu = found })
+        if (daemonBridge.daemonAvailable)
+            daemonBridge.probe()
+    }
+
+    InstallerDaemonBridge {
+        id: daemonBridge
+        onProbeFinished: (ok) => {
+            if (ok && !page.cpu.verdict && preflightVerdict !== "")
+                page.cpu = { verdict: preflightVerdict, level: cpuLevel }
+        }
     }
     // Raye's own words exist in English and French; Setup is in English
     // for the rest, apart from what Calamares translates itself
@@ -208,6 +220,45 @@ RayeFrame {
                     text: S.t(page.lang, "eraseStillFine")
                     font: Theme.caption
                     color: Theme.textTertiary
+                    wrapMode: Text.WordWrap
+                }
+            }
+        }
+
+        // hardware preflight summary from raye-installer-daemon when available
+        Rectangle {
+            objectName: "daemonHardwareSummary"
+            Layout.fillWidth: true
+            Layout.topMargin: 4
+            visible: daemonBridge.daemonAvailable && daemonBridge.preflightVerdict !== ""
+            implicitHeight: hwSummary.implicitHeight + 16
+            radius: Theme.radiusControl
+            color: Theme.controlFill
+            border.color: Theme.controlStroke
+            ColumnLayout {
+                id: hwSummary
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
+                spacing: 2
+                Text {
+                    Layout.fillWidth: true
+                    text: S.t(page.lang, "hardwareSummaryTitle")
+                    font: Theme.caption
+                    color: Theme.textTertiary
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: S.t(page.lang, "hardwareSummaryLine", [
+                        S.t(page.lang, daemonBridge.uefiMode ? "firmwareUefi" : "firmwareBios"),
+                        daemonBridge.amd64v3Supported
+                            ? S.t(page.lang, "cpuOptimizedReady")
+                            : S.t(page.lang, "cpuLevelLabel", [Math.max(1, daemonBridge.cpuLevel)]),
+                        page.probedTargetDiskCount === 1
+                            ? S.t(page.lang, "diskCountOne")
+                            : S.t(page.lang, "diskCountMany", [page.probedTargetDiskCount])
+                    ])
+                    font: Theme.caption
+                    color: Theme.textSecondary
                     wrapMode: Text.WordWrap
                 }
             }

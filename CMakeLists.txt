@@ -24,7 +24,7 @@ set(RAYE_SETUP_QML_DIR "${CMAKE_CURRENT_SOURCE_DIR}/qml")
 
 # Each part comes with its own CMakeLists.txt; a part that is not written
 # yet is skipped, so the rest still builds.
-set(RAYE_PARTS app/setup app/firstrun tests/setup tests/firstrun tests/ui)
+set(RAYE_PARTS app/setup app/setup-bridge app/firstrun tests/setup tests/firstrun tests/ui)
 set(raye_found_parts)
 foreach(part IN LISTS RAYE_PARTS)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${part}/CMakeLists.txt")

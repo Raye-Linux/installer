@@ -48,7 +48,7 @@ Architecture: any
 Multi-Arch: same
 Depends: raye-style | raye-theme, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-shapes,
-         qml6-module-qtquick-effects, ${misc:Depends}
+         qml6-module-qtquick-effects, ${shlibs:Depends}, ${misc:Depends}
 Description: Raye Linux setup look (QML module)
  Buttons, fields, choice cards, progress ring and the illustrations
  shared by the Raye installer and the welcome shown after the first

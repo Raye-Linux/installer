@@ -60,8 +60,9 @@ calamares-settings-raye  usr/share/initramfs-tools/scripts/casper-bottom/16raye_
 calamares-settings-raye  etc/initramfs-tools/scripts/casper-bottom/13swap
 calamares-settings-raye  usr/share/raye/setup
 
-# Shared look of the setup and first-run apps, pure QML.
+# Shared look of the setup and first-run apps, plus the Rust installer daemon bridge plugin.
 qml6-module-org-raye-setup  qml/org/raye/setup  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/raye/setup
+qml6-module-org-raye-setup  debian/tmp/usr/lib/raye-setup-plugin/librayesetupplugin.so  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/raye/setup/librayesetupplugin.so
 # Inside the module folder, so the QML reaches them with a relative URL
 # and the package stays the same on every architecture.
 qml6-module-org-raye-setup  assets/illustrations  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/raye/setup/illustrations

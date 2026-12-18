@@ -301,7 +301,20 @@ var words = {
         failedRestart: "Restart your PC and try again. If it happens again, the details below help find out why.",
         failedMedium: "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over.",
         licences: "Licenses",
-        licenceText: "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
+        licenceText: "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team.",
+        hardwareSummaryTitle: "Hardware check",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "x86-64-v3 optimized",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 drive detected",
+        diskCountMany: "%1 drives detected",
+        diskProbeSummaryTitle: "Detected drives",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 partitions",
+        diskProbeOnePartition: "1 partition",
+        diskProbeEmpty: "Empty"
     },
     fr: {
         setupName: "Installation de Raye",
@@ -595,7 +608,20 @@ var words = {
         failedRestart: "Redémarrez votre PC et réessayez. Si cela se reproduit, les détails ci-dessous aident à en trouver la cause.",
         failedMedium: "La clé USB de démarrage n'a pas pu être lue correctement\u00a0: mal écrite ou usée, sans doute. Écrivez-la de nouveau, sur une autre clé si possible, et recommencez.",
         licences: "Licences",
-        licenceText: "L'installation de Raye utilise Calamares, logiciel libre sous licence GNU GPL 3.0 ou ultérieure. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot et l'équipe Calamares."
+        licenceText: "L'installation de Raye utilise Calamares, logiciel libre sous licence GNU GPL 3.0 ou ultérieure. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot et l'équipe Calamares.",
+        hardwareSummaryTitle: "Vérification du matériel",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Optimisé x86-64-v3",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 disque détecté",
+        diskCountMany: "%1 disques détectés",
+        diskProbeSummaryTitle: "Disques détectés",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 partitions",
+        diskProbeOnePartition: "1 partition",
+        diskProbeEmpty: "Vide"
     },
     es: {
         setupName: "Instalación de Raye",
@@ -873,7 +899,20 @@ var words = {
         failedRestart: "Reinicia el PC e inténtalo de nuevo. Si vuelve a ocurrir, los detalles de abajo ayudan a saber por qué.",
         failedMedium: "Raye no pudo leer la memoria USB desde la que se inició: puede estar mal grabada o desgastada. Vuelve a grabarla, en otra si puedes, y empieza de nuevo.",
         licences: "Licencias",
-        licenceText: "La instalación de Raye usa Calamares, software libre bajo la GNU GPL 3.0 o posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot y el equipo de Calamares."
+        licenceText: "La instalación de Raye usa Calamares, software libre bajo la GNU GPL 3.0 o posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot y el equipo de Calamares.",
+        hardwareSummaryTitle: "Comprobación del hardware",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Optimizado para x86-64-v3",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 disco detectado",
+        diskCountMany: "%1 discos detectados",
+        diskProbeSummaryTitle: "Discos detectados",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 particiones",
+        diskProbeOnePartition: "1 partición",
+        diskProbeEmpty: "Vacío"
     },
     de: {
         setupName: "Raye-Setup",
@@ -1151,7 +1190,20 @@ var words = {
         failedRestart: "Starten Sie den PC neu, und versuchen Sie es erneut. Wenn es wieder passiert, helfen die Details unten, die Ursache zu finden.",
         failedMedium: "Raye konnte den USB-Stick, von dem es gestartet wurde, nicht lesen: Er wurde möglicherweise fehlerhaft beschrieben oder ist abgenutzt. Beschreiben Sie den Stick erneut, möglichst einen anderen, und beginnen Sie von vorn.",
         licences: "Lizenzen",
-        licenceText: "Raye-Setup verwendet Calamares, freie Software unter der GNU GPL 3.0 oder neuer. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot und das Calamares-Team."
+        licenceText: "Raye-Setup verwendet Calamares, freie Software unter der GNU GPL 3.0 oder neuer. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot und das Calamares-Team.",
+        hardwareSummaryTitle: "Hardwareprüfung",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Für x86-64-v3 optimiert",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 Laufwerk erkannt",
+        diskCountMany: "%1 Laufwerke erkannt",
+        diskProbeSummaryTitle: "Erkannte Laufwerke",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 Partitionen",
+        diskProbeOnePartition: "1 Partition",
+        diskProbeEmpty: "Leer"
     },
     pt_BR: {
         setupName: "Instalação do Raye",
@@ -1429,7 +1481,20 @@ var words = {
         failedRestart: "Reinicie o PC e tente novamente. Se acontecer de novo, os detalhes abaixo ajudam a descobrir o motivo.",
         failedMedium: "O Raye não conseguiu ler o pen drive a partir do qual foi iniciado: ele pode ter sido gravado com erro ou estar desgastado. Grave o pen drive de novo, em outro se puder, e comece outra vez.",
         licences: "Licenças",
-        licenceText: "A Instalação do Raye usa o Calamares, software livre sob a GNU GPL 3.0 ou posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e a equipe do Calamares."
+        licenceText: "A Instalação do Raye usa o Calamares, software livre sob a GNU GPL 3.0 ou posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e a equipe do Calamares.",
+        hardwareSummaryTitle: "Verificação de hardware",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Otimizado para x86-64-v3",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 unidade detectada",
+        diskCountMany: "%1 unidades detectadas",
+        diskProbeSummaryTitle: "Unidades detectadas",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 partições",
+        diskProbeOnePartition: "1 partição",
+        diskProbeEmpty: "Vazio"
     },
     it: {
         setupName: "Installazione di Raye",
@@ -1707,7 +1772,20 @@ var words = {
         failedRestart: "Riavvia il PC e riprova. Se succede di nuovo, i dettagli qui sotto aiutano a capire perché.",
         failedMedium: "Raye non è riuscito a leggere la chiavetta USB da cui è stato avviato: potrebbe essere stata scritta male o essere usurata. Riscrivi la chiavetta, possibilmente un'altra, e ricomincia.",
         licences: "Licenze",
-        licenceText: "L'installazione di Raye usa Calamares, software libero con licenza GNU GPL 3.0 o successiva. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e il team di Calamares."
+        licenceText: "L'installazione di Raye usa Calamares, software libero con licenza GNU GPL 3.0 o successiva. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e il team di Calamares.",
+        hardwareSummaryTitle: "Verifica hardware",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Ottimizzato per x86-64-v3",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "1 unità rilevata",
+        diskCountMany: "%1 unità rilevate",
+        diskProbeSummaryTitle: "Unità rilevate",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 partizioni",
+        diskProbeOnePartition: "1 partizione",
+        diskProbeEmpty: "Vuoto"
     },
     uk: {
         setupName: "Встановлення Raye",
@@ -1985,7 +2063,20 @@ var words = {
         failedRestart: "Перезавантажте ПК і спробуйте знову. Якщо це повториться, деталі нижче допоможуть з’ясувати причину.",
         failedMedium: "Raye не зміг прочитати USB-накопичувач, із якого запустився: можливо, образ записано з помилками або накопичувач зношений. Запишіть образ наново, за можливості на інший накопичувач, і почніть знову.",
         licences: "Ліцензії",
-        licenceText: "Встановлення Raye використовує Calamares — вільне програмне забезпечення під ліцензією GNU GPL 3.0 або пізнішою. © 2014–2017 Teo Mrnjavac, © 2017–2024 Adriaan de Groot та команда Calamares."
+        licenceText: "Встановлення Raye використовує Calamares — вільне програмне забезпечення під ліцензією GNU GPL 3.0 або пізнішою. © 2014–2017 Teo Mrnjavac, © 2017–2024 Adriaan de Groot та команда Calamares.",
+        hardwareSummaryTitle: "Перевірка обладнання",
+        hardwareSummaryLine: "%1 · %2 · %3",
+        firmwareUefi: "UEFI",
+        firmwareBios: "BIOS",
+        cpuOptimizedReady: "Оптимізовано для x86-64-v3",
+        cpuLevelLabel: "x86-64-v%1",
+        diskCountOne: "Виявлено 1 диск",
+        diskCountMany: "Виявлено %1 дисків",
+        diskProbeSummaryTitle: "Виявлені диски",
+        diskProbeEntry: "%1 (%2 · %3)",
+        diskProbePartitions: "%1 розділів",
+        diskProbeOnePartition: "1 розділ",
+        diskProbeEmpty: "Порожній"
     }
 }
 
