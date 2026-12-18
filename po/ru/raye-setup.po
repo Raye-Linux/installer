@@ -1388,3 +1388,68 @@ msgstr ""
 msgctxt "words:licenceText"
 msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
 msgstr ""
+
+#. hardwareSummaryTitle
+msgctxt "words:hardwareSummaryTitle"
+msgid "Hardware check"
+msgstr ""
+
+#. hardwareSummaryLine
+msgctxt "words:hardwareSummaryLine"
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#. firmwareUefi
+msgctxt "words:firmwareUefi"
+msgid "UEFI"
+msgstr ""
+
+#. firmwareBios
+msgctxt "words:firmwareBios"
+msgid "BIOS"
+msgstr ""
+
+#. cpuOptimizedReady
+msgctxt "words:cpuOptimizedReady"
+msgid "x86-64-v3 optimized"
+msgstr ""
+
+#. cpuLevelLabel
+msgctxt "words:cpuLevelLabel"
+msgid "x86-64-v%1"
+msgstr ""
+
+#. diskCountOne
+msgctxt "words:diskCountOne"
+msgid "1 drive detected"
+msgstr ""
+
+#. diskCountMany
+msgctxt "words:diskCountMany"
+msgid "%1 drives detected"
+msgstr ""
+
+#. diskProbeSummaryTitle
+msgctxt "words:diskProbeSummaryTitle"
+msgid "Detected drives"
+msgstr ""
+
+#. diskProbeEntry
+msgctxt "words:diskProbeEntry"
+msgid "%1 (%2 · %3)"
+msgstr ""
+
+#. diskProbePartitions
+msgctxt "words:diskProbePartitions"
+msgid "%1 partitions"
+msgstr ""
+
+#. diskProbeOnePartition
+msgctxt "words:diskProbeOnePartition"
+msgid "1 partition"
+msgstr ""
+
+#. diskProbeEmpty
+msgctxt "words:diskProbeEmpty"
+msgid "Empty"
+msgstr ""

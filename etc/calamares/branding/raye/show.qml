@@ -31,6 +31,11 @@ Item {
     readonly property var position: S.installStep(stage)
     property string details: ""
     property bool detailsOpen: false
+    readonly property alias daemonBridge: daemonBridge
+
+    InstallerDaemonBridge {
+        id: daemonBridge
+    }
 
     // the pictures are Raye's own screens, words included: one set per language
     readonly property var slides: [
@@ -187,8 +192,10 @@ Item {
                 ColumnLayout {
                     spacing: 2
                     Text {
-                        text: show.stage === "" ? S.t(show.lang, "installStarting")
-                                                : S.t(show.lang, show.stage)
+                        text: daemonBridge.daemonAvailable && daemonBridge.installStageMessage !== ""
+                              ? daemonBridge.installStageMessage
+                              : (show.stage === "" ? S.t(show.lang, "installStarting")
+                                                   : S.t(show.lang, show.stage))
                         font: Theme.bodyStrong
                         color: Theme.textPrimary
                     }

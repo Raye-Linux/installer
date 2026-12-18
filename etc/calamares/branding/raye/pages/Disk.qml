@@ -47,8 +47,30 @@ RayeFrame {
     readonly property string passProblem: Logic.passphraseProblem(encrypt.checked, pass.text, again.text, lang)
     readonly property bool complete: option !== null && passProblem === ""
     readonly property string passShown: Logic.passphraseShown(encrypt.checked, pass.text, again.text, lang)
+    readonly property alias daemonBridge: daemonBridge
+    readonly property var daemonTargetDisks: daemonBridge.probedDisks.filter(d => !d.isLiveMedia)
 
-    Component.onCompleted: load()
+    function formatDaemonDisk(diskObj) {
+        const name = diskObj.model ? diskObj.model : diskObj.path
+        const parts = diskObj.partitions || []
+        let partDesc = S.t(page.lang, "diskProbeEmpty")
+        if (parts.length === 1)
+            partDesc = S.t(page.lang, "diskProbeOnePartition")
+        else if (parts.length > 1)
+            partDesc = S.t(page.lang, "diskProbePartitions", [parts.length])
+        const tableTag = diskObj.table && diskObj.table !== "none" ? String(diskObj.table).toUpperCase() + " · " + partDesc : partDesc
+        return S.t(page.lang, "diskProbeEntry", [name, Logic.size(diskObj.sizeBytes, page.lang), tableTag])
+    }
+
+    InstallerDaemonBridge {
+        id: daemonBridge
+    }
+
+    Component.onCompleted: {
+        load()
+        if (daemonBridge.daemonAvailable)
+            daemonBridge.probe()
+    }
     onShown: (backward) => { save() }
 
     function load() {
@@ -84,6 +106,8 @@ RayeFrame {
         Requests.write("disks.json", "")
         Requests.send("disks")
         poll.restart()
+        if (daemonBridge.daemonAvailable)
+            daemonBridge.probe()
     }
 
     function choose(index) {
@@ -429,6 +453,40 @@ RayeFrame {
                 visible: !page.scanning
                 text: S.t(page.lang, "diskLookAgain")
                 onClicked: page.lookAgain()
+            }
+
+            // probed disk and GPT partition summary from raye-installer-daemon when available
+            Rectangle {
+                objectName: "daemonDiskSummary"
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                visible: daemonBridge.daemonAvailable && page.daemonTargetDisks.length > 0
+                implicitHeight: daemonDiskRows.implicitHeight + 16
+                radius: Theme.radiusControl
+                color: Theme.controlFill
+                border.color: Theme.controlStroke
+                ColumnLayout {
+                    id: daemonDiskRows
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
+                    spacing: 4
+                    Text {
+                        Layout.fillWidth: true
+                        text: S.t(page.lang, "diskProbeSummaryTitle")
+                        font: Theme.caption
+                        color: Theme.textTertiary
+                    }
+                    Repeater {
+                        model: page.daemonTargetDisks
+                        Text {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            text: page.formatDaemonDisk(modelData)
+                            font: Theme.caption
+                            color: Theme.textSecondary
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+                }
             }
         }
     }

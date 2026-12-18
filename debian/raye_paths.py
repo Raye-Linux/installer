@@ -77,6 +77,9 @@ def producing_part(root, source: str) -> str | None:
     name = source.rsplit("/", 1)[-1]
     if not name:
         return None
+    candidates = [name]
+    if name.startswith("lib") and name.endswith(".so"):
+        candidates.append(name[3:-3])
     for part in cmake_parts(root):
         lists = root / part / "CMakeLists.txt"
         if not lists.is_file():
@@ -85,7 +88,7 @@ def producing_part(root, source: str) -> str | None:
             text = lists.read_text()
         except OSError:
             continue
-        if re.search(r"install\s*\(\s*TARGETS\s+%s\b" % re.escape(name), text):
+        if any(re.search(r"install\s*\(\s*TARGETS\s+%s\b" % re.escape(c), text) for c in candidates):
             return part
     # Rust workspace binary built in backend/ and staged into debian/tmp.
     rust_manifest = root / "backend" / "crates" / name / "Cargo.toml"

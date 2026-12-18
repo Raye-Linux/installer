@@ -60,15 +60,24 @@ endif()
 set(stage "${CMAKE_CURRENT_BINARY_DIR}/qml")
 file(GLOB raye_setup_qml CONFIGURE_DEPENDS
      "${CMAKE_SOURCE_DIR}/qml/org/raye/setup/*.qml"
-     "${CMAKE_SOURCE_DIR}/qml/org/raye/setup/qmldir")
+     "${CMAKE_SOURCE_DIR}/qml/org/raye/setup/qmldir"
+     "${CMAKE_SOURCE_DIR}/qml/org/raye/setup/plugins.qmltypes")
 file(GLOB raye_setup_pictures CONFIGURE_DEPENDS
      "${CMAKE_SOURCE_DIR}/assets/illustrations/*.png")
+set(raye_setup_plugin_cmd)
+set(raye_setup_plugin_dep)
+if(TARGET rayesetupplugin)
+    set(raye_setup_plugin_cmd
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:rayesetupplugin>" "${stage}/org/raye/setup/")
+    set(raye_setup_plugin_dep rayesetupplugin)
+endif()
 add_custom_command(
     OUTPUT "${stage}/org/raye/setup/qmldir"
     COMMAND ${CMAKE_COMMAND} -E make_directory "${stage}/org/raye/setup/illustrations"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${raye_setup_qml} "${stage}/org/raye/setup/"
+    ${raye_setup_plugin_cmd}
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${raye_setup_pictures} "${stage}/org/raye/setup/illustrations/"
-    DEPENDS ${raye_setup_qml} ${raye_setup_pictures}
+    DEPENDS ${raye_setup_qml} ${raye_setup_pictures} ${raye_setup_plugin_dep}
     COMMENT "Laying out org.raye.setup for the tests")
 add_custom_target(raye-setup-qml-stage ALL DEPENDS "${stage}/org/raye/setup/qmldir")
 
@@ -103,7 +112,8 @@ endforeach()
 add_test(NAME qml-setup
          COMMAND ${RAYE_QMLTESTRUNNER}
                  -input "${CMAKE_CURRENT_SOURCE_DIR}"
-                 -import "${CMAKE_CURRENT_SOURCE_DIR}/fakes"
-                 -import "${stage}" -import "${raye_ui_dir}")
+                 -import "${raye_ui_dir}"
+                 -import "${stage}"
+                 -import "${CMAKE_CURRENT_SOURCE_DIR}/fakes")
 set_tests_properties(qml-setup PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;LANG=C.UTF-8;LC_ALL=C.UTF-8;LANGUAGE=;QML_XHR_ALLOW_FILE_READ=1")
