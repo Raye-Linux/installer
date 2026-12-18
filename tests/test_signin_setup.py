@@ -70,6 +70,8 @@ def test_a_pin_and_questions_land_hashed_and_root_only(sc, tmp_path):
     pin = (folder / "pin").read_text()
     q = json.loads((folder / "questions").read_text())
     assert pin.startswith("$argon2id$") and "482916" not in pin
+    # raye-signind empties a folder whose owner is not this person
+    assert (folder / "owner").read_text() == "ana\n"
     assert q["ids"] == ["pet", "city", "school"] and q["verifier"].startswith("$argon2id$")
     assert "Rex" not in (folder / "questions").read_text()
     for f in folder.iterdir():
@@ -214,6 +216,9 @@ def test_the_question_ids_are_the_shared_catalog():
 
 # -- the Raye account, signed in during Setup ------------------------------
 def live(tmp_path, sc, monkeypatch, data, mode=0o600):
+    flags = tmp_path / "answers/flags"
+    if not flags.exists():
+        flags.write_text("account_preview=1\naccount_server=https://account.rayelinux.com\n")
     run_dir = tmp_path / "runuser"
     run_dir.mkdir(exist_ok=True)
     f = run_dir / "raye-setup-account.json"
@@ -257,6 +262,7 @@ def test_the_accounts_questions_are_used_when_setup_skipped_them(sc, tmp_path, m
     sc.hand_over_account(str(root), "ana", None, upload=lambda *a: None)
     q = json.loads((root / "var/lib/raye-signin/1000/questions").read_text())
     assert q == {"ids": ["pet", "city", "school"], "verifier": v}
+    assert (root / "var/lib/raye-signin/1000/owner").read_text() == "ana\n"
 
 
 @needs_core
@@ -312,3 +318,32 @@ def test_setup_asks_the_live_session_to_sign_in():
     assert 'Requests.send("account-signin")' in page and '"account-status"' in page
     questions = (BRANDING / "pages/Questions.qml").read_text()
     assert '"account-status"' in questions and 'Requests.answer("questions", "account")' in questions
+
+
+@needs_core
+@pytest.mark.parametrize("server", ["https://evil.example", "http://account.rayelinux.com", "", "http://127.0.0.1.evil.example"])
+def test_answers_and_token_only_go_to_the_configured_https_server(sc, tmp_path, monkeypatch, server):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    (tmp_path / "answers/flags").write_text("account_preview=1\naccount_server=https://account.rayelinux.com\n")
+    live(tmp_path, sc, monkeypatch, dict(ACCOUNT, server=server))
+    (tmp_path / "answers/answer-account").write_text("signin")
+    sent = []
+    sc.hand_over_account(str(root), "ana", {"ids": ["pet", "city", "school"], "answers": ["a", "b", "c"]},
+                         upload=lambda *a: sent.append(a))
+    assert sent == []
+    assert not (root / "home/ana/.config/raye-account/setup-signin.json").exists()
+
+
+def test_a_linked_answer_is_not_followed(sc, tmp_path):
+    (tmp_path / "secret").write_text("root only")
+    os.symlink(tmp_path / "secret", tmp_path / "answers/answer-password-hint")
+    assert sc.read_answer("password-hint") == ""
+
+
+def test_setup_wipes_old_pins_and_answers_before_and_after():
+    helper = (REPO / "usr/libexec/raye-setup-private").read_text()
+    for part in ("prepare)", "clear)"):
+        block = helper.split(part, 1)[1].split(";;", 1)[0]
+        assert "answer-pin" in block and "answer-questions" in block, part

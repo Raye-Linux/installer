@@ -29,12 +29,14 @@ case $what in
         chown 0:0 -- "$dir"
         chmod 0700 -- "$dir"
         # nothing of an earlier run counts
-        rm -f -- "$secret" "$dir/answer-disk" "$dir/keep-result" "$dir/desktop-result" "$dir/keep-wifi"
+        rm -f -- "$secret" "$dir/answer-disk" "$dir/keep-result" "$dir/desktop-result" "$dir/keep-wifi" \
+            "$dir/answer-pin" "$dir/answer-questions"
         ( umask 077 && : > "$secret" )
         ;;
     clear)
         # keep-wifi holds the Wi-Fi keys of the system Setup replaced
-        rm -f -- "$secret" "$dir/keep-wifi"
+        # and the PIN and security answers of the sign-in pages
+        rm -f -- "$secret" "$dir/keep-wifi" "$dir/answer-pin" "$dir/answer-questions"
         ;;
     *)
         echo "usage: raye-setup-private prepare|clear [folder]" >&2

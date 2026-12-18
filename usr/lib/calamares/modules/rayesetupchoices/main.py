@@ -115,7 +115,9 @@ def read_answer(name):
     if not ANSWER_NAME.fullmatch(name):
         return ""
     try:
-        with open(os.path.join(ANSWERS, "answer-" + name), encoding="utf-8", errors="replace") as f:
+        # the folder is the live account's: a link there could point anywhere
+        fd = os.open(os.path.join(ANSWERS, "answer-" + name), os.O_RDONLY | os.O_NOFOLLOW)
+        with open(fd, encoding="utf-8", errors="replace") as f:
             return f.read(4096).strip()
     except OSError:
         return ""
@@ -501,6 +503,13 @@ def uid_in(root, username):
     return None
 
 
+def signin_folder(root, uid, username, core):
+    """/var/lib/raye-signin/<uid> with the owner file raye-signind checks."""
+    folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
+    core.write_private(os.path.join(folder, "owner"), username + "\n")
+    return folder
+
+
 def private_folder(root, *names):
     """A 0700 root folder under root, made one level at a time, never
     through a link."""
@@ -540,7 +549,7 @@ def write_signin(root, username):
         pass
     if not files:
         return None
-    folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
+    folder = signin_folder(root, uid, username, core)
     for name, text in files.items():
         core.write_private(os.path.join(folder, name), text)
     libcalamares.utils.debug(f"setupchoices: sign-in {', '.join(sorted(files))} written")
@@ -591,12 +600,31 @@ def upload_questions(server, token, body):
         pass
 
 
+def configured_server():
+    """The account server raye-setup-run validated for the pages (flags),
+    https only: the token and the answers go nowhere else."""
+    try:
+        with open(os.path.join(ANSWERS, "flags"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("account_server="):
+                    server = line.split("=", 1)[1].strip().rstrip("/")
+                    local = re.fullmatch(r"http://127\.0\.0\.1(:[0-9]{1,5})?", server)
+                    return server if server.startswith("https://") or local else ""
+    except OSError:
+        pass
+    return ""
+
+
 def hand_over_account(root, username, local_questions, upload=upload_questions):
     """The Raye account signed in during Setup goes to the new person: its
     device secrets for raye-accountd (imported into the keyring at the first
     start, then deleted), and the security questions one way or the other."""
     account = read_live_account()
     if account is None or read_answer("account") != "signin":
+        return False
+    server = configured_server()
+    if not server or str(account.get("server", "")).rstrip("/") != server:
+        libcalamares.utils.warning("setupchoices: the account file names another server, not handed over")
         return False
     uid = uid_in(root, username)
     home = os.path.join(root, "home", username)
@@ -615,18 +643,18 @@ def hand_over_account(root, username, local_questions, upload=upload_questions):
             os.mkdir(config, 0o700)
             os.chown(config, uid, uid)
     handed = os.path.join(config, "setup-signin.json")
-    core.write_private(handed, json.dumps({"server": account.get("server"), "secrets": account["secrets"]}))
+    core.write_private(handed, json.dumps({"server": server, "secrets": account["secrets"]}))
     os.chown(handed, uid, uid)
     theirs = account.get("questions")
     if read_answer("questions") == "account" and isinstance(theirs, dict):
         ids, verifier = theirs.get("ids"), theirs.get("verifier")
         if (isinstance(ids, list) and len(ids) == 3 and len(set(ids)) == 3
                 and all(i in SIGNIN_QUESTIONS for i in ids) and core.acceptable_hash(verifier)):
-            folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
+            folder = signin_folder(root, uid, username, core)
             core.write_private(os.path.join(folder, "questions"), json.dumps({"ids": ids, "verifier": verifier}))
-    elif local_questions and not theirs and account.get("access_token") and account.get("server"):
+    elif local_questions and not theirs and account.get("access_token"):
         try:
-            upload(account["server"], account["access_token"], local_questions)
+            upload(server, account["access_token"], local_questions)
         except Exception as e:  # offline, refused: the website can take them later
             libcalamares.utils.warning(f"setupchoices: questions not sent to the account: {type(e).__name__}")
     return True
