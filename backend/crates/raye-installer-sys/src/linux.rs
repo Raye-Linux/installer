@@ -117,8 +117,95 @@ struct LsblkDevice {
     label: Option<String>,
     rm: Option<bool>,
     mountpoints: Option<Vec<Option<String>>>,
+    start: Option<u64>,
     #[serde(default)]
     children: Vec<LsblkDevice>,
+}
+
+fn is_virtual_block_device(path: &str) -> bool {
+    path.starts_with("/dev/zram")
+        || path.starts_with("/dev/loop")
+        || path.starts_with("/dev/ram")
+        || path.starts_with("/dev/fd")
+        || path.starts_with("/dev/sr")
+}
+
+fn parse_partition_number(path: &str, fallback: u32) -> u32 {
+    let digits_rev: String = path
+        .chars()
+        .rev()
+        .take_while(char::is_ascii_digit)
+        .collect();
+    if digits_rev.is_empty() {
+        return fallback;
+    }
+    let digits: String = digits_rev.chars().rev().collect();
+    digits.parse::<u32>().ok().filter(|&n| n > 0).unwrap_or(fallback)
+}
+
+fn parse_lsblk_disks(json: &str) -> Result<Vec<DiskInfo>> {
+    let parsed: LsblkRoot = serde_json::from_str(json)
+        .map_err(|e| InstallerError::parse("lsblk --json", e.to_string()))?;
+
+    let mut disks = Vec::new();
+    for dev in parsed.blockdevices {
+        if dev.dev_type.as_deref() != Some("disk") {
+            continue;
+        }
+        let Some(path_str) = dev.path.as_deref() else {
+            continue;
+        };
+        if is_virtual_block_device(path_str) {
+            continue;
+        }
+        let Ok(disk_path) = DevicePath::parse(path_str) else {
+            continue;
+        };
+        let sector_size = dev.log_sec.unwrap_or(512).max(512);
+        let mut partitions = Vec::new();
+        let mut fallback_cursor: u64 = 2048;
+
+        for (idx, child) in dev.children.iter().enumerate() {
+            if child.dev_type.as_deref() != Some("part") {
+                continue;
+            }
+            let Some(cpath_str) = child.path.as_deref() else {
+                continue;
+            };
+            let Ok(cpath) = DevicePath::parse(cpath_str) else {
+                continue;
+            };
+            let fallback_num = u32::try_from(idx.saturating_add(1)).unwrap_or(u32::MAX);
+            let number = parse_partition_number(cpath_str, fallback_num);
+            let start_sector = child.start.unwrap_or(fallback_cursor);
+            let part_sectors = child.size.unwrap_or(0) / sector_size;
+            let end_sector = start_sector.saturating_add(part_sectors.saturating_sub(1));
+            partitions.push(PartitionInfo {
+                number,
+                path: cpath,
+                start_sector,
+                end_sector,
+                part_type: child.parttype.clone().unwrap_or_default(),
+                filesystem: parse_fs_kind(child.fstype.as_deref()),
+                min_fs_bytes: None,
+                label: child.label.clone(),
+            });
+            fallback_cursor = end_sector.saturating_add(1);
+        }
+
+        disks.push(DiskInfo {
+            path: disk_path,
+            model: dev.model.clone().unwrap_or_else(|| "Unknown".to_owned()),
+            size_bytes: dev.size.unwrap_or(0),
+            sector_size,
+            table: parse_table_kind(dev.pttype.as_deref()),
+            is_live_media: device_hosts_live_media(&dev),
+            is_removable: dev.rm.unwrap_or(false),
+            partitions,
+        });
+    }
+
+    Ok(disks)
 }
 
 fn parse_table_kind(pttype: Option<&str>) -> TableKind {
@@ -245,6 +332,7 @@ impl SystemBoundary for LinuxSystem {
     }
 
     fn probe_disks(&self) -> Result<Vec<DiskInfo>> {
+        // Include NAME so util-linux lsblk emits nested `children` trees, and START for real LBA offsets.
         let cmd = CommandSpec::new(
             "lsblk",
             vec![
@@ -252,69 +340,12 @@ impl SystemBoundary for LinuxSystem {
                 "--bytes".to_owned(),
                 "--paths".to_owned(),
                 "-o".to_owned(),
-                "PATH,TYPE,MODEL,SIZE,LOG-SEC,PTTYPE,FSTYPE,PARTTYPE,LABEL,RM,MOUNTPOINTS"
+                "NAME,PATH,TYPE,MODEL,SIZE,LOG-SEC,PTTYPE,FSTYPE,PARTTYPE,LABEL,RM,MOUNTPOINTS,START"
                     .to_owned(),
             ],
         );
         let out = self.run_command(&cmd)?;
-        let parsed: LsblkRoot = serde_json::from_str(&out.stdout)
-            .map_err(|e| InstallerError::parse("lsblk --json", e.to_string()))?;
-
-        let mut disks = Vec::new();
-        for dev in parsed.blockdevices {
-            if dev.dev_type.as_deref() != Some("disk") {
-                continue;
-            }
-            let Some(path_str) = dev.path.as_deref() else {
-                continue;
-            };
-            let Ok(disk_path) = DevicePath::parse(path_str) else {
-                continue;
-            };
-            let sector_size = dev.log_sec.unwrap_or(512).max(512);
-            let mut partitions = Vec::new();
-            let mut cursor_sector: u64 = 2048;
-
-            for (idx, child) in dev.children.iter().enumerate() {
-                if child.dev_type.as_deref() != Some("part") {
-                    continue;
-                }
-                let Some(cpath_str) = child.path.as_deref() else {
-                    continue;
-                };
-                let Ok(cpath) = DevicePath::parse(cpath_str) else {
-                    continue;
-                };
-                let number = u32::try_from(idx.saturating_add(1)).unwrap_or(u32::MAX);
-                let part_sectors = child.size.unwrap_or(0) / sector_size;
-                let end_sector = cursor_sector
-                    .saturating_add(part_sectors.saturating_sub(1));
-                partitions.push(PartitionInfo {
-                    number,
-                    path: cpath,
-                    start_sector: cursor_sector,
-                    end_sector,
-                    part_type: child.parttype.clone().unwrap_or_default(),
-                    filesystem: parse_fs_kind(child.fstype.as_deref()),
-                    min_fs_bytes: None,
-                    label: child.label.clone(),
-                });
-                cursor_sector = end_sector.saturating_add(1);
-            }
-
-            disks.push(DiskInfo {
-                path: disk_path,
-                model: dev.model.clone().unwrap_or_else(|| "Unknown".to_owned()),
-                size_bytes: dev.size.unwrap_or(0),
-                sector_size,
-                table: parse_table_kind(dev.pttype.as_deref()),
-                is_live_media: device_hosts_live_media(&dev),
-                is_removable: dev.rm.unwrap_or(false),
-                partitions,
-            });
-        }
-
-        Ok(disks)
+        parse_lsblk_disks(&out.stdout)
     }
 
     fn run_command(&self, spec: &CommandSpec) -> Result<CommandOutput> {
@@ -510,6 +541,45 @@ mod tests {
 
         let read_back = sys.read_to_string_bounded(&path_str, 4)?;
         assert_eq!(read_back, "ABCD");
+        Ok(())
+    }
+
+    #[test]
+    fn lsblk_parser_filters_zram_and_reads_nested_partitions_with_real_start_sectors(
+    ) -> std::result::Result<(), Box<dyn std::error::Error>> {
+        let sample = r#"{
+          "blockdevices": [
+            {
+              "name": "/dev/zram0", "path": "/dev/zram0", "type": "disk",
+              "model": null, "size": 8589934592, "log-sec": 4096,
+              "pttype": null, "fstype": "swap", "rm": false, "mountpoints": ["[SWAP]"], "start": null
+            },
+            {
+              "name": "/dev/nvme0n1", "path": "/dev/nvme0n1", "type": "disk",
+              "model": "TEAM TM8FPK002T", "size": 2048408248320, "log-sec": 512,
+              "pttype": "gpt", "rm": false, "mountpoints": [], "start": null,
+              "children": [
+                {
+                  "name": "/dev/nvme0n1p1", "path": "/dev/nvme0n1p1", "type": "part",
+                  "size": 1073741824, "log-sec": 512, "fstype": "vfat",
+                  "parttype": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "label": "EFI", "start": 2048
+                },
+                {
+                  "name": "/dev/nvme0n1p3", "path": "/dev/nvme0n1p3", "type": "part",
+                  "size": 2045184573440, "log-sec": 512, "fstype": "btrfs",
+                  "parttype": "0fc63daf-8483-4772-8e79-3d69d8477de4", "label": "raye", "start": 6293504
+                }
+              ]
+            }
+          ]
+        }"#;
+        let disks = parse_lsblk_disks(sample)?;
+        assert_eq!(disks.len(), 1);
+        let nvme = disks.first().ok_or("expected nvme0n1")?;
+        assert_eq!(nvme.path.as_str(), "/dev/nvme0n1");
+        assert_eq!(nvme.partitions.len(), 2);
+        assert_eq!(nvme.partitions.first().map(|p| (p.number, p.start_sector)), Some((1, 2048)));
+        assert_eq!(nvme.partitions.get(1).map(|p| (p.number, p.start_sector)), Some((3, 6293504)));
         Ok(())
     }
 }
