@@ -46,6 +46,8 @@ STEP_OF = {
     "notesqml@raye_device": "device",
     "notesqml@raye_account": "account",
     "usersq": "user",
+    "notesqml@raye_signin": "signin",
+    "notesqml@raye_questions": "questions",
     "notesqml@raye_privacy": "privacy",
     "notesqml@raye_desktop": "desktop",
     "summaryq": "ready",

@@ -51,7 +51,17 @@ Rectangle {
         triggeredOnStart: true
         onTriggered: Requests.read("disk-ready", text => bar.diskReady = text.trim() === "1")
     }
-    onStepNameChanged: diskReady = false
+    onStepNameChanged: { diskReady = false; pageReady = false }
+    // the sign-in and security question pages say it the same way
+    readonly property var gatedSteps: ["signin", "questions"]
+    property bool pageReady: false
+    Timer {
+        running: bar.gatedSteps.indexOf(bar.stepName) >= 0
+        interval: 200
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: Requests.read(bar.stepName + "-ready", text => bar.pageReady = text.trim() === "1")
+    }
 
     function nextText() {
         if (!rayeWords)
@@ -144,6 +154,7 @@ Rectangle {
             Layout.minimumWidth: 120
             text: bar.nextText()
             enabled: ViewManager.nextEnabled && (bar.stepName !== "disk" || bar.diskReady)
+                     && (bar.gatedSteps.indexOf(bar.stepName) < 0 || bar.pageReady)
             onClicked: ViewManager.next()
         }
     }

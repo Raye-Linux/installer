@@ -14,6 +14,11 @@
 #  - next to Windows, "Bring my files from Windows": Settings opens on
 #    Files from Windows after the first sign-in; "later" keeps its
 #    notification from asking again.
+#  - Raye 3.0 sign-in: the PIN (when the person chose one) and the three
+#    security questions, hashed with the sign-in core raye-settings ships
+#    (/usr/libexec/raye-signin) into /var/lib/raye-signin/<uid>, the files
+#    raye-signind reads. The pages leave them in /run/raye-setup-root
+#    (answer-pin, answer-questions); they are wiped once read.
 #  - for a language the image does not carry (only English and French
 #    do), a one-shot unit that fetches its language support the first time
 #    the new system is online. Calamares' packages step tries the language
@@ -28,6 +33,7 @@
 # This job has to run after `hwclock` (which sets the clock to UTC), so
 # also after `users`, and before `initramfs`.
 
+import json
 import os
 import re
 import tempfile
@@ -36,6 +42,11 @@ import libcalamares
 
 CHOICES = "/run/raye-setup/choices"
 ANSWERS = "/run/raye-setup"
+PRIVATE = "/run/raye-setup-root"
+SIGNIN_LIB = "/usr/libexec/raye-signin"
+SIGNIN_STATE = os.path.join("var", "lib", "raye-signin")
+# the same ids as raye-settings' data/signin/questions.json
+SIGNIN_QUESTIONS = ("pet", "city", "teacher", "street", "friend", "food", "car", "school")
 # Owner's decision (2026-10-30): local time when Windows is found.
 RTC_LOCAL_WITH_WINDOWS = True
 
@@ -456,6 +467,85 @@ def set_rtc_local(root, target_call):
     atomic_write(path, ("\n".join(lines) + "\n").encode(), 0o644)
 
 
+def read_secret(name):
+    """What a page left in the root-only folder, then wiped; "" when nothing."""
+    if not ANSWER_NAME.fullmatch(name):
+        return ""
+    path = os.path.join(PRIVATE, name)
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW)
+    except OSError:
+        return ""
+    try:
+        data = os.read(fd, 8192)
+        os.lseek(fd, 0, os.SEEK_SET)
+        os.write(fd, b"\0" * len(data))
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+        os.unlink(path)
+    return data.decode("utf-8", errors="replace").strip()
+
+
+def uid_in(root, username):
+    if not username or not USER_NAME.fullmatch(username):
+        return None
+    try:
+        with open(os.path.join(root, "etc", "passwd"), encoding="utf-8") as f:
+            for line in f:
+                parts = line.split(":")
+                if len(parts) > 3 and parts[0] == username and parts[2].isdigit():
+                    return int(parts[2])
+    except OSError:
+        pass
+    return None
+
+
+def private_folder(root, *names):
+    """A 0700 root folder under root, made one level at a time, never
+    through a link."""
+    path = root
+    for name in names:
+        path = os.path.join(path, name)
+        if os.path.islink(path):
+            raise OSError(f"{path} is a link")
+        if not os.path.isdir(path):
+            os.mkdir(path, 0o700)
+    os.chmod(path, 0o700)
+    return path
+
+
+def write_signin(root, username):
+    """The PIN and the security questions of the new account, hashed."""
+    method = read_answer("signin-method")
+    pin = read_secret("answer-pin")
+    questions = read_secret("answer-questions")
+    uid = uid_in(root, username)
+    if uid is None:
+        return
+    import sys
+    if SIGNIN_LIB not in sys.path:
+        sys.path.insert(0, SIGNIN_LIB)
+    import raye_signin as core
+    files = {}
+    if method == "pin" and core.pin_problem(pin) is None:
+        files["pin"] = core.hash_secret(pin)
+    try:
+        q = json.loads(questions) if questions else None
+        ids, answers = q["ids"], q["answers"]
+        if (isinstance(ids, list) and len(ids) == 3 and len(set(ids)) == 3
+                and all(i in SIGNIN_QUESTIONS for i in ids) and isinstance(answers, list)):
+            files["questions"] = json.dumps({"ids": ids, "verifier": core.hash_answers([str(a) for a in answers])})
+    except (ValueError, TypeError, KeyError):
+        pass
+    if not files:
+        return
+    folder = private_folder(root, *SIGNIN_STATE.split(os.sep), str(uid))
+    for name, text in files.items():
+        core.write_private(os.path.join(folder, name), text)
+    libcalamares.utils.debug(f"setupchoices: sign-in {', '.join(sorted(files))} written")
+
+
 def run():
     gs = libcalamares.globalstorage
     root = gs.value("rootMountPoint")
@@ -500,6 +590,11 @@ def run():
     try:
         write_password_hint(root, username, clean_hint(read_answer("password-hint")))
         write_privacy(root, username, parse_privacy(read_answer("privacy")))
+        try:
+            write_signin(root, username)
+        except (OSError, ImportError, RuntimeError, ValueError) as e:
+            # the password still works: only the PIN or questions are missing
+            libcalamares.utils.warning(f"setupchoices: sign-in options not written: {type(e).__name__}")
         if read_answer("account") == "signin":
             write_account_wish(root, username)
         if (gs.value("partitionChoices") or {}).get("install") == "alongside":
