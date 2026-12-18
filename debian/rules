@@ -17,6 +17,8 @@ export PYTHONDONTWRITEBYTECODE = 1
 export CTEST_NO_TESTS_ACTION = error
 # a test that would skip for a missing tool fails instead: the build has them
 export RAYE_TESTS_STRICT = 1
+export PATH := $(HOME)/.cargo/bin:$(PATH)
+CARGO ?= cargo
 
 %:
 	dh $@ --buildsystem=cmake
@@ -24,6 +26,18 @@ export RAYE_TESTS_STRICT = 1
 override_dh_auto_configure:
 	dh_auto_configure -- \
 		-DBUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
+
+override_dh_auto_build:
+	dh_auto_build
+	$(CARGO) build --manifest-path backend/Cargo.toml --release -p raye-installer-daemon
+
+override_dh_auto_test:
+	dh_auto_test
+	$(CARGO) test --manifest-path backend/Cargo.toml --workspace
+
+override_dh_auto_install:
+	dh_auto_install
+	install -Dm755 backend/target/release/raye-installer-daemon debian/tmp/usr/libexec/raye-installer-daemon
 
 override_dh_install:
 	python3 debian/raye_paths.py install

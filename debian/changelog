@@ -1,3 +1,12 @@
+calamares-settings-raye (3.0.0~alpha1) resolute; urgency=medium
+
+  * Raye 3.0: build and ship the Rust installer backend daemon
+    (/usr/libexec/raye-installer-daemon) alongside the QML UI and
+    Calamares modules, with x86-64-v3 preflight detection and automatic
+    /etc/apt/apt.conf.d/99enable-amd64v3 provisioning on compatible CPUs.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 18 Dec 2026 08:35:00 +0000
+
 calamares-settings-raye (1.0.9) resolute; urgency=medium
 
   * Raye 3.0: every picture of the install slideshow is a new screenshot of

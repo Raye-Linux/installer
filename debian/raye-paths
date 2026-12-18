@@ -35,6 +35,7 @@ calamares-settings-raye  usr/libexec/raye-setup-session
 calamares-settings-raye  usr/libexec/raye-setup-run
 calamares-settings-raye  usr/libexec/raye-setup-private
 calamares-settings-raye  usr/libexec/raye-try-session
+calamares-settings-raye  debian/tmp/usr/libexec/raye-installer-daemon
 calamares-settings-raye  ?usr/libexec/raye-calamares
 calamares-settings-raye  ?usr/libexec/raye-restart
 calamares-settings-raye  usr/lib/calamares/modules/rayeencryption
