@@ -209,6 +209,15 @@ Item {
                         font: Theme.caption
                         color: Theme.textTertiary
                     }
+                    Text {
+                        objectName: "daemonErrorText"
+                        Layout.fillWidth: true
+                        visible: daemonBridge.daemonAvailable && daemonBridge.lastError !== ""
+                        text: daemonBridge.lastError
+                        font: Theme.caption
+                        color: Theme.error
+                        wrapMode: Text.WordWrap
+                    }
                 }
             }
             LinkButton {

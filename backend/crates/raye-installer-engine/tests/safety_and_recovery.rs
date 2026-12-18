@@ -274,6 +274,16 @@ fn amd64v3_apt_config_written_only_on_v3_compatible_cpus() -> Result<(), Box<dyn
         fstab_text.contains("btrfs defaults,noatime,compress=zstd:1,discard=async,space_cache=v2 0 0"),
         "unexpected fstab: {fstab_text}"
     );
+    let cmds = sys_v3.recorded_commands()?;
+    assert!(
+        cmds.iter().any(|c| {
+            c.program == "mount"
+                && c.args
+                    .windows(2)
+                    .any(|w| w == ["-o", "noatime,compress=zstd:1,discard=async,space_cache=v2"])
+        }),
+        "expected Btrfs mount command with tuned mount options"
+    );
 
     // 2) Legacy x86-64-v2 CPU -> does NOT write 99enable-amd64v3 (keeps amd64 fallback safe)
     let sys_v2 = FakeSystem::realistic_uefi_fixture();

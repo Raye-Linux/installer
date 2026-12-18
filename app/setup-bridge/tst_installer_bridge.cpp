@@ -266,6 +266,64 @@ for raw in sys.stdin:
         QVERIFY(eventSpy.count() >= 12);
         QVERIFY(!bridge.installStageMessage().isEmpty());
         QCOMPARE(bridge.installProgress(), 100);
+        QVERIFY(bridge.lastError().isEmpty());
+
+        // Verify clean structured error propagation on stale disk fingerprint
+        QVariantMap badSpec = spec;
+        QVariantMap badTarget = targetDisk;
+        badSpec.insert(QStringLiteral("target"), QVariantMap{
+            {QStringLiteral("disk"), badTarget.value(QStringLiteral("path"))},
+            {QStringLiteral("expected_fingerprint"), QStringLiteral("0000000000000000stale")},
+            {QStringLiteral("mode"), QVariantMap{{QStringLiteral("mode"), QStringLiteral("erase")}}},
+        });
+        QSignalSpy errSpy(&bridge, &InstallerDaemonBridge::installFinished);
+        bridge.startInstall(badSpec);
+        QVERIFY(errSpy.wait(5000));
+        QCOMPARE(errSpy.at(0).at(0).toBool(), false);
+        QCOMPARE(bridge.installPhase(), QStringLiteral("failed"));
+        QVERIFY(!bridge.lastErrorCode().isEmpty());
+        QVERIFY(!bridge.lastError().isEmpty());
+    }
+
+    void installFailurePropagatesStructuredErrorFromDaemon()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+
+        const QByteArray script = R"(#!/usr/bin/env python3
+import json, sys
+for raw in sys.stdin:
+    req = json.loads(raw)
+    if req.get("cmd") == "install":
+        rid = req.get("id")
+        print(json.dumps({
+            "type": "event",
+            "id": rid,
+            "event": {"phase": "installing", "stage": "mount-filesystems", "percent": 34, "message": "Mounting Btrfs target"}
+        }), flush=True)
+        print(json.dumps({
+            "type": "response",
+            "id": rid,
+            "status": "error",
+            "code": "step-failed",
+            "message": "mount failed: target busy"
+        }), flush=True)
+)";
+        const QString fakePath = writeExecutableScript(tmp, QStringLiteral("fake-fail.py"), script);
+        QVERIFY(!fakePath.isEmpty());
+
+        InstallerDaemonBridge bridge;
+        bridge.setDaemonPath(fakePath);
+        QVERIFY(bridge.daemonAvailable());
+
+        QSignalSpy finishedSpy(&bridge, &InstallerDaemonBridge::installFinished);
+        bridge.startInstall(QVariantMap{{QStringLiteral("hostname"), QStringLiteral("raye-fail")}});
+        QVERIFY(finishedSpy.wait(5000));
+        QCOMPARE(finishedSpy.at(0).at(0).toBool(), false);
+        QCOMPARE(bridge.installPhase(), QStringLiteral("failed"));
+        QCOMPARE(bridge.installStageMessage(), QStringLiteral("Mounting Btrfs target"));
+        QCOMPARE(bridge.lastErrorCode(), QStringLiteral("step-failed"));
+        QCOMPARE(bridge.lastError(), QStringLiteral("mount failed: target busy"));
     }
 };
 
