@@ -347,3 +347,17 @@ def test_setup_wipes_old_pins_and_answers_before_and_after():
     for part in ("prepare)", "clear)"):
         block = helper.split(part, 1)[1].split(";;", 1)[0]
         assert "answer-pin" in block and "answer-questions" in block, part
+
+
+@needs_core
+def test_answers_are_not_sent_when_the_accounts_questions_are_unknown(sc, tmp_path, monkeypatch):
+    root = target(tmp_path)
+    (root / "home/ana").mkdir(parents=True)
+    monkeypatch.setattr(sc.os, "chown", lambda *a: None)
+    live(tmp_path, sc, monkeypatch, dict(ACCOUNT, questions_unknown=True))
+    (tmp_path / "answers/answer-account").write_text("signin")
+    sent = []
+    sc.hand_over_account(str(root), "ana", {"ids": ["pet", "city", "school"], "answers": ["a", "b", "c"]},
+                         upload=lambda *a: sent.append(a))
+    assert sent == []
+    assert (root / "home/ana/.config/raye-account/setup-signin.json").exists()

@@ -652,7 +652,7 @@ def hand_over_account(root, username, local_questions, upload=upload_questions):
                 and all(i in SIGNIN_QUESTIONS for i in ids) and core.acceptable_hash(verifier)):
             folder = signin_folder(root, uid, username, core)
             core.write_private(os.path.join(folder, "questions"), json.dumps({"ids": ids, "verifier": verifier}))
-    elif local_questions and not theirs and account.get("access_token"):
+    elif local_questions and not theirs and not account.get("questions_unknown") and account.get("access_token"):
         try:
             upload(server, account["access_token"], local_questions)
         except Exception as e:  # offline, refused: the website can take them later
