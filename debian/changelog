@@ -1,3 +1,10 @@
+calamares-settings-raye (3.0.0~alpha3) resolute; urgency=medium
+
+  * Raye 3.0: end-to-end tests check the Btrfs mount options and that
+    installer daemon errors reach the Setup screen.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 19 Dec 2026 01:45:00 +0000
+
 calamares-settings-raye (3.0.0~alpha2) resolute; urgency=medium
 
   * Raye 3.0: Setup asks how to sign in (password or PIN) and three security
