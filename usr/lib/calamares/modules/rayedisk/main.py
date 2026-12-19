@@ -338,7 +338,9 @@ def fill_storage(gs, made, plan_made):
     gs.insert("partitionChoices", {"install": install, "swap": "file"})
     kept = keep_storage(plan_made, made)
     if kept:
-        gs.insert("rayeKeep", kept)
+        # as JSON text: Calamares turns a Python int into a 32-bit C++ int,
+        # and byte counts and sector numbers pass 2^31 on any real disk
+        gs.insert("rayeKeep", json.dumps(kept))
 
 
 # the old system's networks with their keys, for the rayekeep job

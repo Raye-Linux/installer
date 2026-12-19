@@ -229,3 +229,33 @@ def test_wifi_of_the_replaced_linux_is_read_before_it_goes(job, monkeypatch, tmp
     (private / "keep-wifi").unlink()
     job.save_wifi(disk, {"system": "windows", "source": "/dev/sda2"})
     assert not (private / "keep-wifi").exists()
+
+
+def _fits_a_32_bit_int(value):
+    """Calamares' Boost.Python bridge turns a Python int into a C++ int: past
+    2^31-1 it raises OverflowError ("bad numeric conversion")."""
+    if isinstance(value, bool) or value is None or isinstance(value, (str, float)):
+        return True
+    if isinstance(value, int):
+        return -2**31 <= value < 2**31
+    if isinstance(value, dict):
+        return all(_fits_a_32_bit_int(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return all(_fits_a_32_bit_int(v) for v in value)
+    return True
+
+
+def test_keeping_more_than_2_gib_on_a_big_disk_fits_global_storage(job):
+    big = 3 * GIB
+    plan = {"mode": "keep", "disk": "/dev/nvme0n1",
+            "add": [{"role": "root", "start": 3_000_000_000, "sectors": 3_900_000_000}],
+            "stage": {"start": 2_500_000_000, "sectors": 2_400_000_000},
+            "keep": {"way": "stage", "stage": "/dev/nvme0n1p4", "files": 120_000, "bytes": big,
+                     "users": [{"name": "alice", "home": "/home/alice", "uid": 1000, "folders": [
+                         {"kind": "documents", "path": "Documents", "files": 9, "bytes": big}]}]}}
+    made = [{"device": "/dev/nvme0n1p2", "mountPoint": "/"}]
+    job.fill_storage(job.libcalamares.globalstorage, made, plan)
+    assert all(_fits_a_32_bit_int(v) for v in job.stored.values())
+    kept = json.loads(job.stored["rayeKeep"])
+    assert kept["bytes"] == big and kept["rootSectors"] == 3_900_000_000
+    assert kept["users"][0]["folders"][0]["bytes"] == big

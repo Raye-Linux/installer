@@ -111,9 +111,17 @@ def bring_wifi(root):
     return len(written)
 
 
+def kept_plan(gs):
+    """What rayedisk left: JSON text since 3.0.1, a map before."""
+    kept = gs.value("rayeKeep")
+    if isinstance(kept, str):
+        kept = json.loads(kept) if kept else None
+    return kept
+
+
 def run():
     gs = libcalamares.globalstorage
-    kept = gs.value("rayeKeep")
+    kept = kept_plan(gs)
     if not kept:
         return None
     root = gs.value("rootMountPoint")

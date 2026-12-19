@@ -148,3 +148,13 @@ def test_the_disk_job_mounts_a_kept_home_and_hands_the_rest_over():
     assert kept["root"] == "/dev/sda4" and kept["rootStart"] == 15 and kept["rootSectors"] == 50
     assert kept["users"][0]["folders"][0] == {"kind": "pictures", "path": "Pictures", "files": 1, "bytes": 3}
     assert finish.keep_storage(dict(plan, keep=None), made) is None
+
+
+def test_rayekeep_reads_what_rayedisk_stores_as_text(monkeypatch, tmp_path):
+    job = load(monkeypatch, tmp_path, Storage(rayeKeep=json.dumps(kept_home())), "copy")
+    assert job.kept_plan(job.libcalamares.globalstorage) == kept_home()
+
+
+def test_rayekeep_still_reads_the_old_map_form(monkeypatch, tmp_path):
+    job = load(monkeypatch, tmp_path, Storage(rayeKeep=kept_home()), "copy")
+    assert job.kept_plan(job.libcalamares.globalstorage) == kept_home()
