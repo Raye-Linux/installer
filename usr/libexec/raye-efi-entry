@@ -4,11 +4,12 @@
 # grub-install names the firmware entry after its folder ("ubuntu").
 # Give it the Raye name instead, make it the one the computer starts
 # next, and put a copy of the boot chain in the fallback path so machines
-# that forget their boot entries still start.
+# that forget their boot entries (or refuse NVRAM writes) still start.
 
 set -u
-[ -d /sys/firmware/efi ] || exit 0
-esp=/boot/efi
+efi_dir=${RAYE_EFI_DIR:-/sys/firmware/efi}
+[ -d "$efi_dir" ] || exit 0
+esp=${RAYE_ESP:-/boot/efi}
 src=$esp/EFI/ubuntu
 [ -f "$src/shimx64.efi" ] || exit 0
 
@@ -20,26 +21,37 @@ tab=$(printf '\t')
 entries() {
     # number of every entry whose label is exactly $1 (efibootmgr puts a
     # tab between the label and the device path)
-    efibootmgr | sed -n "s/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} $1$tab.*/\1/p"
+    efibootmgr 2>/dev/null | sed -n "s/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} $1$tab.*/\1/p"
+}
+
+run_efibootmgr() {
+    err=$(efibootmgr "$@" 2>&1 >/dev/null)
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+        echo "raye-efi-entry: efibootmgr $* failed (exit $rc): $err" >&2
+    fi
+    return "$rc"
 }
 
 # drop the entry grub-install made ("ubuntu", or "Raye" before GRUB used
 # the full name), and any Raye entry left by an earlier
 # install, then add ours
 for n in $(entries ubuntu) $(entries Raye) $(entries "Raye Linux"); do
-    efibootmgr -q -b "$n" -B
+    run_efibootmgr -b "$n" -B || true
 done
-efibootmgr -q -c -d "$parent" -p "$part" -L "Raye Linux" \
-    -l '\EFI\ubuntu\shimx64.efi'
-new=$(entries "Raye Linux" | head -n 1)
-
-if [ -n "$new" ]; then
-    # Raye first in the boot order, and BootNext so the very next start
-    # goes to the new system even if the USB stick is still in and the
-    # firmware is set to prefer it
-    rest=$(efibootmgr | sed -n 's/^BootOrder: //p' | tr ',' '\n' | grep -vx "$new" | paste -sd, -)
-    efibootmgr -q -o "$new${rest:+,$rest}"
-    efibootmgr -q -n "$new"
+if run_efibootmgr -c -d "$parent" -p "$part" -L "Raye Linux" \
+    -l '\EFI\ubuntu\shimx64.efi'; then
+    new=$(entries "Raye Linux" | head -n 1)
+    if [ -n "$new" ]; then
+        # Raye first in the boot order, and BootNext so the very next start
+        # goes to the new system even if the USB stick is still in and the
+        # firmware is set to prefer it
+        rest=$(efibootmgr 2>/dev/null | sed -n 's/^BootOrder: //p' | tr ',' '\n' | grep -vx "$new" | paste -sd, -)
+        run_efibootmgr -o "$new${rest:+,$rest}" || true
+        run_efibootmgr -n "$new" || true
+    fi
+else
+    echo "raye-efi-entry: firmware refused NVRAM update; relying on EFI/BOOT fallback" >&2
 fi
 
 mkdir -p "$esp/EFI/BOOT"

@@ -25,7 +25,7 @@ def look_dir():
     # the tests point it at a folder of their own
     return os.environ.get("RAYE_LOOK_DIR") or LOOK_DIR
 
-LIVE_MOUNTS = {"/cdrom", "/run/live/medium", "/isodevice"}
+LIVE_MOUNTS = {"/cdrom", "/run/live/medium", "/isodevice", "/lib/live/mount/medium", "/usr/lib/live/mount/medium"}
 # lsblk calls these "disk" too; zram is the live session's own memory
 NOT_DISKS = ("/dev/zram", "/dev/ram", "/dev/loop")
 
