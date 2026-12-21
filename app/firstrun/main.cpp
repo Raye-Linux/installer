@@ -129,6 +129,10 @@ int main(int argc, char *argv[])
     QGuiApplication::setDesktopFileName(QStringLiteral("raye-first-run"));
 
     const bool manual = app.arguments().contains(QStringLiteral("--welcome"));
+    QFile cmdline(QStringLiteral("/proc/cmdline"));
+    if (!manual && cmdline.open(QIODevice::ReadOnly) && FirstRun::liveSession(cmdline.readAll()))
+        return 0;
+
     Keeper keeper;
     const QString key = manual || QFile::exists(FirstRun::recoveryStamp()) ? QString() : keeper.readKey();
     if (!manual && key.isEmpty() && QFile::exists(FirstRun::welcomeStamp()))
