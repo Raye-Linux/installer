@@ -1834,6 +1834,66 @@ msgid "Raye couldn't read the USB stick it started from: it may have been writte
 msgstr "Raye не смогла прочитать USB-накопитель, с которого запущена: возможно, он записан с ошибками или изношен. Запишите накопитель заново, по возможности другой, и начните сначала."
 
 # Machine translation (2026-12), please review.
+#. failedDiskFull
+msgctxt "words:failedDiskFull"
+msgid "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one."
+msgstr "На выбранном диске недостаточно места. Освободите место или начните заново и выберите другой диск либо большую часть этого."
+
+# Machine translation (2026-12), please review.
+#. failedDiskBroken
+msgctxt "words:failedDiskBroken"
+msgid "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one."
+msgstr "Выбранный диск перестал работать во время записи Raye. Если он внешний, проверьте кабель. Если это повторится, диск может быть неисправен: сохраните важное и попробуйте другой."
+
+# Machine translation (2026-12), please review.
+#. failedMemory
+msgctxt "words:failedMemory"
+msgid "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again."
+msgstr "Во время установки на ПК закончилась память. Закройте всё остальное или перезапустите ПК с USB-накопителя и попробуйте снова."
+
+# Machine translation (2026-12), please review.
+#. tryAgain
+msgctxt "words:tryAgain"
+msgid "Try again"
+msgstr "Попробовать снова"
+
+# Machine translation (2026-12), please review.
+#. saveLog
+msgctxt "words:saveLog"
+msgid "Save the log"
+msgstr "Сохранить журнал"
+
+# Machine translation (2026-12), please review.
+#. saveLogDone
+msgctxt "words:saveLogDone"
+msgid "The log is saved on your USB stick (%1)."
+msgstr "Журнал сохранён на вашем USB-накопителе (%1)."
+
+# Machine translation (2026-12), please review.
+#. saveLogNone
+msgctxt "words:saveLogNone"
+msgid "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to."
+msgstr "Подключите другой USB-накопитель и снова выберите «Сохранить журнал». На накопитель, с которого запустился Raye, записывать нельзя."
+
+# Machine translation (2026-12), please review.
+#. saveLogFailed
+msgctxt "words:saveLogFailed"
+msgid "The log couldn't be saved. Try another USB stick."
+msgstr "Не удалось сохранить журнал. Попробуйте другой USB-накопитель."
+
+# Machine translation (2026-12), please review.
+#. failedFilesWait
+msgctxt "words:failedFilesWait"
+msgid "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else."
+msgstr "Ваши файлы в безопасности на разделе raye_files этого диска. Не стирайте этот диск, пока не скопируете их в другое место."
+
+# Machine translation (2026-12), please review.
+#. readyBadStick
+msgctxt "words:readyBadStick"
+msgid "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can."
+msgstr "Этот USB-накопитель повреждён: его файлы не совпадают с оригиналом. Установить Raye с него нельзя. Запишите образ заново, по возможности на другой накопитель."
+
+# Machine translation (2026-12), please review.
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"

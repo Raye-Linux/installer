@@ -1,0 +1,101 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Writes the install log to a USB stick, for someone who helps.
+
+Prints state=saved and the stick's name, state=none when no other stick is
+plugged in (the one Raye started from can't be written), or state=failed.
+Only a USB volume that nothing uses is touched, and only by adding one file.
+One the desktop opened when it was plugged in counts as unused.
+"""
+import datetime
+import glob
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+SESSION_LOGS = ("/root/.cache/calamares/session.log", "/home/*/.cache/calamares/session.log")
+FILESYSTEMS = {"vfat", "exfat", "ntfs", "ext4"}
+KERNEL_LINES = 400
+# where the desktop puts the sticks people plug in
+OPENED_BY_DESKTOP = ("/run/media/", "/media/")
+COLUMNS = "NAME,PATH,TYPE,TRAN,FSTYPE,LABEL,SIZE,RO,MOUNTPOINTS"
+
+
+def run(argv):
+    return subprocess.run(argv, capture_output=True, text=True, errors="replace", timeout=60)
+
+
+def in_use(device):
+    return any(m and not m.startswith(OPENED_BY_DESKTOP) for m in device.get("mountpoints") or [])
+
+
+def volumes(tree):
+    """USB volumes nothing uses, on disks nothing uses."""
+    found = []
+    for disk in tree.get("blockdevices", []):
+        parts = disk.get("children") or [disk]
+        # a stick with several systems on it holds the one Raye runs from
+        used = any(in_use(p) for p in [disk, *parts]) \
+            or any(p.get("children") for p in parts if p is not disk)
+        if disk.get("tran") != "usb" or used:
+            continue
+        found += [p for p in parts if p.get("fstype") in FILESYSTEMS and not p.get("ro")]
+    return found
+
+
+def report():
+    parts = []
+    for name in ("/cdrom/.disk/info", "/run/raye-setup/media"):
+        try:
+            parts.append(f"{name}: {pathlib.Path(name).read_text(errors='replace').strip()}")
+        except OSError:
+            pass
+    parts.append(run(["lsblk", "-o", "NAME,SIZE,TYPE,TRAN,FSTYPE,MODEL,MOUNTPOINTS"]).stdout)
+    parts.append("\n".join(run(["dmesg", "--level=emerg,alert,crit,err,warn"]).stdout.splitlines()[-KERNEL_LINES:]))
+    for path in [p for pattern in SESSION_LOGS for p in glob.glob(pattern)]:
+        parts.append(pathlib.Path(path).read_text(errors="replace"))
+    return "\n\n".join(parts) + "\n"
+
+
+def save(volume, text, stamp):
+    # no TemporaryDirectory: it deletes what is inside, and that is the
+    # person's stick as long as it is mounted
+    where = tempfile.mkdtemp(prefix="raye-log-")
+    try:
+        if run(["mount", "-o", "nosuid,nodev,noexec", volume["path"], where]).returncode != 0:
+            return False
+        # never over a file that is there
+        with open(os.path.join(where, f"raye-setup-log-{stamp}.txt"), "x", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
+    finally:
+        try:
+            run(["umount", where])
+            os.rmdir(where)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
+def main():
+    tree = json.loads(run(["lsblk", "-J", "-o", COLUMNS]).stdout or "{}")
+    sticks = volumes(tree)
+    if not sticks:
+        print("state=none")
+        return
+    text, stamp = report(), datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    for volume in sticks:
+        if save(volume, text, stamp):
+            print("state=saved " + (volume.get("label") or volume.get("size") or ""))
+            return
+    print("state=failed")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

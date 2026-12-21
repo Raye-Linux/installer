@@ -36,9 +36,12 @@ ANSWER = os.path.join(ANSWERS, "answer-disk")
 PASSPHRASE = os.path.join("/run/raye-setup-root", "answer-disk-passphrase")
 CHOICES = os.path.join(ANSWERS, "choices")
 ANSWER_LIMIT = 16 * 1024
+# raye-media-check's verdict on the stick
+MEDIA = os.path.join(ANSWERS, "media")
 
 TEXT = {
-    "en": {"name": "Getting the disk ready",
+    "en": {"bad-stick": "The USB stick is damaged: its files don't match the original.",
+           "name": "Getting the disk ready",
            "title": "Raye couldn't get the disk ready",
            "untouched": "Nothing on the disk was changed.",
            "no-choice": "No choice was made on the disk page.",
@@ -69,7 +72,8 @@ TEXT = {
            "keep-unreadable": "Some of the files Raye was going to keep can't be read.",
            "keep-copy": "Raye couldn't copy all of your files, so it stopped before deleting anything. The other system is still there, only smaller.",
            "failed": "A disk command failed:"},
-    "fr": {"name": "Préparation du disque",
+    "fr": {"bad-stick": "La clé USB est abîmée\u00a0: ses fichiers ne correspondent pas à l'original.",
+           "name": "Préparation du disque",
            "title": "Raye n'a pas pu préparer le disque",
            "untouched": "Rien n'a été modifié sur le disque.",
            "no-choice": "Aucun choix n'a été fait sur la page Disque.",
@@ -101,7 +105,8 @@ TEXT = {
            "keep-copy": "Raye n'a pas pu copier tous vos fichiers : il s'est arrêté avant de supprimer quoi que ce soit. L'autre système est toujours là, seulement plus petit.",
            "failed": "Une commande de disque a échoué :"},
 }
-TEXT["es"] = {"name": "Preparando el disco",
+TEXT["es"] = {"bad-stick": "La memoria USB está dañada: sus archivos no coinciden con el original.",
+              "name": "Preparando el disco",
               "title": "Raye no pudo preparar el disco",
               "untouched": "No se cambió nada en el disco.",
               "no-choice": "No se eligió nada en la página del disco.",
@@ -132,7 +137,8 @@ TEXT["es"] = {"name": "Preparando el disco",
               "keep-unreadable": "Algunos de los archivos que Raye iba a conservar no se pueden leer.",
               "keep-copy": "Raye no pudo copiar todos tus archivos, así que se detuvo antes de eliminar nada. El otro sistema sigue ahí, solo que más pequeño.",
               "failed": "Falló un comando de disco:"}
-TEXT["de"] = {"name": "Datenträger wird vorbereitet",
+TEXT["de"] = {"bad-stick": "Der USB-Stick ist beschädigt: Seine Dateien stimmen nicht mit dem Original überein.",
+              "name": "Datenträger wird vorbereitet",
               "title": "Raye konnte den Datenträger nicht vorbereiten",
               "untouched": "Auf dem Datenträger wurde nichts geändert.",
               "no-choice": "Auf der Seite „Datenträger“ wurde keine Auswahl getroffen.",
@@ -163,7 +169,8 @@ TEXT["de"] = {"name": "Datenträger wird vorbereitet",
               "keep-unreadable": "Einige der Dateien, die Raye behalten sollte, können nicht gelesen werden.",
               "keep-copy": "Raye konnte nicht alle Ihre Dateien kopieren und hat daher angehalten, bevor etwas gelöscht wurde. Das andere System ist noch vorhanden, nur kleiner.",
               "failed": "Ein Datenträgerbefehl ist fehlgeschlagen:"}
-TEXT["pt_BR"] = {"name": "Preparando o disco",
+TEXT["pt_BR"] = {"bad-stick": "O pen drive está danificado: os arquivos não correspondem ao original.",
+                 "name": "Preparando o disco",
                  "title": "O Raye não conseguiu preparar o disco",
                  "untouched": "Nada foi alterado no disco.",
                  "no-choice": "Nenhuma escolha foi feita na página do disco.",
@@ -194,7 +201,8 @@ TEXT["pt_BR"] = {"name": "Preparando o disco",
                  "keep-unreadable": "Alguns dos arquivos que o Raye ia manter não podem ser lidos.",
                  "keep-copy": "O Raye não conseguiu copiar todos os seus arquivos, então parou antes de excluir qualquer coisa. O outro sistema continua lá, só que menor.",
                  "failed": "Um comando de disco falhou:"}
-TEXT["it"] = {"name": "Preparazione del disco",
+TEXT["it"] = {"bad-stick": "La chiavetta USB è danneggiata: i suoi file non corrispondono all'originale.",
+              "name": "Preparazione del disco",
               "title": "Raye non è riuscito a preparare il disco",
               "untouched": "Sul disco non è stato modificato nulla.",
               "no-choice": "Nella pagina del disco non è stata fatta alcuna scelta.",
@@ -226,6 +234,7 @@ TEXT["it"] = {"name": "Preparazione del disco",
               "keep-copy": "Raye non è riuscito a copiare tutti i tuoi file, quindi si è fermato prima di eliminare qualsiasi cosa. L'altro sistema c'è ancora, solo più piccolo.",
               "failed": "Un comando del disco non è riuscito:"}
 TEXT["uk"] = {
+              "bad-stick": "USB-накопичувач пошкоджено: його файли не збігаються з оригіналом.",
               "name": "Підготовка диска",
               "title": "Raye не вдалося підготувати диск",
               "untouched": "На диску нічого не змінено.",
@@ -260,7 +269,8 @@ TEXT["uk"] = {
 }
 # Machine translation (2026-12), please review.
 TEXT["ru"] = {
-    "name": "Подготовка диска",
+    "bad-stick": "USB-накопитель повреждён: его файлы не совпадают с оригиналом.",
+              "name": "Подготовка диска",
     "title": "Raye не удалось подготовить диск",
     "untouched": "На диске ничего не изменено.",
     "no-choice": "На странице диска ничего не выбрано.",
@@ -293,7 +303,8 @@ TEXT["ru"] = {
     "failed": "Команда для работы с диском завершилась ошибкой:",
 }
 TEXT["hu"] = {
-    "name": "A lemez előkészítése",
+    "bad-stick": "Az USB-kulcs sérült: a fájljai nem egyeznek az eredetivel.",
+              "name": "A lemez előkészítése",
     "title": "A Raye nem tudta előkészíteni a lemezt",
     "untouched": "A lemezen semmi sem változott.",
     "no-choice": "A Lemez oldalon nem történt választás.",
@@ -433,10 +444,21 @@ def save_wifi(disk, kept):
         libcalamares.utils.warning(f"rayedisk: Wi-Fi networks not kept: {no}")
 
 
+def stick_is_bad():
+    try:
+        with open(MEDIA, encoding="utf-8", errors="replace") as f:
+            return "state=bad" in f.read(4096).split()
+    except OSError:
+        return False
+
+
 def run():
     words = TEXT[chosen_lang()]
     answer = read_answer()
     passphrase = take_passphrase()
+    if stick_is_bad():
+        libcalamares.utils.warning("rayedisk: refused: bad stick")
+        return (words["title"], words["bad-stick"] + " " + words["untouched"] + "\nCOPY-STICK")
     if not answer.get("encrypt"):
         passphrase = ""
     try:

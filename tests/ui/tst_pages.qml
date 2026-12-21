@@ -28,6 +28,10 @@ Item {
         property var languagesModel: languageRows
         property int localeIndex: 0
         property var unsatisfiedRequirements: []
+        // finishedq
+        property bool failed: false
+        property string failureMessage: ""
+        property string failureDetails: ""
         property var requirementsModel: QtObject {
             property bool satisfiedRequirements: true
             property bool satisfiedMandatory: true
@@ -486,6 +490,22 @@ Item {
             const left = page.secondsLeft
             wait(2200)
             compare(page.secondsLeft, left)
+        }
+        function test_a_failed_install_offers_another_try_unless_files_wait_on_the_disk() {
+            config.failed = true
+            config.failureDetails = "COPY-FULL"
+            const page = load("Done.qml", "done")
+            page.lang = "en"
+            wait(50)
+            verify(findObject(page, "tryAgainButton").visible)
+            verify(!findObject(page, "filesWaitLine").visible)
+            // "keep my files": the old system is gone, its files are staged
+            page.keepStaged = "/dev/sda4"
+            wait(50)
+            verify(!findObject(page, "tryAgainButton").visible, "starting over could erase them")
+            verify(shown(page).indexOf(S.t("en", "failedFilesWait")) >= 0)
+            config.failed = false
+            config.failureDetails = ""
         }
         function test_done_says_when_hyprland_could_not_be_added() {
             const page = load("Done.qml", "done")

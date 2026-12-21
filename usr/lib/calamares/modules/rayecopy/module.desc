@@ -1,0 +1,7 @@
+---
+type:       "job"
+name:       "rayecopy"
+interface:  "python"
+script:     "main.py"
+requiredModules: [ mount ]
+weight:     12

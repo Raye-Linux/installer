@@ -5,6 +5,7 @@
 #
 #   raye-setup-private prepare [folder]   before Setup starts, every time
 #   raye-setup-private clear [folder]     whenever Setup ends, however
+#   raye-setup-private release            lets go of the disk of a failed install
 #
 # /run/raye-setup belongs to the live account, and Calamares writes there as
 # root: a name opened in it can be a link to any file root can write, and
@@ -29,7 +30,7 @@ case $what in
         chown 0:0 -- "$dir"
         chmod 0700 -- "$dir"
         # nothing of an earlier run counts
-        rm -f -- "$secret" "$dir/answer-disk" "$dir/keep-result" "$dir/desktop-result" "$dir/keep-wifi" \
+        rm -f -- "$secret" "$dir/answer-disk" "$dir/keep-result" "$dir/keep-staged" "$dir/desktop-result" "$dir/keep-wifi" \
             "$dir/answer-pin" "$dir/answer-questions"
         ( umask 077 && : > "$secret" )
         ;;
@@ -38,8 +39,21 @@ case $what in
         # and the PIN and security answers of the sign-in pages
         rm -f -- "$secret" "$dir/keep-wifi" "$dir/answer-pin" "$dir/answer-questions"
         ;;
+    release)
+        for root in /tmp/calamares-root-*; do
+            [ -d "$root" ] || continue
+            swapoff "$root/swap/swapfile" 2>/dev/null || :
+            umount -R "$root" 2>/dev/null || umount -R -l "$root" 2>/dev/null || :
+            rmdir "$root" 2>/dev/null || :
+        done
+        # Calamares has often unmounted the new system by itself: its encrypted
+        # volume is still open then. One that is in use refuses to close.
+        for name in $(dmsetup ls --target crypt 2>/dev/null | sed -n 's/^\(luks-[0-9a-f-]*\)[[:space:]].*/\1/p'); do
+            cryptsetup close "$name" 2>/dev/null || :
+        done
+        ;;
     *)
-        echo "usage: raye-setup-private prepare|clear [folder]" >&2
+        echo "usage: raye-setup-private prepare|clear|release [folder]" >&2
         exit 2
         ;;
 esac

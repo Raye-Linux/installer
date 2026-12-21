@@ -12,6 +12,8 @@
 #   power restart|poweroff          from the "Quit Setup?" box
 #   disks                           read the disks again for the disk page
 #   close                           quit Setup (--desktop only)
+#   again                           after a failed install: free the disk, start Setup over
+#   savelog                         write the install log to another USB stick
 #
 # It also leaves for the pages, before Calamares starts:
 #   /run/raye-setup/flags       key=value: osk, account_preview, account_server,
@@ -19,6 +21,7 @@
 #   /run/raye-setup/preflight   what raye-preflight found on the disks
 #   /run/raye-setup/cpu         whether the processor runs Raye (raye-cpu-check)
 #   /run/raye-setup/disks.json  what the disk page may offer (raye-disks)
+#   /run/raye-setup/media       whether the stick reads back as written (raye-media-check)
 
 # --desktop: started by raye-install from a desktop ("Try Raye Linux", or
 # the setup session's fallback). One run of Setup, and quitting it goes
@@ -114,6 +117,12 @@ read_disks() {
         mv -f "$dir/disks.tmp" "$dir/disks.json"
 }
 read_disks &
+check_media() {
+    # not the lock (9): a check still reading would keep the next Setup away
+    /usr/libexec/raye-media-check "$dir/media" >/dev/null 2>&1 9>&- &
+    checker=$!
+}
+check_media
 
 keyboard() {
     local layouts=$1 variants=${2:-}
@@ -172,6 +181,16 @@ serve() {
             close)
                 [ "$desktop" = 1 ] && sudo -n pkill -TERM -x calamares
                 ;;
+            again)
+                # Setup goes first: it still holds the new system's folders
+                touch "$dir/again"
+                sudo -n pkill -TERM -x calamares
+                ;;
+            savelog)
+                printf 'state=working\n' >"$dir/savelog"
+                { sudo -n /usr/libexec/raye-save-log || echo state=failed; } >"$dir/savelog.tmp" 2>/dev/null
+                mv -f "$dir/savelog.tmp" "$dir/savelog"
+                ;;
             power)
                 case $a in
                     restart) sudo -n systemctl --no-wall reboot ;;
@@ -211,6 +230,15 @@ while :; do
     sudo -n --preserve-env=DISPLAY,XAUTHORITY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,QT_QPA_PLATFORM,QT_QUICK_BACKEND,QT_ACCESSIBILITY,AT_SPI_BUS_ADDRESS,QML_XHR_ALLOW_FILE_READ,QML_XHR_ALLOW_FILE_WRITE,LANG,LANGUAGE,XCURSOR_THEME,XCURSOR_SIZE \
         calamares
     sudo -n /usr/libexec/raye-setup-private clear
+    if [ -e "$dir/again" ]; then
+        rm -f "$dir/again" "$dir/savelog" "$dir/disks.json"
+        sudo -n /usr/libexec/raye-setup-private release
+        read_disks &
+        # the copy stopped the check; a stick found bad stays bad
+        grep -qs '^state=bad' "$dir/media" || check_media
+        quick=0
+        continue
+    fi
     if [ $(( $(date +%s) - started )) -lt 20 ]; then
         quick=$((quick + 1))
     else
@@ -222,4 +250,4 @@ done
 
 sudo -n /usr/libexec/raye-setup-private clear
 [ "$desktop" = 1 ] || touch "$dir/rescue"
-kill "$server" 2>/dev/null
+kill "$server" "$checker" 2>/dev/null

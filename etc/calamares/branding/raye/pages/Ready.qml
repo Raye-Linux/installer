@@ -35,6 +35,8 @@ RayeFrame {
     // the desktop page's answer: answer-desktop
     property string desktop: "plasma"
     property bool detailsOpen: false
+    // raye-media-check found the stick damaged: the disk step refuses too
+    property bool badStick: false
 
     readonly property bool erasing: install === "erase"
     readonly property var cards: Summary.cards({
@@ -50,6 +52,7 @@ RayeFrame {
         detailsOpen = false
         Requests.answerOf("keyboard-label", text => keyboard = text.trim())
         Requests.answerOf("desktop", text => desktop = text.trim() || "plasma")
+        Requests.read("media", text => badStick = text.indexOf("state=bad") === 0)
         Requests.answerOf("hostname", text => hostName = text.trim() || Global.value("hostname") || "")
         Requests.answerOf("disk", text => {
             let answer = {}
@@ -64,6 +67,24 @@ RayeFrame {
     ColumnLayout {
         anchors.fill: parent
         spacing: 10
+
+        Rectangle {
+            Layout.fillWidth: true
+            objectName: "badStickCard"
+            visible: page.badStick
+            implicitHeight: stickText.implicitHeight + 20
+            radius: Theme.radiusControl
+            color: Qt.alpha(Theme.error, 0.12)
+            border.color: Qt.alpha(Theme.error, 0.45)
+            Text {
+                id: stickText
+                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 12 }
+                text: S.t(page.lang, "readyBadStick")
+                font: Theme.bodyStrong
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+            }
+        }
 
         Rectangle {
             Layout.fillWidth: true

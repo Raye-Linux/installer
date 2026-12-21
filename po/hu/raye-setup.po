@@ -1834,6 +1834,66 @@ msgid "Raye couldn't read the USB stick it started from: it may have been writte
 msgstr "A Raye nem tudta beolvasni az USB-meghajtót, amelyről elindult: lehet, hogy hibásan lett megírva vagy elhasználódott. Írja meg újra a meghajtót, lehetőleg egy másikat, és kezdje elölről."
 
 # Machine translation (2026-12), please review.
+#. failedDiskFull
+msgctxt "words:failedDiskFull"
+msgid "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one."
+msgstr "A kiválasztott lemezen nincs elég hely. Szabadítson fel helyet, vagy kezdje újra, és válasszon másik lemezt vagy ennek egy nagyobb részét."
+
+# Machine translation (2026-12), please review.
+#. failedDiskBroken
+msgctxt "words:failedDiskBroken"
+msgid "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one."
+msgstr "A kiválasztott lemez leállt a Raye írása közben. Ha külső lemez, ellenőrizze a kábelét. Ha újra előfordul, a lemez hibás lehet: mentse le a fontos adatokat, és próbáljon másikat."
+
+# Machine translation (2026-12), please review.
+#. failedMemory
+msgctxt "words:failedMemory"
+msgid "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again."
+msgstr "A telepítés közben elfogyott a számítógép memóriája. Zárjon be minden mást, vagy indítsa újra a gépet az USB-kulcsról, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+#. tryAgain
+msgctxt "words:tryAgain"
+msgid "Try again"
+msgstr "Újrapróbálás"
+
+# Machine translation (2026-12), please review.
+#. saveLog
+msgctxt "words:saveLog"
+msgid "Save the log"
+msgstr "Napló mentése"
+
+# Machine translation (2026-12), please review.
+#. saveLogDone
+msgctxt "words:saveLogDone"
+msgid "The log is saved on your USB stick (%1)."
+msgstr "A napló az USB-kulcsra került (%1)."
+
+# Machine translation (2026-12), please review.
+#. saveLogNone
+msgctxt "words:saveLogNone"
+msgid "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to."
+msgstr "Csatlakoztasson egy másik USB-kulcsot, majd válassza újra a Napló mentése lehetőséget. Arra a kulcsra, amelyről a Raye elindult, nem lehet írni."
+
+# Machine translation (2026-12), please review.
+#. saveLogFailed
+msgctxt "words:saveLogFailed"
+msgid "The log couldn't be saved. Try another USB stick."
+msgstr "A naplót nem sikerült menteni. Próbáljon másik USB-kulcsot."
+
+# Machine translation (2026-12), please review.
+#. failedFilesWait
+msgctxt "words:failedFilesWait"
+msgid "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else."
+msgstr "A fájljai biztonságban vannak a lemez raye_files nevű partícióján. Ne törölje a lemezt, amíg át nem másolta őket máshová."
+
+# Machine translation (2026-12), please review.
+#. readyBadStick
+msgctxt "words:readyBadStick"
+msgid "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can."
+msgstr "Ez az USB-kulcs sérült: a fájljai nem egyeznek az eredetivel. A Raye nem telepíthető róla. Írja meg újra a kulcsot, lehetőleg egy másikat."
+
+# Machine translation (2026-12), please review.
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"

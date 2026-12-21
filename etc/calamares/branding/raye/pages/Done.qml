@@ -2,8 +2,8 @@
 // itself after a short countdown (Restart now does it at once), like
 // Windows setup. With Secure Boot on, the restart shows the firmware's
 // blue screen to enroll the Raye key (raye-setup-kernel): the page then
-// shows the code and the steps, and waits for Restart now. If the install failed, plain words, what happened, and
-// Restart.
+// shows the code and the steps, and waits for Restart now. If the install failed: plain words for the cause,
+// what was said, Save the log, Try again when it can help, and Restart.
 
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
@@ -29,10 +29,15 @@ RayeFrame {
     property int secondsLeft: countdownSeconds
     // what happened to the files kept from the system Raye replaced
     property string keepText: ""
+    // the files to keep wait on their own partition and nowhere else
+    property string keepStaged: ""
+    readonly property bool filesWait: config.failed && keepStaged !== "" && keepText === ""
     // "plasma-fallback" when Hyprland could not be added (rayedesktop)
     property string desktopResult: ""
     // six digits when the Raye key waits for the blue screen (raye-setup-kernel)
     property string kernelCode: ""
+    // "state=saved <stick>", "state=none"...: what raye-save-log answered
+    property string logState: ""
     // time to read and note the code: no restart by itself
     onKernelCodeChanged: if (kernelCode !== "") countdown.running = false
 
@@ -40,6 +45,7 @@ RayeFrame {
         secondsLeft = countdownSeconds
         countdown.running = !config.failed
         Requests.readPrivate("keep-result", text => { if (text) page.keepText = text })
+        Requests.readPrivate("keep-staged", text => { page.keepStaged = text.trim() })
         Requests.readPrivate("desktop-result", text => { if (text.trim()) page.desktopResult = text.trim() })
         Requests.readPrivate("kernel-code", text => {
             if (/^[0-9]{6}$/.test(text.trim())) page.kernelCode = text.trim()
@@ -48,6 +54,23 @@ RayeFrame {
     function restart() {
         countdown.running = false
         config.doRestart(true)
+    }
+
+    function saveLog() {
+        logState = "state=working"
+        Requests.send("savelog")
+        logTimer.restart()
+    }
+    Timer {
+        id: logTimer
+        interval: 1000
+        repeat: true
+        onTriggered: Requests.read("savelog", text => {
+            if (text === "" || text.indexOf("state=working") === 0)
+                return
+            logTimer.stop()
+            page.logState = text.trim()
+        })
     }
 
     Timer {
@@ -109,6 +132,16 @@ RayeFrame {
         }
 
         Text {
+            objectName: "filesWaitLine"
+            Layout.fillWidth: true
+            visible: page.filesWait
+            text: S.t(page.lang, "failedFilesWait")
+            font: Theme.bodyStrong
+            color: Theme.textPrimary
+            wrapMode: Text.WordWrap
+        }
+
+        Text {
             objectName: "keepLine"
             Layout.fillWidth: true
             visible: !config.failed && text !== ""
@@ -157,6 +190,15 @@ RayeFrame {
                 background: null
             }
         }
+        Text {
+            objectName: "logLine"
+            Layout.fillWidth: true
+            visible: config.failed && text !== ""
+            text: S.savedLogText(page.lang, page.logState)
+            font: Theme.body
+            color: Theme.textSecondary
+            wrapMode: Text.WordWrap
+        }
         Item { Layout.fillHeight: true; visible: !config.failed }
 
         // the installer's licence wants its notice reachable from the
@@ -177,6 +219,20 @@ RayeFrame {
                 onClicked: licence.visible = !licence.visible
             }
             Item { Layout.fillWidth: true }
+            SubtleButton {
+                objectName: "saveLogButton"
+                visible: config.failed
+                enabled: page.logState !== "state=working"
+                text: S.t(page.lang, "saveLog")
+                onClicked: page.saveLog()
+            }
+            SubtleButton {
+                objectName: "tryAgainButton"
+                // starting over could erase the partition the files wait on
+                visible: config.failed && !page.filesWait && S.canTryAgain(config.failureMessage, config.failureDetails)
+                text: S.t(page.lang, "tryAgain")
+                onClicked: Requests.send("again")
+            }
             PrimaryButton {
                 // the label changes with the language after the page is laid out
                 Layout.preferredWidth: implicitWidth

@@ -1543,6 +1543,66 @@ msgctxt "words:failedMedium"
 msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
 msgstr "Raye konnte den USB-Stick, von dem es gestartet wurde, nicht lesen: Er wurde möglicherweise fehlerhaft beschrieben oder ist abgenutzt. Beschreiben Sie den Stick erneut, möglichst einen anderen, und beginnen Sie von vorn."
 
+# Machine translation (2026-12), please review.
+#. failedDiskFull
+msgctxt "words:failedDiskFull"
+msgid "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one."
+msgstr "Auf dem gewählten Datenträger ist nicht genug Platz. Geben Sie Speicherplatz frei, oder beginnen Sie von vorn und wählen Sie einen anderen Datenträger oder einen größeren Teil von diesem."
+
+# Machine translation (2026-12), please review.
+#. failedDiskBroken
+msgctxt "words:failedDiskBroken"
+msgid "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one."
+msgstr "Der gewählte Datenträger hat aufgehört zu arbeiten, während Raye geschrieben wurde. Prüfen Sie bei einem externen Datenträger das Kabel. Wenn es wieder passiert, ist er vielleicht defekt: Sichern Sie wichtige Daten, und nehmen Sie einen anderen."
+
+# Machine translation (2026-12), please review.
+#. failedMemory
+msgctxt "words:failedMemory"
+msgid "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again."
+msgstr "Ihrem PC ist während der Installation der Arbeitsspeicher ausgegangen. Schließen Sie alles andere, oder starten Sie den PC neu vom USB-Stick, und versuchen Sie es erneut."
+
+# Machine translation (2026-12), please review.
+#. tryAgain
+msgctxt "words:tryAgain"
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+# Machine translation (2026-12), please review.
+#. saveLog
+msgctxt "words:saveLog"
+msgid "Save the log"
+msgstr "Protokoll speichern"
+
+# Machine translation (2026-12), please review.
+#. saveLogDone
+msgctxt "words:saveLogDone"
+msgid "The log is saved on your USB stick (%1)."
+msgstr "Das Protokoll ist auf Ihrem USB-Stick gespeichert (%1)."
+
+# Machine translation (2026-12), please review.
+#. saveLogNone
+msgctxt "words:saveLogNone"
+msgid "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to."
+msgstr "Stecken Sie einen anderen USB-Stick ein, und wählen Sie noch einmal Protokoll speichern. Auf den Stick, von dem Raye gestartet wurde, kann nicht geschrieben werden."
+
+# Machine translation (2026-12), please review.
+#. saveLogFailed
+msgctxt "words:saveLogFailed"
+msgid "The log couldn't be saved. Try another USB stick."
+msgstr "Das Protokoll konnte nicht gespeichert werden. Versuchen Sie es mit einem anderen USB-Stick."
+
+# Machine translation (2026-12), please review.
+#. failedFilesWait
+msgctxt "words:failedFilesWait"
+msgid "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else."
+msgstr "Ihre Dateien sind sicher auf der Partition raye_files dieses Datenträgers. Löschen Sie diesen Datenträger nicht, bevor Sie sie woandershin kopiert haben."
+
+# Machine translation (2026-12), please review.
+#. readyBadStick
+msgctxt "words:readyBadStick"
+msgid "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can."
+msgstr "Dieser USB-Stick ist beschädigt: Seine Dateien stimmen nicht mit dem Original überein. Raye kann davon nicht installiert werden. Beschreiben Sie den Stick erneut, möglichst einen anderen."
+
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"
