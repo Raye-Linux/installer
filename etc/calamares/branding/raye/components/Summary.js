@@ -33,9 +33,10 @@ function countryName(zone, lang) {
     return country ? Countries.nameIn(country, lang) : ""
 }
 
-// the session the account signs in to; KDE Plasma unless another was picked
+// the session the account signs in to, by the name its card carries on the
+// desktop page; Raye unless another was picked
 function desktopName(choice) {
-    return choice === "hyprland" ? "Hyprland" : choice === "plasma-standard" ? "KDE Plasma (standard)" : "KDE Plasma"
+    return choice === "hyprland" ? "Hyprland" : choice === "plasma-standard" ? "KDE Plasma (standard)" : "Raye"
 }
 
 function row(lang, key, value) {
