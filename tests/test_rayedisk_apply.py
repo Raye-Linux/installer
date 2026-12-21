@@ -349,3 +349,16 @@ def test_swap_on_the_disk_is_turned_off_rather_than_refused(image):
     run = Recording()
     writer(run).apply(plan, d, "")
     assert (["swapoff", "/dev/sdz1"], None) in run.calls
+
+
+def test_new_partitions_are_free_again_right_before_they_are_formatted(image):
+    """The live desktop can open a volume between the new table and mkfs, which
+    then stops with "contains a mounted filesystem" (seen on a real PC)."""
+    d, plan = erase_plan(image)
+    run = Recording()
+    writer(run).apply(plan, d, "")
+    calls = [a for a, _ in run.calls]
+    table_written = next(i for i, a in enumerate(calls) if a[0] == "blockdev")
+    formatted = next(i for i, a in enumerate(calls) if a[0].startswith("mkfs."))
+    freed = {a[-1] for a in calls[table_written:formatted] if a[0] == "umount"}
+    assert freed == {p["node"] for p in table(image)["partitions"]}

@@ -270,6 +270,8 @@ class Writer:
 
     def format_all(self, plan, nodes, passphrase):
         """Make the filesystems. Returns the partitions, as Calamares' jobs read them."""
+        # the live desktop may have opened one since the table was written
+        self.unmount(list(nodes.values()))
         made = []
         if "esp" in nodes:
             self.run(["mkfs.vfat", "-F", "32", "-n", "EFI", nodes["esp"]])
