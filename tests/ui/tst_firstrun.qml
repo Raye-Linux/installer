@@ -329,7 +329,7 @@ Item {
         name: "FirstRunWords"
 
         function test_both_languages_carry_the_same_keys() {
-            compare(W.languages(), ["de", "en", "es", "fr", "it", "pt_BR", "ru", "uk"])
+            compare(W.languages(), ["de", "en", "es", "fr", "hu", "it", "pt_BR", "ru", "uk"])
             compare(W.keys("fr"), W.keys("en"))
             compare(W.keys("ru"), W.keys("en"))
             compare(W.keys("uk"), W.keys("en"))
@@ -349,7 +349,7 @@ Item {
         function test_an_unknown_key_falls_back_to_english_text() {
             compare(W.t("ja", "done"), W.t("en", "done"))
             compare(W.t("de", "done"), "Fertig")
-            compare(W.t("de", "welcomeBody"), W.t("en", "welcomeBody"))
+            compare(W.t("ja", "welcomeBody"), W.t("en", "welcomeBody"))
             compare(W.t("en", "nosuchkey"), "")
         }
     }

@@ -10,7 +10,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRANDING = ROOT / "etc/calamares/branding/raye"
-LANGS = ("en", "fr", "es", "de", "pt_BR", "it", "uk")
+LANGS = ("en", "fr", "es", "de", "pt_BR", "it", "uk", "ru", "hu")
 
 
 def blocks():

@@ -51,13 +51,19 @@ POOL_TIMEOUT = 600
 
 NAMES = {
     "plasma": {"en": "KDE Plasma desktop", "fr": "Bureau KDE Plasma", "es": "Escritorio KDE Plasma",
-               "de": "KDE-Plasma-Desktop", "pt_BR": "Área de trabalho KDE Plasma", "it": "Desktop KDE Plasma", "uk": "Стільниця KDE Plasma"},
+               "de": "KDE-Plasma-Desktop", "pt_BR": "Área de trabalho KDE Plasma", "it": "Desktop KDE Plasma", "uk": "Стільниця KDE Plasma",
+               # Machine translation (2026-12), please review.
+               "ru": "Рабочий стол KDE Plasma", "hu": "KDE Plasma asztali környezet"},
     "hyprland": {"en": "Adding Hyprland", "fr": "Ajout de Hyprland", "es": "Agregando Hyprland",
-                 "de": "Hyprland wird hinzugefügt", "pt_BR": "Adicionando o Hyprland", "it": "Aggiunta di Hyprland", "uk": "Додавання Hyprland"},
+                 "de": "Hyprland wird hinzugefügt", "pt_BR": "Adicionando o Hyprland", "it": "Aggiunta di Hyprland", "uk": "Додавання Hyprland",
+                 # Machine translation (2026-12), please review.
+                 "ru": "Добавление Hyprland", "hu": "Hyprland hozzáadása"},
     "plasma-standard": {"en": "Adding KDE Plasma (standard)", "fr": "Ajout de KDE Plasma (standard)",
                         "es": "Agregando KDE Plasma (estándar)", "de": "KDE Plasma (Standard) wird hinzugefügt",
                         "pt_BR": "Adicionando o KDE Plasma (padrão)", "it": "Aggiunta di KDE Plasma (versione standard)",
-                        "uk": "Додавання KDE Plasma (стандартний)"},
+                        "uk": "Додавання KDE Plasma (стандартний)",
+                        # Machine translation (2026-12), please review.
+                        "ru": "Добавление KDE Plasma (стандартный)", "hu": "KDE Plasma (alapváltozat) hozzáadása"},
 }
 
 

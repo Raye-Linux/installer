@@ -16,7 +16,7 @@ Catalogues:
 Each message has msgctxt "<dictionary>:<key>" and the English text as msgid.
 An empty msgstr means "not translated yet": the screens then show English.
 `export` keeps what the JavaScript already says; `import` writes back only
-non-empty msgstr, a language the JavaScript does not carry yet (hu, ru in Setup) is
+non-empty msgstr, a language the JavaScript does not carry yet is
 reported and skipped: registering a language is a product decision. Run it from the repository root.
 """
 import json
@@ -61,12 +61,23 @@ def parse_po(text):
     return found
 
 
+def comments(text):
+    """The translators' own "# ..." lines of each message, by msgctxt."""
+    found = {}
+    for block in text.split("\n\n"):
+        ctx = re.search(r'^msgctxt "(.*)"$', block, re.M)
+        if ctx:
+            found[ctx.group(1)] = "".join(li + "\n" for li in block.splitlines() if li == "#" or li.startswith("# "))
+    return found
+
+
 def export():
     for name, (path, dicts) in CATALOGUES.items():
         data = read_dicts(path, dicts)
         for lang in LANGS:
             out = ROOT / "po" / lang / f"{name}.po"
             old = parse_po(out.read_text(encoding="utf-8")) if out.exists() else {}
+            notes = comments(out.read_text(encoding="utf-8")) if out.exists() else {}
             head = ('# %s translation of %s.\n# This file is distributed under the same license as the Raye packages.\n'
                     'msgid ""\nmsgstr ""\n"Project-Id-Version: %s\\n"\n"Language: %s\\n"\n"MIME-Version: 1.0\\n"\n'
                     '"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: %s\\n"\n'
@@ -81,15 +92,15 @@ def export():
                     if translated == source and lang != "en":
                         translated = ""  # the JavaScript falls back to English: not translated
                     translated = translated or old.get(ctx, ("", ""))[1]
-                    blocks.append(f"#. {key}\nmsgctxt {quote(ctx)}\nmsgid {quote(source)}\nmsgstr {quote(translated)}\n")
+                    blocks.append(notes.get(ctx, "") + f"#. {key}\nmsgctxt {quote(ctx)}\nmsgid {quote(source)}\nmsgstr {quote(translated)}\n")
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text("\n".join(blocks), encoding="utf-8")
             done = sum(1 for b in blocks[1:] if not b.rstrip().endswith('msgstr ""'))
             print(f"{out.relative_to(ROOT)}: {done}/{len(blocks) - 1} translated")
 
 
-def block_span(text, lang, dict_start):
-    start = re.compile(rf"^    {lang}: \{{$", re.M).search(text, dict_start)
+def block_span(text, lang, dict_start, dict_end):
+    start = re.compile(rf"^    {lang}: \{{$", re.M).search(text, dict_start, dict_end)
     if not start:
         return None
     end = re.compile(r"^    \},?$", re.M).search(text, start.end())
@@ -115,7 +126,7 @@ def import_():
                           if messages.get(f"{d}:{k}", ("", ""))[1] and messages[f"{d}:{k}"][1] != current.get(k)}
                 if not wanted:
                     continue
-                span = block_span(text, lang, dict_at)
+                span = block_span(text, lang, dict_at, dict_end)
                 if span is None:
                     print(f"{po.relative_to(ROOT)}: {lang} is not a language of {path} yet, "
                           "register it (languages list and tests) before importing", file=sys.stderr)
@@ -126,7 +137,11 @@ def import_():
                     if line.search(body):
                         body = line.sub(lambda m: f"{m.group(1)}{key}: {quote(value)}{m.group(2)}", body, count=1)
                     else:
-                        body = body.rstrip("\n") + f"\n        {key}: {quote(value)},\n"
+                        body = body.rstrip("\n")
+                        if body and not body.endswith((",", "{")):
+                            body += ","
+                        body += f"\n        {key}: {quote(value)},\n"
+                body = re.sub(r",\s*$", "", body) + "\n"  # no comma before the closing brace
                 text = text[:span[0]] + body + text[span[1]:]
         file.write_text(text, encoding="utf-8")
         print(f"{path}: written")

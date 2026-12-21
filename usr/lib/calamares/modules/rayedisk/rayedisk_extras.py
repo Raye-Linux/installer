@@ -29,7 +29,9 @@ WALLPAPER_LIMIT = 64 * 1024 * 1024
 WINDOWS_WALLPAPER = "AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
 WINDOWS_WALLPAPER_NAME = {"en": "Windows wallpaper", "fr": "Fond d'écran Windows",
                           "es": "Fondo de pantalla de Windows", "de": "Windows-Hintergrundbild",
-                          "pt_BR": "Tela de fundo do Windows", "it": "Sfondo di Windows", "uk": "Шпалери Windows"}
+                          "pt_BR": "Tela de fundo do Windows", "it": "Sfondo di Windows", "uk": "Шпалери Windows",
+                          # Machine translation (2026-12), please review.
+                          "ru": "Обои Windows", "hu": "Windows háttérkép"}
 DCONF_KEYS = ("/org/gnome/desktop/background/picture-uri", "/org/gnome/desktop/background/picture-uri-dark",
               "/org/cinnamon/desktop/background/picture-uri", "/org/mate/desktop/background/picture-filename")
 FLATPAK_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}")
@@ -436,6 +438,13 @@ WORDS = {
     "uk": {"title": "Ваші програми повернулися",
            "back": "Програми зі старої системи встановлено знову: %s.",
            "missing": "Немає в Крамниці: %s."},
+    # Machine translation (2026-12), please review.
+    "ru": {"title": "Ваши приложения вернулись",
+           "back": "Приложения из прежней системы снова установлены: %s.",
+           "missing": "Нет в Магазине: %s."},
+    "hu": {"title": "Az alkalmazásai visszakerültek",
+           "back": "A régi rendszer alkalmazásai újra telepítve: %s.",
+           "missing": "Nincs az Áruházban: %s."},
 }
 SCRIPT = r"""#!/bin/sh
 # After the first sign-in: what Raye kept from the system it replaced,

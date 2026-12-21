@@ -107,6 +107,23 @@ TEXT = {
            "notice": ("Ваш диск зашифровано. {unlocked} Якщо його колись не вдасться розблокувати, "
                       "цей ключ відновлення відкриє його: {key}. Запишіть його та зберігайте "
                       "окремо від цього комп’ютера.")},
+    # Machine translation (2026-12), please review.
+    "ru": {"name": "Настройка шифрования диска",
+           "failed": "Не удалось добавить ключ восстановления",
+           "failed_detail": "Диск зашифрован, но добавить ключ восстановления не удалось.",
+           "tpm": "Этот компьютер разблокирует свой диск сам.",
+           "password": "Диск запрашивает пароль при запуске компьютера.",
+           "notice": ("Ваш диск зашифрован. {unlocked} Если его когда-нибудь не удастся разблокировать, "
+                      "этот ключ восстановления откроет его: {key}. Запишите его и храните "
+                      "отдельно от этого компьютера.")},
+    "hu": {"name": "A lemeztitkosítás beállítása",
+           "failed": "Nem sikerült hozzáadni a helyreállítási kulcsot",
+           "failed_detail": "A lemez titkosítva van, de a helyreállítási kulcsot nem sikerült hozzáadni.",
+           "tpm": "Ez a számítógép magától oldja fel a lemezét.",
+           "password": "A lemez a számítógép indulásakor kéri a jelszavát.",
+           "notice": ("A lemeze titkosítva van. {unlocked} Ha egyszer nem lehetne feloldani, "
+                      "ez a helyreállítási kulcs nyitja: {key}. Írja fel, és őrizze "
+                      "máshol, ne ezen a számítógépen.")},
 }
 
 

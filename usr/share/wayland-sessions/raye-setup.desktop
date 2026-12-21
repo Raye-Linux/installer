@@ -7,6 +7,9 @@ Name[de]=Raye-Setup
 Name[pt_BR]=Instalação do Raye
 Name[it]=Installazione di Raye
 Name[uk]=Встановлення Raye
+# Machine translation (2026-12), please review.
+Name[ru]=Установка Raye
+Name[hu]=Raye telepítő
 Comment=Install Raye Linux on this PC
 Comment[fr]=Installer Raye Linux sur ce PC
 Comment[es]=Instala Raye Linux en este PC
@@ -14,5 +17,8 @@ Comment[de]=Raye Linux auf diesem PC installieren
 Comment[pt_BR]=Instalar o Raye Linux neste PC
 Comment[it]=Installa Raye Linux su questo PC
 Comment[uk]=Встановити Raye Linux на цей ПК
+# Machine translation (2026-12), please review.
+Comment[ru]=Установить Raye Linux на этот ПК
+Comment[hu]=A Raye Linux telepítése erre a gépre
 Exec=/usr/libexec/raye-setup-session
 DesktopNames=KDE

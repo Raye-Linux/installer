@@ -9,1495 +9,1793 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Machine translation (2026-12), please review.
 #. accountFailed
 msgctxt "words:accountFailed"
 msgid "Signing in didn't work. Try again, or sign in later from Settings."
-msgstr ""
+msgstr "A bejelentkezés nem sikerült. Próbálja újra, vagy jelentkezzen be később a Beállításokban."
 
+# Machine translation (2026-12), please review.
 #. accountSignedIn
 msgctxt "words:accountSignedIn"
 msgid "Signed in as %1."
-msgstr ""
+msgstr "Bejelentkezve mint %1."
 
+# Machine translation (2026-12), please review.
 #. accountWaiting
 msgctxt "words:accountWaiting"
 msgid "Finish signing in in your browser. This page waits for you."
-msgstr ""
+msgstr "Fejezze be a bejelentkezést a böngészőben. Ez a lap megvárja Önt."
 
+# Machine translation (2026-12), please review.
 #. signinTitle
 msgctxt "words:signinTitle"
 msgid "How do you want to sign in?"
-msgstr ""
+msgstr "Hogyan szeretne bejelentkezni?"
 
+# Machine translation (2026-12), please review.
 #. signinText
 msgctxt "words:signinText"
 msgid "Your password always works, and changes to the system (sudo) still ask for it. A PIN is a quicker way to sign in and unlock this PC."
-msgstr ""
+msgstr "A jelszava mindig működik, és a rendszer módosításaihoz (sudo) továbbra is kéri. A PIN-kóddal gyorsabban jelentkezhet be és oldhatja fel ezt a számítógépet."
 
+# Machine translation (2026-12), please review.
 #. signinPassword
 msgctxt "words:signinPassword"
 msgid "Password"
-msgstr ""
+msgstr "Jelszó"
 
+# Machine translation (2026-12), please review.
 #. signinPasswordLine
 msgctxt "words:signinPasswordLine"
 msgid "Sign in with the password you just chose."
-msgstr ""
+msgstr "Bejelentkezés az imént választott jelszóval."
 
+# Machine translation (2026-12), please review.
 #. signinPin
 msgctxt "words:signinPin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN-kód"
 
+# Machine translation (2026-12), please review.
 #. signinPinLine
 msgctxt "words:signinPinLine"
 msgid "Sign in and unlock with a short number. Your password still works."
-msgstr ""
+msgstr "Bejelentkezés és feloldás egy rövid számmal. A jelszava továbbra is működik."
 
+# Machine translation (2026-12), please review.
 #. pin
 msgctxt "words:pin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN-kód"
 
+# Machine translation (2026-12), please review.
 #. confirmPin
 msgctxt "words:confirmPin"
 msgid "Confirm the PIN"
-msgstr ""
+msgstr "PIN-kód megerősítése"
 
+# Machine translation (2026-12), please review.
 #. pinLength
 msgctxt "words:pinLength"
 msgid "A PIN has 4 to 12 digits."
-msgstr ""
+msgstr "A PIN-kód 4–12 számjegyből áll."
 
+# Machine translation (2026-12), please review.
 #. pinDigits
 msgctxt "words:pinDigits"
 msgid "A PIN has digits only."
-msgstr ""
+msgstr "A PIN-kód csak számjegyeket tartalmazhat."
 
+# Machine translation (2026-12), please review.
 #. pinSimple
 msgctxt "words:pinSimple"
 msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
-msgstr ""
+msgstr "Ezt a PIN-kódot túl könnyű kitalálni. Kerülje az ismétlődő vagy egymást követő számjegyeket."
 
+# Machine translation (2026-12), please review.
 #. pinsDiffer
 msgctxt "words:pinsDiffer"
 msgid "The two PINs don't match."
-msgstr ""
+msgstr "A két PIN-kód nem egyezik."
 
+# Machine translation (2026-12), please review.
 #. pinWallet
 msgctxt "words:pinWallet"
 msgid "Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
-msgstr ""
+msgstr "A jelszavakat a KDE Walletben tároló alkalmazások (Wi-Fi, böngészők) egyszer kérik a jelszavát, miután PIN-kóddal jelentkezett be."
 
+# Machine translation (2026-12), please review.
 #. questionsTitle
 msgctxt "words:questionsTitle"
 msgid "Create security questions"
-msgstr ""
+msgstr "Biztonsági kérdések létrehozása"
 
+# Machine translation (2026-12), please review.
 #. questionsText
 msgctxt "words:questionsText"
 msgid "If you forget your PIN or password, answer these on the sign-in or lock screen to set a new one. Pick questions only you can answer."
-msgstr ""
+msgstr "Ha elfelejti a PIN-kódját vagy jelszavát, a bejelentkezési vagy zárolási képernyőn ezekre válaszolva állíthat be újat. Olyan kérdéseket válasszon, amelyekre csak Ön tud válaszolni."
 
+# Machine translation (2026-12), please review.
 #. questionLabel
 msgctxt "words:questionLabel"
 msgid "Security question %1"
-msgstr ""
+msgstr "%1. biztonsági kérdés"
 
+# Machine translation (2026-12), please review.
 #. answerLabel
 msgctxt "words:answerLabel"
 msgid "Your answer"
-msgstr ""
+msgstr "Az Ön válasza"
 
+# Machine translation (2026-12), please review.
 #. questionsSame
 msgctxt "words:questionsSame"
 msgid "Choose three different questions."
-msgstr ""
+msgstr "Válasszon három különböző kérdést."
 
+# Machine translation (2026-12), please review.
 #. questionsNote
 msgctxt "words:questionsNote"
 msgid "Answers ignore capitals, accents and punctuation. Raye keeps only a scrambled check of them, never the text."
-msgstr ""
+msgstr "A válaszoknál nem számítanak a nagybetűk, az ékezetek és az írásjelek. A Raye csak egy összekevert ellenőrző értéket őriz meg, a szöveget soha."
 
+# Machine translation (2026-12), please review.
 #. question_pet
 msgctxt "words:question_pet"
 msgid "What was the name of your first pet?"
-msgstr ""
+msgstr "Hogy hívták az első háziállatát?"
 
+# Machine translation (2026-12), please review.
 #. question_city
 msgctxt "words:question_city"
 msgid "In what city were you born?"
-msgstr ""
+msgstr "Melyik városban született?"
 
+# Machine translation (2026-12), please review.
 #. question_teacher
 msgctxt "words:question_teacher"
 msgid "What was the name of your favorite teacher?"
-msgstr ""
+msgstr "Hogy hívták a kedvenc tanárát?"
 
+# Machine translation (2026-12), please review.
 #. question_street
 msgctxt "words:question_street"
 msgid "What was the name of the street you grew up on?"
-msgstr ""
+msgstr "Mi volt a neve az utcának, ahol felnőtt?"
 
+# Machine translation (2026-12), please review.
 #. question_friend
 msgctxt "words:question_friend"
 msgid "What is the first name of your childhood best friend?"
-msgstr ""
+msgstr "Mi a gyermekkori legjobb barátja keresztneve?"
 
+# Machine translation (2026-12), please review.
 #. question_food
 msgctxt "words:question_food"
 msgid "What was your favorite food as a child?"
-msgstr ""
+msgstr "Mi volt a kedvenc étele gyerekkorában?"
 
+# Machine translation (2026-12), please review.
 #. question_car
 msgctxt "words:question_car"
 msgid "What was the make of your first car?"
-msgstr ""
+msgstr "Milyen márkájú volt az első autója?"
 
+# Machine translation (2026-12), please review.
 #. question_school
 msgctxt "words:question_school"
 msgid "What was the name of your first school?"
-msgstr ""
+msgstr "Mi volt az első iskolája neve?"
 
+# Machine translation (2026-12), please review.
 #. setupName
 msgctxt "words:setupName"
 msgid "Raye Setup"
-msgstr ""
+msgstr "Raye Telepítő"
 
+# Machine translation (2026-12), please review.
 #. quit
 msgctxt "words:quit"
 msgid "Close Setup"
-msgstr ""
+msgstr "Telepítő bezárása"
 
+# Machine translation (2026-12), please review.
 #. back
 msgctxt "words:back"
 msgid "Back"
-msgstr ""
+msgstr "Vissza"
 
+# Machine translation (2026-12), please review.
 #. next
 msgctxt "words:next"
 msgid "Next"
-msgstr ""
+msgstr "Tovább"
 
+# Machine translation (2026-12), please review.
 #. accept
 msgctxt "words:accept"
 msgid "Accept"
-msgstr ""
+msgstr "Elfogadás"
 
+# Machine translation (2026-12), please review.
 #. install
 msgctxt "words:install"
 msgid "Install"
-msgstr ""
+msgstr "Telepítés"
 
+# Machine translation (2026-12), please review.
 #. restartNow
 msgctxt "words:restartNow"
 msgid "Restart now"
-msgstr ""
+msgstr "Újraindítás most"
 
+# Machine translation (2026-12), please review.
 #. skip
 msgctxt "words:skip"
 msgid "Skip for now"
-msgstr ""
+msgstr "Kihagyás most"
 
+# Machine translation (2026-12), please review.
 #. change
 msgctxt "words:change"
 msgid "Change"
-msgstr ""
+msgstr "Módosítás"
 
+# Machine translation (2026-12), please review.
 #. done
 msgctxt "words:done"
 msgid "Done"
-msgstr ""
+msgstr "Kész"
 
+# Machine translation (2026-12), please review.
 #. search
 msgctxt "words:search"
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
+# Machine translation (2026-12), please review.
 #. stageRegion
 msgctxt "words:stageRegion"
 msgid "Region"
-msgstr ""
+msgstr "Régió"
 
+# Machine translation (2026-12), please review.
 #. stageNetwork
 msgctxt "words:stageNetwork"
 msgid "Network"
-msgstr ""
+msgstr "Hálózat"
 
+# Machine translation (2026-12), please review.
 #. stageDisk
 msgctxt "words:stageDisk"
 msgid "Disk"
-msgstr ""
+msgstr "Lemez"
 
+# Machine translation (2026-12), please review.
 #. stageAccount
 msgctxt "words:stageAccount"
 msgid "Account"
-msgstr ""
+msgstr "Fiók"
 
+# Machine translation (2026-12), please review.
 #. stagePrivacy
 msgctxt "words:stagePrivacy"
 msgid "Privacy"
-msgstr ""
+msgstr "Adatvédelem"
 
+# Machine translation (2026-12), please review.
 #. stageDesktop
 msgctxt "words:stageDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Asztal"
 
+# Machine translation (2026-12), please review.
 #. stageInstall
 msgctxt "words:stageInstall"
 msgid "Install"
-msgstr ""
+msgstr "Telepítés"
 
+# Machine translation (2026-12), please review.
 #. stageOf
 msgctxt "words:stageOf"
 msgid "Step %1 of %2: %3"
-msgstr ""
+msgstr "%1. lépés / %2: %3"
 
+# Machine translation (2026-12), please review.
 #. quitTitle
 msgctxt "words:quitTitle"
 msgid "Quit Setup?"
-msgstr ""
+msgstr "Kilép a Telepítőből?"
 
+# Machine translation (2026-12), please review.
 #. quitText
 msgctxt "words:quitText"
 msgid "Raye isn't installed yet. Your PC will restart, and nothing on it has been changed."
-msgstr ""
+msgstr "A Raye még nincs telepítve. A számítógép újraindul, és semmi nem változott rajta."
 
+# Machine translation (2026-12), please review.
 #. quitRestart
 msgctxt "words:quitRestart"
 msgid "Restart"
-msgstr ""
+msgstr "Újraindítás"
 
+# Machine translation (2026-12), please review.
 #. quitShutDown
 msgctxt "words:quitShutDown"
 msgid "Shut down"
-msgstr ""
+msgstr "Leállítás"
 
+# Machine translation (2026-12), please review.
 #. quitTextDesktop
 msgctxt "words:quitTextDesktop"
 msgid "Raye isn't installed yet, and nothing on your PC has been changed. You'll go back to the desktop."
-msgstr ""
+msgstr "A Raye még nincs telepítve, és semmi nem változott a számítógépen. Visszatér az asztalra."
 
+# Machine translation (2026-12), please review.
 #. quitClose
 msgctxt "words:quitClose"
 msgid "Quit Setup"
-msgstr ""
+msgstr "Kilépés a Telepítőből"
 
+# Machine translation (2026-12), please review.
 #. accessibility
 msgctxt "words:accessibility"
 msgid "Accessibility"
-msgstr ""
+msgstr "Akadálymentesítés"
 
+# Machine translation (2026-12), please review.
 #. onScreenKeyboard
 msgctxt "words:onScreenKeyboard"
 msgid "On-screen keyboard"
-msgstr ""
+msgstr "Képernyő-billentyűzet"
 
+# Machine translation (2026-12), please review.
 #. screenReader
 msgctxt "words:screenReader"
 msgid "Screen reader"
-msgstr ""
+msgstr "Képernyőolvasó"
 
+# Machine translation (2026-12), please review.
 #. screenReaderHint
 msgctxt "words:screenReaderHint"
 msgid "Windows key + Alt + S"
-msgstr ""
+msgstr "Windows billentyű + Alt + S"
 
+# Machine translation (2026-12), please review.
 #. languageTitle
 msgctxt "words:languageTitle"
 msgid "Choose your language"
-msgstr ""
+msgstr "Válasszon nyelvet"
 
+# Machine translation (2026-12), please review.
 #. languageText
 msgctxt "words:languageText"
 msgid "You can add more languages later in Settings."
-msgstr ""
+msgstr "Később további nyelveket adhat hozzá a Beállításokban."
 
+# Machine translation (2026-12), please review.
 #. languageSearch
 msgctxt "words:languageSearch"
 msgid "Search for a language"
-msgstr ""
+msgstr "Nyelv keresése"
 
+# Machine translation (2026-12), please review.
 #. notReadyTitle
 msgctxt "words:notReadyTitle"
 msgid "This PC can't run Raye"
-msgstr ""
+msgstr "Ez a számítógép nem tudja futtatni a Raye-t"
 
+# Machine translation (2026-12), please review.
 #. lowMemory
 msgctxt "words:lowMemory"
 msgid "This PC has less than 2 GB of memory. Raye installs and runs in light mode, but apps open slowly. 2 GB or more is better."
-msgstr ""
+msgstr "Ebben a számítógépben kevesebb mint 2 GB memória van. A Raye telepíthető és könnyített módban fut, de az alkalmazások lassan nyílnak meg. Legalább 2 GB ajánlott."
 
+# Machine translation (2026-12), please review.
 #. notReadyLine
 msgctxt "words:notReadyLine"
 msgid "Fix this, then start Setup again:"
-msgstr ""
+msgstr "Javítsa ezt, majd indítsa újra a Telepítőt:"
 
+# Machine translation (2026-12), please review.
 #. cpuOldTitle
 msgctxt "words:cpuOldTitle"
 msgid "This PC's processor is on the older side"
-msgstr ""
+msgstr "A számítógép processzora már régebbi"
 
+# Machine translation (2026-12), please review.
 #. cpuOldText
 msgctxt "words:cpuOldText"
 msgid "Raye Linux runs on it, but some apps and games need a newer processor and won't open."
-msgstr ""
+msgstr "A Raye Linux fut rajta, de egyes alkalmazások és játékok újabb processzort igényelnek, és nem indulnak el."
 
+# Machine translation (2026-12), please review.
 #. cpuTooOldTitle
 msgctxt "words:cpuTooOldTitle"
 msgid "This PC's processor is too old for Raye Linux"
-msgstr ""
+msgstr "A számítógép processzora túl régi a Raye Linuxhoz"
 
+# Machine translation (2026-12), please review.
 #. cpuTooOldText
 msgctxt "words:cpuTooOldText"
 msgid "Raye needs a 64-bit processor with SSE2. It won't start on this one."
-msgstr ""
+msgstr "A Raye-hez 64 bites, SSE2-támogatású processzor szükséges. Ezen nem indul el."
 
+# Machine translation (2026-12), please review.
 #. beforeTitle
 msgctxt "words:beforeTitle"
 msgid "Before you install next to Windows"
-msgstr ""
+msgstr "Mielőtt a Windows mellé telepít"
 
+# Machine translation (2026-12), please review.
 #. beforeTitleDisk
 msgctxt "words:beforeTitleDisk"
 msgid "Before you install"
-msgstr ""
+msgstr "Telepítés előtt"
 
+# Machine translation (2026-12), please review.
 #. bitlocker
 msgctxt "words:bitlocker"
 msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
-msgstr ""
+msgstr "A Windows BitLockerrel van titkosítva. Ha mellé szeretné telepíteni a Raye-t, indítsa el a Windowst, nyissa meg A BitLocker kezelése lehetőséget, válassza a Védelem felfüggesztése parancsot, majd jöjjön vissza. A BitLocker helyreállítási kulcsát tartsa kéznél."
 
+# Machine translation (2026-12), please review.
 #. hibernated
 msgctxt "words:hibernated"
 msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
-msgstr ""
+msgstr "A Windows nincs teljesen leállítva (gyorsindítás vagy hibernálás). A Windowsban nyissa meg: Vezérlőpult > Energiagazdálkodási lehetőségek > A főkapcsológombok funkciójának megadása, törölje a Gyorsindítás bekapcsolása jelölését, majd állítsa le a számítógépet."
 
+# Machine translation (2026-12), please review.
 #. ntfsDirty
 msgctxt "words:ntfsDirty"
 msgid "Windows wasn't shut down properly, so Raye can't make room next to it. Start Windows, then shut it down from the Start menu -- not Sleep, not Restart -- and come back."
-msgstr ""
+msgstr "A Windows nem lett szabályosan leállítva, ezért a Raye nem tud helyet csinálni mellette. Indítsa el a Windowst, majd állítsa le a Start menüből -- ne Alvó állapotot és ne Újraindítást válasszon --, és jöjjön vissza."
 
+# Machine translation (2026-12), please review.
 #. ntfsCheck
 msgctxt "words:ntfsCheck"
 msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
-msgstr ""
+msgstr "A Windows ellenőrizni szeretné ezt a lemezt, mielőtt bármi más hozzányúlna. Indítsa el a Windowst, nyisson meg egy rendszergazdai parancssort, futtassa a chkdsk /f parancsot, és indítsa újra kétszer a Windowst, hogy befejeződjön."
 
+# Machine translation (2026-12), please review.
 #. ntfsBusy
 msgctxt "words:ntfsBusy"
 msgid "Something else is holding this Windows volume -- another system that is still running, or a RAID set the firmware set up. Raye can't make room next to it."
-msgstr ""
+msgstr "Valami más használja ezt a Windows-kötetet -- egy másik, még futó rendszer vagy a firmware által beállított RAID-tömb. A Raye nem tud helyet csinálni mellette."
 
+# Machine translation (2026-12), please review.
 #. ntfsUnknown
 msgctxt "words:ntfsUnknown"
 msgid "Raye couldn't make sense of the Windows volume on this disk, so it won't try to resize it. Erase the disk or pick another one."
-msgstr ""
+msgstr "A Raye nem tudta értelmezni a lemezen lévő Windows-kötetet, ezért nem próbálja átméretezni. Törölje a lemezt, vagy válasszon másikat."
 
+# Machine translation (2026-12), please review.
 #. sharedEfi
 msgctxt "words:sharedEfi"
 msgid "Another Linux system starts from this disk. Raye gets a boot partition of its own next to it, so that system keeps starting the way it does now."
-msgstr ""
+msgstr "Erről a lemezről egy másik Linux rendszer indul. A Raye saját rendszerindító partíciót kap mellette, így az a rendszer ugyanúgy indul, mint most."
 
+# Machine translation (2026-12), please review.
 #. linuxHibernated
 msgctxt "words:linuxHibernated"
 msgid "A Linux system on this disk is hibernated. Start it, shut it down normally, then come back."
-msgstr ""
+msgstr "A lemezen egy Linux rendszer hibernálva van. Indítsa el, állítsa le szabályosan, majd jöjjön vissza."
 
+# Machine translation (2026-12), please review.
 #. linuxCheck
 msgctxt "words:linuxCheck"
 msgid "%1 wasn't shut down properly, so Raye won't resize it. Start it, shut it down normally, then come back."
-msgstr ""
+msgstr "A(z) %1 nem lett szabályosan leállítva, ezért a Raye nem méretezi át. Indítsa el, állítsa le szabályosan, majd jöjjön vissza."
 
+# Machine translation (2026-12), please review.
 #. linuxUnknown
 msgctxt "words:linuxUnknown"
 msgid "Raye couldn't read %1 well enough to resize it safely."
-msgstr ""
+msgstr "A Raye nem tudta elég jól beolvasni a következőt a biztonságos átméretezéshez: %1."
 
+# Machine translation (2026-12), please review.
 #. btrfsMulti
 msgctxt "words:btrfsMulti"
 msgid "%1 spans more than one disk, so Raye can't make it smaller."
-msgstr ""
+msgstr "A(z) %1 több lemezre terjed ki, ezért a Raye nem tudja kisebbre venni."
 
+# Machine translation (2026-12), please review.
 #. xfs
 msgctxt "words:xfs"
 msgid "%1 uses XFS, which can't be made smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "A(z) %1 XFS fájlrendszert használ, amely nem zsugorítható. Lecserélheti, vagy használhatja a szabad helyet."
 
+# Machine translation (2026-12), please review.
 #. encrypted
 msgctxt "words:encrypted"
 msgid "%1 is encrypted, so Raye can't make it smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "A(z) %1 titkosítva van, ezért a Raye nem tudja kisebbre venni. Lecserélheti, vagy használhatja a szabad helyet."
 
+# Machine translation (2026-12), please review.
 #. lvm
 msgctxt "words:lvm"
 msgid "%1 uses LVM, so Raye can't make it smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "A(z) %1 LVM-et használ, ezért a Raye nem tudja kisebbre venni. Lecserélheti, vagy használhatja a szabad helyet."
 
+# Machine translation (2026-12), please review.
 #. fullTable
 msgctxt "words:fullTable"
 msgid "This disk's older layout already holds as many partitions as it can, so Raye can only be installed on it by erasing it."
-msgstr ""
+msgstr "A lemez régebbi elrendezése már a lehető legtöbb partíciót tartalmazza, ezért a Raye csak a lemez törlésével telepíthető rá."
 
+# Machine translation (2026-12), please review.
 #. eraseStillFine
 msgctxt "words:eraseStillFine"
 msgid "You can still go on if you mean to erase the disk."
-msgstr ""
+msgstr "Ha törölni szeretné a lemezt, továbbra is folytathatja."
 
+# Machine translation (2026-12), please review.
 #. regionTitle
 msgctxt "words:regionTitle"
 msgid "Is this the right country or region?"
-msgstr ""
+msgstr "Ez a megfelelő ország vagy régió?"
 
+# Machine translation (2026-12), please review.
 #. regionText
 msgctxt "words:regionText"
 msgid "This sets your time zone and the way dates and numbers look."
-msgstr ""
+msgstr "Ez állítja be az időzónát, valamint a dátumok és számok megjelenését."
 
+# Machine translation (2026-12), please review.
 #. regionSearch
 msgctxt "words:regionSearch"
 msgid "Search for a country or region"
-msgstr ""
+msgstr "Ország vagy régió keresése"
 
+# Machine translation (2026-12), please review.
 #. timeZone
 msgctxt "words:timeZone"
 msgid "Time zone"
-msgstr ""
+msgstr "Időzóna"
 
+# Machine translation (2026-12), please review.
 #. notListed
 msgctxt "words:notListed"
 msgid "My country isn't listed"
-msgstr ""
+msgstr "Az országom nem szerepel a listában"
 
+# Machine translation (2026-12), please review.
 #. pickZone
 msgctxt "words:pickZone"
 msgid "Pick your time zone"
-msgstr ""
+msgstr "Válassza ki az időzónát"
 
+# Machine translation (2026-12), please review.
 #. zoneArea
 msgctxt "words:zoneArea"
 msgid "Area"
-msgstr ""
+msgstr "Terület"
 
+# Machine translation (2026-12), please review.
 #. zoneCity
 msgctxt "words:zoneCity"
 msgid "City"
-msgstr ""
+msgstr "Város"
 
+# Machine translation (2026-12), please review.
 #. backToList
 msgctxt "words:backToList"
 msgid "Back to the list"
-msgstr ""
+msgstr "Vissza a listához"
 
+# Machine translation (2026-12), please review.
 #. keyboardTitle
 msgctxt "words:keyboardTitle"
 msgid "Is this the right keyboard layout?"
-msgstr ""
+msgstr "Ez a megfelelő billentyűzetkiosztás?"
 
+# Machine translation (2026-12), please review.
 #. keyboardText
 msgctxt "words:keyboardText"
 msgid "If you also use another layout, you can add it below."
-msgstr ""
+msgstr "Ha másik kiosztást is használ, alább hozzáadhatja."
 
+# Machine translation (2026-12), please review.
 #. keyboardSearch
 msgctxt "words:keyboardSearch"
 msgid "Search for a layout"
-msgstr ""
+msgstr "Kiosztás keresése"
 
+# Machine translation (2026-12), please review.
 #. variant
 msgctxt "words:variant"
 msgid "Type"
-msgstr ""
+msgstr "Típus"
 
+# Machine translation (2026-12), please review.
 #. variantDefault
 msgctxt "words:variantDefault"
 msgid "Default"
-msgstr ""
+msgstr "Alapértelmezett"
 
+# Machine translation (2026-12), please review.
 #. addSecond
 msgctxt "words:addSecond"
 msgid "Add a second layout"
-msgstr ""
+msgstr "Második kiosztás hozzáadása"
 
+# Machine translation (2026-12), please review.
 #. secondLayout
 msgctxt "words:secondLayout"
 msgid "Second layout"
-msgstr ""
+msgstr "Második kiosztás"
 
+# Machine translation (2026-12), please review.
 #. remove
 msgctxt "words:remove"
 msgid "Remove"
-msgstr ""
+msgstr "Eltávolítás"
 
+# Machine translation (2026-12), please review.
 #. switchHint
 msgctxt "words:switchHint"
 msgid "Switch layouts with Windows key + Space."
-msgstr ""
+msgstr "Kiosztást a Windows billentyű + Szóköz kombinációval válthat."
 
+# Machine translation (2026-12), please review.
 #. tryKeyboard
 msgctxt "words:tryKeyboard"
 msgid "Type here to try your keyboard"
-msgstr ""
+msgstr "Gépeljen ide a billentyűzet kipróbálásához"
 
+# Machine translation (2026-12), please review.
 #. chooseSecond
 msgctxt "words:chooseSecond"
 msgid "Choose the second layout"
-msgstr ""
+msgstr "Válassza ki a második kiosztást"
 
+# Machine translation (2026-12), please review.
 #. networkTitle
 msgctxt "words:networkTitle"
 msgid "Let's connect you to a network"
-msgstr ""
+msgstr "Csatlakozzon egy hálózathoz"
 
+# Machine translation (2026-12), please review.
 #. networkText
 msgctxt "words:networkText"
 msgid "Raye uses the internet to set the clock and get the latest fixes after setup."
-msgstr ""
+msgstr "A Raye az interneten keresztül állítja be az órát, és a telepítés után letölti a legújabb javításokat."
 
+# Machine translation (2026-12), please review.
 #. connectedTo
 msgctxt "words:connectedTo"
 msgid "Connected to %1"
-msgstr ""
+msgstr "Csatlakoztatva ehhez: %1"
 
+# Machine translation (2026-12), please review.
 #. wiredConnected
 msgctxt "words:wiredConnected"
 msgid "Connected with a cable"
-msgstr ""
+msgstr "Kábelen csatlakoztatva"
 
+# Machine translation (2026-12), please review.
 #. online
 msgctxt "words:online"
 msgid "You're online."
-msgstr ""
+msgstr "Online állapotban van."
 
+# Machine translation (2026-12), please review.
 #. wifiPassword
 msgctxt "words:wifiPassword"
 msgid "Network security key"
-msgstr ""
+msgstr "Hálózati biztonsági kulcs"
 
+# Machine translation (2026-12), please review.
 #. connect
 msgctxt "words:connect"
 msgid "Connect"
-msgstr ""
+msgstr "Csatlakozás"
 
+# Machine translation (2026-12), please review.
 #. connecting
 msgctxt "words:connecting"
 msgid "Connecting…"
-msgstr ""
+msgstr "Csatlakozás…"
 
+# Machine translation (2026-12), please review.
 #. connected
 msgctxt "words:connected"
 msgid "Connected"
-msgstr ""
+msgstr "Csatlakoztatva"
 
+# Machine translation (2026-12), please review.
 #. secured
 msgctxt "words:secured"
 msgid "Secured"
-msgstr ""
+msgstr "Védett"
 
+# Machine translation (2026-12), please review.
 #. open
 msgctxt "words:open"
 msgid "Open"
-msgstr ""
+msgstr "Nyílt"
 
+# Machine translation (2026-12), please review.
 #. couldNotConnect
 msgctxt "words:couldNotConnect"
 msgid "Couldn't connect to %1. Check the key and try again."
-msgstr ""
+msgstr "Nem sikerült csatlakozni ehhez: %1. Ellenőrizze a kulcsot, és próbálja újra."
 
+# Machine translation (2026-12), please review.
 #. noInternet
 msgctxt "words:noInternet"
 msgid "I don't have internet"
-msgstr ""
+msgstr "Nincs internetem"
 
+# Machine translation (2026-12), please review.
 #. signInPage
 msgctxt "words:signInPage"
 msgid "This network wants you to sign in on a web page. Use another network, or continue without the internet."
-msgstr ""
+msgstr "Ez a hálózat weblapon való bejelentkezést kér. Használjon másik hálózatot, vagy folytassa internet nélkül."
 
+# Machine translation (2026-12), please review.
 #. limited
 msgctxt "words:limited"
 msgid "Connected to the network, but the internet can't be reached."
-msgstr ""
+msgstr "Csatlakozott a hálózathoz, de az internet nem érhető el."
 
+# Machine translation (2026-12), please review.
 #. noCard
 msgctxt "words:noCard"
 msgid "No network card was found on this PC. You can continue without the internet."
-msgstr ""
+msgstr "Nem található hálózati kártya ebben a számítógépben. Folytathatja internet nélkül."
 
+# Machine translation (2026-12), please review.
 #. noWifi
 msgctxt "words:noWifi"
 msgid "No Wi-Fi card was found. Plug in a network cable, or continue without the internet."
-msgstr ""
+msgstr "Nem található Wi-Fi-kártya. Csatlakoztasson hálózati kábelt, vagy folytassa internet nélkül."
 
+# Machine translation (2026-12), please review.
 #. scanning
 msgctxt "words:scanning"
 msgid "Looking for networks…"
-msgstr ""
+msgstr "Hálózatok keresése…"
 
+# Machine translation (2026-12), please review.
 #. diskTitle
 msgctxt "words:diskTitle"
 msgid "Where do you want to install Raye?"
-msgstr ""
+msgstr "Hová szeretné telepíteni a Raye-t?"
 
+# Machine translation (2026-12), please review.
 #. diskText
 msgctxt "words:diskText"
 msgid "Choose how Raye uses this disk."
-msgstr ""
+msgstr "Válassza ki, hogyan használja a Raye ezt a lemezt."
 
+# Machine translation (2026-12), please review.
 #. diskScanning
 msgctxt "words:diskScanning"
 msgid "Checking your disks…"
-msgstr ""
+msgstr "Lemezek ellenőrzése…"
 
+# Machine translation (2026-12), please review.
 #. diskNone
 msgctxt "words:diskNone"
 msgid "Raye can't find a disk to install on."
-msgstr ""
+msgstr "A Raye nem talál lemezt, amelyre telepíthetne."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedLive
 msgctxt "words:diskBlockedLive"
 msgid "this is the USB stick Raye started from."
-msgstr ""
+msgstr "ez az az USB-meghajtó, amelyről a Raye elindult."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
 msgid "too small. Raye needs at least 28 GB."
-msgstr ""
+msgstr "túl kicsi. A Raye-nek legalább 28 GB szükséges."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"
 msgid "something on it is in use, so Raye won't touch it."
-msgstr ""
+msgstr "valami használatban van rajta, ezért a Raye nem nyúl hozzá."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedUnreadable
 msgctxt "words:diskBlockedUnreadable"
 msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
-msgstr ""
+msgstr "a Raye nem tudta beolvasni, ezért nem nyúl hozzá. Ellenőrizze a kábelt, vagy indítsa újra a számítógépet, és próbálja újra."
 
+# Machine translation (2026-12), please review.
 #. diskSize
 msgctxt "words:diskSize"
 msgid "%1 GB"
-msgstr ""
+msgstr "%1 GB"
 
+# Machine translation (2026-12), please review.
 #. diskShare
 msgctxt "words:diskShare"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
+# Machine translation (2026-12), please review.
 #. diskThisPartition
 msgctxt "words:diskThisPartition"
 msgid "this partition"
-msgstr ""
+msgstr "ez a partíció"
 
+# Machine translation (2026-12), please review.
 #. diskThisVolume
 msgctxt "words:diskThisVolume"
 msgid "this partition"
-msgstr ""
+msgstr "ez a partíció"
 
+# Machine translation (2026-12), please review.
 #. diskShrinkTitle
 msgctxt "words:diskShrinkTitle"
 msgid "Install next to %1"
-msgstr ""
+msgstr "Telepítés e mellé: %1"
 
+# Machine translation (2026-12), please review.
 #. diskShrinkLine
 msgctxt "words:diskShrinkLine"
 msgid "%1 and your files stay. Raye takes room from its volume."
-msgstr ""
+msgstr "A(z) %1 és a fájljai megmaradnak. A Raye a kötetéből vesz el helyet."
 
+# Machine translation (2026-12), please review.
 #. diskShrinkNote
 msgctxt "words:diskShrinkNote"
 msgid "Windows may check its disk the first time it starts afterwards. Let it finish."
-msgstr ""
+msgstr "A Windows az ezt követő első indításkor ellenőrizheti a lemezét. Hagyja, hogy befejezze."
 
+# Machine translation (2026-12), please review.
 #. diskShrinkNoteLinux
 msgctxt "words:diskShrinkNoteLinux"
 msgid "Raye checks the volume first and stops if anything looks wrong. Back up anything you can't lose before you go on."
-msgstr ""
+msgstr "A Raye először ellenőrzi a kötetet, és leáll, ha bármi nincs rendben. Folytatás előtt készítsen biztonsági másolatot mindenről, amit nem veszíthet el."
 
+# Machine translation (2026-12), please review.
 #. diskReplacePartition
 msgctxt "words:diskReplacePartition"
 msgid "partition %1 (%2)"
-msgstr ""
+msgstr "%1. partíció (%2)"
 
+# Machine translation (2026-12), please review.
 #. confirmCancel
 msgctxt "words:confirmCancel"
 msgid "Cancel"
-msgstr ""
+msgstr "Mégse"
 
+# Machine translation (2026-12), please review.
 #. confirmEraseTitle
 msgctxt "words:confirmEraseTitle"
 msgid "Erase this disk?"
-msgstr ""
+msgstr "Törli ezt a lemezt?"
 
+# Machine translation (2026-12), please review.
 #. confirmEraseText
 msgctxt "words:confirmEraseText"
 msgid "Everything on %1 will be deleted: files, apps, settings and any other system on it. This can't be undone."
-msgstr ""
+msgstr "A(z) %1 teljes tartalma törlődik: fájlok, alkalmazások, beállítások és minden más rajta lévő rendszer. Ez nem vonható vissza."
 
+# Machine translation (2026-12), please review.
 #. confirmErase
 msgctxt "words:confirmErase"
 msgid "Erase"
-msgstr ""
+msgstr "Törlés"
 
+# Machine translation (2026-12), please review.
 #. confirmReplaceTitle
 msgctxt "words:confirmReplaceTitle"
 msgid "Delete %1?"
-msgstr ""
+msgstr "Törli ezt: %1?"
 
+# Machine translation (2026-12), please review.
 #. confirmReplaceText
 msgctxt "words:confirmReplaceText"
 msgid "Everything on %1 (%2) will be deleted, including the files on it. The rest of the disk stays as it is. This can't be undone."
-msgstr ""
+msgstr "A(z) %1 (%2) teljes tartalma törlődik, a rajta lévő fájlokkal együtt. A lemez többi része változatlan marad. Ez nem vonható vissza."
 
+# Machine translation (2026-12), please review.
 #. confirmReplace
 msgctxt "words:confirmReplace"
 msgid "Delete"
-msgstr ""
+msgstr "Törlés"
 
+# Machine translation (2026-12), please review.
 #. confirmShrinkTitle
 msgctxt "words:confirmShrinkTitle"
 msgid "Make %1 smaller?"
-msgstr ""
+msgstr "Kisebbre veszi ezt: %1?"
 
+# Machine translation (2026-12), please review.
 #. confirmShrinkText
 msgctxt "words:confirmShrinkText"
 msgid "Raye checks %1, then makes it smaller to make room. Its files stay, but a power cut in the middle can damage them, so back up anything important first."
-msgstr ""
+msgstr "A Raye ellenőrzi a következőt: %1, majd kisebbre veszi, hogy helyet csináljon. A fájlok megmaradnak, de egy közben bekövetkező áramszünet megrongálhatja őket, ezért előbb mentsen le minden fontosat."
 
+# Machine translation (2026-12), please review.
 #. confirmShrink
 msgctxt "words:confirmShrink"
 msgid "Continue"
-msgstr ""
+msgstr "Folytatás"
 
+# Machine translation (2026-12), please review.
 #. diskSlider
 msgctxt "words:diskSlider"
 msgid "How much room each system gets"
-msgstr ""
+msgstr "Mennyi helyet kapjanak az egyes rendszerek"
 
+# Machine translation (2026-12), please review.
 #. diskFreeTitle
 msgctxt "words:diskFreeTitle"
 msgid "Use the free space"
-msgstr ""
+msgstr "A szabad hely használata"
 
+# Machine translation (2026-12), please review.
 #. diskFreeLine
 msgctxt "words:diskFreeLine"
 msgid "%1 not used by anything. Nothing else on the disk changes."
-msgstr ""
+msgstr "%1 nincs semmire használva. A lemezen semmi más nem változik."
 
+# Machine translation (2026-12), please review.
 #. diskReplaceTitle
 msgctxt "words:diskReplaceTitle"
 msgid "Replace %1"
-msgstr ""
+msgstr "%1 lecserélése"
 
+# Machine translation (2026-12), please review.
 #. diskReplaceLine
 msgctxt "words:diskReplaceLine"
 msgid "Everything on %1 (%2) will be deleted."
-msgstr ""
+msgstr "A(z) %1 (%2) teljes tartalma törlődik."
 
+# Machine translation (2026-12), please review.
 #. diskEraseTitle
 msgctxt "words:diskEraseTitle"
 msgid "Erase this disk"
-msgstr ""
+msgstr "Lemez törlése"
 
+# Machine translation (2026-12), please review.
 #. diskEraseLine
 msgctxt "words:diskEraseLine"
 msgid "Everything on this disk will be deleted."
-msgstr ""
+msgstr "A lemez teljes tartalma törlődik."
 
+# Machine translation (2026-12), please review.
 #. diskEmptyTitle
 msgctxt "words:diskEmptyTitle"
 msgid "Use this disk"
-msgstr ""
+msgstr "A lemez használata"
 
+# Machine translation (2026-12), please review.
 #. diskEmptyLine
 msgctxt "words:diskEmptyLine"
 msgid "This disk is empty. Raye will use all of it."
-msgstr ""
+msgstr "Ez a lemez üres. A Raye az egészet használni fogja."
 
+# Machine translation (2026-12), please review.
 #. diskOldTable
 msgctxt "words:diskOldTable"
 msgid "This disk uses an older layout, so Raye can only be installed on it by erasing it."
-msgstr ""
+msgstr "Ez a lemez régebbi elrendezést használ, ezért a Raye csak a törlésével telepíthető rá."
 
+# Machine translation (2026-12), please review.
 #. diskNow
 msgctxt "words:diskNow"
 msgid "Now"
-msgstr ""
+msgstr "Most"
 
+# Machine translation (2026-12), please review.
 #. diskAfter
 msgctxt "words:diskAfter"
 msgid "After the install"
-msgstr ""
+msgstr "A telepítés után"
 
+# Machine translation (2026-12), please review.
 #. diskFreeWord
 msgctxt "words:diskFreeWord"
 msgid "Free space"
-msgstr ""
+msgstr "Szabad hely"
 
+# Machine translation (2026-12), please review.
 #. diskWindowsFiles
 msgctxt "words:diskWindowsFiles"
 msgid "Bring my files from Windows after setup"
-msgstr ""
+msgstr "Fájljaim áthozása a Windowsból a telepítés után"
 
+# Machine translation (2026-12), please review.
 #. diskWindowsFilesLine
 msgctxt "words:diskWindowsFilesLine"
 msgid "Windows stays as it is. You'll pick the folders to copy after you first sign in."
-msgstr ""
+msgstr "A Windows változatlan marad. Az első bejelentkezés után választhatja ki a másolandó mappákat."
 
+# Machine translation (2026-12), please review.
 #. diskEncrypt
 msgctxt "words:diskEncrypt"
 msgid "Encrypt Raye with a password"
-msgstr ""
+msgstr "A Raye titkosítása jelszóval"
 
+# Machine translation (2026-12), please review.
 #. diskEncryptLine
 msgctxt "words:diskEncryptLine"
 msgid "If this PC is lost or stolen, nobody can read your files without this password."
-msgstr ""
+msgstr "Ha a számítógép elvész vagy ellopják, e jelszó nélkül senki nem olvashatja a fájljait."
 
+# Machine translation (2026-12), please review.
 #. diskPassLabel
 msgctxt "words:diskPassLabel"
 msgid "Disk password"
-msgstr ""
+msgstr "Lemezjelszó"
 
+# Machine translation (2026-12), please review.
 #. diskPassAgainLabel
 msgctxt "words:diskPassAgainLabel"
 msgid "Confirm disk password"
-msgstr ""
+msgstr "Lemezjelszó megerősítése"
 
+# Machine translation (2026-12), please review.
 #. diskPassShort
 msgctxt "words:diskPassShort"
 msgid "Use at least %1 characters."
-msgstr ""
+msgstr "Legalább %1 karaktert használjon."
 
+# Machine translation (2026-12), please review.
 #. diskPassMismatch
 msgctxt "words:diskPassMismatch"
 msgid "The passwords don't match."
-msgstr ""
+msgstr "A jelszavak nem egyeznek."
 
+# Machine translation (2026-12), please review.
 #. diskLookAgain
 msgctxt "words:diskLookAgain"
 msgid "Refresh"
-msgstr ""
+msgstr "Frissítés"
 
+# Machine translation (2026-12), please review.
 #. diskDetailErase
 msgctxt "words:diskDetailErase"
 msgid "Everything on %1 is deleted."
-msgstr ""
+msgstr "A(z) %1 teljes tartalma törlődik."
 
+# Machine translation (2026-12), please review.
 #. diskDetailShrink
 msgctxt "words:diskDetailShrink"
 msgid "%1 keeps %2."
-msgstr ""
+msgstr "A(z) %1 megtart ennyit: %2."
 
+# Machine translation (2026-12), please review.
 #. diskDetailRaye
 msgctxt "words:diskDetailRaye"
 msgid "Raye gets %1."
-msgstr ""
+msgstr "A Raye ennyit kap: %1."
 
+# Machine translation (2026-12), please review.
 #. diskDetailReplace
 msgctxt "words:diskDetailReplace"
 msgid "%1 (%2) is deleted. Everything else stays."
-msgstr ""
+msgstr "A(z) %1 (%2) törlődik. Minden más megmarad."
 
+# Machine translation (2026-12), please review.
 #. diskDetailEncrypted
 msgctxt "words:diskDetailEncrypted"
 msgid "Raye is encrypted."
-msgstr ""
+msgstr "A Raye titkosítva van."
 
+# Machine translation (2026-12), please review.
 #. folderDesktop
 msgctxt "words:folderDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Asztal"
 
+# Machine translation (2026-12), please review.
 #. folderDocuments
 msgctxt "words:folderDocuments"
 msgid "Documents"
-msgstr ""
+msgstr "Dokumentumok"
 
+# Machine translation (2026-12), please review.
 #. folderDownloads
 msgctxt "words:folderDownloads"
 msgid "Downloads"
-msgstr ""
+msgstr "Letöltések"
 
+# Machine translation (2026-12), please review.
 #. folderMusic
 msgctxt "words:folderMusic"
 msgid "Music"
-msgstr ""
+msgstr "Zene"
 
+# Machine translation (2026-12), please review.
 #. folderPictures
 msgctxt "words:folderPictures"
 msgid "Pictures"
-msgstr ""
+msgstr "Képek"
 
+# Machine translation (2026-12), please review.
 #. folderVideos
 msgctxt "words:folderVideos"
 msgid "Videos"
-msgstr ""
+msgstr "Videók"
 
+# Machine translation (2026-12), please review.
 #. folderFirefox
 msgctxt "words:folderFirefox"
 msgid "Firefox profile"
-msgstr ""
+msgstr "Firefox-profil"
 
+# Machine translation (2026-12), please review.
 #. folderChrome
 msgctxt "words:folderChrome"
 msgid "Chrome profile"
-msgstr ""
+msgstr "Chrome-profil"
 
+# Machine translation (2026-12), please review.
 #. folderChromium
 msgctxt "words:folderChromium"
 msgid "Chromium profile"
-msgstr ""
+msgstr "Chromium-profil"
 
+# Machine translation (2026-12), please review.
 #. keptWallpaper
 msgctxt "words:keptWallpaper"
 msgid "Your wallpaper"
-msgstr ""
+msgstr "A háttérképe"
 
+# Machine translation (2026-12), please review.
 #. keptWifi
 msgctxt "words:keptWifi"
 msgid "Saved Wi-Fi networks"
-msgstr ""
+msgstr "Mentett Wi-Fi-hálózatok"
 
+# Machine translation (2026-12), please review.
 #. keptWifiCount
 msgctxt "words:keptWifiCount"
 msgid "%1 networks"
-msgstr ""
+msgstr "%1 hálózat"
 
+# Machine translation (2026-12), please review.
 #. keptApps
 msgctxt "words:keptApps"
 msgid "Your apps, reinstalled from the Store"
-msgstr ""
+msgstr "Az alkalmazásai, az Áruházból újratelepítve"
 
+# Machine translation (2026-12), please review.
 #. keptAppsCount
 msgctxt "words:keptAppsCount"
 msgid "%1 apps"
-msgstr ""
+msgstr "%1 alkalmazás"
 
+# Machine translation (2026-12), please review.
 #. diskKeepTitle
 msgctxt "words:diskKeepTitle"
 msgid "Replace %1 and keep my files"
-msgstr ""
+msgstr "%1 lecserélése a fájljaim megtartásával"
 
+# Machine translation (2026-12), please review.
 #. diskKeepLine
 msgctxt "words:diskKeepLine"
 msgid "Your Desktop, Documents, Downloads, Music, Pictures and Videos come with you (%2). Everything else on %1 is deleted."
-msgstr ""
+msgstr "Az Asztal, a Dokumentumok, a Letöltések, a Zene, a Képek és a Videók Önnel jönnek (%2). Minden más törlődik innen: %1."
 
+# Machine translation (2026-12), please review.
 #. diskKeepRoom
 msgctxt "words:diskKeepRoom"
 msgid "Raye can't keep your files from %1 here: copying them safely takes %2 on this disk, and there's %3. Copy them to a USB drive first, or free up some space in it."
-msgstr ""
+msgstr "A Raye itt nem tudja megtartani a fájljait innen: %1. A biztonságos másolásukhoz %2 szükséges ezen a lemezen, de csak %3 van. Előbb másolja őket USB-meghajtóra, vagy szabadítson fel helyet."
 
+# Machine translation (2026-12), please review.
 #. diskKeepUnreadable
 msgctxt "words:diskKeepUnreadable"
 msgid "Some of your files on %1 can't be read, so Raye can't promise to keep them. Copy them to a USB drive first."
-msgstr ""
+msgstr "Néhány fájlja nem olvasható innen: %1, ezért a Raye nem ígérheti, hogy megtartja őket. Előbb másolja őket USB-meghajtóra."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepTitle
 msgctxt "words:confirmKeepTitle"
 msgid "Replace %1 and keep your files?"
-msgstr ""
+msgstr "Lecseréli ezt: %1, a fájljai megtartásával?"
 
+# Machine translation (2026-12), please review.
 #. confirmKeepStage
 msgctxt "words:confirmKeepStage"
 msgid "Raye copies these folders into your new account and checks every file. Then %1 is deleted, with its apps, settings and every other file."
-msgstr ""
+msgstr "A Raye átmásolja ezeket a mappákat az új fiókjába, és minden fájlt ellenőriz. Ezután törli ezt: %1, az alkalmazásaival, beállításaival és minden más fájljával együtt."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepHome
 msgctxt "words:confirmKeepHome"
 msgid "These folders move into your new account. The partition they're on stays as it is. %1 is deleted, with its apps and settings."
-msgstr ""
+msgstr "Ezek a mappák átkerülnek az új fiókjába. A partíció, amelyen vannak, változatlan marad. A(z) %1 törlődik az alkalmazásaival és beállításaival együtt."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepSafe
 msgctxt "words:confirmKeepSafe"
 msgid "If a single file can't be copied, %1 isn't deleted."
-msgstr ""
+msgstr "Ha akár egyetlen fájl sem másolható, a(z) %1 nem törlődik."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFolder
 msgctxt "words:confirmKeepFolder"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFiles
 msgctxt "words:confirmKeepFiles"
 msgid "%1 · %2 files"
-msgstr ""
+msgstr "%1 · %2 fájl"
 
+# Machine translation (2026-12), please review.
 #. confirmKeep
 msgctxt "words:confirmKeep"
 msgid "Replace and keep"
-msgstr ""
+msgstr "Csere és megtartás"
 
+# Machine translation (2026-12), please review.
 #. diskDetailKeep
 msgctxt "words:diskDetailKeep"
 msgid "%1 is replaced by Raye. Your folders (%2) come to your new account first."
-msgstr ""
+msgstr "A(z) %1 helyére a Raye kerül. Előbb a mappái (%2) átkerülnek az új fiókjába."
 
+# Machine translation (2026-12), please review.
 #. keepDone
 msgctxt "words:keepDone"
 msgid "Your files from %1 are in your folders."
-msgstr ""
+msgstr "A fájljai innen: %1 a mappáiban vannak."
 
+# Machine translation (2026-12), please review.
 #. keepLeft
 msgctxt "words:keepLeft"
 msgid "Some of your files couldn't be copied. Nothing was lost: all of them are still on this PC, in the partition named raye_files."
-msgstr ""
+msgstr "Néhány fájlját nem sikerült átmásolni. Semmi nem veszett el: mind megvannak még ezen a számítógépen, a raye_files nevű partíción."
 
+# Machine translation (2026-12), please review.
 #. keepNotMoved
 msgctxt "words:keepNotMoved"
 msgid "Some of your folders couldn't be moved. Nothing was deleted: they're still in your Home folder."
-msgstr ""
+msgstr "Néhány mappáját nem sikerült áthelyezni. Semmi nem törlődött: még mindig a Saját mappájában vannak."
 
+# Machine translation (2026-12), please review.
 #. doneDesktopFallback
 msgctxt "words:doneDesktopFallback"
 msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
-msgstr ""
+msgstr "A Hyprland nem telepíthető, ezért a Raye KDE Plasmával indul."
 
+# Machine translation (2026-12), please review.
 #. deviceTitle
 msgctxt "words:deviceTitle"
 msgid "Let's name your device"
-msgstr ""
+msgstr "Adjon nevet az eszköznek"
 
+# Machine translation (2026-12), please review.
 #. deviceText
 msgctxt "words:deviceText"
 msgid "A name makes it easier to recognize this PC on your network and when you share files."
-msgstr ""
+msgstr "A névvel könnyebben felismerhető ez a számítógép a hálózaton és fájlmegosztáskor."
 
+# Machine translation (2026-12), please review.
 #. deviceName
 msgctxt "words:deviceName"
 msgid "Device name"
-msgstr ""
+msgstr "Eszköz neve"
 
+# Machine translation (2026-12), please review.
 #. deviceRules
 msgctxt "words:deviceRules"
 msgid "Letters, numbers and hyphens, up to 63 characters. No spaces."
-msgstr ""
+msgstr "Betűk, számok és kötőjelek, legfeljebb 63 karakter. Szóköz nélkül."
 
+# Machine translation (2026-12), please review.
 #. deviceSkip
 msgctxt "words:deviceSkip"
 msgid "Leave it empty and Raye picks one from your name."
-msgstr ""
+msgstr "Ha üresen hagyja, a Raye az Ön nevéből választ egyet."
 
+# Machine translation (2026-12), please review.
 #. accountTitle
 msgctxt "words:accountTitle"
 msgid "Sign in with your Raye account"
-msgstr ""
+msgstr "Bejelentkezés Raye-fiókkal"
 
+# Machine translation (2026-12), please review.
 #. accountText
 msgctxt "words:accountText"
 msgid "Bring your settings, wallpaper, Store apps and security questions with you. You sign in on the account website, in your browser."
-msgstr ""
+msgstr "Hozza magával a beállításait, háttérképét, áruházbeli alkalmazásait és biztonsági kérdéseit. A fiók webhelyén, a böngészőben jelentkezik be."
 
+# Machine translation (2026-12), please review.
 #. accountSignIn
 msgctxt "words:accountSignIn"
 msgid "Sign in with my Raye account"
-msgstr ""
+msgstr "Bejelentkezés a Raye-fiókommal"
 
+# Machine translation (2026-12), please review.
 #. accountLocal
 msgctxt "words:accountLocal"
 msgid "Use a local account instead"
-msgstr ""
+msgstr "Inkább helyi fiók használata"
 
+# Machine translation (2026-12), please review.
 #. accountLater
 msgctxt "words:accountLater"
 msgid "Sign in later"
-msgstr ""
+msgstr "Bejelentkezés később"
 
+# Machine translation (2026-12), please review.
 #. accountChosen
 msgctxt "words:accountChosen"
 msgid "After setup, Raye opens the account website so you can sign in."
-msgstr ""
+msgstr "A telepítés után a Raye megnyitja a fiók webhelyét, hogy bejelentkezhessen."
 
+# Machine translation (2026-12), please review.
 #. userTitle
 msgctxt "words:userTitle"
 msgid "Who's going to use this PC?"
-msgstr ""
+msgstr "Ki fogja használni ezt a számítógépet?"
 
+# Machine translation (2026-12), please review.
 #. userText
 msgctxt "words:userText"
 msgid "You'll use this name and password to sign in to this PC."
-msgstr ""
+msgstr "Ezzel a névvel és jelszóval fog bejelentkezni erre a számítógépre."
 
+# Machine translation (2026-12), please review.
 #. fullName
 msgctxt "words:fullName"
 msgid "Name"
-msgstr ""
+msgstr "Név"
 
+# Machine translation (2026-12), please review.
 #. userName
 msgctxt "words:userName"
 msgid "Account name"
-msgstr ""
+msgstr "Fióknév"
 
+# Machine translation (2026-12), please review.
 #. userNameLine
 msgctxt "words:userNameLine"
 msgid "Account name: %1"
-msgstr ""
+msgstr "Fióknév: %1"
 
+# Machine translation (2026-12), please review.
 #. password
 msgctxt "words:password"
 msgid "Password"
-msgstr ""
+msgstr "Jelszó"
 
+# Machine translation (2026-12), please review.
 #. confirmPassword
 msgctxt "words:confirmPassword"
 msgid "Confirm password"
-msgstr ""
+msgstr "Jelszó megerősítése"
 
+# Machine translation (2026-12), please review.
 #. passwordsDiffer
 msgctxt "words:passwordsDiffer"
 msgid "The passwords don't match."
-msgstr ""
+msgstr "A jelszavak nem egyeznek."
 
+# Machine translation (2026-12), please review.
 #. hint
 msgctxt "words:hint"
 msgid "Password hint (optional)"
-msgstr ""
+msgstr "Jelszóemlékeztető (nem kötelező)"
 
+# Machine translation (2026-12), please review.
 #. hintLine
 msgctxt "words:hintLine"
 msgid "Shown on the sign-in screen if you forget your password."
-msgstr ""
+msgstr "A bejelentkezési képernyőn jelenik meg, ha elfelejti a jelszavát."
 
+# Machine translation (2026-12), please review.
 #. hintHasPassword
 msgctxt "words:hintHasPassword"
 msgid "The hint can't contain your password."
-msgstr ""
+msgstr "Az emlékeztető nem tartalmazhatja a jelszavát."
 
+# Machine translation (2026-12), please review.
 #. privacyTitle
 msgctxt "words:privacyTitle"
 msgid "Choose privacy settings for your device"
-msgstr ""
+msgstr "Adatvédelmi beállítások választása az eszközhöz"
 
+# Machine translation (2026-12), please review.
 #. privacyText
 msgctxt "words:privacyText"
 msgid "Raye sends nothing about you: no ads, no tracking. You can change these at any time in Settings > Privacy & security."
-msgstr ""
+msgstr "A Raye semmit nem küld Önről: nincs hirdetés, nincs nyomkövetés. Ezek bármikor módosíthatók: Beállítások > Adatvédelem és biztonság."
 
+# Machine translation (2026-12), please review.
 #. location
 msgctxt "words:location"
 msgid "Location"
-msgstr ""
+msgstr "Hely"
 
+# Machine translation (2026-12), please review.
 #. locationOn
 msgctxt "words:locationOn"
 msgid "Apps can ask to know where you are, for weather or maps. Raye asks you before each app gets it."
-msgstr ""
+msgstr "Az alkalmazások lekérdezhetik a tartózkodási helyét az időjáráshoz vagy térképekhez. A Raye minden alkalmazás előtt megkérdezi Önt."
 
+# Machine translation (2026-12), please review.
 #. locationOff
 msgctxt "words:locationOff"
 msgid "No app can know where you are."
-msgstr ""
+msgstr "Egyik alkalmazás sem tudhatja, hol van."
 
+# Machine translation (2026-12), please review.
 #. diagnostics
 msgctxt "words:diagnostics"
 msgid "Usage statistics"
-msgstr ""
+msgstr "Használati statisztikák"
 
+# Machine translation (2026-12), please review.
 #. diagnosticsOn
 msgctxt "words:diagnosticsOn"
 msgid "Send anonymous statistics to KDE, who make the desktop Raye is built on. Nothing that identifies you."
-msgstr ""
+msgstr "Névtelen statisztikák küldése a KDE-nek, amely a Raye alapjául szolgáló asztali környezetet készíti. Semmi, ami azonosítaná Önt."
 
+# Machine translation (2026-12), please review.
 #. diagnosticsOff
 msgctxt "words:diagnosticsOff"
 msgid "Nothing is sent."
-msgstr ""
+msgstr "Semmi nem lesz elküldve."
 
+# Machine translation (2026-12), please review.
 #. history
 msgctxt "words:history"
 msgid "Activity history"
-msgstr ""
+msgstr "Tevékenységelőzmények"
 
+# Machine translation (2026-12), please review.
 #. historyOn
 msgctxt "words:historyOn"
 msgid "Raye remembers the files and apps you use, so you can find them again quickly."
-msgstr ""
+msgstr "A Raye megjegyzi a használt fájlokat és alkalmazásokat, hogy gyorsan újra megtalálja őket."
 
+# Machine translation (2026-12), please review.
 #. historyOff
 msgctxt "words:historyOff"
 msgid "Raye doesn't remember the files and apps you use."
-msgstr ""
+msgstr "A Raye nem jegyzi meg a használt fájlokat és alkalmazásokat."
 
+# Machine translation (2026-12), please review.
 #. on
 msgctxt "words:on"
 msgid "On"
-msgstr ""
+msgstr "Be"
 
+# Machine translation (2026-12), please review.
 #. off
 msgctxt "words:off"
 msgid "Off"
-msgstr ""
+msgstr "Ki"
 
+# Machine translation (2026-12), please review.
 #. desktopTitle
 msgctxt "words:desktopTitle"
 msgid "Choose your desktop"
-msgstr ""
+msgstr "Válassza ki az asztalt"
 
+# Machine translation (2026-12), please review.
 #. desktopText
 msgctxt "words:desktopText"
 msgid "This is what you'll see after you sign in. If you're not sure, keep the one we recommend."
-msgstr ""
+msgstr "Ezt fogja látni bejelentkezés után. Ha nem biztos benne, tartsa meg az ajánlottat."
 
+# Machine translation (2026-12), please review.
 #. desktopPlasma
 msgctxt "words:desktopPlasma"
 msgid "Raye (recommended)"
-msgstr ""
+msgstr "Raye (ajánlott)"
 
+# Machine translation (2026-12), please review.
 #. desktopPlasmaLine
 msgctxt "words:desktopPlasmaLine"
 msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
-msgstr ""
+msgstr "A teljes Raye asztal, amely úgy működik, mint a Windows: tálca, Start menü, húzható és illeszthető ablakok."
 
+# Machine translation (2026-12), please review.
 #. desktopHyprland
 msgctxt "words:desktopHyprland"
 msgid "Hyprland"
-msgstr ""
+msgstr "Hyprland"
 
+# Machine translation (2026-12), please review.
 #. desktopHyprlandLine
 msgctxt "words:desktopHyprlandLine"
 msgid "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland."
-msgstr ""
+msgstr "Csempéző asztal: az ablakok maguktól egymás mellé rendeződnek, és a legtöbb dolgot billentyűzettel végzi. Azoknak, akik már ismerik a Hyprlandet."
 
+# Machine translation (2026-12), please review.
 #. desktopBoth
 msgctxt "words:desktopBoth"
 msgid "KDE Plasma stays installed too. You can switch between the two on the sign-in screen."
-msgstr ""
+msgstr "A KDE Plasma is telepítve marad. A bejelentkezési képernyőn válthat a kettő között."
 
+# Machine translation (2026-12), please review.
 #. desktopStandard
 msgctxt "words:desktopStandard"
 msgid "KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (alapváltozat)"
 
+# Machine translation (2026-12), please review.
 #. desktopStandardLine
 msgctxt "words:desktopStandardLine"
 msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
-msgstr ""
+msgstr "A KDE Plasma úgy, ahogy a KDE készíti: saját kinézet, tálca és billentyűparancsok, ugyanazon a gyors Raye rendszeren."
 
+# Machine translation (2026-12), please review.
 #. desktopKeepRaye
 msgctxt "words:desktopKeepRaye"
 msgid "The Raye desktop stays installed too. You can switch between the two on the sign-in screen."
-msgstr ""
+msgstr "A Raye asztal is telepítve marad. A bejelentkezési képernyőn válthat a kettő között."
 
+# Machine translation (2026-12), please review.
 #. desktopDownload
 msgctxt "words:desktopDownload"
 msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
-msgstr ""
+msgstr "A Raye telepítés közben tölti le a Hyprlandet, ezért maradjon csatlakozva az internethez."
 
+# Machine translation (2026-12), please review.
 #. readyTitle
 msgctxt "words:readyTitle"
 msgid "Ready to install"
-msgstr ""
+msgstr "Készen áll a telepítésre"
 
+# Machine translation (2026-12), please review.
 #. readyText
 msgctxt "words:readyText"
 msgid "Check these choices. Raye starts installing when you select Install."
-msgstr ""
+msgstr "Ellenőrizze ezeket a választásokat. A Raye a Telepítés gomb kiválasztásakor kezdi meg a telepítést."
 
+# Machine translation (2026-12), please review.
 #. readyErase
 msgctxt "words:readyErase"
 msgid "Everything on this disk will be deleted, including your files, apps and settings."
-msgstr ""
+msgstr "A lemez teljes tartalma törlődik, a fájljaival, alkalmazásaival és beállításaival együtt."
 
+# Machine translation (2026-12), please review.
 #. readyRegionCard
 msgctxt "words:readyRegionCard"
 msgid "Language and region"
-msgstr ""
+msgstr "Nyelv és régió"
 
+# Machine translation (2026-12), please review.
 #. readyLanguage
 msgctxt "words:readyLanguage"
 msgid "Language"
-msgstr ""
+msgstr "Nyelv"
 
+# Machine translation (2026-12), please review.
 #. readyCountry
 msgctxt "words:readyCountry"
 msgid "Country or region"
-msgstr ""
+msgstr "Ország vagy régió"
 
+# Machine translation (2026-12), please review.
 #. readyKeyboard
 msgctxt "words:readyKeyboard"
 msgid "Keyboard"
-msgstr ""
+msgstr "Billentyűzet"
 
+# Machine translation (2026-12), please review.
 #. readyDiskCard
 msgctxt "words:readyDiskCard"
 msgid "Disk"
-msgstr ""
+msgstr "Lemez"
 
+# Machine translation (2026-12), please review.
 #. readyDisk
 msgctxt "words:readyDisk"
 msgid "Drive"
-msgstr ""
+msgstr "Meghajtó"
 
+# Machine translation (2026-12), please review.
 #. readyWhat
 msgctxt "words:readyWhat"
 msgid "What happens"
-msgstr ""
+msgstr "Mi történik"
 
+# Machine translation (2026-12), please review.
 #. readyWhatErase
 msgctxt "words:readyWhatErase"
 msgid "Erase the whole disk and install Raye"
-msgstr ""
+msgstr "A teljes lemez törlése és a Raye telepítése"
 
+# Machine translation (2026-12), please review.
 #. readyWhatAlongside
 msgctxt "words:readyWhatAlongside"
 msgid "Install Raye next to what's already on the disk"
-msgstr ""
+msgstr "A Raye telepítése a lemezen már meglévők mellé"
 
+# Machine translation (2026-12), please review.
 #. readyWhatReplace
 msgctxt "words:readyWhatReplace"
 msgid "Replace one partition with Raye"
-msgstr ""
+msgstr "Egy partíció lecserélése a Raye-re"
 
+# Machine translation (2026-12), please review.
 #. readyWhatOther
 msgctxt "words:readyWhatOther"
 msgid "Install Raye on this disk"
-msgstr ""
+msgstr "A Raye telepítése erre a lemezre"
 
+# Machine translation (2026-12), please review.
 #. readyEncryption
 msgctxt "words:readyEncryption"
 msgid "Encryption"
-msgstr ""
+msgstr "Titkosítás"
 
+# Machine translation (2026-12), please review.
 #. readyEncrypted
 msgctxt "words:readyEncrypted"
 msgid "On. You'll get a recovery key after setup."
-msgstr ""
+msgstr "Be. A telepítés után kap egy helyreállítási kulcsot."
 
+# Machine translation (2026-12), please review.
 #. readyNotEncrypted
 msgctxt "words:readyNotEncrypted"
 msgid "Off"
-msgstr ""
+msgstr "Ki"
 
+# Machine translation (2026-12), please review.
 #. readyAccountCard
 msgctxt "words:readyAccountCard"
 msgid "Account"
-msgstr ""
+msgstr "Fiók"
 
+# Machine translation (2026-12), please review.
 #. readyName
 msgctxt "words:readyName"
 msgid "Name"
-msgstr ""
+msgstr "Név"
 
+# Machine translation (2026-12), please review.
 #. readyPcName
 msgctxt "words:readyPcName"
 msgid "PC name"
-msgstr ""
+msgstr "Számítógép neve"
 
+# Machine translation (2026-12), please review.
 #. readyDesktop
 msgctxt "words:readyDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Asztal"
 
+# Machine translation (2026-12), please review.
 #. readyDetailsShow
 msgctxt "words:readyDetailsShow"
 msgid "Show disk details"
-msgstr ""
+msgstr "Lemez részleteinek megjelenítése"
 
+# Machine translation (2026-12), please review.
 #. readyDetailsHide
 msgctxt "words:readyDetailsHide"
 msgid "Hide disk details"
-msgstr ""
+msgstr "Lemez részleteinek elrejtése"
 
+# Machine translation (2026-12), please review.
 #. installingTitle
 msgctxt "words:installingTitle"
 msgid "Installing Raye"
-msgstr ""
+msgstr "A Raye telepítése"
 
+# Machine translation (2026-12), please review.
 #. installingText
 msgctxt "words:installingText"
 msgid "This takes a few minutes. You can leave your PC alone."
-msgstr ""
+msgstr "Ez néhány percig tart. A számítógépet magára hagyhatja."
 
+# Machine translation (2026-12), please review.
 #. installStarting
 msgctxt "words:installStarting"
 msgid "Getting ready"
-msgstr ""
+msgstr "Előkészítés"
 
+# Machine translation (2026-12), please review.
 #. installStepOf
 msgctxt "words:installStepOf"
 msgid "Step %1 of %2"
-msgstr ""
+msgstr "%1. lépés / %2"
 
+# Machine translation (2026-12), please review.
 #. installDisk
 msgctxt "words:installDisk"
 msgid "Getting the disk ready"
-msgstr ""
+msgstr "A lemez előkészítése"
 
+# Machine translation (2026-12), please review.
 #. installCopy
 msgctxt "words:installCopy"
 msgid "Copying Raye"
-msgstr ""
+msgstr "A Raye másolása"
 
+# Machine translation (2026-12), please review.
 #. installDownload
 msgctxt "words:installDownload"
 msgid "Downloading updates and language packs"
-msgstr ""
+msgstr "Frissítések és nyelvi csomagok letöltése"
 
+# Machine translation (2026-12), please review.
 #. installDrivers
 msgctxt "words:installDrivers"
 msgid "Installing drivers"
-msgstr ""
+msgstr "Illesztőprogramok telepítése"
 
+# Machine translation (2026-12), please review.
 #. installSetup
 msgctxt "words:installSetup"
 msgid "Setting things up"
-msgstr ""
+msgstr "Beállítások elvégzése"
 
+# Machine translation (2026-12), please review.
 #. installFinish
 msgctxt "words:installFinish"
 msgid "Finishing up"
-msgstr ""
+msgstr "Befejezés"
 
+# Machine translation (2026-12), please review.
 #. showDetails
 msgctxt "words:showDetails"
 msgid "Show details"
-msgstr ""
+msgstr "Részletek megjelenítése"
 
+# Machine translation (2026-12), please review.
 #. hideDetails
 msgctxt "words:hideDetails"
 msgid "Hide details"
-msgstr ""
+msgstr "Részletek elrejtése"
 
+# Machine translation (2026-12), please review.
 #. tipStart
 msgctxt "words:tipStart"
 msgid "Press the Windows key to open Start: your apps, files and settings in one place."
-msgstr ""
+msgstr "A Start menü a Windows billentyűvel nyitható meg: alkalmazásai, fájljai és beállításai egy helyen."
 
+# Machine translation (2026-12), please review.
 #. tipStore
 msgctxt "words:tipStore"
 msgid "Get apps and games in one click from Raye Store."
-msgstr ""
+msgstr "Alkalmazások és játékok egy kattintással a Raye Áruházból."
 
+# Machine translation (2026-12), please review.
 #. tipFiles
 msgctxt "words:tipFiles"
 msgid "Your files have a home in Files, with Documents, Pictures and Downloads ready."
-msgstr ""
+msgstr "A fájljai a Fájlok alkalmazásban kaptak helyet, a Dokumentumok, Képek és Letöltések mappa készen várja."
 
+# Machine translation (2026-12), please review.
 #. tipUpdate
 msgctxt "words:tipUpdate"
 msgid "Updates install while you work. Only the few that need a restart wait for one."
-msgstr ""
+msgstr "A frissítések munka közben települnek. Csak az a néhány vár, amelyik újraindítást igényel."
 
+# Machine translation (2026-12), please review.
 #. doneTitle
 msgctxt "words:doneTitle"
 msgid "Raye is installed"
-msgstr ""
+msgstr "A Raye telepítve van"
 
+# Machine translation (2026-12), please review.
 #. doneText
 msgctxt "words:doneText"
 msgid "Your PC restarts to finish. Take out the USB stick when the screen goes dark."
-msgstr ""
+msgstr "A számítógép a befejezéshez újraindul. Vegye ki az USB-meghajtót, amikor a képernyő elsötétül."
 
+# Machine translation (2026-12), please review.
 #. restartIn
 msgctxt "words:restartIn"
 msgid "Restarting in %1 s"
-msgstr ""
+msgstr "Újraindítás %1 mp múlva"
 
+# Machine translation (2026-12), please review.
 #. doneKernelTitle
 msgctxt "words:doneKernelTitle"
 msgid "One last step after the restart"
-msgstr ""
+msgstr "Még egy utolsó lépés az újraindítás után"
 
 # Machine translation (2026-12), please review.
 #. doneKernelSteps
@@ -1505,102 +1803,122 @@ msgctxt "words:doneKernelSteps"
 msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead."
 msgstr "10 másodpercre megjelenik egy kék képernyő. Nyomjon meg egy billentyűt, válassza az Enroll MOK, majd a Continue, majd a Yes lehetőséget, és írja be ezt a kódot. A kód csak ennél az újraindításnál érvényes: ha lemarad róla, a Raye a szokásos módon indul el, és helyette egy új kódot mutat."
 
+# Machine translation (2026-12), please review.
 #. failedTitle
 msgctxt "words:failedTitle"
 msgid "Something went wrong"
-msgstr ""
+msgstr "Hiba történt"
 
+# Machine translation (2026-12), please review.
 #. failedText
 msgctxt "words:failedText"
 msgid "Raye couldn't be installed."
-msgstr ""
+msgstr "A Raye-t nem sikerült telepíteni."
 
+# Machine translation (2026-12), please review.
 #. failedDetails
 msgctxt "words:failedDetails"
 msgid "What happened"
-msgstr ""
+msgstr "Mi történt"
 
+# Machine translation (2026-12), please review.
 #. failedRestart
 msgctxt "words:failedRestart"
 msgid "Restart your PC and try again. If it happens again, the details below help find out why."
-msgstr ""
+msgstr "Indítsa újra a számítógépet, és próbálja újra. Ha ismét előfordul, az alábbi részletek segítenek kideríteni az okát."
 
+# Machine translation (2026-12), please review.
 #. failedMedium
 msgctxt "words:failedMedium"
 msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
-msgstr ""
+msgstr "A Raye nem tudta beolvasni az USB-meghajtót, amelyről elindult: lehet, hogy hibásan lett megírva vagy elhasználódott. Írja meg újra a meghajtót, lehetőleg egy másikat, és kezdje elölről."
 
+# Machine translation (2026-12), please review.
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"
-msgstr ""
+msgstr "Licencek"
 
+# Machine translation (2026-12), please review.
 #. licenceText
 msgctxt "words:licenceText"
 msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
-msgstr ""
+msgstr "A Raye Telepítő a Calamarest használja, amely a GNU GPL 3.0 vagy újabb verziója szerinti szabad szoftver. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot és a Calamares csapata."
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryTitle
 msgctxt "words:hardwareSummaryTitle"
 msgid "Hardware check"
-msgstr ""
+msgstr "Hardverellenőrzés"
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryLine
 msgctxt "words:hardwareSummaryLine"
 msgid "%1 · %2 · %3"
-msgstr ""
+msgstr "%1 · %2 · %3"
 
+# Machine translation (2026-12), please review.
 #. firmwareUefi
 msgctxt "words:firmwareUefi"
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
+# Machine translation (2026-12), please review.
 #. firmwareBios
 msgctxt "words:firmwareBios"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
+# Machine translation (2026-12), please review.
 #. cpuOptimizedReady
 msgctxt "words:cpuOptimizedReady"
 msgid "x86-64-v3 optimized"
-msgstr ""
+msgstr "x86-64-v3-ra optimalizálva"
 
+# Machine translation (2026-12), please review.
 #. cpuLevelLabel
 msgctxt "words:cpuLevelLabel"
 msgid "x86-64-v%1"
-msgstr ""
+msgstr "x86-64-v%1"
 
+# Machine translation (2026-12), please review.
 #. diskCountOne
 msgctxt "words:diskCountOne"
 msgid "1 drive detected"
-msgstr ""
+msgstr "1 meghajtó észlelve"
 
+# Machine translation (2026-12), please review.
 #. diskCountMany
 msgctxt "words:diskCountMany"
 msgid "%1 drives detected"
-msgstr ""
+msgstr "%1 meghajtó észlelve"
 
+# Machine translation (2026-12), please review.
 #. diskProbeSummaryTitle
 msgctxt "words:diskProbeSummaryTitle"
 msgid "Detected drives"
-msgstr ""
+msgstr "Észlelt meghajtók"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEntry
 msgctxt "words:diskProbeEntry"
 msgid "%1 (%2 · %3)"
-msgstr ""
+msgstr "%1 (%2 · %3)"
 
+# Machine translation (2026-12), please review.
 #. diskProbePartitions
 msgctxt "words:diskProbePartitions"
 msgid "%1 partitions"
-msgstr ""
+msgstr "%1 partíció"
 
+# Machine translation (2026-12), please review.
 #. diskProbeOnePartition
 msgctxt "words:diskProbeOnePartition"
 msgid "1 partition"
-msgstr ""
+msgstr "1 partíció"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEmpty
 msgctxt "words:diskProbeEmpty"
 msgid "Empty"
-msgstr ""
+msgstr "Üres"

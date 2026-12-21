@@ -8,6 +8,9 @@ Name[de]=Willkommen bei Raye
 Name[pt_BR]=Boas-vindas ao Raye
 Name[it]=Benvenuto in Raye
 Name[uk]=Ласкаво просимо до Raye
+# Machine translation (2026-12), please review.
+Name[ru]=Добро пожаловать в Raye
+Name[hu]=Üdvözli a Raye
 Exec=/usr/bin/raye-first-run
 Icon=raye-eye
 NoDisplay=true

@@ -9,202 +9,242 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Machine translation (2026-12), please review.
 #. heading
 msgctxt "words:heading"
 msgid "Write down your recovery key"
-msgstr ""
+msgstr "Írja fel a helyreállítási kulcsot"
 
+# Machine translation (2026-12), please review.
 #. why
 msgctxt "words:why"
 msgid "Your disk is encrypted. If you forget its password or move the disk to another PC, this key is the only way to open it. Keep it somewhere other than this PC."
-msgstr ""
+msgstr "A lemez titkosítva van. Ha elfelejti a jelszavát, vagy másik számítógépbe teszi a lemezt, csak ezzel a kulccsal nyitható meg. Ne ezen a számítógépen tárolja."
 
+# Machine translation (2026-12), please review.
 #. copy
 msgctxt "words:copy"
 msgid "Copy"
-msgstr ""
+msgstr "Másolás"
 
+# Machine translation (2026-12), please review.
 #. copied
 msgctxt "words:copied"
 msgid "Copied"
-msgstr ""
+msgstr "Másolva"
 
+# Machine translation (2026-12), please review.
 #. save
 msgctxt "words:save"
 msgid "Save a copy…"
-msgstr ""
+msgstr "Másolat mentése…"
 
+# Machine translation (2026-12), please review.
 #. savedBox
 msgctxt "words:savedBox"
 msgid "I saved my recovery key"
-msgstr ""
+msgstr "Elmentettem a helyreállítási kulcsot"
 
+# Machine translation (2026-12), please review.
 #. done
 msgctxt "words:done"
 msgid "Done"
-msgstr ""
+msgstr "Kész"
 
+# Machine translation (2026-12), please review.
 #. later
 msgctxt "words:later"
 msgid "Later"
-msgstr ""
+msgstr "Később"
 
+# Machine translation (2026-12), please review.
 #. copySaveError
 msgctxt "words:copySaveError"
 msgid "Couldn’t save a copy of the recovery key."
-msgstr ""
+msgstr "Nem sikerült elmenteni a helyreállítási kulcs másolatát."
 
+# Machine translation (2026-12), please review.
 #. fileKind
 msgctxt "words:fileKind"
 msgid "Text file (*.txt)"
-msgstr ""
+msgstr "Szövegfájl (*.txt)"
 
+# Machine translation (2026-12), please review.
 #. welcomeHeading
 msgctxt "welcomeWords:welcomeHeading"
 msgid "Welcome to Raye"
-msgstr ""
+msgstr "Üdvözli a Raye"
 
+# Machine translation (2026-12), please review.
 #. welcomeBody
 msgctxt "welcomeWords:welcomeBody"
 msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
-msgstr ""
+msgstr "Fejezzük be a számítógép beállítását. Kereshet illesztőprogramokat és frissítéseket, telepíthet alkalmazásokat, beállíthat egy Raye-fiókot, és kiválaszthatja az asztal megjelenését."
 
+# Machine translation (2026-12), please review.
 #. driversHeading
 msgctxt "welcomeWords:driversHeading"
 msgid "Drivers"
-msgstr ""
+msgstr "Illesztőprogramok"
 
+# Machine translation (2026-12), please review.
 #. driversBody
 msgctxt "welcomeWords:driversBody"
 msgid "Check for optional drivers for your hardware, such as your graphics card."
-msgstr ""
+msgstr "Keressen választható illesztőprogramokat a hardveréhez, például a grafikus kártyához."
 
+# Machine translation (2026-12), please review.
 #. updatesHeading
 msgctxt "welcomeWords:updatesHeading"
 msgid "Updates"
-msgstr ""
+msgstr "Frissítések"
 
+# Machine translation (2026-12), please review.
 #. updatesBody
 msgctxt "welcomeWords:updatesBody"
 msgid "Check for updates to keep your PC secure and up to date."
-msgstr ""
+msgstr "Keressen frissítéseket, hogy a számítógép biztonságos és naprakész legyen."
 
+# Machine translation (2026-12), please review.
 #. appsHeading
 msgctxt "welcomeWords:appsHeading"
 msgid "Apps"
-msgstr ""
+msgstr "Alkalmazások"
 
+# Machine translation (2026-12), please review.
 #. appsBody
 msgctxt "welcomeWords:appsBody"
 msgid "Open the Store to find and install apps."
-msgstr ""
+msgstr "Nyissa meg az Áruházat alkalmazások kereséséhez és telepítéséhez."
 
+# Machine translation (2026-12), please review.
 #. accountHeading
 msgctxt "welcomeWords:accountHeading"
 msgid "Raye account"
-msgstr ""
+msgstr "Raye-fiók"
 
+# Machine translation (2026-12), please review.
 #. accountBody
 msgctxt "welcomeWords:accountBody"
 msgid "Open Settings to sign in or create a Raye account."
-msgstr ""
+msgstr "Nyissa meg a Beállításokat a bejelentkezéshez vagy Raye-fiók létrehozásához."
 
+# Machine translation (2026-12), please review.
 #. lookHeading
 msgctxt "welcomeWords:lookHeading"
 msgid "Make Raye yours"
-msgstr ""
+msgstr "Tegye a Raye-t a sajátjává"
 
+# Machine translation (2026-12), please review.
 #. lookBody
 msgctxt "welcomeWords:lookBody"
 msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
-msgstr ""
+msgstr "Válassza ki az asztal elrendezését. Ezt, valamint a világos vagy sötét módot bármikor módosíthatja a Beállításokban."
 
+# Machine translation (2026-12), please review.
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
 msgid "Windows 11 style"
-msgstr ""
+msgstr "Windows 11 stílus"
 
+# Machine translation (2026-12), please review.
 #. lookElevenLine
 msgctxt "welcomeWords:lookElevenLine"
 msgid "Centered taskbar, rounded corners, Settings with a side list"
-msgstr ""
+msgstr "Középre igazított tálca, lekerekített sarkok, Beállítások oldalsó listával"
 
+# Machine translation (2026-12), please review.
 #. lookTen
 msgctxt "welcomeWords:lookTen"
 msgid "Windows 10 style"
-msgstr ""
+msgstr "Windows 10 stílus"
 
+# Machine translation (2026-12), please review.
 #. lookTenLine
 msgctxt "welcomeWords:lookTenLine"
 msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
-msgstr ""
+msgstr "Tálca balra igazítva, szögletes sarkok, Start csempékkel, lapok a Feladatkezelőben"
 
+# Machine translation (2026-12), please review.
 #. helpHeading
 msgctxt "welcomeWords:helpHeading"
 msgid "Get help"
-msgstr ""
+msgstr "Segítség kérése"
 
+# Machine translation (2026-12), please review.
 #. helpBody
 msgctxt "welcomeWords:helpBody"
 msgid "Find guides in the handbook or ask the Raye community on Discord."
-msgstr ""
+msgstr "Útmutatókat talál a kézikönyvben, vagy kérdezze a Raye közösséget a Discordon."
 
+# Machine translation (2026-12), please review.
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
 msgid "Join the Raye Discord"
-msgstr ""
+msgstr "Csatlakozás a Raye Discordhoz"
 
+# Machine translation (2026-12), please review.
 #. helpWebsite
 msgctxt "welcomeWords:helpWebsite"
 msgid "Visit the Raye website"
-msgstr ""
+msgstr "A Raye webhelyének felkeresése"
 
+# Machine translation (2026-12), please review.
 #. helpHandbook
 msgctxt "welcomeWords:helpHandbook"
 msgid "Read the handbook"
-msgstr ""
+msgstr "A kézikönyv elolvasása"
 
+# Machine translation (2026-12), please review.
 #. openSettings
 msgctxt "welcomeWords:openSettings"
 msgid "Open Settings"
-msgstr ""
+msgstr "Beállítások megnyitása"
 
+# Machine translation (2026-12), please review.
 #. openStore
 msgctxt "welcomeWords:openStore"
 msgid "Open the Store"
-msgstr ""
+msgstr "Áruház megnyitása"
 
+# Machine translation (2026-12), please review.
 #. welcomeBack
 msgctxt "welcomeWords:welcomeBack"
 msgid "Back"
-msgstr ""
+msgstr "Vissza"
 
+# Machine translation (2026-12), please review.
 #. welcomeNext
 msgctxt "welcomeWords:welcomeNext"
 msgid "Next"
-msgstr ""
+msgstr "Tovább"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkip
 msgctxt "welcomeWords:welcomeSkip"
 msgid "Skip"
-msgstr ""
+msgstr "Kihagyás"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkipAll
 msgctxt "welcomeWords:welcomeSkipAll"
 msgid "Skip all"
-msgstr ""
+msgstr "Az összes kihagyása"
 
+# Machine translation (2026-12), please review.
 #. welcomeFinish
 msgctxt "welcomeWords:welcomeFinish"
 msgid "Finish"
-msgstr ""
+msgstr "Befejezés"
 
+# Machine translation (2026-12), please review.
 #. welcomeSaveError
 msgctxt "welcomeWords:welcomeSaveError"
 msgid "Couldn’t save your progress. Please try again."
-msgstr ""
+msgstr "Nem sikerült menteni a haladást. Próbálja újra."
 
+# Machine translation (2026-12), please review.
 #. welcomeOpenError
 msgctxt "welcomeWords:welcomeOpenError"
 msgid "Couldn’t open that destination."
-msgstr ""
+msgstr "Nem sikerült megnyitni a célhelyet."

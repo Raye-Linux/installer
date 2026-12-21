@@ -232,6 +232,43 @@ Item {
 
         // ---- network page: never blank
 
+        // ---- long German and Russian lines: wrapped or elided, never cut
+        function cut(item, page, out) {
+            if (!item || !item.visible || item.opacity === 0)
+                return out
+            if (item.text !== undefined && item.contentWidth !== undefined && String(item.text) !== ""
+                    && item.cursorPosition === undefined && item.width > 0) {
+                const right = item.mapToItem(page, 0, 0).x + Math.min(item.width, item.contentWidth)
+                if (item.truncated === true)
+                    out.push("elided: " + item.text)
+                else if (item.contentWidth > item.width + 1 || right > page.width + 1)
+                    out.push(Math.round(item.contentWidth) + " px in " + Math.round(item.width) + ": " + item.text)
+            }
+            for (let i = 0; i < item.children.length; ++i)
+                cut(item.children[i], page, out)
+            return out
+        }
+        function test_long_words_are_not_cut_off_data() {
+            const rows = []
+            for (const lang of ["de", "ru", "hu"])
+                for (const file of ["Language", "Region", "Keyboard", "Network", "Disk", "Account", "SignIn",
+                                    "Desktop", "Privacy", "Questions", "Ready", "Done", "Device", "User"])
+                    rows.push({ tag: lang + " " + file, lang: lang, file: file })
+            return rows
+        }
+        function test_long_words_are_not_cut_off(data) {
+            const was = Theme.language
+            Theme.language = data.lang
+            const step = data.file === "SignIn" ? "signin" : data.file.toLowerCase()
+            const page = load(data.file + ".qml", step)
+            if (page.lang !== undefined)
+                page.lang = data.lang
+            wait(100)
+            const found = cut(page, page, [])
+            Theme.language = was
+            compare(found.join("\n"), "")
+        }
+
         function test_online_by_cable_says_so_with_the_cable_in_the_model() {
             const words = shown(network(4, false, true, [wiredRow(PlasmaNM.Enums.Activated)]))
             verify(words.indexOf(S.t("en", "wiredConnected")) >= 0, "nothing says the cable is in: " + words)

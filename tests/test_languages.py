@@ -18,7 +18,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRANDING = ROOT / "etc/calamares/branding/raye"
 STRINGS = (BRANDING / "strings.js").read_text(encoding="utf-8")
-NEW = ["es", "de", "pt_BR", "it", "uk"]
+NEW = ["es", "de", "pt_BR", "it", "uk", "ru", "hu"]
 ALL = ["en", "fr"] + NEW
 PLACE = re.compile(r"%\d|%s|\{[a-z_]+\}")
 
@@ -71,10 +71,11 @@ def test_welcome_words():
     check_table(words["en"], words["fr"], "Welcome words.js fr")
 
 
-def test_language_page_offers_the_six_languages():
+def test_language_page_offers_every_language():
     offered = re.search(r"var offeredLanguages = (\[[^\]]*\])", STRINGS).group(1)
     assert json.loads(offered) == ["English", "French", "Spanish", "German", "Portuguese (Brazil)", "Italian",
-                                   "Italian (Italy)", "Ukrainian", "Ukrainian (Ukraine)"]
+                                   "Italian (Italy)", "Ukrainian", "Ukrainian (Ukraine)",
+                                   "Russian", "Russian (Russia)", "Hungarian", "Hungarian (Hungary)"]
     page = (BRANDING / "pages/Language.qml").read_text(encoding="utf-8")
     assert "S.offeredLanguage(englishLabel)" in page
     assert json.loads(re.search(r"var languages = (\[[^\]]*\])", STRINGS).group(1)) == ALL

@@ -8,6 +8,9 @@ Name[de]=Raye Linux installieren
 Name[pt_BR]=Instalar o Raye Linux
 Name[it]=Installa Raye Linux
 Name[uk]=Встановити Raye Linux
+# Machine translation (2026-12), please review.
+Name[ru]=Установить Raye Linux
+Name[hu]=A Raye Linux telepítése
 GenericName=Install the system
 GenericName[fr]=Installer le système
 GenericName[es]=Instalar el sistema
@@ -15,6 +18,9 @@ GenericName[de]=System installieren
 GenericName[pt_BR]=Instalar o sistema
 GenericName[it]=Installa il sistema
 GenericName[uk]=Встановити систему
+# Machine translation (2026-12), please review.
+GenericName[ru]=Установить систему
+GenericName[hu]=A rendszer telepítése
 Comment=Install Raye Linux on this computer
 Comment[fr]=Installer Raye Linux sur cet ordinateur
 Comment[es]=Instala Raye Linux en este equipo
@@ -22,6 +28,9 @@ Comment[de]=Raye Linux auf diesem Computer installieren
 Comment[pt_BR]=Instalar o Raye Linux neste computador
 Comment[it]=Installa Raye Linux su questo computer
 Comment[uk]=Встановити Raye Linux на цей комп’ютер
+# Machine translation (2026-12), please review.
+Comment[ru]=Установить Raye Linux на этот компьютер
+Comment[hu]=A Raye Linux telepítése erre a számítógépre
 Exec=/usr/bin/raye-install
 Icon=raye-eye
 Terminal=false

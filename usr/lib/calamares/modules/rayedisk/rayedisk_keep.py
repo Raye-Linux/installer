@@ -40,7 +40,12 @@ FOLDERS = {"en": ENGLISH,
            "it": {"desktop": "Scrivania", "documents": "Documenti", "downloads": "Scaricati",
                   "music": "Musica", "pictures": "Immagini", "videos": "Video"},
            "uk": {"desktop": "Стільниця", "documents": "Документи", "downloads": "Завантаження",
-                  "music": "Музика", "pictures": "Зображення", "videos": "Відео"}}
+                  "music": "Музика", "pictures": "Зображення", "videos": "Відео"},
+           # Machine translation (2026-12), please review.
+           "ru": {"desktop": "Рабочий стол", "documents": "Документы", "downloads": "Загрузки",
+                  "music": "Музыка", "pictures": "Изображения", "videos": "Видео"},
+           "hu": {"desktop": "Asztal", "documents": "Dokumentumok", "downloads": "Letöltések",
+                  "music": "Zene", "pictures": "Képek", "videos": "Videók"}}
 # Browser profiles keep their place in the home: that is where the browser
 # looks. One account's only, even when several are kept.
 PROFILES = {"firefox": ".mozilla/firefox", "chrome": ".config/google-chrome", "chromium": ".config/chromium"}

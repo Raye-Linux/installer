@@ -7,6 +7,9 @@ Name[de]=Willkommen
 Name[pt_BR]=Boas-vindas
 Name[it]=Benvenuto
 Name[uk]=Ласкаво просимо
+# Machine translation (2026-12), please review.
+Name[ru]=Добро пожаловать
+Name[hu]=Üdvözöljük
 Exec=/usr/bin/raye-first-run --welcome
 Icon=raye-eye
 Terminal=false

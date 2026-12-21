@@ -45,6 +45,9 @@ TEXT = {
     "pt_BR": {"name": "Trazendo seus arquivos"},
     "it": {"name": "Trasferimento dei tuoi file"},
     "uk": {"name": "Перенесення ваших файлів"},
+    # Machine translation (2026-12), please review.
+    "ru": {"name": "Перенос ваших файлов"},
+    "hu": {"name": "A fájlok áthozása"},
 }
 
 

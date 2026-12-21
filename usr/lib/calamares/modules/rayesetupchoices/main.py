@@ -83,6 +83,9 @@ NAMES = {
     "pt_BR": "Configurando o teclado e o relógio",
     "it": "Configurazione di tastiera e orologio",
     "uk": "Налаштування клавіатури та годинника",
+    # Machine translation (2026-12), please review.
+    "ru": "Настройка клавиатуры и часов",
+    "hu": "A billentyűzet és az óra beállítása",
 }
 
 
