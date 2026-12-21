@@ -219,7 +219,8 @@ function ofZone(zone) {
 function zoneLabel(country, zone, lang) {
     for (var j = 0; j < country.zones.length; ++j)
         if (country.zones[j][0] === zone)
-            return country.zones[j][lang === "fr" ? 2 : 1] || ""
+            return lang === "fr" ? country.zones[j][2] || ""
+                : (Names.zones[lang] || {})[zone] || country.zones[j][1] || ""
     return ""
 }
 

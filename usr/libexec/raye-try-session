@@ -15,23 +15,60 @@ sessions=${RAYE_SESSIONS:-/usr/share/wayland-sessions}
 install=${RAYE_INSTALL:-/usr/bin/raye-install}
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 
-french() {
+language() {
     case ${LANGUAGE:-${LANG:-}} in
-        fr*) return 0 ;;
+        fr*) echo fr ;;
+        de*) echo de ;;
+        es*) echo es ;;
+        hu*) echo hu ;;
+        it*) echo it ;;
+        pt*) echo pt ;;
+        ru*) echo ru ;;
+        uk*) echo uk ;;
+        *) echo en ;;
     esac
-    return 1
 }
 
 notice() {
-    if french; then
+    # de, es, hu, it, pt, ru, uk: machine translation (2026-12), please review
+    case $(language) in
+    fr)
         title="Vous essayez Raye Linux"
         body="Rien n'est conservé : ce que vous faites ici disparaît au redémarrage du PC. Les disques de votre PC s'ouvrent en lecture seule, rien n'y est modifié. Pour garder Raye, installez-le."
-        button="Installer Raye Linux"
-    else
+        button="Installer Raye Linux" ;;
+    de)
+        title="Sie probieren Raye Linux aus"
+        body="Nichts wird behalten: Was Sie hier tun, ist nach dem Neustart des PCs weg. Die Laufwerke Ihres PCs werden schreibgeschützt geöffnet, daran ändert sich nichts. Um Raye zu behalten, installieren Sie es."
+        button="Raye Linux installieren" ;;
+    es)
+        title="Estás probando Raye Linux"
+        body="No se conserva nada: lo que hagas aquí desaparece al reiniciar el PC. Las unidades de tu PC se abren en solo lectura, así que nada cambia en ellas. Para quedarte con Raye, instálalo."
+        button="Instalar Raye Linux" ;;
+    hu)
+        title="Ön a Raye Linuxot próbálja ki"
+        body="Semmi nem marad meg: amit itt csinál, a gép újraindításakor eltűnik. A gép saját meghajtói csak olvashatóan nyílnak meg, így rajtuk semmi nem változik. A Raye megtartásához telepítse."
+        button="Raye Linux telepítése" ;;
+    it)
+        title="Stai provando Raye Linux"
+        body="Non viene conservato nulla: ciò che fai qui sparisce al riavvio del PC. Le unità del PC si aprono in sola lettura, quindi nulla viene modificato. Per tenere Raye, installalo."
+        button="Installa Raye Linux" ;;
+    pt)
+        title="Você está experimentando o Raye Linux"
+        body="Nada é guardado: o que você fizer aqui some quando o PC reiniciar. As unidades do PC abrem somente para leitura, então nada muda nelas. Para ficar com o Raye, instale-o."
+        button="Instalar o Raye Linux" ;;
+    ru)
+        title="Вы пробуете Raye Linux"
+        body="Ничего не сохраняется: всё, что вы здесь делаете, исчезнет после перезагрузки ПК. Диски вашего ПК открываются только для чтения, на них ничего не меняется. Чтобы оставить Raye, установите его."
+        button="Установить Raye Linux" ;;
+    uk)
+        title="Ви пробуєте Raye Linux"
+        body="Ніщо не зберігається: усе, що ви тут робите, зникне після перезапуску ПК. Диски вашого ПК відкриваються лише для читання, на них нічого не змінюється. Щоб залишити Raye, установіть його."
+        button="Установити Raye Linux" ;;
+    *)
         title="You're trying Raye Linux"
         body="Nothing is kept: what you do here is gone when the PC restarts. Your PC's own drives open read-only, so nothing on them changes. To keep Raye, install it."
-        button="Install Raye Linux"
-    fi
+        button="Install Raye Linux" ;;
+    esac
     # Plasma's notification server can come up a little after autostart;
     # a critical notice stays until it is closed
     tries=0
@@ -84,6 +121,13 @@ if mkdir -p "$config/autostart"; then
 Type=Application
 Name=Trying Raye Linux
 Name[fr]=Essai de Raye Linux
+Name[de]=Raye Linux ausprobieren
+Name[es]=Probando Raye Linux
+Name[hu]=A Raye Linux kipróbálása
+Name[it]=Prova di Raye Linux
+Name[pt_BR]=Experimentando o Raye Linux
+Name[ru]=Знакомство с Raye Linux
+Name[uk]=Знайомство з Raye Linux
 Exec=/usr/libexec/raye-try-session notice
 NoDisplay=true
 OnlyShowIn=KDE;

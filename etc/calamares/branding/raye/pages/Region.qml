@@ -203,7 +203,7 @@ RayeFrame {
             delegate: ListRow {
                 required property var modelData
                 width: ListView.view.width
-                text: modelData[page.lang === "fr" ? 2 : 1]
+                text: Countries.zoneLabel(page.country, modelData[0], page.lang)
                 highlighted: modelData[0] === page.zone
                 onClicked: {
                     page.picked = true
