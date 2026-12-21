@@ -1501,8 +1501,8 @@ msgstr "Un ultimo passaggio dopo il riavvio"
 
 #. doneKernelSteps
 msgctxt "words:doneKernelSteps"
-msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. If you miss it, Raye starts as usual and asks again later."
-msgstr "Viene visualizzata una schermata blu per 10 secondi. Premi un tasto qualsiasi, scegli Enroll MOK, poi Continue, poi Yes e digita questo codice. Se te lo perdi, Raye si avvia come sempre e lo chiederà più tardi."
+msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead."
+msgstr "Viene visualizzata una schermata blu per 10 secondi. Premi un tasto qualsiasi, scegli Enroll MOK, poi Continue, poi Yes e digita questo codice. Questo codice vale solo per quel riavvio: se te lo perdi, Raye si avvia come sempre e mostra un nuovo codice da usare al suo posto."
 
 #. failedTitle
 msgctxt "words:failedTitle"

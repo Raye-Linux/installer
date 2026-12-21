@@ -1501,7 +1501,7 @@ msgstr ""
 
 #. doneKernelSteps
 msgctxt "words:doneKernelSteps"
-msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. If you miss it, Raye starts as usual and asks again later."
+msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead."
 msgstr ""
 
 #. failedTitle
