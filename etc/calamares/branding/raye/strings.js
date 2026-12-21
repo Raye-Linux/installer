@@ -2587,7 +2587,7 @@ var words = {
         doneText: "Для завершения ПК перезагрузится. Извлеките USB-накопитель, когда экран погаснет.",
         restartIn: "Перезагрузка через %1 с",
         doneKernelTitle: "Последний шаг после перезагрузки",
-        doneKernelSteps: "На 10 секунд появится синий экран. Нажмите любую клавишу, выберите Enroll MOK, затем Continue, затем Yes и введите этот код. Если не успеете, Raye запустится как обычно и спросит позже.",
+        doneKernelSteps: "На 10 секунд появится синий экран. Нажмите любую клавишу, выберите Enroll MOK, затем Continue, затем Yes и введите этот код. Он действует только при этой перезагрузке: если не успеете, Raye запустится как обычно и покажет новый код.",
         failedTitle: "Что-то пошло не так",
         failedText: "Не удалось установить Raye.",
         failedDetails: "Что произошло",
@@ -2608,6 +2608,7 @@ var words = {
         diskProbePartitions: "Разделов: %1",
         diskProbeOnePartition: "1 раздел",
         diskProbeEmpty: "Пусто"
+
     },
     hu: {
         accountFailed: "A bejelentkezés nem sikerült. Próbálja újra, vagy jelentkezzen be később a Beállításokban.",
@@ -2908,7 +2909,7 @@ var words = {
         doneText: "A számítógép a befejezéshez újraindul. Vegye ki az USB-meghajtót, amikor a képernyő elsötétül.",
         restartIn: "Újraindítás %1 mp múlva",
         doneKernelTitle: "Még egy utolsó lépés az újraindítás után",
-        doneKernelSteps: "10 másodpercre egy kék képernyő jelenik meg. Nyomjon le egy billentyűt, válassza az Enroll MOK, majd a Continue, majd a Yes lehetőséget, és írja be ezt a kódot. Ha lemarad róla, a Raye a szokásos módon elindul, és később újra megkérdezi.",
+        doneKernelSteps: "10 másodpercre megjelenik egy kék képernyő. Nyomjon meg egy billentyűt, válassza az Enroll MOK, majd a Continue, majd a Yes lehetőséget, és írja be ezt a kódot. A kód csak ennél az újraindításnál érvényes: ha lemarad róla, a Raye a szokásos módon indul el, és helyette egy új kódot mutat.",
         failedTitle: "Hiba történt",
         failedText: "A Raye-t nem sikerült telepíteni.",
         failedDetails: "Mi történt",
@@ -2929,6 +2930,7 @@ var words = {
         diskProbePartitions: "%1 partíció",
         diskProbeOnePartition: "1 partíció",
         diskProbeEmpty: "Üres"
+
     }
 }
 
