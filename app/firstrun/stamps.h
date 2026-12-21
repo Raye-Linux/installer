@@ -33,6 +33,13 @@ inline bool writeStamp(const QString &path, const QByteArray &contents)
         && stamp.write(contents) == contents.size() && stamp.commit();
 }
 
+// The ISO boots with boot=casper: nobody has installed anything yet, so
+// there is no first sign-in to welcome.
+inline bool liveSession(const QByteArray &cmdline)
+{
+    return cmdline.simplified().split(' ').contains("boot=casper");
+}
+
 inline bool markWelcomeDone()
 {
     return writeStamp(welcomeStamp(), "done\n");
