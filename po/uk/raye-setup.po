@@ -679,10 +679,11 @@ msgctxt "words:diskSize"
 msgid "%1 GB"
 msgstr "%1 ГБ"
 
+# Machine translation (2026-12), please review.
 #. diskShare
 msgctxt "words:diskShare"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #. diskThisPartition
 msgctxt "words:diskThisPartition"
@@ -1014,10 +1015,11 @@ msgctxt "words:confirmKeepSafe"
 msgid "If a single file can't be copied, %1 isn't deleted."
 msgstr "Якщо хоча б один файл не вдасться скопіювати, %1 не буде видалено."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFolder
 msgctxt "words:confirmKeepFolder"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #. confirmKeepFiles
 msgctxt "words:confirmKeepFiles"
@@ -1249,10 +1251,11 @@ msgctxt "words:desktopPlasmaLine"
 msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
 msgstr "Повноцінна стільниця Raye, створена подібно до Windows: панель завдань, меню «Пуск», вікна, які можна перетягувати та прикріплювати."
 
+# Machine translation (2026-12), please review.
 #. desktopHyprland
 msgctxt "words:desktopHyprland"
 msgid "Hyprland"
-msgstr ""
+msgstr "Hyprland"
 
 #. desktopHyprlandLine
 msgctxt "words:desktopHyprlandLine"
@@ -1544,30 +1547,34 @@ msgctxt "words:hardwareSummaryTitle"
 msgid "Hardware check"
 msgstr "Перевірка обладнання"
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryLine
 msgctxt "words:hardwareSummaryLine"
 msgid "%1 · %2 · %3"
-msgstr ""
+msgstr "%1 · %2 · %3"
 
+# Machine translation (2026-12), please review.
 #. firmwareUefi
 msgctxt "words:firmwareUefi"
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
+# Machine translation (2026-12), please review.
 #. firmwareBios
 msgctxt "words:firmwareBios"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
 #. cpuOptimizedReady
 msgctxt "words:cpuOptimizedReady"
 msgid "x86-64-v3 optimized"
 msgstr "Оптимізовано для x86-64-v3"
 
+# Machine translation (2026-12), please review.
 #. cpuLevelLabel
 msgctxt "words:cpuLevelLabel"
 msgid "x86-64-v%1"
-msgstr ""
+msgstr "x86-64-v%1"
 
 #. diskCountOne
 msgctxt "words:diskCountOne"
@@ -1584,10 +1591,11 @@ msgctxt "words:diskProbeSummaryTitle"
 msgid "Detected drives"
 msgstr "Виявлені диски"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEntry
 msgctxt "words:diskProbeEntry"
 msgid "%1 (%2 · %3)"
-msgstr ""
+msgstr "%1 (%2 · %3)"
 
 #. diskProbePartitions
 msgctxt "words:diskProbePartitions"

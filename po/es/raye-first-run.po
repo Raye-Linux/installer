@@ -59,152 +59,182 @@ msgctxt "words:fileKind"
 msgid "Text file (*.txt)"
 msgstr "Archivo de texto (*.txt)"
 
+# Machine translation (2026-12), please review.
 #. welcomeHeading
 msgctxt "welcomeWords:welcomeHeading"
 msgid "Welcome to Raye"
-msgstr ""
+msgstr "Te damos la bienvenida a Raye"
 
+# Machine translation (2026-12), please review.
 #. welcomeBody
 msgctxt "welcomeWords:welcomeBody"
 msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
-msgstr ""
+msgstr "Vamos a terminar de configurar tu PC. Puedes buscar controladores y actualizaciones, instalar aplicaciones, configurar una cuenta de Raye y elegir el aspecto de tu escritorio."
 
+# Machine translation (2026-12), please review.
 #. driversHeading
 msgctxt "welcomeWords:driversHeading"
 msgid "Drivers"
-msgstr ""
+msgstr "Controladores"
 
+# Machine translation (2026-12), please review.
 #. driversBody
 msgctxt "welcomeWords:driversBody"
 msgid "Check for optional drivers for your hardware, such as your graphics card."
-msgstr ""
+msgstr "Busca controladores opcionales para tu hardware, como la tarjeta gráfica."
 
+# Machine translation (2026-12), please review.
 #. updatesHeading
 msgctxt "welcomeWords:updatesHeading"
 msgid "Updates"
-msgstr ""
+msgstr "Actualizaciones"
 
+# Machine translation (2026-12), please review.
 #. updatesBody
 msgctxt "welcomeWords:updatesBody"
 msgid "Check for updates to keep your PC secure and up to date."
-msgstr ""
+msgstr "Busca actualizaciones para mantener tu PC seguro y al día."
 
+# Machine translation (2026-12), please review.
 #. appsHeading
 msgctxt "welcomeWords:appsHeading"
 msgid "Apps"
-msgstr ""
+msgstr "Aplicaciones"
 
+# Machine translation (2026-12), please review.
 #. appsBody
 msgctxt "welcomeWords:appsBody"
 msgid "Open the Store to find and install apps."
-msgstr ""
+msgstr "Abre la Store para buscar e instalar aplicaciones."
 
+# Machine translation (2026-12), please review.
 #. accountHeading
 msgctxt "welcomeWords:accountHeading"
 msgid "Raye account"
-msgstr ""
+msgstr "Cuenta de Raye"
 
+# Machine translation (2026-12), please review.
 #. accountBody
 msgctxt "welcomeWords:accountBody"
 msgid "Open Settings to sign in or create a Raye account."
-msgstr ""
+msgstr "Abre Configuración para iniciar sesión o crear una cuenta de Raye."
 
+# Machine translation (2026-12), please review.
 #. lookHeading
 msgctxt "welcomeWords:lookHeading"
 msgid "Make Raye yours"
-msgstr ""
+msgstr "Haz tuyo Raye"
 
+# Machine translation (2026-12), please review.
 #. lookBody
 msgctxt "welcomeWords:lookBody"
 msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
-msgstr ""
+msgstr "Elige la disposición de tu escritorio. Puedes cambiarla, igual que el modo claro u oscuro, en Configuración en cualquier momento."
 
+# Machine translation (2026-12), please review.
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
 msgid "Windows 11 style"
-msgstr ""
+msgstr "Estilo Windows 11"
 
+# Machine translation (2026-12), please review.
 #. lookElevenLine
 msgctxt "welcomeWords:lookElevenLine"
 msgid "Centered taskbar, rounded corners, Settings with a side list"
-msgstr ""
+msgstr "Barra de tareas centrada, esquinas redondeadas, Configuración con una lista lateral"
 
+# Machine translation (2026-12), please review.
 #. lookTen
 msgctxt "welcomeWords:lookTen"
 msgid "Windows 10 style"
-msgstr ""
+msgstr "Estilo Windows 10"
 
+# Machine translation (2026-12), please review.
 #. lookTenLine
 msgctxt "welcomeWords:lookTenLine"
 msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
-msgstr ""
+msgstr "Barra de tareas a la izquierda, esquinas rectas, Inicio con mosaicos, pestañas en el Administrador de tareas"
 
+# Machine translation (2026-12), please review.
 #. helpHeading
 msgctxt "welcomeWords:helpHeading"
 msgid "Get help"
-msgstr ""
+msgstr "Obtener ayuda"
 
+# Machine translation (2026-12), please review.
 #. helpBody
 msgctxt "welcomeWords:helpBody"
 msgid "Find guides in the handbook or ask the Raye community on Discord."
-msgstr ""
+msgstr "Encuentra guías en el manual o pregunta a la comunidad de Raye en Discord."
 
+# Machine translation (2026-12), please review.
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
 msgid "Join the Raye Discord"
-msgstr ""
+msgstr "Unirse al Discord de Raye"
 
+# Machine translation (2026-12), please review.
 #. helpWebsite
 msgctxt "welcomeWords:helpWebsite"
 msgid "Visit the Raye website"
-msgstr ""
+msgstr "Visitar el sitio web de Raye"
 
+# Machine translation (2026-12), please review.
 #. helpHandbook
 msgctxt "welcomeWords:helpHandbook"
 msgid "Read the handbook"
-msgstr ""
+msgstr "Leer el manual"
 
+# Machine translation (2026-12), please review.
 #. openSettings
 msgctxt "welcomeWords:openSettings"
 msgid "Open Settings"
-msgstr ""
+msgstr "Abrir Configuración"
 
+# Machine translation (2026-12), please review.
 #. openStore
 msgctxt "welcomeWords:openStore"
 msgid "Open the Store"
-msgstr ""
+msgstr "Abrir la Store"
 
+# Machine translation (2026-12), please review.
 #. welcomeBack
 msgctxt "welcomeWords:welcomeBack"
 msgid "Back"
-msgstr ""
+msgstr "Atrás"
 
+# Machine translation (2026-12), please review.
 #. welcomeNext
 msgctxt "welcomeWords:welcomeNext"
 msgid "Next"
-msgstr ""
+msgstr "Siguiente"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkip
 msgctxt "welcomeWords:welcomeSkip"
 msgid "Skip"
-msgstr ""
+msgstr "Omitir"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkipAll
 msgctxt "welcomeWords:welcomeSkipAll"
 msgid "Skip all"
-msgstr ""
+msgstr "Omitir todo"
 
+# Machine translation (2026-12), please review.
 #. welcomeFinish
 msgctxt "welcomeWords:welcomeFinish"
 msgid "Finish"
-msgstr ""
+msgstr "Finalizar"
 
+# Machine translation (2026-12), please review.
 #. welcomeSaveError
 msgctxt "welcomeWords:welcomeSaveError"
 msgid "Couldn’t save your progress. Please try again."
-msgstr ""
+msgstr "No se pudo guardar tu progreso. Vuelve a intentarlo."
 
+# Machine translation (2026-12), please review.
 #. welcomeOpenError
 msgctxt "welcomeWords:welcomeOpenError"
 msgid "Couldn’t open that destination."
-msgstr ""
+msgstr "No se pudo abrir ese destino."

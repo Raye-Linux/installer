@@ -44,20 +44,22 @@ msgctxt "words:signinPasswordLine"
 msgid "Sign in with the password you just chose."
 msgstr "Mit dem gerade gewählten Passwort anmelden."
 
+# Machine translation (2026-12), please review.
 #. signinPin
 msgctxt "words:signinPin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN"
 
 #. signinPinLine
 msgctxt "words:signinPinLine"
 msgid "Sign in and unlock with a short number. Your password still works."
 msgstr "Mit einer kurzen Zahl anmelden und entsperren. Ihr Passwort funktioniert weiterhin."
 
+# Machine translation (2026-12), please review.
 #. pin
 msgctxt "words:pin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN"
 
 #. confirmPin
 msgctxt "words:confirmPin"
@@ -214,10 +216,11 @@ msgctxt "words:search"
 msgid "Search"
 msgstr "Suchen"
 
+# Machine translation (2026-12), please review.
 #. stageRegion
 msgctxt "words:stageRegion"
 msgid "Region"
-msgstr ""
+msgstr "Region"
 
 #. stageNetwork
 msgctxt "words:stageNetwork"
@@ -239,10 +242,11 @@ msgctxt "words:stagePrivacy"
 msgid "Privacy"
 msgstr "Datenschutz"
 
+# Machine translation (2026-12), please review.
 #. stageDesktop
 msgctxt "words:stageDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #. stageInstall
 msgctxt "words:stageInstall"
@@ -674,15 +678,17 @@ msgctxt "words:diskBlockedUnreadable"
 msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
 msgstr "Raye konnte ihn nicht lesen und verändert ihn daher nicht. Überprüfen Sie das Kabel, oder starten Sie den PC neu und versuchen Sie es erneut."
 
+# Machine translation (2026-12), please review.
 #. diskSize
 msgctxt "words:diskSize"
 msgid "%1 GB"
-msgstr ""
+msgstr "%1 GB"
 
+# Machine translation (2026-12), please review.
 #. diskShare
 msgctxt "words:diskShare"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #. diskThisPartition
 msgctxt "words:diskThisPartition"
@@ -904,20 +910,22 @@ msgctxt "words:diskDetailEncrypted"
 msgid "Raye is encrypted."
 msgstr "Raye ist verschlüsselt."
 
+# Machine translation (2026-12), please review.
 #. folderDesktop
 msgctxt "words:folderDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #. folderDocuments
 msgctxt "words:folderDocuments"
 msgid "Documents"
 msgstr "Dokumente"
 
+# Machine translation (2026-12), please review.
 #. folderDownloads
 msgctxt "words:folderDownloads"
 msgid "Downloads"
-msgstr ""
+msgstr "Downloads"
 
 #. folderMusic
 msgctxt "words:folderMusic"
@@ -929,10 +937,11 @@ msgctxt "words:folderPictures"
 msgid "Pictures"
 msgstr "Bilder"
 
+# Machine translation (2026-12), please review.
 #. folderVideos
 msgctxt "words:folderVideos"
 msgid "Videos"
-msgstr ""
+msgstr "Videos"
 
 #. folderFirefox
 msgctxt "words:folderFirefox"
@@ -1014,10 +1023,11 @@ msgctxt "words:confirmKeepSafe"
 msgid "If a single file can't be copied, %1 isn't deleted."
 msgstr "Wenn auch nur eine Datei nicht kopiert werden kann, wird %1 nicht gelöscht."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFolder
 msgctxt "words:confirmKeepFolder"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #. confirmKeepFiles
 msgctxt "words:confirmKeepFiles"
@@ -1119,10 +1129,11 @@ msgctxt "words:userText"
 msgid "You'll use this name and password to sign in to this PC."
 msgstr "Mit diesem Namen und Kennwort melden Sie sich an diesem PC an."
 
+# Machine translation (2026-12), please review.
 #. fullName
 msgctxt "words:fullName"
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #. userName
 msgctxt "words:userName"
@@ -1249,10 +1260,11 @@ msgctxt "words:desktopPlasmaLine"
 msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
 msgstr "Der vollständige Raye-Desktop, der wie Windows funktioniert: Taskleiste, Startmenü, Fenster zum Ziehen und Andocken."
 
+# Machine translation (2026-12), please review.
 #. desktopHyprland
 msgctxt "words:desktopHyprland"
 msgid "Hyprland"
-msgstr ""
+msgstr "Hyprland"
 
 #. desktopHyprlandLine
 msgctxt "words:desktopHyprlandLine"
@@ -1374,20 +1386,22 @@ msgctxt "words:readyAccountCard"
 msgid "Account"
 msgstr "Konto"
 
+# Machine translation (2026-12), please review.
 #. readyName
 msgctxt "words:readyName"
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #. readyPcName
 msgctxt "words:readyPcName"
 msgid "PC name"
 msgstr "PC-Name"
 
+# Machine translation (2026-12), please review.
 #. readyDesktop
 msgctxt "words:readyDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #. readyDetailsShow
 msgctxt "words:readyDetailsShow"
@@ -1544,30 +1558,34 @@ msgctxt "words:hardwareSummaryTitle"
 msgid "Hardware check"
 msgstr "Hardwareprüfung"
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryLine
 msgctxt "words:hardwareSummaryLine"
 msgid "%1 · %2 · %3"
-msgstr ""
+msgstr "%1 · %2 · %3"
 
+# Machine translation (2026-12), please review.
 #. firmwareUefi
 msgctxt "words:firmwareUefi"
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
+# Machine translation (2026-12), please review.
 #. firmwareBios
 msgctxt "words:firmwareBios"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
 #. cpuOptimizedReady
 msgctxt "words:cpuOptimizedReady"
 msgid "x86-64-v3 optimized"
 msgstr "Für x86-64-v3 optimiert"
 
+# Machine translation (2026-12), please review.
 #. cpuLevelLabel
 msgctxt "words:cpuLevelLabel"
 msgid "x86-64-v%1"
-msgstr ""
+msgstr "x86-64-v%1"
 
 #. diskCountOne
 msgctxt "words:diskCountOne"
@@ -1584,10 +1602,11 @@ msgctxt "words:diskProbeSummaryTitle"
 msgid "Detected drives"
 msgstr "Erkannte Laufwerke"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEntry
 msgctxt "words:diskProbeEntry"
 msgid "%1 (%2 · %3)"
-msgstr ""
+msgstr "%1 (%2 · %3)"
 
 #. diskProbePartitions
 msgctxt "words:diskProbePartitions"

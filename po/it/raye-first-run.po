@@ -59,152 +59,182 @@ msgctxt "words:fileKind"
 msgid "Text file (*.txt)"
 msgstr "File di testo (*.txt)"
 
+# Machine translation (2026-12), please review.
 #. welcomeHeading
 msgctxt "welcomeWords:welcomeHeading"
 msgid "Welcome to Raye"
-msgstr ""
+msgstr "Benvenuto in Raye"
 
+# Machine translation (2026-12), please review.
 #. welcomeBody
 msgctxt "welcomeWords:welcomeBody"
 msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
-msgstr ""
+msgstr "Completiamo la configurazione del PC. Puoi cercare driver e aggiornamenti, installare app, configurare un account Raye e scegliere l’aspetto del desktop."
 
+# Machine translation (2026-12), please review.
 #. driversHeading
 msgctxt "welcomeWords:driversHeading"
 msgid "Drivers"
-msgstr ""
+msgstr "Driver"
 
+# Machine translation (2026-12), please review.
 #. driversBody
 msgctxt "welcomeWords:driversBody"
 msgid "Check for optional drivers for your hardware, such as your graphics card."
-msgstr ""
+msgstr "Cerca driver facoltativi per l’hardware, ad esempio per la scheda grafica."
 
+# Machine translation (2026-12), please review.
 #. updatesHeading
 msgctxt "welcomeWords:updatesHeading"
 msgid "Updates"
-msgstr ""
+msgstr "Aggiornamenti"
 
+# Machine translation (2026-12), please review.
 #. updatesBody
 msgctxt "welcomeWords:updatesBody"
 msgid "Check for updates to keep your PC secure and up to date."
-msgstr ""
+msgstr "Cerca aggiornamenti per mantenere il PC sicuro e aggiornato."
 
+# Machine translation (2026-12), please review.
 #. appsHeading
 msgctxt "welcomeWords:appsHeading"
 msgid "Apps"
-msgstr ""
+msgstr "App"
 
+# Machine translation (2026-12), please review.
 #. appsBody
 msgctxt "welcomeWords:appsBody"
 msgid "Open the Store to find and install apps."
-msgstr ""
+msgstr "Apri lo Store per trovare e installare app."
 
+# Machine translation (2026-12), please review.
 #. accountHeading
 msgctxt "welcomeWords:accountHeading"
 msgid "Raye account"
-msgstr ""
+msgstr "Account Raye"
 
+# Machine translation (2026-12), please review.
 #. accountBody
 msgctxt "welcomeWords:accountBody"
 msgid "Open Settings to sign in or create a Raye account."
-msgstr ""
+msgstr "Apri Impostazioni per accedere o creare un account Raye."
 
+# Machine translation (2026-12), please review.
 #. lookHeading
 msgctxt "welcomeWords:lookHeading"
 msgid "Make Raye yours"
-msgstr ""
+msgstr "Personalizza Raye"
 
+# Machine translation (2026-12), please review.
 #. lookBody
 msgctxt "welcomeWords:lookBody"
 msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
-msgstr ""
+msgstr "Scegli il layout del desktop. Puoi cambiarlo, insieme alla modalità chiara o scura, in qualsiasi momento in Impostazioni."
 
+# Machine translation (2026-12), please review.
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
 msgid "Windows 11 style"
-msgstr ""
+msgstr "Stile Windows 11"
 
+# Machine translation (2026-12), please review.
 #. lookElevenLine
 msgctxt "welcomeWords:lookElevenLine"
 msgid "Centered taskbar, rounded corners, Settings with a side list"
-msgstr ""
+msgstr "Barra delle applicazioni centrata, angoli arrotondati, Impostazioni con elenco laterale"
 
+# Machine translation (2026-12), please review.
 #. lookTen
 msgctxt "welcomeWords:lookTen"
 msgid "Windows 10 style"
-msgstr ""
+msgstr "Stile Windows 10"
 
+# Machine translation (2026-12), please review.
 #. lookTenLine
 msgctxt "welcomeWords:lookTenLine"
 msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
-msgstr ""
+msgstr "Barra delle applicazioni a sinistra, angoli squadrati, Start con riquadri, schede in Gestione attività"
 
+# Machine translation (2026-12), please review.
 #. helpHeading
 msgctxt "welcomeWords:helpHeading"
 msgid "Get help"
-msgstr ""
+msgstr "Ottieni assistenza"
 
+# Machine translation (2026-12), please review.
 #. helpBody
 msgctxt "welcomeWords:helpBody"
 msgid "Find guides in the handbook or ask the Raye community on Discord."
-msgstr ""
+msgstr "Trova le guide nel manuale o chiedi alla community di Raye su Discord."
 
+# Machine translation (2026-12), please review.
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
 msgid "Join the Raye Discord"
-msgstr ""
+msgstr "Entra nel Discord di Raye"
 
+# Machine translation (2026-12), please review.
 #. helpWebsite
 msgctxt "welcomeWords:helpWebsite"
 msgid "Visit the Raye website"
-msgstr ""
+msgstr "Visita il sito web di Raye"
 
+# Machine translation (2026-12), please review.
 #. helpHandbook
 msgctxt "welcomeWords:helpHandbook"
 msgid "Read the handbook"
-msgstr ""
+msgstr "Leggi il manuale"
 
+# Machine translation (2026-12), please review.
 #. openSettings
 msgctxt "welcomeWords:openSettings"
 msgid "Open Settings"
-msgstr ""
+msgstr "Apri Impostazioni"
 
+# Machine translation (2026-12), please review.
 #. openStore
 msgctxt "welcomeWords:openStore"
 msgid "Open the Store"
-msgstr ""
+msgstr "Apri lo Store"
 
+# Machine translation (2026-12), please review.
 #. welcomeBack
 msgctxt "welcomeWords:welcomeBack"
 msgid "Back"
-msgstr ""
+msgstr "Indietro"
 
+# Machine translation (2026-12), please review.
 #. welcomeNext
 msgctxt "welcomeWords:welcomeNext"
 msgid "Next"
-msgstr ""
+msgstr "Avanti"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkip
 msgctxt "welcomeWords:welcomeSkip"
 msgid "Skip"
-msgstr ""
+msgstr "Salta"
 
+# Machine translation (2026-12), please review.
 #. welcomeSkipAll
 msgctxt "welcomeWords:welcomeSkipAll"
 msgid "Skip all"
-msgstr ""
+msgstr "Salta tutto"
 
+# Machine translation (2026-12), please review.
 #. welcomeFinish
 msgctxt "welcomeWords:welcomeFinish"
 msgid "Finish"
-msgstr ""
+msgstr "Fine"
 
+# Machine translation (2026-12), please review.
 #. welcomeSaveError
 msgctxt "welcomeWords:welcomeSaveError"
 msgid "Couldn’t save your progress. Please try again."
-msgstr ""
+msgstr "Impossibile salvare i progressi. Riprova."
 
+# Machine translation (2026-12), please review.
 #. welcomeOpenError
 msgctxt "welcomeWords:welcomeOpenError"
 msgid "Couldn’t open that destination."
-msgstr ""
+msgstr "Impossibile aprire questa destinazione."

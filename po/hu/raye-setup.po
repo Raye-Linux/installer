@@ -1499,10 +1499,11 @@ msgctxt "words:doneKernelTitle"
 msgid "One last step after the restart"
 msgstr ""
 
+# Machine translation (2026-12), please review.
 #. doneKernelSteps
 msgctxt "words:doneKernelSteps"
 msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead."
-msgstr ""
+msgstr "10 másodpercre megjelenik egy kék képernyő. Nyomjon meg egy billentyűt, válassza az Enroll MOK, majd a Continue, majd a Yes lehetőséget, és írja be ezt a kódot. A kód csak ennél az újraindításnál érvényes: ha lemarad róla, a Raye a szokásos módon indul el, és helyette egy új kódot mutat."
 
 #. failedTitle
 msgctxt "words:failedTitle"

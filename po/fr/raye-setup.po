@@ -504,10 +504,11 @@ msgctxt "words:keyboardSearch"
 msgid "Search for a layout"
 msgstr "Rechercher une disposition"
 
+# Machine translation (2026-12), please review.
 #. variant
 msgctxt "words:variant"
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. variantDefault
 msgctxt "words:variantDefault"
@@ -909,10 +910,11 @@ msgctxt "words:folderDesktop"
 msgid "Desktop"
 msgstr "Bureau"
 
+# Machine translation (2026-12), please review.
 #. folderDocuments
 msgctxt "words:folderDocuments"
 msgid "Documents"
-msgstr ""
+msgstr "Documents"
 
 #. folderDownloads
 msgctxt "words:folderDownloads"
@@ -1014,10 +1016,11 @@ msgctxt "words:confirmKeepSafe"
 msgid "If a single file can't be copied, %1 isn't deleted."
 msgstr "Si un seul fichier ne peut pas être copié, %1 n'est pas supprimé."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFolder
 msgctxt "words:confirmKeepFolder"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #. confirmKeepFiles
 msgctxt "words:confirmKeepFiles"
@@ -1249,10 +1252,11 @@ msgctxt "words:desktopPlasmaLine"
 msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
 msgstr "Le bureau Raye complet, pensé pour fonctionner comme Windows : barre des tâches, menu Démarrer, fenêtres qu'on déplace et qu'on aligne."
 
+# Machine translation (2026-12), please review.
 #. desktopHyprland
 msgctxt "words:desktopHyprland"
 msgid "Hyprland"
-msgstr ""
+msgstr "Hyprland"
 
 #. desktopHyprlandLine
 msgctxt "words:desktopHyprlandLine"
@@ -1264,10 +1268,11 @@ msgctxt "words:desktopBoth"
 msgid "KDE Plasma stays installed too. You can switch between the two on the sign-in screen."
 msgstr "KDE Plasma reste installé lui aussi. Vous pourrez passer de l'un à l'autre sur l'écran de connexion."
 
+# Machine translation (2026-12), please review.
 #. desktopStandard
 msgctxt "words:desktopStandard"
 msgid "KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (standard)"
 
 #. desktopStandardLine
 msgctxt "words:desktopStandardLine"
@@ -1544,30 +1549,34 @@ msgctxt "words:hardwareSummaryTitle"
 msgid "Hardware check"
 msgstr "Vérification du matériel"
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryLine
 msgctxt "words:hardwareSummaryLine"
 msgid "%1 · %2 · %3"
-msgstr ""
+msgstr "%1 · %2 · %3"
 
+# Machine translation (2026-12), please review.
 #. firmwareUefi
 msgctxt "words:firmwareUefi"
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
+# Machine translation (2026-12), please review.
 #. firmwareBios
 msgctxt "words:firmwareBios"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
 #. cpuOptimizedReady
 msgctxt "words:cpuOptimizedReady"
 msgid "x86-64-v3 optimized"
 msgstr "Optimisé x86-64-v3"
 
+# Machine translation (2026-12), please review.
 #. cpuLevelLabel
 msgctxt "words:cpuLevelLabel"
 msgid "x86-64-v%1"
-msgstr ""
+msgstr "x86-64-v%1"
 
 #. diskCountOne
 msgctxt "words:diskCountOne"
@@ -1584,20 +1593,23 @@ msgctxt "words:diskProbeSummaryTitle"
 msgid "Detected drives"
 msgstr "Disques détectés"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEntry
 msgctxt "words:diskProbeEntry"
 msgid "%1 (%2 · %3)"
-msgstr ""
+msgstr "%1 (%2 · %3)"
 
+# Machine translation (2026-12), please review.
 #. diskProbePartitions
 msgctxt "words:diskProbePartitions"
 msgid "%1 partitions"
-msgstr ""
+msgstr "%1 partitions"
 
+# Machine translation (2026-12), please review.
 #. diskProbeOnePartition
 msgctxt "words:diskProbeOnePartition"
 msgid "1 partition"
-msgstr ""
+msgstr "1 partition"
 
 #. diskProbeEmpty
 msgctxt "words:diskProbeEmpty"

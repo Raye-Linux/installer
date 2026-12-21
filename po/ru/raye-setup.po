@@ -9,1597 +9,1916 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
+# Machine translation (2026-12), please review.
 #. accountFailed
 msgctxt "words:accountFailed"
 msgid "Signing in didn't work. Try again, or sign in later from Settings."
-msgstr ""
+msgstr "Не удалось войти. Повторите попытку или войдите позже в разделе «Параметры»."
 
+# Machine translation (2026-12), please review.
 #. accountSignedIn
 msgctxt "words:accountSignedIn"
 msgid "Signed in as %1."
-msgstr ""
+msgstr "Вы вошли как %1."
 
+# Machine translation (2026-12), please review.
 #. accountWaiting
 msgctxt "words:accountWaiting"
 msgid "Finish signing in in your browser. This page waits for you."
-msgstr ""
+msgstr "Завершите вход в браузере. Эта страница вас подождёт."
 
+# Machine translation (2026-12), please review.
 #. signinTitle
 msgctxt "words:signinTitle"
 msgid "How do you want to sign in?"
-msgstr ""
+msgstr "Как вы хотите входить в систему?"
 
+# Machine translation (2026-12), please review.
 #. signinText
 msgctxt "words:signinText"
 msgid "Your password always works, and changes to the system (sudo) still ask for it. A PIN is a quicker way to sign in and unlock this PC."
-msgstr ""
+msgstr "Пароль работает всегда, и для изменений в системе (sudo) по-прежнему нужен он. PIN-код — более быстрый способ входа и разблокировки этого ПК."
 
+# Machine translation (2026-12), please review.
 #. signinPassword
 msgctxt "words:signinPassword"
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
+# Machine translation (2026-12), please review.
 #. signinPasswordLine
 msgctxt "words:signinPasswordLine"
 msgid "Sign in with the password you just chose."
-msgstr ""
+msgstr "Входить с паролем, который вы только что выбрали."
 
+# Machine translation (2026-12), please review.
 #. signinPin
 msgctxt "words:signinPin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN"
 
+# Machine translation (2026-12), please review.
 #. signinPinLine
 msgctxt "words:signinPinLine"
 msgid "Sign in and unlock with a short number. Your password still works."
-msgstr ""
+msgstr "Входите и разблокируйте ПК с помощью короткого числа. Пароль тоже будет работать."
 
+# Machine translation (2026-12), please review.
 #. pin
 msgctxt "words:pin"
 msgid "PIN"
-msgstr ""
+msgstr "PIN-код"
 
+# Machine translation (2026-12), please review.
 #. confirmPin
 msgctxt "words:confirmPin"
 msgid "Confirm the PIN"
-msgstr ""
+msgstr "Подтвердите PIN-код"
 
+# Machine translation (2026-12), please review.
 #. pinLength
 msgctxt "words:pinLength"
 msgid "A PIN has 4 to 12 digits."
-msgstr ""
+msgstr "PIN-код состоит из 4–12 цифр."
 
+# Machine translation (2026-12), please review.
 #. pinDigits
 msgctxt "words:pinDigits"
 msgid "A PIN has digits only."
-msgstr ""
+msgstr "PIN-код может содержать только цифры."
 
+# Machine translation (2026-12), please review.
 #. pinSimple
 msgctxt "words:pinSimple"
 msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
-msgstr ""
+msgstr "Этот PIN-код слишком легко угадать. Избегайте повторяющихся или идущих подряд цифр."
 
+# Machine translation (2026-12), please review.
 #. pinsDiffer
 msgctxt "words:pinsDiffer"
 msgid "The two PINs don't match."
-msgstr ""
+msgstr "PIN-коды не совпадают."
 
+# Machine translation (2026-12), please review.
 #. pinWallet
 msgctxt "words:pinWallet"
 msgid "Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
-msgstr ""
+msgstr "Приложения, хранящие пароли в KDE Wallet (Wi-Fi, браузеры), один раз запрашивают пароль после входа с PIN-кодом."
 
+# Machine translation (2026-12), please review.
 #. questionsTitle
 msgctxt "words:questionsTitle"
 msgid "Create security questions"
-msgstr ""
+msgstr "Создайте контрольные вопросы"
 
+# Machine translation (2026-12), please review.
 #. questionsText
 msgctxt "words:questionsText"
 msgid "If you forget your PIN or password, answer these on the sign-in or lock screen to set a new one. Pick questions only you can answer."
-msgstr ""
+msgstr "Если вы забудете PIN-код или пароль, ответьте на эти вопросы на экране входа или блокировки, чтобы задать новые. Выберите вопросы, ответы на которые знаете только вы."
 
+# Machine translation (2026-12), please review.
 #. questionLabel
 msgctxt "words:questionLabel"
 msgid "Security question %1"
-msgstr ""
+msgstr "Контрольный вопрос %1"
 
+# Machine translation (2026-12), please review.
 #. answerLabel
 msgctxt "words:answerLabel"
 msgid "Your answer"
-msgstr ""
+msgstr "Ваш ответ"
 
+# Machine translation (2026-12), please review.
 #. questionsSame
 msgctxt "words:questionsSame"
 msgid "Choose three different questions."
-msgstr ""
+msgstr "Выберите три разных вопроса."
 
+# Machine translation (2026-12), please review.
 #. questionsNote
 msgctxt "words:questionsNote"
 msgid "Answers ignore capitals, accents and punctuation. Raye keeps only a scrambled check of them, never the text."
-msgstr ""
+msgstr "Регистр, знаки ударения и пунктуация в ответах не учитываются. Raye хранит только зашифрованный отпечаток для проверки, но не сам текст."
 
+# Machine translation (2026-12), please review.
 #. question_pet
 msgctxt "words:question_pet"
 msgid "What was the name of your first pet?"
-msgstr ""
+msgstr "Как звали вашего первого питомца?"
 
+# Machine translation (2026-12), please review.
 #. question_city
 msgctxt "words:question_city"
 msgid "In what city were you born?"
-msgstr ""
+msgstr "В каком городе вы родились?"
 
+# Machine translation (2026-12), please review.
 #. question_teacher
 msgctxt "words:question_teacher"
 msgid "What was the name of your favorite teacher?"
-msgstr ""
+msgstr "Как звали вашего любимого учителя?"
 
+# Machine translation (2026-12), please review.
 #. question_street
 msgctxt "words:question_street"
 msgid "What was the name of the street you grew up on?"
-msgstr ""
+msgstr "Как называлась улица, на которой вы выросли?"
 
+# Machine translation (2026-12), please review.
 #. question_friend
 msgctxt "words:question_friend"
 msgid "What is the first name of your childhood best friend?"
-msgstr ""
+msgstr "Как зовут вашего лучшего друга детства?"
 
+# Machine translation (2026-12), please review.
 #. question_food
 msgctxt "words:question_food"
 msgid "What was your favorite food as a child?"
-msgstr ""
+msgstr "Какое блюдо вы больше всего любили в детстве?"
 
+# Machine translation (2026-12), please review.
 #. question_car
 msgctxt "words:question_car"
 msgid "What was the make of your first car?"
-msgstr ""
+msgstr "Какой марки был ваш первый автомобиль?"
 
+# Machine translation (2026-12), please review.
 #. question_school
 msgctxt "words:question_school"
 msgid "What was the name of your first school?"
-msgstr ""
+msgstr "Как называлась ваша первая школа?"
 
+# Machine translation (2026-12), please review.
 #. setupName
 msgctxt "words:setupName"
 msgid "Raye Setup"
-msgstr ""
+msgstr "Программа установки Raye"
 
+# Machine translation (2026-12), please review.
 #. quit
 msgctxt "words:quit"
 msgid "Close Setup"
-msgstr ""
+msgstr "Закрыть программу установки"
 
+# Machine translation (2026-12), please review.
 #. back
 msgctxt "words:back"
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
+# Machine translation (2026-12), please review.
 #. next
 msgctxt "words:next"
 msgid "Next"
-msgstr ""
+msgstr "Далее"
 
+# Machine translation (2026-12), please review.
 #. accept
 msgctxt "words:accept"
 msgid "Accept"
-msgstr ""
+msgstr "Принять"
 
+# Machine translation (2026-12), please review.
 #. install
 msgctxt "words:install"
 msgid "Install"
-msgstr ""
+msgstr "Установить"
 
+# Machine translation (2026-12), please review.
 #. restartNow
 msgctxt "words:restartNow"
 msgid "Restart now"
-msgstr ""
+msgstr "Перезагрузить сейчас"
 
+# Machine translation (2026-12), please review.
 #. skip
 msgctxt "words:skip"
 msgid "Skip for now"
-msgstr ""
+msgstr "Пропустить"
 
+# Machine translation (2026-12), please review.
 #. change
 msgctxt "words:change"
 msgid "Change"
-msgstr ""
+msgstr "Изменить"
 
+# Machine translation (2026-12), please review.
 #. done
 msgctxt "words:done"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
+# Machine translation (2026-12), please review.
 #. search
 msgctxt "words:search"
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
+# Machine translation (2026-12), please review.
 #. stageRegion
 msgctxt "words:stageRegion"
 msgid "Region"
-msgstr ""
+msgstr "Регион"
 
+# Machine translation (2026-12), please review.
 #. stageNetwork
 msgctxt "words:stageNetwork"
 msgid "Network"
-msgstr ""
+msgstr "Сеть"
 
+# Machine translation (2026-12), please review.
 #. stageDisk
 msgctxt "words:stageDisk"
 msgid "Disk"
-msgstr ""
+msgstr "Диск"
 
+# Machine translation (2026-12), please review.
 #. stageAccount
 msgctxt "words:stageAccount"
 msgid "Account"
-msgstr ""
+msgstr "Учётная запись"
 
+# Machine translation (2026-12), please review.
 #. stagePrivacy
 msgctxt "words:stagePrivacy"
 msgid "Privacy"
-msgstr ""
+msgstr "Конфиденциальность"
 
+# Machine translation (2026-12), please review.
 #. stageDesktop
 msgctxt "words:stageDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Рабочий стол"
 
+# Machine translation (2026-12), please review.
 #. stageInstall
 msgctxt "words:stageInstall"
 msgid "Install"
-msgstr ""
+msgstr "Установка"
 
+# Machine translation (2026-12), please review.
 #. stageOf
 msgctxt "words:stageOf"
 msgid "Step %1 of %2: %3"
-msgstr ""
+msgstr "Шаг %1 из %2: %3"
 
+# Machine translation (2026-12), please review.
 #. quitTitle
 msgctxt "words:quitTitle"
 msgid "Quit Setup?"
-msgstr ""
+msgstr "Закрыть программу установки?"
 
+# Machine translation (2026-12), please review.
 #. quitText
 msgctxt "words:quitText"
 msgid "Raye isn't installed yet. Your PC will restart, and nothing on it has been changed."
-msgstr ""
+msgstr "Raye ещё не установлена. ПК перезагрузится, на нём ничего не изменено."
 
+# Machine translation (2026-12), please review.
 #. quitRestart
 msgctxt "words:quitRestart"
 msgid "Restart"
-msgstr ""
+msgstr "Перезагрузить"
 
+# Machine translation (2026-12), please review.
 #. quitShutDown
 msgctxt "words:quitShutDown"
 msgid "Shut down"
-msgstr ""
+msgstr "Завершить работу"
 
+# Machine translation (2026-12), please review.
 #. quitTextDesktop
 msgctxt "words:quitTextDesktop"
 msgid "Raye isn't installed yet, and nothing on your PC has been changed. You'll go back to the desktop."
-msgstr ""
+msgstr "Raye ещё не установлена, и на вашем ПК ничего не изменено. Вы вернётесь на рабочий стол."
 
+# Machine translation (2026-12), please review.
 #. quitClose
 msgctxt "words:quitClose"
 msgid "Quit Setup"
-msgstr ""
+msgstr "Выйти из установки"
 
+# Machine translation (2026-12), please review.
 #. accessibility
 msgctxt "words:accessibility"
 msgid "Accessibility"
-msgstr ""
+msgstr "Специальные возможности"
 
+# Machine translation (2026-12), please review.
 #. onScreenKeyboard
 msgctxt "words:onScreenKeyboard"
 msgid "On-screen keyboard"
-msgstr ""
+msgstr "Экранная клавиатура"
 
+# Machine translation (2026-12), please review.
 #. screenReader
 msgctxt "words:screenReader"
 msgid "Screen reader"
-msgstr ""
+msgstr "Экранный диктор"
 
+# Machine translation (2026-12), please review.
 #. screenReaderHint
 msgctxt "words:screenReaderHint"
 msgid "Windows key + Alt + S"
-msgstr ""
+msgstr "Клавиша Windows + Alt + S"
 
+# Machine translation (2026-12), please review.
 #. languageTitle
 msgctxt "words:languageTitle"
 msgid "Choose your language"
-msgstr ""
+msgstr "Выберите язык"
 
+# Machine translation (2026-12), please review.
 #. languageText
 msgctxt "words:languageText"
 msgid "You can add more languages later in Settings."
-msgstr ""
+msgstr "Позже можно добавить другие языки в разделе «Параметры»."
 
+# Machine translation (2026-12), please review.
 #. languageSearch
 msgctxt "words:languageSearch"
 msgid "Search for a language"
-msgstr ""
+msgstr "Поиск языка"
 
+# Machine translation (2026-12), please review.
 #. notReadyTitle
 msgctxt "words:notReadyTitle"
 msgid "This PC can't run Raye"
-msgstr ""
+msgstr "На этом ПК нельзя запустить Raye"
 
+# Machine translation (2026-12), please review.
 #. lowMemory
 msgctxt "words:lowMemory"
 msgid "This PC has less than 2 GB of memory. Raye installs and runs in light mode, but apps open slowly. 2 GB or more is better."
-msgstr ""
+msgstr "На этом ПК меньше 2 ГБ памяти. Raye установится и будет работать в облегчённом режиме, но приложения будут открываться медленно. Лучше иметь 2 ГБ или больше."
 
+# Machine translation (2026-12), please review.
 #. notReadyLine
 msgctxt "words:notReadyLine"
 msgid "Fix this, then start Setup again:"
-msgstr ""
+msgstr "Устраните это и запустите программу установки снова:"
 
+# Machine translation (2026-12), please review.
 #. cpuOldTitle
 msgctxt "words:cpuOldTitle"
 msgid "This PC's processor is on the older side"
-msgstr ""
+msgstr "Процессор этого ПК несколько устарел"
 
+# Machine translation (2026-12), please review.
 #. cpuOldText
 msgctxt "words:cpuOldText"
 msgid "Raye Linux runs on it, but some apps and games need a newer processor and won't open."
-msgstr ""
+msgstr "Raye Linux работает на нём, но некоторым приложениям и играм нужен более новый процессор, и они не откроются."
 
+# Machine translation (2026-12), please review.
 #. cpuTooOldTitle
 msgctxt "words:cpuTooOldTitle"
 msgid "This PC's processor is too old for Raye Linux"
-msgstr ""
+msgstr "Процессор этого ПК слишком старый для Raye Linux"
 
+# Machine translation (2026-12), please review.
 #. cpuTooOldText
 msgctxt "words:cpuTooOldText"
 msgid "Raye needs a 64-bit processor with SSE2. It won't start on this one."
-msgstr ""
+msgstr "Raye нужен 64-разрядный процессор с SSE2. На этом она не запустится."
 
+# Machine translation (2026-12), please review.
 #. beforeTitle
 msgctxt "words:beforeTitle"
 msgid "Before you install next to Windows"
-msgstr ""
+msgstr "Прежде чем установить рядом с Windows"
 
+# Machine translation (2026-12), please review.
 #. beforeTitleDisk
 msgctxt "words:beforeTitleDisk"
 msgid "Before you install"
-msgstr ""
+msgstr "Перед установкой"
 
+# Machine translation (2026-12), please review.
 #. bitlocker
 msgctxt "words:bitlocker"
 msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
-msgstr ""
+msgstr "Windows зашифрована с помощью BitLocker. Чтобы установить Raye рядом с ней, запустите Windows, откройте «Управление BitLocker», выберите «Приостановить защиту», а затем вернитесь. Держите ключ восстановления BitLocker под рукой."
 
+# Machine translation (2026-12), please review.
 #. hibernated
 msgctxt "words:hibernated"
 msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
-msgstr ""
+msgstr "Windows не завершила работу полностью (быстрый запуск или гибернация). В Windows откройте «Панель управления» > «Электропитание» > «Действия кнопок питания», снимите флажок «Включить быстрый запуск», затем завершите работу."
 
+# Machine translation (2026-12), please review.
 #. ntfsDirty
 msgctxt "words:ntfsDirty"
 msgid "Windows wasn't shut down properly, so Raye can't make room next to it. Start Windows, then shut it down from the Start menu -- not Sleep, not Restart -- and come back."
-msgstr ""
+msgstr "Работа Windows была завершена неправильно, поэтому Raye не может освободить место рядом с ней. Запустите Windows, затем завершите работу через меню «Пуск» (не «Сон» и не «Перезагрузка») и вернитесь."
 
+# Machine translation (2026-12), please review.
 #. ntfsCheck
 msgctxt "words:ntfsCheck"
 msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
-msgstr ""
+msgstr "Windows хочет проверить этот диск, прежде чем с ним что-либо делать. Запустите Windows, откройте командную строку от имени администратора, выполните chkdsk /f и дважды перезагрузите Windows, чтобы проверка завершилась."
 
+# Machine translation (2026-12), please review.
 #. ntfsBusy
 msgctxt "words:ntfsBusy"
 msgid "Something else is holding this Windows volume -- another system that is still running, or a RAID set the firmware set up. Raye can't make room next to it."
-msgstr ""
+msgstr "Этот том Windows занят чем-то другим: другой ещё работающей системой или RAID-массивом, настроенным прошивкой. Raye не может освободить место рядом с ним."
 
+# Machine translation (2026-12), please review.
 #. ntfsUnknown
 msgctxt "words:ntfsUnknown"
 msgid "Raye couldn't make sense of the Windows volume on this disk, so it won't try to resize it. Erase the disk or pick another one."
-msgstr ""
+msgstr "Raye не смогла разобраться в томе Windows на этом диске и не будет пытаться изменить его размер. Очистите диск или выберите другой."
 
+# Machine translation (2026-12), please review.
 #. sharedEfi
 msgctxt "words:sharedEfi"
 msgid "Another Linux system starts from this disk. Raye gets a boot partition of its own next to it, so that system keeps starting the way it does now."
-msgstr ""
+msgstr "С этого диска запускается другая система Linux. Raye получит рядом с ней собственный загрузочный раздел, поэтому та система будет запускаться как прежде."
 
+# Machine translation (2026-12), please review.
 #. linuxHibernated
 msgctxt "words:linuxHibernated"
 msgid "A Linux system on this disk is hibernated. Start it, shut it down normally, then come back."
-msgstr ""
+msgstr "Система Linux на этом диске находится в гибернации. Запустите её, нормально завершите работу и вернитесь."
 
+# Machine translation (2026-12), please review.
 #. linuxCheck
 msgctxt "words:linuxCheck"
 msgid "%1 wasn't shut down properly, so Raye won't resize it. Start it, shut it down normally, then come back."
-msgstr ""
+msgstr "Работа %1 была завершена неправильно, поэтому Raye не будет менять её размер. Запустите её, нормально завершите работу и вернитесь."
 
+# Machine translation (2026-12), please review.
 #. linuxUnknown
 msgctxt "words:linuxUnknown"
 msgid "Raye couldn't read %1 well enough to resize it safely."
-msgstr ""
+msgstr "Raye не смогла прочитать %1 настолько, чтобы безопасно изменить размер."
 
+# Machine translation (2026-12), please review.
 #. btrfsMulti
 msgctxt "words:btrfsMulti"
 msgid "%1 spans more than one disk, so Raye can't make it smaller."
-msgstr ""
+msgstr "%1 занимает несколько дисков, поэтому Raye не может уменьшить её."
 
+# Machine translation (2026-12), please review.
 #. xfs
 msgctxt "words:xfs"
 msgid "%1 uses XFS, which can't be made smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "%1 использует XFS, которую нельзя уменьшить. Вы всё равно можете заменить её или использовать свободное место."
 
+# Machine translation (2026-12), please review.
 #. encrypted
 msgctxt "words:encrypted"
 msgid "%1 is encrypted, so Raye can't make it smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "%1 зашифрована, поэтому Raye не может уменьшить её. Вы всё равно можете заменить её или использовать свободное место."
 
+# Machine translation (2026-12), please review.
 #. lvm
 msgctxt "words:lvm"
 msgid "%1 uses LVM, so Raye can't make it smaller. You can still replace it or use free space."
-msgstr ""
+msgstr "%1 использует LVM, поэтому Raye не может уменьшить её. Вы всё равно можете заменить её или использовать свободное место."
 
+# Machine translation (2026-12), please review.
 #. fullTable
 msgctxt "words:fullTable"
 msgid "This disk's older layout already holds as many partitions as it can, so Raye can only be installed on it by erasing it."
-msgstr ""
+msgstr "На этом диске со старой разметкой уже максимальное число разделов, поэтому установить на него Raye можно, только очистив его."
 
+# Machine translation (2026-12), please review.
 #. eraseStillFine
 msgctxt "words:eraseStillFine"
 msgid "You can still go on if you mean to erase the disk."
-msgstr ""
+msgstr "Вы всё равно можете продолжить, если хотите очистить диск."
 
+# Machine translation (2026-12), please review.
 #. regionTitle
 msgctxt "words:regionTitle"
 msgid "Is this the right country or region?"
-msgstr ""
+msgstr "Это правильная страна или регион?"
 
+# Machine translation (2026-12), please review.
 #. regionText
 msgctxt "words:regionText"
 msgid "This sets your time zone and the way dates and numbers look."
-msgstr ""
+msgstr "От этого зависят часовой пояс и формат дат и чисел."
 
+# Machine translation (2026-12), please review.
 #. regionSearch
 msgctxt "words:regionSearch"
 msgid "Search for a country or region"
-msgstr ""
+msgstr "Поиск страны или региона"
 
+# Machine translation (2026-12), please review.
 #. timeZone
 msgctxt "words:timeZone"
 msgid "Time zone"
-msgstr ""
+msgstr "Часовой пояс"
 
+# Machine translation (2026-12), please review.
 #. notListed
 msgctxt "words:notListed"
 msgid "My country isn't listed"
-msgstr ""
+msgstr "Моей страны нет в списке"
 
+# Machine translation (2026-12), please review.
 #. pickZone
 msgctxt "words:pickZone"
 msgid "Pick your time zone"
-msgstr ""
+msgstr "Выберите часовой пояс"
 
+# Machine translation (2026-12), please review.
 #. zoneArea
 msgctxt "words:zoneArea"
 msgid "Area"
-msgstr ""
+msgstr "Регион"
 
+# Machine translation (2026-12), please review.
 #. zoneCity
 msgctxt "words:zoneCity"
 msgid "City"
-msgstr ""
+msgstr "Город"
 
+# Machine translation (2026-12), please review.
 #. backToList
 msgctxt "words:backToList"
 msgid "Back to the list"
-msgstr ""
+msgstr "Назад к списку"
 
+# Machine translation (2026-12), please review.
 #. keyboardTitle
 msgctxt "words:keyboardTitle"
 msgid "Is this the right keyboard layout?"
-msgstr ""
+msgstr "Это правильная раскладка клавиатуры?"
 
+# Machine translation (2026-12), please review.
 #. keyboardText
 msgctxt "words:keyboardText"
 msgid "If you also use another layout, you can add it below."
-msgstr ""
+msgstr "Если вы пользуетесь ещё одной раскладкой, добавьте её ниже."
 
+# Machine translation (2026-12), please review.
 #. keyboardSearch
 msgctxt "words:keyboardSearch"
 msgid "Search for a layout"
-msgstr ""
+msgstr "Поиск раскладки"
 
+# Machine translation (2026-12), please review.
 #. variant
 msgctxt "words:variant"
 msgid "Type"
-msgstr ""
+msgstr "Вариант"
 
+# Machine translation (2026-12), please review.
 #. variantDefault
 msgctxt "words:variantDefault"
 msgid "Default"
-msgstr ""
+msgstr "По умолчанию"
 
+# Machine translation (2026-12), please review.
 #. addSecond
 msgctxt "words:addSecond"
 msgid "Add a second layout"
-msgstr ""
+msgstr "Добавить вторую раскладку"
 
+# Machine translation (2026-12), please review.
 #. secondLayout
 msgctxt "words:secondLayout"
 msgid "Second layout"
-msgstr ""
+msgstr "Вторая раскладка"
 
+# Machine translation (2026-12), please review.
 #. remove
 msgctxt "words:remove"
 msgid "Remove"
-msgstr ""
+msgstr "Удалить"
 
+# Machine translation (2026-12), please review.
 #. switchHint
 msgctxt "words:switchHint"
 msgid "Switch layouts with Windows key + Space."
-msgstr ""
+msgstr "Переключение раскладок: клавиша Windows + пробел."
 
+# Machine translation (2026-12), please review.
 #. tryKeyboard
 msgctxt "words:tryKeyboard"
 msgid "Type here to try your keyboard"
-msgstr ""
+msgstr "Введите здесь текст, чтобы проверить клавиатуру"
 
+# Machine translation (2026-12), please review.
 #. chooseSecond
 msgctxt "words:chooseSecond"
 msgid "Choose the second layout"
-msgstr ""
+msgstr "Выберите вторую раскладку"
 
+# Machine translation (2026-12), please review.
 #. networkTitle
 msgctxt "words:networkTitle"
 msgid "Let's connect you to a network"
-msgstr ""
+msgstr "Давайте подключим вас к сети"
 
+# Machine translation (2026-12), please review.
 #. networkText
 msgctxt "words:networkText"
 msgid "Raye uses the internet to set the clock and get the latest fixes after setup."
-msgstr ""
+msgstr "Raye использует интернет, чтобы установить время и получить последние исправления после настройки."
 
+# Machine translation (2026-12), please review.
 #. connectedTo
 msgctxt "words:connectedTo"
 msgid "Connected to %1"
-msgstr ""
+msgstr "Подключено к %1"
 
+# Machine translation (2026-12), please review.
 #. wiredConnected
 msgctxt "words:wiredConnected"
 msgid "Connected with a cable"
-msgstr ""
+msgstr "Подключено по кабелю"
 
+# Machine translation (2026-12), please review.
 #. online
 msgctxt "words:online"
 msgid "You're online."
-msgstr ""
+msgstr "Вы в сети."
 
+# Machine translation (2026-12), please review.
 #. wifiPassword
 msgctxt "words:wifiPassword"
 msgid "Network security key"
-msgstr ""
+msgstr "Ключ безопасности сети"
 
+# Machine translation (2026-12), please review.
 #. connect
 msgctxt "words:connect"
 msgid "Connect"
-msgstr ""
+msgstr "Подключиться"
 
+# Machine translation (2026-12), please review.
 #. connecting
 msgctxt "words:connecting"
 msgid "Connecting…"
-msgstr ""
+msgstr "Подключение…"
 
+# Machine translation (2026-12), please review.
 #. connected
 msgctxt "words:connected"
 msgid "Connected"
-msgstr ""
+msgstr "Подключено"
 
+# Machine translation (2026-12), please review.
 #. secured
 msgctxt "words:secured"
 msgid "Secured"
-msgstr ""
+msgstr "Защищена"
 
+# Machine translation (2026-12), please review.
 #. open
 msgctxt "words:open"
 msgid "Open"
-msgstr ""
+msgstr "Открытая"
 
+# Machine translation (2026-12), please review.
 #. couldNotConnect
 msgctxt "words:couldNotConnect"
 msgid "Couldn't connect to %1. Check the key and try again."
-msgstr ""
+msgstr "Не удалось подключиться к %1. Проверьте ключ и повторите попытку."
 
+# Machine translation (2026-12), please review.
 #. noInternet
 msgctxt "words:noInternet"
 msgid "I don't have internet"
-msgstr ""
+msgstr "У меня нет интернета"
 
+# Machine translation (2026-12), please review.
 #. signInPage
 msgctxt "words:signInPage"
 msgid "This network wants you to sign in on a web page. Use another network, or continue without the internet."
-msgstr ""
+msgstr "В этой сети нужно войти на веб-странице. Выберите другую сеть или продолжите без интернета."
 
+# Machine translation (2026-12), please review.
 #. limited
 msgctxt "words:limited"
 msgid "Connected to the network, but the internet can't be reached."
-msgstr ""
+msgstr "Подключение к сети есть, но интернет недоступен."
 
+# Machine translation (2026-12), please review.
 #. noCard
 msgctxt "words:noCard"
 msgid "No network card was found on this PC. You can continue without the internet."
-msgstr ""
+msgstr "На этом ПК не найдена сетевая карта. Вы можете продолжить без интернета."
 
+# Machine translation (2026-12), please review.
 #. noWifi
 msgctxt "words:noWifi"
 msgid "No Wi-Fi card was found. Plug in a network cable, or continue without the internet."
-msgstr ""
+msgstr "Адаптер Wi-Fi не найден. Подключите сетевой кабель или продолжите без интернета."
 
+# Machine translation (2026-12), please review.
 #. scanning
 msgctxt "words:scanning"
 msgid "Looking for networks…"
-msgstr ""
+msgstr "Поиск сетей…"
 
+# Machine translation (2026-12), please review.
 #. diskTitle
 msgctxt "words:diskTitle"
 msgid "Where do you want to install Raye?"
-msgstr ""
+msgstr "Куда установить Raye?"
 
+# Machine translation (2026-12), please review.
 #. diskText
 msgctxt "words:diskText"
 msgid "Choose how Raye uses this disk."
-msgstr ""
+msgstr "Выберите, как Raye будет использовать этот диск."
 
+# Machine translation (2026-12), please review.
 #. diskScanning
 msgctxt "words:diskScanning"
 msgid "Checking your disks…"
-msgstr ""
+msgstr "Проверка дисков…"
 
+# Machine translation (2026-12), please review.
 #. diskNone
 msgctxt "words:diskNone"
 msgid "Raye can't find a disk to install on."
-msgstr ""
+msgstr "Raye не находит диск для установки."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedLive
 msgctxt "words:diskBlockedLive"
 msgid "this is the USB stick Raye started from."
-msgstr ""
+msgstr "это USB-накопитель, с которого запущена Raye."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
 msgid "too small. Raye needs at least 28 GB."
-msgstr ""
+msgstr "слишком мал. Raye нужно не менее 28 ГБ."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"
 msgid "something on it is in use, so Raye won't touch it."
-msgstr ""
+msgstr "что-то на нём используется, поэтому Raye его не тронет."
 
+# Machine translation (2026-12), please review.
 #. diskBlockedUnreadable
 msgctxt "words:diskBlockedUnreadable"
 msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
-msgstr ""
+msgstr "Raye не смогла его прочитать и не будет его трогать. Проверьте кабель или перезагрузите ПК и повторите попытку."
 
+# Machine translation (2026-12), please review.
 #. diskSize
 msgctxt "words:diskSize"
 msgid "%1 GB"
-msgstr ""
+msgstr "%1 ГБ"
 
+# Machine translation (2026-12), please review.
 #. diskShare
 msgctxt "words:diskShare"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
+# Machine translation (2026-12), please review.
 #. diskThisPartition
 msgctxt "words:diskThisPartition"
 msgid "this partition"
-msgstr ""
+msgstr "этот раздел"
 
+# Machine translation (2026-12), please review.
 #. diskThisVolume
 msgctxt "words:diskThisVolume"
 msgid "this partition"
-msgstr ""
+msgstr "этот раздел"
 
+# Machine translation (2026-12), please review.
 #. diskShrinkTitle
 msgctxt "words:diskShrinkTitle"
 msgid "Install next to %1"
-msgstr ""
+msgstr "Установить рядом с %1"
 
+# Machine translation (2026-12), please review.
 #. diskShrinkLine
 msgctxt "words:diskShrinkLine"
 msgid "%1 and your files stay. Raye takes room from its volume."
-msgstr ""
+msgstr "%1 и ваши файлы останутся. Raye займёт часть места на этом томе."
 
+# Machine translation (2026-12), please review.
 #. diskShrinkNote
 msgctxt "words:diskShrinkNote"
 msgid "Windows may check its disk the first time it starts afterwards. Let it finish."
-msgstr ""
+msgstr "При первом запуске после этого Windows может проверить диск. Дайте проверке завершиться."
 
+# Machine translation (2026-12), please review.
 #. diskShrinkNoteLinux
 msgctxt "words:diskShrinkNoteLinux"
 msgid "Raye checks the volume first and stops if anything looks wrong. Back up anything you can't lose before you go on."
-msgstr ""
+msgstr "Сначала Raye проверит том и остановится, если что-то не так. Прежде чем продолжить, сделайте резервную копию всего, что нельзя потерять."
 
+# Machine translation (2026-12), please review.
 #. diskReplacePartition
 msgctxt "words:diskReplacePartition"
 msgid "partition %1 (%2)"
-msgstr ""
+msgstr "раздел %1 (%2)"
 
+# Machine translation (2026-12), please review.
 #. confirmCancel
 msgctxt "words:confirmCancel"
 msgid "Cancel"
-msgstr ""
+msgstr "Отмена"
 
+# Machine translation (2026-12), please review.
 #. confirmEraseTitle
 msgctxt "words:confirmEraseTitle"
 msgid "Erase this disk?"
-msgstr ""
+msgstr "Очистить этот диск?"
 
+# Machine translation (2026-12), please review.
 #. confirmEraseText
 msgctxt "words:confirmEraseText"
 msgid "Everything on %1 will be deleted: files, apps, settings and any other system on it. This can't be undone."
-msgstr ""
+msgstr "Всё на %1 будет удалено: файлы, приложения, настройки и любые другие системы. Это действие нельзя отменить."
 
+# Machine translation (2026-12), please review.
 #. confirmErase
 msgctxt "words:confirmErase"
 msgid "Erase"
-msgstr ""
+msgstr "Очистить"
 
+# Machine translation (2026-12), please review.
 #. confirmReplaceTitle
 msgctxt "words:confirmReplaceTitle"
 msgid "Delete %1?"
-msgstr ""
+msgstr "Удалить %1?"
 
+# Machine translation (2026-12), please review.
 #. confirmReplaceText
 msgctxt "words:confirmReplaceText"
 msgid "Everything on %1 (%2) will be deleted, including the files on it. The rest of the disk stays as it is. This can't be undone."
-msgstr ""
+msgstr "Всё на %1 (%2) будет удалено, включая файлы. Остальная часть диска не изменится. Это действие нельзя отменить."
 
+# Machine translation (2026-12), please review.
 #. confirmReplace
 msgctxt "words:confirmReplace"
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
+# Machine translation (2026-12), please review.
 #. confirmShrinkTitle
 msgctxt "words:confirmShrinkTitle"
 msgid "Make %1 smaller?"
-msgstr ""
+msgstr "Уменьшить %1?"
 
+# Machine translation (2026-12), please review.
 #. confirmShrinkText
 msgctxt "words:confirmShrinkText"
 msgid "Raye checks %1, then makes it smaller to make room. Its files stay, but a power cut in the middle can damage them, so back up anything important first."
-msgstr ""
+msgstr "Raye проверит %1, а затем уменьшит, чтобы освободить место. Файлы останутся, но отключение питания в процессе может их повредить, поэтому сначала сделайте резервную копию всего важного."
 
+# Machine translation (2026-12), please review.
 #. confirmShrink
 msgctxt "words:confirmShrink"
 msgid "Continue"
-msgstr ""
+msgstr "Продолжить"
 
+# Machine translation (2026-12), please review.
 #. diskSlider
 msgctxt "words:diskSlider"
 msgid "How much room each system gets"
-msgstr ""
+msgstr "Сколько места получит каждая система"
 
+# Machine translation (2026-12), please review.
 #. diskFreeTitle
 msgctxt "words:diskFreeTitle"
 msgid "Use the free space"
-msgstr ""
+msgstr "Использовать свободное место"
 
+# Machine translation (2026-12), please review.
 #. diskFreeLine
 msgctxt "words:diskFreeLine"
 msgid "%1 not used by anything. Nothing else on the disk changes."
-msgstr ""
+msgstr "%1 ничем не занято. Остальное на диске не изменится."
 
+# Machine translation (2026-12), please review.
 #. diskReplaceTitle
 msgctxt "words:diskReplaceTitle"
 msgid "Replace %1"
-msgstr ""
+msgstr "Заменить %1"
 
+# Machine translation (2026-12), please review.
 #. diskReplaceLine
 msgctxt "words:diskReplaceLine"
 msgid "Everything on %1 (%2) will be deleted."
-msgstr ""
+msgstr "Всё на %1 (%2) будет удалено."
 
+# Machine translation (2026-12), please review.
 #. diskEraseTitle
 msgctxt "words:diskEraseTitle"
 msgid "Erase this disk"
-msgstr ""
+msgstr "Очистить этот диск"
 
+# Machine translation (2026-12), please review.
 #. diskEraseLine
 msgctxt "words:diskEraseLine"
 msgid "Everything on this disk will be deleted."
-msgstr ""
+msgstr "Всё на этом диске будет удалено."
 
+# Machine translation (2026-12), please review.
 #. diskEmptyTitle
 msgctxt "words:diskEmptyTitle"
 msgid "Use this disk"
-msgstr ""
+msgstr "Использовать этот диск"
 
+# Machine translation (2026-12), please review.
 #. diskEmptyLine
 msgctxt "words:diskEmptyLine"
 msgid "This disk is empty. Raye will use all of it."
-msgstr ""
+msgstr "Этот диск пуст. Raye займёт его целиком."
 
+# Machine translation (2026-12), please review.
 #. diskOldTable
 msgctxt "words:diskOldTable"
 msgid "This disk uses an older layout, so Raye can only be installed on it by erasing it."
-msgstr ""
+msgstr "На этом диске старая разметка, поэтому установить на него Raye можно, только очистив его."
 
+# Machine translation (2026-12), please review.
 #. diskNow
 msgctxt "words:diskNow"
 msgid "Now"
-msgstr ""
+msgstr "Сейчас"
 
+# Machine translation (2026-12), please review.
 #. diskAfter
 msgctxt "words:diskAfter"
 msgid "After the install"
-msgstr ""
+msgstr "После установки"
 
+# Machine translation (2026-12), please review.
 #. diskFreeWord
 msgctxt "words:diskFreeWord"
 msgid "Free space"
-msgstr ""
+msgstr "Свободное место"
 
+# Machine translation (2026-12), please review.
 #. diskWindowsFiles
 msgctxt "words:diskWindowsFiles"
 msgid "Bring my files from Windows after setup"
-msgstr ""
+msgstr "Перенести мои файлы из Windows после настройки"
 
+# Machine translation (2026-12), please review.
 #. diskWindowsFilesLine
 msgctxt "words:diskWindowsFilesLine"
 msgid "Windows stays as it is. You'll pick the folders to copy after you first sign in."
-msgstr ""
+msgstr "Windows останется без изменений. Папки для копирования вы выберете после первого входа."
 
+# Machine translation (2026-12), please review.
 #. diskEncrypt
 msgctxt "words:diskEncrypt"
 msgid "Encrypt Raye with a password"
-msgstr ""
+msgstr "Зашифровать Raye паролем"
 
+# Machine translation (2026-12), please review.
 #. diskEncryptLine
 msgctxt "words:diskEncryptLine"
 msgid "If this PC is lost or stolen, nobody can read your files without this password."
-msgstr ""
+msgstr "Если этот ПК потеряют или украдут, без этого пароля никто не сможет прочитать ваши файлы."
 
+# Machine translation (2026-12), please review.
 #. diskPassLabel
 msgctxt "words:diskPassLabel"
 msgid "Disk password"
-msgstr ""
+msgstr "Пароль диска"
 
+# Machine translation (2026-12), please review.
 #. diskPassAgainLabel
 msgctxt "words:diskPassAgainLabel"
 msgid "Confirm disk password"
-msgstr ""
+msgstr "Подтвердите пароль диска"
 
+# Machine translation (2026-12), please review.
 #. diskPassShort
 msgctxt "words:diskPassShort"
 msgid "Use at least %1 characters."
-msgstr ""
+msgstr "Используйте не менее %1 символов."
 
+# Machine translation (2026-12), please review.
 #. diskPassMismatch
 msgctxt "words:diskPassMismatch"
 msgid "The passwords don't match."
-msgstr ""
+msgstr "Пароли не совпадают."
 
+# Machine translation (2026-12), please review.
 #. diskLookAgain
 msgctxt "words:diskLookAgain"
 msgid "Refresh"
-msgstr ""
+msgstr "Обновить"
 
+# Machine translation (2026-12), please review.
 #. diskDetailErase
 msgctxt "words:diskDetailErase"
 msgid "Everything on %1 is deleted."
-msgstr ""
+msgstr "Всё на %1 удаляется."
 
+# Machine translation (2026-12), please review.
 #. diskDetailShrink
 msgctxt "words:diskDetailShrink"
 msgid "%1 keeps %2."
-msgstr ""
+msgstr "%1 сохраняет %2."
 
+# Machine translation (2026-12), please review.
 #. diskDetailRaye
 msgctxt "words:diskDetailRaye"
 msgid "Raye gets %1."
-msgstr ""
+msgstr "Raye получает %1."
 
+# Machine translation (2026-12), please review.
 #. diskDetailReplace
 msgctxt "words:diskDetailReplace"
 msgid "%1 (%2) is deleted. Everything else stays."
-msgstr ""
+msgstr "%1 (%2) удаляется. Всё остальное остаётся."
 
+# Machine translation (2026-12), please review.
 #. diskDetailEncrypted
 msgctxt "words:diskDetailEncrypted"
 msgid "Raye is encrypted."
-msgstr ""
+msgstr "Raye зашифрована."
 
+# Machine translation (2026-12), please review.
 #. folderDesktop
 msgctxt "words:folderDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Рабочий стол"
 
+# Machine translation (2026-12), please review.
 #. folderDocuments
 msgctxt "words:folderDocuments"
 msgid "Documents"
-msgstr ""
+msgstr "Документы"
 
+# Machine translation (2026-12), please review.
 #. folderDownloads
 msgctxt "words:folderDownloads"
 msgid "Downloads"
-msgstr ""
+msgstr "Загрузки"
 
+# Machine translation (2026-12), please review.
 #. folderMusic
 msgctxt "words:folderMusic"
 msgid "Music"
-msgstr ""
+msgstr "Музыка"
 
+# Machine translation (2026-12), please review.
 #. folderPictures
 msgctxt "words:folderPictures"
 msgid "Pictures"
-msgstr ""
+msgstr "Изображения"
 
+# Machine translation (2026-12), please review.
 #. folderVideos
 msgctxt "words:folderVideos"
 msgid "Videos"
-msgstr ""
+msgstr "Видео"
 
+# Machine translation (2026-12), please review.
 #. folderFirefox
 msgctxt "words:folderFirefox"
 msgid "Firefox profile"
-msgstr ""
+msgstr "Профиль Firefox"
 
+# Machine translation (2026-12), please review.
 #. folderChrome
 msgctxt "words:folderChrome"
 msgid "Chrome profile"
-msgstr ""
+msgstr "Профиль Chrome"
 
+# Machine translation (2026-12), please review.
 #. folderChromium
 msgctxt "words:folderChromium"
 msgid "Chromium profile"
-msgstr ""
+msgstr "Профиль Chromium"
 
+# Machine translation (2026-12), please review.
 #. keptWallpaper
 msgctxt "words:keptWallpaper"
 msgid "Your wallpaper"
-msgstr ""
+msgstr "Ваши обои"
 
+# Machine translation (2026-12), please review.
 #. keptWifi
 msgctxt "words:keptWifi"
 msgid "Saved Wi-Fi networks"
-msgstr ""
+msgstr "Сохранённые сети Wi-Fi"
 
+# Machine translation (2026-12), please review.
 #. keptWifiCount
 msgctxt "words:keptWifiCount"
 msgid "%1 networks"
-msgstr ""
+msgstr "Сетей: %1"
 
+# Machine translation (2026-12), please review.
 #. keptApps
 msgctxt "words:keptApps"
 msgid "Your apps, reinstalled from the Store"
-msgstr ""
+msgstr "Ваши приложения, переустановленные из Store"
 
+# Machine translation (2026-12), please review.
 #. keptAppsCount
 msgctxt "words:keptAppsCount"
 msgid "%1 apps"
-msgstr ""
+msgstr "Приложений: %1"
 
+# Machine translation (2026-12), please review.
 #. diskKeepTitle
 msgctxt "words:diskKeepTitle"
 msgid "Replace %1 and keep my files"
-msgstr ""
+msgstr "Заменить %1 и сохранить мои файлы"
 
+# Machine translation (2026-12), please review.
 #. diskKeepLine
 msgctxt "words:diskKeepLine"
 msgid "Your Desktop, Documents, Downloads, Music, Pictures and Videos come with you (%2). Everything else on %1 is deleted."
-msgstr ""
+msgstr "Папки «Рабочий стол», «Документы», «Загрузки», «Музыка», «Изображения» и «Видео» перейдут вместе с вами (%2). Всё остальное на %1 будет удалено."
 
+# Machine translation (2026-12), please review.
 #. diskKeepRoom
 msgctxt "words:diskKeepRoom"
 msgid "Raye can't keep your files from %1 here: copying them safely takes %2 on this disk, and there's %3. Copy them to a USB drive first, or free up some space in it."
-msgstr ""
+msgstr "Raye не может сохранить здесь ваши файлы из %1: для безопасного копирования нужно %2 на этом диске, а доступно %3. Сначала скопируйте их на USB-накопитель или освободите там место."
 
+# Machine translation (2026-12), please review.
 #. diskKeepUnreadable
 msgctxt "words:diskKeepUnreadable"
 msgid "Some of your files on %1 can't be read, so Raye can't promise to keep them. Copy them to a USB drive first."
-msgstr ""
+msgstr "Некоторые ваши файлы на %1 не читаются, поэтому Raye не может гарантировать их сохранение. Сначала скопируйте их на USB-накопитель."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepTitle
 msgctxt "words:confirmKeepTitle"
 msgid "Replace %1 and keep your files?"
-msgstr ""
+msgstr "Заменить %1 и сохранить файлы?"
 
+# Machine translation (2026-12), please review.
 #. confirmKeepStage
 msgctxt "words:confirmKeepStage"
 msgid "Raye copies these folders into your new account and checks every file. Then %1 is deleted, with its apps, settings and every other file."
-msgstr ""
+msgstr "Raye скопирует эти папки в вашу новую учётную запись и проверит каждый файл. Затем %1 будет удалена вместе с приложениями, настройками и всеми остальными файлами."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepHome
 msgctxt "words:confirmKeepHome"
 msgid "These folders move into your new account. The partition they're on stays as it is. %1 is deleted, with its apps and settings."
-msgstr ""
+msgstr "Эти папки переместятся в вашу новую учётную запись. Раздел, на котором они находятся, останется без изменений. %1 будет удалена вместе с приложениями и настройками."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepSafe
 msgctxt "words:confirmKeepSafe"
 msgid "If a single file can't be copied, %1 isn't deleted."
-msgstr ""
+msgstr "Если не удастся скопировать хотя бы один файл, %1 не будет удалена."
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFolder
 msgctxt "words:confirmKeepFolder"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
+# Machine translation (2026-12), please review.
 #. confirmKeepFiles
 msgctxt "words:confirmKeepFiles"
 msgid "%1 · %2 files"
-msgstr ""
+msgstr "%1 · файлов: %2"
 
+# Machine translation (2026-12), please review.
 #. confirmKeep
 msgctxt "words:confirmKeep"
 msgid "Replace and keep"
-msgstr ""
+msgstr "Заменить и сохранить"
 
+# Machine translation (2026-12), please review.
 #. diskDetailKeep
 msgctxt "words:diskDetailKeep"
 msgid "%1 is replaced by Raye. Your folders (%2) come to your new account first."
-msgstr ""
+msgstr "%1 заменяется на Raye. Сначала ваши папки (%2) переносятся в новую учётную запись."
 
+# Machine translation (2026-12), please review.
 #. keepDone
 msgctxt "words:keepDone"
 msgid "Your files from %1 are in your folders."
-msgstr ""
+msgstr "Ваши файлы из %1 находятся в ваших папках."
 
+# Machine translation (2026-12), please review.
 #. keepLeft
 msgctxt "words:keepLeft"
 msgid "Some of your files couldn't be copied. Nothing was lost: all of them are still on this PC, in the partition named raye_files."
-msgstr ""
+msgstr "Некоторые файлы не удалось скопировать. Ничего не потеряно: все они по-прежнему на этом ПК, в разделе raye_files."
 
+# Machine translation (2026-12), please review.
 #. keepNotMoved
 msgctxt "words:keepNotMoved"
 msgid "Some of your folders couldn't be moved. Nothing was deleted: they're still in your Home folder."
-msgstr ""
+msgstr "Некоторые папки не удалось переместить. Ничего не удалено: они по-прежнему в вашей домашней папке."
 
+# Machine translation (2026-12), please review.
 #. doneDesktopFallback
 msgctxt "words:doneDesktopFallback"
 msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
-msgstr ""
+msgstr "Не удалось установить Hyprland, поэтому Raye запускается с KDE Plasma."
 
+# Machine translation (2026-12), please review.
 #. deviceTitle
 msgctxt "words:deviceTitle"
 msgid "Let's name your device"
-msgstr ""
+msgstr "Назовите ваше устройство"
 
+# Machine translation (2026-12), please review.
 #. deviceText
 msgctxt "words:deviceText"
 msgid "A name makes it easier to recognize this PC on your network and when you share files."
-msgstr ""
+msgstr "Имя помогает узнавать этот ПК в сети и при общем доступе к файлам."
 
+# Machine translation (2026-12), please review.
 #. deviceName
 msgctxt "words:deviceName"
 msgid "Device name"
-msgstr ""
+msgstr "Имя устройства"
 
+# Machine translation (2026-12), please review.
 #. deviceRules
 msgctxt "words:deviceRules"
 msgid "Letters, numbers and hyphens, up to 63 characters. No spaces."
-msgstr ""
+msgstr "Буквы, цифры и дефисы, до 63 символов. Без пробелов."
 
+# Machine translation (2026-12), please review.
 #. deviceSkip
 msgctxt "words:deviceSkip"
 msgid "Leave it empty and Raye picks one from your name."
-msgstr ""
+msgstr "Оставьте поле пустым, и Raye подберёт имя на основе вашего."
 
+# Machine translation (2026-12), please review.
 #. accountTitle
 msgctxt "words:accountTitle"
 msgid "Sign in with your Raye account"
-msgstr ""
+msgstr "Войдите с учётной записью Raye"
 
+# Machine translation (2026-12), please review.
 #. accountText
 msgctxt "words:accountText"
 msgid "Bring your settings, wallpaper, Store apps and security questions with you. You sign in on the account website, in your browser."
-msgstr ""
+msgstr "Перенесите свои настройки, обои, приложения из Store и контрольные вопросы. Вход выполняется на сайте учётной записи в браузере."
 
+# Machine translation (2026-12), please review.
 #. accountSignIn
 msgctxt "words:accountSignIn"
 msgid "Sign in with my Raye account"
-msgstr ""
+msgstr "Войти с моей учётной записью Raye"
 
+# Machine translation (2026-12), please review.
 #. accountLocal
 msgctxt "words:accountLocal"
 msgid "Use a local account instead"
-msgstr ""
+msgstr "Использовать локальную учётную запись"
 
+# Machine translation (2026-12), please review.
 #. accountLater
 msgctxt "words:accountLater"
 msgid "Sign in later"
-msgstr ""
+msgstr "Войти позже"
 
+# Machine translation (2026-12), please review.
 #. accountChosen
 msgctxt "words:accountChosen"
 msgid "After setup, Raye opens the account website so you can sign in."
-msgstr ""
+msgstr "После настройки Raye откроет сайт учётной записи, чтобы вы могли войти."
 
+# Machine translation (2026-12), please review.
 #. userTitle
 msgctxt "words:userTitle"
 msgid "Who's going to use this PC?"
-msgstr ""
+msgstr "Кто будет пользоваться этим ПК?"
 
+# Machine translation (2026-12), please review.
 #. userText
 msgctxt "words:userText"
 msgid "You'll use this name and password to sign in to this PC."
-msgstr ""
+msgstr "Это имя и пароль понадобятся для входа на этот ПК."
 
+# Machine translation (2026-12), please review.
 #. fullName
 msgctxt "words:fullName"
 msgid "Name"
-msgstr ""
+msgstr "Имя"
 
+# Machine translation (2026-12), please review.
 #. userName
 msgctxt "words:userName"
 msgid "Account name"
-msgstr ""
+msgstr "Имя учётной записи"
 
+# Machine translation (2026-12), please review.
 #. userNameLine
 msgctxt "words:userNameLine"
 msgid "Account name: %1"
-msgstr ""
+msgstr "Имя учётной записи: %1"
 
+# Machine translation (2026-12), please review.
 #. password
 msgctxt "words:password"
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
+# Machine translation (2026-12), please review.
 #. confirmPassword
 msgctxt "words:confirmPassword"
 msgid "Confirm password"
-msgstr ""
+msgstr "Подтверждение пароля"
 
+# Machine translation (2026-12), please review.
 #. passwordsDiffer
 msgctxt "words:passwordsDiffer"
 msgid "The passwords don't match."
-msgstr ""
+msgstr "Пароли не совпадают."
 
+# Machine translation (2026-12), please review.
 #. hint
 msgctxt "words:hint"
 msgid "Password hint (optional)"
-msgstr ""
+msgstr "Подсказка для пароля (необязательно)"
 
+# Machine translation (2026-12), please review.
 #. hintLine
 msgctxt "words:hintLine"
 msgid "Shown on the sign-in screen if you forget your password."
-msgstr ""
+msgstr "Показывается на экране входа, если вы забудете пароль."
 
+# Machine translation (2026-12), please review.
 #. hintHasPassword
 msgctxt "words:hintHasPassword"
 msgid "The hint can't contain your password."
-msgstr ""
+msgstr "Подсказка не должна содержать ваш пароль."
 
+# Machine translation (2026-12), please review.
 #. privacyTitle
 msgctxt "words:privacyTitle"
 msgid "Choose privacy settings for your device"
-msgstr ""
+msgstr "Выберите параметры конфиденциальности для устройства"
 
+# Machine translation (2026-12), please review.
 #. privacyText
 msgctxt "words:privacyText"
 msgid "Raye sends nothing about you: no ads, no tracking. You can change these at any time in Settings > Privacy & security."
-msgstr ""
+msgstr "Raye не отправляет о вас никаких данных: ни рекламы, ни слежки. Всё это можно изменить в любое время в разделе «Параметры» > «Конфиденциальность и безопасность»."
 
+# Machine translation (2026-12), please review.
 #. location
 msgctxt "words:location"
 msgid "Location"
-msgstr ""
+msgstr "Расположение"
 
+# Machine translation (2026-12), please review.
 #. locationOn
 msgctxt "words:locationOn"
 msgid "Apps can ask to know where you are, for weather or maps. Raye asks you before each app gets it."
-msgstr ""
+msgstr "Приложения могут запрашивать ваше местоположение, например для погоды или карт. Raye спросит вас, прежде чем каждое приложение получит его."
 
+# Machine translation (2026-12), please review.
 #. locationOff
 msgctxt "words:locationOff"
 msgid "No app can know where you are."
-msgstr ""
+msgstr "Ни одно приложение не сможет узнать, где вы находитесь."
 
+# Machine translation (2026-12), please review.
 #. diagnostics
 msgctxt "words:diagnostics"
 msgid "Usage statistics"
-msgstr ""
+msgstr "Статистика использования"
 
+# Machine translation (2026-12), please review.
 #. diagnosticsOn
 msgctxt "words:diagnosticsOn"
 msgid "Send anonymous statistics to KDE, who make the desktop Raye is built on. Nothing that identifies you."
-msgstr ""
+msgstr "Отправлять анонимную статистику команде KDE, создающей рабочий стол, на котором построена Raye. Без данных, по которым вас можно опознать."
 
+# Machine translation (2026-12), please review.
 #. diagnosticsOff
 msgctxt "words:diagnosticsOff"
 msgid "Nothing is sent."
-msgstr ""
+msgstr "Ничего не отправляется."
 
+# Machine translation (2026-12), please review.
 #. history
 msgctxt "words:history"
 msgid "Activity history"
-msgstr ""
+msgstr "Журнал действий"
 
+# Machine translation (2026-12), please review.
 #. historyOn
 msgctxt "words:historyOn"
 msgid "Raye remembers the files and apps you use, so you can find them again quickly."
-msgstr ""
+msgstr "Raye запоминает файлы и приложения, которыми вы пользуетесь, чтобы их можно было быстро найти снова."
 
+# Machine translation (2026-12), please review.
 #. historyOff
 msgctxt "words:historyOff"
 msgid "Raye doesn't remember the files and apps you use."
-msgstr ""
+msgstr "Raye не запоминает файлы и приложения, которыми вы пользуетесь."
 
+# Machine translation (2026-12), please review.
 #. on
 msgctxt "words:on"
 msgid "On"
-msgstr ""
+msgstr "Вкл."
 
+# Machine translation (2026-12), please review.
 #. off
 msgctxt "words:off"
 msgid "Off"
-msgstr ""
+msgstr "Выкл."
 
+# Machine translation (2026-12), please review.
 #. desktopTitle
 msgctxt "words:desktopTitle"
 msgid "Choose your desktop"
-msgstr ""
+msgstr "Выберите рабочий стол"
 
+# Machine translation (2026-12), please review.
 #. desktopText
 msgctxt "words:desktopText"
 msgid "This is what you'll see after you sign in. If you're not sure, keep the one we recommend."
-msgstr ""
+msgstr "Это то, что вы увидите после входа. Если не уверены, оставьте рекомендуемый вариант."
 
+# Machine translation (2026-12), please review.
 #. desktopPlasma
 msgctxt "words:desktopPlasma"
 msgid "Raye (recommended)"
-msgstr ""
+msgstr "Raye (рекомендуется)"
 
+# Machine translation (2026-12), please review.
 #. desktopPlasmaLine
 msgctxt "words:desktopPlasmaLine"
 msgid "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap."
-msgstr ""
+msgstr "Полноценный рабочий стол Raye, работающий как в Windows: панель задач, меню «Пуск», окна, которые можно перетаскивать и прикреплять."
 
+# Machine translation (2026-12), please review.
 #. desktopHyprland
 msgctxt "words:desktopHyprland"
 msgid "Hyprland"
-msgstr ""
+msgstr "Hyprland"
 
+# Machine translation (2026-12), please review.
 #. desktopHyprlandLine
 msgctxt "words:desktopHyprlandLine"
 msgid "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland."
-msgstr ""
+msgstr "Мозаичный рабочий стол: окна сами выстраиваются рядом, а почти всё делается с клавиатуры. Для тех, кто уже знаком с Hyprland."
 
+# Machine translation (2026-12), please review.
 #. desktopBoth
 msgctxt "words:desktopBoth"
 msgid "KDE Plasma stays installed too. You can switch between the two on the sign-in screen."
-msgstr ""
+msgstr "KDE Plasma тоже останется установленной. Переключаться между ними можно на экране входа."
 
+# Machine translation (2026-12), please review.
 #. desktopStandard
 msgctxt "words:desktopStandard"
 msgid "KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (стандартный)"
 
+# Machine translation (2026-12), please review.
 #. desktopStandardLine
 msgctxt "words:desktopStandardLine"
 msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
-msgstr ""
+msgstr "KDE Plasma в том виде, в каком её делает KDE: свой внешний вид, панель задач и сочетания клавиш на той же быстрой системе Raye."
 
+# Machine translation (2026-12), please review.
 #. desktopKeepRaye
 msgctxt "words:desktopKeepRaye"
 msgid "The Raye desktop stays installed too. You can switch between the two on the sign-in screen."
-msgstr ""
+msgstr "Рабочий стол Raye тоже останется установленным. Переключаться между ними можно на экране входа."
 
+# Machine translation (2026-12), please review.
 #. desktopDownload
 msgctxt "words:desktopDownload"
 msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
-msgstr ""
+msgstr "Raye скачивает Hyprland во время установки, поэтому не отключайтесь от интернета."
 
+# Machine translation (2026-12), please review.
 #. readyTitle
 msgctxt "words:readyTitle"
 msgid "Ready to install"
-msgstr ""
+msgstr "Всё готово к установке"
 
+# Machine translation (2026-12), please review.
 #. readyText
 msgctxt "words:readyText"
 msgid "Check these choices. Raye starts installing when you select Install."
-msgstr ""
+msgstr "Проверьте выбранные параметры. Raye начнёт установку, когда вы нажмёте «Установить»."
 
+# Machine translation (2026-12), please review.
 #. readyErase
 msgctxt "words:readyErase"
 msgid "Everything on this disk will be deleted, including your files, apps and settings."
-msgstr ""
+msgstr "Всё на этом диске будет удалено, включая ваши файлы, приложения и настройки."
 
+# Machine translation (2026-12), please review.
 #. readyRegionCard
 msgctxt "words:readyRegionCard"
 msgid "Language and region"
-msgstr ""
+msgstr "Язык и регион"
 
+# Machine translation (2026-12), please review.
 #. readyLanguage
 msgctxt "words:readyLanguage"
 msgid "Language"
-msgstr ""
+msgstr "Язык"
 
+# Machine translation (2026-12), please review.
 #. readyCountry
 msgctxt "words:readyCountry"
 msgid "Country or region"
-msgstr ""
+msgstr "Страна или регион"
 
+# Machine translation (2026-12), please review.
 #. readyKeyboard
 msgctxt "words:readyKeyboard"
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавиатура"
 
+# Machine translation (2026-12), please review.
 #. readyDiskCard
 msgctxt "words:readyDiskCard"
 msgid "Disk"
-msgstr ""
+msgstr "Диск"
 
+# Machine translation (2026-12), please review.
 #. readyDisk
 msgctxt "words:readyDisk"
 msgid "Drive"
-msgstr ""
+msgstr "Накопитель"
 
+# Machine translation (2026-12), please review.
 #. readyWhat
 msgctxt "words:readyWhat"
 msgid "What happens"
-msgstr ""
+msgstr "Что произойдёт"
 
+# Machine translation (2026-12), please review.
 #. readyWhatErase
 msgctxt "words:readyWhatErase"
 msgid "Erase the whole disk and install Raye"
-msgstr ""
+msgstr "Очистить весь диск и установить Raye"
 
+# Machine translation (2026-12), please review.
 #. readyWhatAlongside
 msgctxt "words:readyWhatAlongside"
 msgid "Install Raye next to what's already on the disk"
-msgstr ""
+msgstr "Установить Raye рядом с тем, что уже есть на диске"
 
+# Machine translation (2026-12), please review.
 #. readyWhatReplace
 msgctxt "words:readyWhatReplace"
 msgid "Replace one partition with Raye"
-msgstr ""
+msgstr "Заменить один раздел на Raye"
 
+# Machine translation (2026-12), please review.
 #. readyWhatOther
 msgctxt "words:readyWhatOther"
 msgid "Install Raye on this disk"
-msgstr ""
+msgstr "Установить Raye на этот диск"
 
+# Machine translation (2026-12), please review.
 #. readyEncryption
 msgctxt "words:readyEncryption"
 msgid "Encryption"
-msgstr ""
+msgstr "Шифрование"
 
+# Machine translation (2026-12), please review.
 #. readyEncrypted
 msgctxt "words:readyEncrypted"
 msgid "On. You'll get a recovery key after setup."
-msgstr ""
+msgstr "Включено. После настройки вы получите ключ восстановления."
 
+# Machine translation (2026-12), please review.
 #. readyNotEncrypted
 msgctxt "words:readyNotEncrypted"
 msgid "Off"
-msgstr ""
+msgstr "Выключено"
 
+# Machine translation (2026-12), please review.
 #. readyAccountCard
 msgctxt "words:readyAccountCard"
 msgid "Account"
-msgstr ""
+msgstr "Учётная запись"
 
+# Machine translation (2026-12), please review.
 #. readyName
 msgctxt "words:readyName"
 msgid "Name"
-msgstr ""
+msgstr "Имя"
 
+# Machine translation (2026-12), please review.
 #. readyPcName
 msgctxt "words:readyPcName"
 msgid "PC name"
-msgstr ""
+msgstr "Имя ПК"
 
+# Machine translation (2026-12), please review.
 #. readyDesktop
 msgctxt "words:readyDesktop"
 msgid "Desktop"
-msgstr ""
+msgstr "Рабочий стол"
 
+# Machine translation (2026-12), please review.
 #. readyDetailsShow
 msgctxt "words:readyDetailsShow"
 msgid "Show disk details"
-msgstr ""
+msgstr "Показать сведения о диске"
 
+# Machine translation (2026-12), please review.
 #. readyDetailsHide
 msgctxt "words:readyDetailsHide"
 msgid "Hide disk details"
-msgstr ""
+msgstr "Скрыть сведения о диске"
 
+# Machine translation (2026-12), please review.
 #. installingTitle
 msgctxt "words:installingTitle"
 msgid "Installing Raye"
-msgstr ""
+msgstr "Установка Raye"
 
+# Machine translation (2026-12), please review.
 #. installingText
 msgctxt "words:installingText"
 msgid "This takes a few minutes. You can leave your PC alone."
-msgstr ""
+msgstr "Это займёт несколько минут. ПК можно оставить без присмотра."
 
+# Machine translation (2026-12), please review.
 #. installStarting
 msgctxt "words:installStarting"
 msgid "Getting ready"
-msgstr ""
+msgstr "Подготовка"
 
+# Machine translation (2026-12), please review.
 #. installStepOf
 msgctxt "words:installStepOf"
 msgid "Step %1 of %2"
-msgstr ""
+msgstr "Шаг %1 из %2"
 
+# Machine translation (2026-12), please review.
 #. installDisk
 msgctxt "words:installDisk"
 msgid "Getting the disk ready"
-msgstr ""
+msgstr "Подготовка диска"
 
+# Machine translation (2026-12), please review.
 #. installCopy
 msgctxt "words:installCopy"
 msgid "Copying Raye"
-msgstr ""
+msgstr "Копирование Raye"
 
+# Machine translation (2026-12), please review.
 #. installDownload
 msgctxt "words:installDownload"
 msgid "Downloading updates and language packs"
-msgstr ""
+msgstr "Загрузка обновлений и языковых пакетов"
 
+# Machine translation (2026-12), please review.
 #. installDrivers
 msgctxt "words:installDrivers"
 msgid "Installing drivers"
-msgstr ""
+msgstr "Установка драйверов"
 
+# Machine translation (2026-12), please review.
 #. installSetup
 msgctxt "words:installSetup"
 msgid "Setting things up"
-msgstr ""
+msgstr "Настройка"
 
+# Machine translation (2026-12), please review.
 #. installFinish
 msgctxt "words:installFinish"
 msgid "Finishing up"
-msgstr ""
+msgstr "Завершение"
 
+# Machine translation (2026-12), please review.
 #. showDetails
 msgctxt "words:showDetails"
 msgid "Show details"
-msgstr ""
+msgstr "Показать подробности"
 
+# Machine translation (2026-12), please review.
 #. hideDetails
 msgctxt "words:hideDetails"
 msgid "Hide details"
-msgstr ""
+msgstr "Скрыть подробности"
 
+# Machine translation (2026-12), please review.
 #. tipStart
 msgctxt "words:tipStart"
 msgid "Press the Windows key to open Start: your apps, files and settings in one place."
-msgstr ""
+msgstr "Нажмите клавишу Windows, чтобы открыть меню «Пуск»: приложения, файлы и параметры в одном месте."
 
+# Machine translation (2026-12), please review.
 #. tipStore
 msgctxt "words:tipStore"
 msgid "Get apps and games in one click from Raye Store."
-msgstr ""
+msgstr "Устанавливайте приложения и игры одним щелчком из Raye Store."
 
+# Machine translation (2026-12), please review.
 #. tipFiles
 msgctxt "words:tipFiles"
 msgid "Your files have a home in Files, with Documents, Pictures and Downloads ready."
-msgstr ""
+msgstr "Ваши файлы живут в приложении «Файлы», где уже есть папки «Документы», «Изображения» и «Загрузки»."
 
+# Machine translation (2026-12), please review.
 #. tipUpdate
 msgctxt "words:tipUpdate"
 msgid "Updates install while you work. Only the few that need a restart wait for one."
-msgstr ""
+msgstr "Обновления устанавливаются, пока вы работаете. Перезагрузки ждут только те немногие, которым она нужна."
 
+# Machine translation (2026-12), please review.
 #. doneTitle
 msgctxt "words:doneTitle"
 msgid "Raye is installed"
-msgstr ""
+msgstr "Raye установлена"
 
+# Machine translation (2026-12), please review.
 #. doneText
 msgctxt "words:doneText"
 msgid "Your PC restarts to finish. Take out the USB stick when the screen goes dark."
-msgstr ""
+msgstr "Для завершения ПК перезагрузится. Извлеките USB-накопитель, когда экран погаснет."
 
+# Machine translation (2026-12), please review.
 #. restartIn
 msgctxt "words:restartIn"
 msgid "Restarting in %1 s"
-msgstr ""
+msgstr "Перезагрузка через %1 с"
 
+# Machine translation (2026-12), please review.
 #. doneKernelTitle
 msgctxt "words:doneKernelTitle"
 msgid "One last step after the restart"
-msgstr ""
+msgstr "Последний шаг после перезагрузки"
 
+# Machine translation (2026-12), please review.
 #. doneKernelSteps
 msgctxt "words:doneKernelSteps"
 msgid "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead."
-msgstr ""
+msgstr "На 10 секунд появится синий экран. Нажмите любую клавишу, выберите Enroll MOK, затем Continue, затем Yes и введите этот код. Он действует только при этой перезагрузке: если не успеете, Raye запустится как обычно и покажет новый код."
 
+# Machine translation (2026-12), please review.
 #. failedTitle
 msgctxt "words:failedTitle"
 msgid "Something went wrong"
-msgstr ""
+msgstr "Что-то пошло не так"
 
+# Machine translation (2026-12), please review.
 #. failedText
 msgctxt "words:failedText"
 msgid "Raye couldn't be installed."
-msgstr ""
+msgstr "Не удалось установить Raye."
 
+# Machine translation (2026-12), please review.
 #. failedDetails
 msgctxt "words:failedDetails"
 msgid "What happened"
-msgstr ""
+msgstr "Что произошло"
 
+# Machine translation (2026-12), please review.
 #. failedRestart
 msgctxt "words:failedRestart"
 msgid "Restart your PC and try again. If it happens again, the details below help find out why."
-msgstr ""
+msgstr "Перезагрузите ПК и повторите попытку. Если это повторится, сведения ниже помогут выяснить причину."
 
+# Machine translation (2026-12), please review.
 #. failedMedium
 msgctxt "words:failedMedium"
 msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
-msgstr ""
+msgstr "Raye не смогла прочитать USB-накопитель, с которого запущена: возможно, он записан с ошибками или изношен. Запишите накопитель заново, по возможности другой, и начните сначала."
 
+# Machine translation (2026-12), please review.
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"
-msgstr ""
+msgstr "Лицензии"
 
+# Machine translation (2026-12), please review.
 #. licenceText
 msgctxt "words:licenceText"
 msgid "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team."
-msgstr ""
+msgstr "Программа установки Raye использует Calamares — свободное программное обеспечение под лицензией GNU GPL 3.0 или более поздней. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot и команда Calamares."
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryTitle
 msgctxt "words:hardwareSummaryTitle"
 msgid "Hardware check"
-msgstr ""
+msgstr "Проверка оборудования"
 
+# Machine translation (2026-12), please review.
 #. hardwareSummaryLine
 msgctxt "words:hardwareSummaryLine"
 msgid "%1 · %2 · %3"
-msgstr ""
+msgstr "%1 · %2 · %3"
 
+# Machine translation (2026-12), please review.
 #. firmwareUefi
 msgctxt "words:firmwareUefi"
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
+# Machine translation (2026-12), please review.
 #. firmwareBios
 msgctxt "words:firmwareBios"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
+# Machine translation (2026-12), please review.
 #. cpuOptimizedReady
 msgctxt "words:cpuOptimizedReady"
 msgid "x86-64-v3 optimized"
-msgstr ""
+msgstr "Оптимизировано для x86-64-v3"
 
+# Machine translation (2026-12), please review.
 #. cpuLevelLabel
 msgctxt "words:cpuLevelLabel"
 msgid "x86-64-v%1"
-msgstr ""
+msgstr "x86-64-v%1"
 
+# Machine translation (2026-12), please review.
 #. diskCountOne
 msgctxt "words:diskCountOne"
 msgid "1 drive detected"
-msgstr ""
+msgstr "Обнаружен 1 накопитель"
 
+# Machine translation (2026-12), please review.
 #. diskCountMany
 msgctxt "words:diskCountMany"
 msgid "%1 drives detected"
-msgstr ""
+msgstr "Обнаружено накопителей: %1"
 
+# Machine translation (2026-12), please review.
 #. diskProbeSummaryTitle
 msgctxt "words:diskProbeSummaryTitle"
 msgid "Detected drives"
-msgstr ""
+msgstr "Обнаруженные накопители"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEntry
 msgctxt "words:diskProbeEntry"
 msgid "%1 (%2 · %3)"
-msgstr ""
+msgstr "%1 (%2 · %3)"
 
+# Machine translation (2026-12), please review.
 #. diskProbePartitions
 msgctxt "words:diskProbePartitions"
 msgid "%1 partitions"
-msgstr ""
+msgstr "Разделов: %1"
 
+# Machine translation (2026-12), please review.
 #. diskProbeOnePartition
 msgctxt "words:diskProbeOnePartition"
 msgid "1 partition"
-msgstr ""
+msgstr "1 раздел"
 
+# Machine translation (2026-12), please review.
 #. diskProbeEmpty
 msgctxt "words:diskProbeEmpty"
 msgid "Empty"
-msgstr ""
+msgstr "Пусто"
