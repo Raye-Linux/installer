@@ -464,7 +464,8 @@ Item {
         }
         function test_ready_names_the_desktop() {
             const words = ready("en", true)
-            verify(words.indexOf("KDE Plasma") >= 0, "no desktop on the summary: " + words)
+            // the card says Raye: "KDE Plasma" here reads like the standard one
+            verify(/\bRaye\b(?! Setup)/.test(words) && words.indexOf("KDE Plasma") < 0, "wrong desktop on the summary: " + words)
             loader.item.desktop = "hyprland"
             wait(50)
             verify(shown(loader.item).indexOf("Hyprland") >= 0, "Hyprland picked, not on the summary")
