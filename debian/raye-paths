@@ -24,6 +24,8 @@ calamares-settings-raye  ?debian/tmp/usr/bin/raye-setup
 calamares-settings-raye  usr/libexec/raye-preflight
 calamares-settings-raye  usr/libexec/raye-cpu-check
 calamares-settings-raye  usr/libexec/raye-disks
+calamares-settings-raye  usr/libexec/raye-media-check
+calamares-settings-raye  usr/libexec/raye-save-log
 calamares-settings-raye  usr/libexec/raye-install-logs
 calamares-settings-raye  usr/libexec/raye-setup-kernel
 calamares-settings-raye  usr/libexec/raye-efi-entry
@@ -40,6 +42,7 @@ calamares-settings-raye  ?usr/libexec/raye-calamares
 calamares-settings-raye  ?usr/libexec/raye-restart
 calamares-settings-raye  usr/lib/calamares/modules/rayeencryption
 calamares-settings-raye  usr/lib/calamares/modules/rayedisk
+calamares-settings-raye  usr/lib/calamares/modules/rayecopy
 calamares-settings-raye  usr/lib/calamares/modules/rayekeep
 calamares-settings-raye  usr/lib/calamares/modules/bootloader
 calamares-settings-raye  usr/lib/calamares/modules/rayesetupchoices

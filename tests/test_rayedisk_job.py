@@ -146,6 +146,15 @@ def test_no_answer_stops_the_install_before_any_write(job, monkeypatch):
     assert writes == [] and job.stored == {}
 
 
+def test_a_damaged_stick_stops_the_install_before_any_write(job, monkeypatch, tmp_path):
+    media = tmp_path / "media"
+    media.write_text("state=bad ./casper/filesystem.squashfs\n")
+    monkeypatch.setattr(job, "MEDIA", str(media))
+    monkeypatch.setattr(job, "read_machine", lambda *a, **k: pytest.fail("the disks were read"))
+    title, text = job.run()
+    assert job.TEXT["en"]["untouched"] in text and "COPY-STICK" in text.split("\n")
+
+
 def test_a_disk_that_changed_stops_the_install_before_any_write(job, monkeypatch):
     (job.folder / "answer-disk").write_text(json.dumps(
         {"mode": "erase", "disk": "/dev/sda", "id": "old", "encrypt": False}))

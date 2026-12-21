@@ -1529,6 +1529,56 @@ msgctxt "words:failedMedium"
 msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
 msgstr "Raye no pudo leer la memoria USB desde la que se inició: puede estar mal grabada o desgastada. Vuelve a grabarla, en otra si puedes, y empieza de nuevo."
 
+#. failedDiskFull
+msgctxt "words:failedDiskFull"
+msgid "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one."
+msgstr "El disco elegido no tiene espacio suficiente. Libera espacio, o empieza de nuevo y elige otro disco o una parte más grande de este."
+
+#. failedDiskBroken
+msgctxt "words:failedDiskBroken"
+msgid "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one."
+msgstr "El disco elegido dejó de funcionar mientras se escribía Raye. Si es externo, revisa el cable. Si vuelve a ocurrir, puede estar fallando: guarda lo importante y prueba con otro."
+
+#. failedMemory
+msgctxt "words:failedMemory"
+msgid "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again."
+msgstr "Tu PC se quedó sin memoria durante la instalación. Cierra todo lo demás, o reinicia desde la memoria USB, e inténtalo de nuevo."
+
+#. tryAgain
+msgctxt "words:tryAgain"
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#. saveLog
+msgctxt "words:saveLog"
+msgid "Save the log"
+msgstr "Guardar el registro"
+
+#. saveLogDone
+msgctxt "words:saveLogDone"
+msgid "The log is saved on your USB stick (%1)."
+msgstr "El registro se guardó en tu memoria USB (%1)."
+
+#. saveLogNone
+msgctxt "words:saveLogNone"
+msgid "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to."
+msgstr "Conecta otra memoria USB y elige Guardar el registro de nuevo. No se puede escribir en la memoria desde la que se inició Raye."
+
+#. saveLogFailed
+msgctxt "words:saveLogFailed"
+msgid "The log couldn't be saved. Try another USB stick."
+msgstr "No se pudo guardar el registro. Prueba con otra memoria USB."
+
+#. failedFilesWait
+msgctxt "words:failedFilesWait"
+msgid "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else."
+msgstr "Tus archivos están a salvo en la partición llamada raye_files de este disco. No borres este disco antes de copiarlos en otro lugar."
+
+#. readyBadStick
+msgctxt "words:readyBadStick"
+msgid "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can."
+msgstr "Esta memoria USB está dañada: sus archivos no coinciden con el original. No se puede instalar Raye desde ella. Vuelve a grabarla, en otra si puedes."
+
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"

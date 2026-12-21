@@ -455,7 +455,11 @@ Item {
             { job: "Configuration du GRUB.", stage: "installFinish" },
             { job: "Install bootloader.", stage: "installFinish" },
             { job: "Installation du bootloader.", stage: "installFinish" },
-            { job: "Unmount file systems.", stage: "installFinish" }
+            { job: "Unmount file systems.", stage: "installFinish" },
+            // our own python steps are logged by module name (read in the
+            // log of a real install, 2026-12-21)
+            { job: "rayedisk", stage: "installDisk" },
+            { job: "rayecopy", stage: "installCopy" }
         ]
 
         function test_every_real_job_name_lands_on_its_stage() {
@@ -555,16 +559,34 @@ Item {
             }
         }
     
-        // a stick that can't be read fails the copy; the person has to hear
-        // "write the stick again", not "restart and try again"
-        function test_a_failed_read_of_the_stick_says_to_write_it_again() {
-            for (const message of ["Failed to unpack image \"/cdrom/casper/filesystem.squashfs\"",
-                                   "rsync failed with error code 23.\nrsync: read errors mapping \"/x\": Input/output error (5)"])
-                compare(S.failureKey(message, ""), "failedMedium", message)
+        // the advice follows the cause the copy step named, never the step:
+        // a disk that could not be written used to be blamed on the stick
+        function test_a_failed_copy_gets_the_advice_of_its_cause() {
+            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-FULL\nrsync 11"), "failedDiskFull")
+            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-DISK\nrsync 23"), "failedDiskBroken")
+            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-STICK\nrsync 23"), "failedMedium")
+            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-MEMORY\nrsync -9"), "failedMemory")
+            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-UNKNOWN\nrsync 12"), "failedRestart")
+        }
+
+        function test_the_stick_is_not_blamed_without_proof() {
+            compare(S.failureKey("Failed to unpack image \"/cdrom/casper/filesystem.squashfs\"",
+                                 "rsync failed with error code 11."), "failedRestart")
+            compare(S.failureKey("Raye couldn't get the disk ready", "mkfs.btrfs: Input/output error"), "failedRestart")
             compare(S.failureKey("Bootloader installation error", "grub-install: error"), "failedRestart")
-            compare(S.failureKey("", "SQUASHFS error: zlib decompression failed"), "failedMedium")
-            for (const lang of ["en", "fr"])
-                verify(S.t(lang, "failedMedium") !== "failedMedium" && S.t(lang, "failedMedium").indexOf("Rufus") < 0)
+        }
+
+        function test_try_again_shows_unless_the_stick_is_the_cause() {
+            verify(S.canTryAgain("", "COPY-FULL"))
+            verify(S.canTryAgain("Bootloader installation error", ""))
+            verify(!S.canTryAgain("", "COPY-STICK"))
+        }
+
+        function test_what_saving_the_log_answers() {
+            compare(S.savedLogText("en", ""), "")
+            compare(S.savedLogText("en", "state=working"), "")
+            verify(S.savedLogText("en", "state=saved MY KEY").indexOf("MY KEY") > 0)
+            verify(S.savedLogText("fr", "state=none") !== S.savedLogText("fr", "state=failed"))
         }
 
         // another Linux owning EFI/ubuntu is no longer a reason to worry:

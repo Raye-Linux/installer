@@ -1529,6 +1529,56 @@ msgctxt "words:failedMedium"
 msgid "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over."
 msgstr "Raye не зміг прочитати USB-накопичувач, із якого запустився: можливо, образ записано з помилками або накопичувач зношений. Запишіть образ наново, за можливості на інший накопичувач, і почніть знову."
 
+#. failedDiskFull
+msgctxt "words:failedDiskFull"
+msgid "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one."
+msgstr "На вибраному диску недостатньо місця. Звільніть місце або почніть знову й виберіть інший диск чи більшу частину цього."
+
+#. failedDiskBroken
+msgctxt "words:failedDiskBroken"
+msgid "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one."
+msgstr "Вибраний диск перестав працювати під час запису Raye. Якщо він зовнішній, перевірте кабель. Якщо це повториться, диск може бути несправний: збережіть важливе та спробуйте інший."
+
+#. failedMemory
+msgctxt "words:failedMemory"
+msgid "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again."
+msgstr "Під час встановлення на ПК закінчилася пам’ять. Закрийте все інше або перезапустіть ПК з USB-накопичувача й спробуйте знову."
+
+#. tryAgain
+msgctxt "words:tryAgain"
+msgid "Try again"
+msgstr "Спробувати знову"
+
+#. saveLog
+msgctxt "words:saveLog"
+msgid "Save the log"
+msgstr "Зберегти журнал"
+
+#. saveLogDone
+msgctxt "words:saveLogDone"
+msgid "The log is saved on your USB stick (%1)."
+msgstr "Журнал збережено на вашому USB-накопичувачі (%1)."
+
+#. saveLogNone
+msgctxt "words:saveLogNone"
+msgid "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to."
+msgstr "Під’єднайте інший USB-накопичувач і знову виберіть «Зберегти журнал». На накопичувач, із якого запустився Raye, записувати не можна."
+
+#. saveLogFailed
+msgctxt "words:saveLogFailed"
+msgid "The log couldn't be saved. Try another USB stick."
+msgstr "Не вдалося зберегти журнал. Спробуйте інший USB-накопичувач."
+
+#. failedFilesWait
+msgctxt "words:failedFilesWait"
+msgid "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else."
+msgstr "Ваші файли в безпеці на розділі raye_files цього диска. Не стирайте цей диск, доки не скопіюєте їх в інше місце."
+
+#. readyBadStick
+msgctxt "words:readyBadStick"
+msgid "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can."
+msgstr "Цей USB-накопичувач пошкоджено: його файли не збігаються з оригіналом. Встановити Raye з нього не можна. Запишіть образ наново, за можливості на інший накопичувач."
+
 #. licences
 msgctxt "words:licences"
 msgid "Licenses"

@@ -415,6 +415,8 @@ class Writer:
         except (Refused, CommandFailed, OSError):
             self.drop_stage(plan, staged)
             raise
+        # read by the failure page: until rayekeep is done, the only copy
+        write_private(os.path.join(BACKUP_DIR, "keep-staged"), staged)
         self.progress(0.6)
         # the old volume goes only now that its folders read back the same
         middle = self.read_table(disk)

@@ -330,6 +330,16 @@ var words = {
         failedDetails: "What happened",
         failedRestart: "Restart your PC and try again. If it happens again, the details below help find out why.",
         failedMedium: "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over.",
+        failedDiskFull: "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one.",
+        failedDiskBroken: "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one.",
+        failedMemory: "Your PC ran out of memory during the install. Close everything else, or restart from the USB stick, and try again.",
+        tryAgain: "Try again",
+        saveLog: "Save the log",
+        saveLogDone: "The log is saved on your USB stick (%1).",
+        saveLogNone: "Plug in another USB stick, then choose Save the log again. The stick Raye started from can't be written to.",
+        saveLogFailed: "The log couldn't be saved. Try another USB stick.",
+        failedFilesWait: "Your files are safe on the partition named raye_files of this disk. Don't erase this disk before you have copied them somewhere else.",
+        readyBadStick: "This USB stick is damaged: its files don't match the original. Raye can't be installed from it. Write the stick again, on another one if you can.",
         licences: "Licenses",
         licenceText: "Raye Setup uses Calamares, free software under the GNU GPL 3.0 or later. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot and the Calamares team.",
         hardwareSummaryTitle: "Hardware check",
@@ -667,6 +677,16 @@ var words = {
         failedDetails: "Ce qui s'est passé",
         failedRestart: "Redémarrez votre PC et réessayez. Si cela se reproduit, les détails ci-dessous aident à en trouver la cause.",
         failedMedium: "La clé USB de démarrage n'a pas pu être lue correctement\u00a0: mal écrite ou usée, sans doute. Écrivez-la de nouveau, sur une autre clé si possible, et recommencez.",
+        failedDiskFull: "Le disque choisi n'a pas assez de place. Libérez de l'espace, ou recommencez en choisissant un autre disque ou une plus grande partie de celui-ci.",
+        failedDiskBroken: "Le disque choisi a cessé de répondre pendant l'écriture de Raye. S'il est externe, vérifiez son câble. Si cela se reproduit, il est peut-être en fin de vie\u00a0: sauvegardez ce qui compte et essayez un autre disque.",
+        failedMemory: "Votre PC a manqué de mémoire pendant l'installation. Fermez tout le reste, ou redémarrez depuis la clé USB, et réessayez.",
+        tryAgain: "Réessayer",
+        saveLog: "Enregistrer le journal",
+        saveLogDone: "Le journal est enregistré sur votre clé USB (%1).",
+        saveLogNone: "Branchez une autre clé USB, puis choisissez de nouveau Enregistrer le journal. La clé de démarrage de Raye ne peut pas être modifiée.",
+        saveLogFailed: "Le journal n'a pas pu être enregistré. Essayez une autre clé USB.",
+        failedFilesWait: "Vos fichiers sont en sécurité sur la partition nommée raye_files de ce disque. N'effacez pas ce disque avant de les avoir copiés ailleurs.",
+        readyBadStick: "Cette clé USB est abîmée\u00a0: ses fichiers ne correspondent pas à l'original. Raye ne peut pas être installé depuis celle-ci. Écrivez-la de nouveau, sur une autre clé si possible.",
         licences: "Licences",
         licenceText: "L'installation de Raye utilise Calamares, logiciel libre sous licence GNU GPL 3.0 ou ultérieure. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot et l'équipe Calamares.",
         hardwareSummaryTitle: "Vérification du matériel",
@@ -988,6 +1008,16 @@ var words = {
         failedDetails: "Qué ocurrió",
         failedRestart: "Reinicia el PC e inténtalo de nuevo. Si vuelve a ocurrir, los detalles de abajo ayudan a saber por qué.",
         failedMedium: "Raye no pudo leer la memoria USB desde la que se inició: puede estar mal grabada o desgastada. Vuelve a grabarla, en otra si puedes, y empieza de nuevo.",
+        failedDiskFull: "El disco elegido no tiene espacio suficiente. Libera espacio, o empieza de nuevo y elige otro disco o una parte más grande de este.",
+        failedDiskBroken: "El disco elegido dejó de funcionar mientras se escribía Raye. Si es externo, revisa el cable. Si vuelve a ocurrir, puede estar fallando: guarda lo importante y prueba con otro.",
+        failedMemory: "Tu PC se quedó sin memoria durante la instalación. Cierra todo lo demás, o reinicia desde la memoria USB, e inténtalo de nuevo.",
+        tryAgain: "Intentar de nuevo",
+        saveLog: "Guardar el registro",
+        saveLogDone: "El registro se guardó en tu memoria USB (%1).",
+        saveLogNone: "Conecta otra memoria USB y elige Guardar el registro de nuevo. No se puede escribir en la memoria desde la que se inició Raye.",
+        saveLogFailed: "No se pudo guardar el registro. Prueba con otra memoria USB.",
+        failedFilesWait: "Tus archivos están a salvo en la partición llamada raye_files de este disco. No borres este disco antes de copiarlos en otro lugar.",
+        readyBadStick: "Esta memoria USB está dañada: sus archivos no coinciden con el original. No se puede instalar Raye desde ella. Vuelve a grabarla, en otra si puedes.",
         licences: "Licencias",
         licenceText: "La instalación de Raye usa Calamares, software libre bajo la GNU GPL 3.0 o posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot y el equipo de Calamares.",
         hardwareSummaryTitle: "Comprobación del hardware",
@@ -1309,6 +1339,16 @@ var words = {
         failedDetails: "Was passiert ist",
         failedRestart: "Starten Sie den PC neu, und versuchen Sie es erneut. Wenn es wieder passiert, helfen die Details unten, die Ursache zu finden.",
         failedMedium: "Raye konnte den USB-Stick, von dem es gestartet wurde, nicht lesen: Er wurde möglicherweise fehlerhaft beschrieben oder ist abgenutzt. Beschreiben Sie den Stick erneut, möglichst einen anderen, und beginnen Sie von vorn.",
+        failedDiskFull: "Auf dem gewählten Datenträger ist nicht genug Platz. Geben Sie Speicherplatz frei, oder beginnen Sie von vorn und wählen Sie einen anderen Datenträger oder einen größeren Teil von diesem.",
+        failedDiskBroken: "Der gewählte Datenträger hat aufgehört zu arbeiten, während Raye geschrieben wurde. Prüfen Sie bei einem externen Datenträger das Kabel. Wenn es wieder passiert, ist er vielleicht defekt: Sichern Sie wichtige Daten, und nehmen Sie einen anderen.",
+        failedMemory: "Ihrem PC ist während der Installation der Arbeitsspeicher ausgegangen. Schließen Sie alles andere, oder starten Sie den PC neu vom USB-Stick, und versuchen Sie es erneut.",
+        tryAgain: "Erneut versuchen",
+        saveLog: "Protokoll speichern",
+        saveLogDone: "Das Protokoll ist auf Ihrem USB-Stick gespeichert (%1).",
+        saveLogNone: "Stecken Sie einen anderen USB-Stick ein, und wählen Sie noch einmal Protokoll speichern. Auf den Stick, von dem Raye gestartet wurde, kann nicht geschrieben werden.",
+        saveLogFailed: "Das Protokoll konnte nicht gespeichert werden. Versuchen Sie es mit einem anderen USB-Stick.",
+        failedFilesWait: "Ihre Dateien sind sicher auf der Partition raye_files dieses Datenträgers. Löschen Sie diesen Datenträger nicht, bevor Sie sie woandershin kopiert haben.",
+        readyBadStick: "Dieser USB-Stick ist beschädigt: Seine Dateien stimmen nicht mit dem Original überein. Raye kann davon nicht installiert werden. Beschreiben Sie den Stick erneut, möglichst einen anderen.",
         licences: "Lizenzen",
         licenceText: "Raye-Setup verwendet Calamares, freie Software unter der GNU GPL 3.0 oder neuer. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot und das Calamares-Team.",
         hardwareSummaryTitle: "Hardwareprüfung",
@@ -1630,6 +1670,16 @@ var words = {
         failedDetails: "O que aconteceu",
         failedRestart: "Reinicie o PC e tente novamente. Se acontecer de novo, os detalhes abaixo ajudam a descobrir o motivo.",
         failedMedium: "O Raye não conseguiu ler o pen drive a partir do qual foi iniciado: ele pode ter sido gravado com erro ou estar desgastado. Grave o pen drive de novo, em outro se puder, e comece outra vez.",
+        failedDiskFull: "O disco escolhido não tem espaço suficiente. Libere espaço, ou comece de novo e escolha outro disco ou uma parte maior deste.",
+        failedDiskBroken: "O disco escolhido parou de funcionar enquanto o Raye era gravado. Se for externo, verifique o cabo. Se acontecer de novo, ele pode estar com defeito: salve o que for importante e tente outro.",
+        failedMemory: "Seu PC ficou sem memória durante a instalação. Feche todo o resto, ou reinicie pelo pen drive, e tente novamente.",
+        tryAgain: "Tentar novamente",
+        saveLog: "Salvar o registro",
+        saveLogDone: "O registro foi salvo no seu pen drive (%1).",
+        saveLogNone: "Conecte outro pen drive e escolha Salvar o registro de novo. Não é possível gravar no pen drive a partir do qual o Raye foi iniciado.",
+        saveLogFailed: "Não foi possível salvar o registro. Tente outro pen drive.",
+        failedFilesWait: "Seus arquivos estão seguros na partição chamada raye_files deste disco. Não apague este disco antes de copiá-los para outro lugar.",
+        readyBadStick: "Este pen drive está danificado: os arquivos não correspondem ao original. Não é possível instalar o Raye a partir dele. Grave o pen drive de novo, em outro se puder.",
         licences: "Licenças",
         licenceText: "A Instalação do Raye usa o Calamares, software livre sob a GNU GPL 3.0 ou posterior. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e a equipe do Calamares.",
         hardwareSummaryTitle: "Verificação de hardware",
@@ -1951,6 +2001,16 @@ var words = {
         failedDetails: "Cosa è successo",
         failedRestart: "Riavvia il PC e riprova. Se succede di nuovo, i dettagli qui sotto aiutano a capire perché.",
         failedMedium: "Raye non è riuscito a leggere la chiavetta USB da cui è stato avviato: potrebbe essere stata scritta male o essere usurata. Riscrivi la chiavetta, possibilmente un'altra, e ricomincia.",
+        failedDiskFull: "Il disco scelto non ha abbastanza spazio. Libera spazio, oppure ricomincia e scegli un altro disco o una parte più grande di questo.",
+        failedDiskBroken: "Il disco scelto ha smesso di funzionare durante la scrittura di Raye. Se è esterno, controlla il cavo. Se succede di nuovo, il disco potrebbe essere guasto: salva ciò che conta e provane un altro.",
+        failedMemory: "Il PC ha esaurito la memoria durante l'installazione. Chiudi tutto il resto, oppure riavvia dalla chiavetta USB, e riprova.",
+        tryAgain: "Riprova",
+        saveLog: "Salva il registro",
+        saveLogDone: "Il registro è salvato sulla tua chiavetta USB (%1).",
+        saveLogNone: "Collega un'altra chiavetta USB e scegli di nuovo Salva il registro. Non si può scrivere sulla chiavetta da cui è stato avviato Raye.",
+        saveLogFailed: "Impossibile salvare il registro. Prova con un'altra chiavetta USB.",
+        failedFilesWait: "I tuoi file sono al sicuro nella partizione raye_files di questo disco. Non cancellare questo disco prima di averli copiati altrove.",
+        readyBadStick: "Questa chiavetta USB è danneggiata: i suoi file non corrispondono all'originale. Non si può installare Raye da qui. Riscrivi la chiavetta, possibilmente un'altra.",
         licences: "Licenze",
         licenceText: "L'installazione di Raye usa Calamares, software libero con licenza GNU GPL 3.0 o successiva. © 2014-2017 Teo Mrnjavac, © 2017-2024 Adriaan de Groot e il team di Calamares.",
         hardwareSummaryTitle: "Verifica hardware",
@@ -2272,6 +2332,16 @@ var words = {
         failedDetails: "Що сталося",
         failedRestart: "Перезавантажте ПК і спробуйте знову. Якщо це повториться, деталі нижче допоможуть з’ясувати причину.",
         failedMedium: "Raye не зміг прочитати USB-накопичувач, із якого запустився: можливо, образ записано з помилками або накопичувач зношений. Запишіть образ наново, за можливості на інший накопичувач, і почніть знову.",
+        failedDiskFull: "На вибраному диску недостатньо місця. Звільніть місце або почніть знову й виберіть інший диск чи більшу частину цього.",
+        failedDiskBroken: "Вибраний диск перестав працювати під час запису Raye. Якщо він зовнішній, перевірте кабель. Якщо це повториться, диск може бути несправний: збережіть важливе та спробуйте інший.",
+        failedMemory: "Під час встановлення на ПК закінчилася пам’ять. Закрийте все інше або перезапустіть ПК з USB-накопичувача й спробуйте знову.",
+        tryAgain: "Спробувати знову",
+        saveLog: "Зберегти журнал",
+        saveLogDone: "Журнал збережено на вашому USB-накопичувачі (%1).",
+        saveLogNone: "Під’єднайте інший USB-накопичувач і знову виберіть «Зберегти журнал». На накопичувач, із якого запустився Raye, записувати не можна.",
+        saveLogFailed: "Не вдалося зберегти журнал. Спробуйте інший USB-накопичувач.",
+        failedFilesWait: "Ваші файли в безпеці на розділі raye_files цього диска. Не стирайте цей диск, доки не скопіюєте їх в інше місце.",
+        readyBadStick: "Цей USB-накопичувач пошкоджено: його файли не збігаються з оригіналом. Встановити Raye з нього не можна. Запишіть образ наново, за можливості на інший накопичувач.",
         licences: "Ліцензії",
         licenceText: "Встановлення Raye використовує Calamares — вільне програмне забезпечення під ліцензією GNU GPL 3.0 або пізнішою. © 2014–2017 Teo Mrnjavac, © 2017–2024 Adriaan de Groot та команда Calamares.",
         hardwareSummaryTitle: "Перевірка обладнання",
@@ -2412,16 +2482,37 @@ function beforeKey(found) {
     return "beforeTitleDisk"
 }
 
-// What to tell the person under a failed install. Reading the image off
-// the stick is the step a badly written or worn stick fails, and the cure
-// is a new stick, not a restart.
-var mediumErrors = ["casper/filesystem.squashfs", "Input/output error", "SQUASHFS error"]
+// What to tell the person under a failed install. The copy step names what
+// it found (rayecopy_core.py): that code is the only reason to blame the
+// stick or the disk. Anything else says what is always true.
+var failureCodes = {
+    "COPY-FULL": "failedDiskFull",
+    "COPY-DISK": "failedDiskBroken",
+    "COPY-STICK": "failedMedium",
+    "COPY-MEMORY": "failedMemory"
+}
 function failureKey(message, details) {
-    var text = String(message || "") + "\n" + String(details || "")
-    for (var i = 0; i < mediumErrors.length; ++i)
-        if (text.indexOf(mediumErrors[i]) >= 0)
-            return "failedMedium"
+    var lines = (String(message || "") + "\n" + String(details || "")).split("\n")
+    for (var i = 0; i < lines.length; ++i) {
+        var key = failureCodes[lines[i].trim()]
+        if (key)
+            return key
+    }
     return "failedRestart"
+}
+
+// raye-save-log's answer in words, "" while there is none
+function savedLogText(lang, state) {
+    if (state.indexOf("state=saved") === 0)
+        return t(lang, "saveLogDone", [state.slice("state=saved".length).trim() || "USB"])
+    if (state === "state=none")
+        return t(lang, "saveLogNone")
+    return state === "state=failed" ? t(lang, "saveLogFailed") : ""
+}
+
+// Starting Setup over only helps when the stick can still be read.
+function canTryAgain(message, details) {
+    return failureKey(message, details) !== "failedMedium"
 }
 
 // ------------------------------------------------ while Raye installs
@@ -2467,7 +2558,7 @@ var installStageRules = [
     // install, and the page spent all of it still saying "Getting the disk
     // ready". "filling" rather than "filesystem": umount says "Unmount
     // file systems", which would have landed here.
-    { key: "installCopy", words: ["filling", "remplir", "unpack", "extract", "décompress", "copie", "заповнен", "розпакув", "копію", "витяг", "заполнен", "распаков", "копиров", "извлеч"] },
+    { key: "installCopy", words: ["rayecopy", "filling", "remplir", "unpack", "extract", "décompress", "copie", "заповнен", "розпакув", "копію", "витяг", "заполнен", "распаков", "копиров", "извлеч"] },
     { key: "installDownload", words: ["package", "paquet", "пакет", "пакун"] },
     { key: "installDrivers", words: ["driver", "pilote", "драйвер"] },
     // "log" was in this list and had to go. It was meant for

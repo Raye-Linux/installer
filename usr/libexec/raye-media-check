@@ -1,0 +1,89 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Reads the stick Raye started from and compares it with its own checksums,
+while the person answers Setup's questions.
+
+    raye-media-check <result file> [mount point]
+
+The result file holds one line: state=checking, state=good, state=stopped (the
+install began), state=unknown (no checksums), or state=bad and the file. Only
+what Setup copies from is read: the image and the extra desktops. It rests as
+long as it reads, so the pages stay quick on a slow stick.
+"""
+import hashlib
+import os
+import pathlib
+import signal
+import sys
+import time
+
+CHUNK = 4 * 1024 * 1024
+FOLDERS = ("./casper/", "./raye/")
+LONGEST_REST = 1.0
+
+
+def wanted(text):
+    """[(md5, path)] of md5sum.txt, only the folders Setup reads."""
+    pairs = [line.split(None, 1) for line in text.splitlines()]
+    return [(p[0], p[1].strip()) for p in pairs if len(p) == 2 and p[1].startswith(FOLDERS)]
+
+
+def md5_of(path, rest=time.sleep):
+    digest = hashlib.md5(usedforsecurity=False)
+    with open(path, "rb", buffering=0) as f:
+        while True:
+            started = time.monotonic()
+            block = f.read(CHUNK)
+            if not block:
+                return digest.hexdigest()
+            digest.update(block)
+            # what was read is not needed again: leave the memory to Setup
+            os.posix_fadvise(f.fileno(), 0, f.tell(), os.POSIX_FADV_DONTNEED)
+            rest(min(time.monotonic() - started, LONGEST_REST))
+
+
+def matches(path, md5, rest=time.sleep):
+    # a second read, off the stick again, before calling it bad
+    for _ in range(2):
+        try:
+            if md5_of(path, rest) == md5:
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def check(top, rest=time.sleep):
+    try:
+        files = wanted((top / "md5sum.txt").read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        files = []
+    if not files:
+        return "state=unknown"
+    for md5, name in files:
+        if not matches(top / name, md5, rest):
+            return f"state=bad {name}"
+    return "state=good"
+
+
+def say(result, text):
+    fresh = result.with_name(result.name + ".tmp")
+    fresh.write_text(text + "\n", encoding="utf-8")
+    fresh.replace(result)
+
+
+def main(argv):
+    result = pathlib.Path(argv[1])
+    top = pathlib.Path(argv[2] if len(argv) > 2 else "/cdrom")
+
+    def stop(*_):
+        say(result, "state=stopped")
+        os._exit(0)
+    signal.signal(signal.SIGTERM, stop)
+    os.nice(19)
+    say(result, "state=checking")
+    say(result, check(top))
+
+
+if __name__ == "__main__":
+    main(sys.argv)
