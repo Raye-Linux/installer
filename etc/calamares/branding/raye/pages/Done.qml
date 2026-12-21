@@ -61,6 +61,17 @@ RayeFrame {
         Requests.send("savelog")
         logTimer.restart()
     }
+    // Calamares' own error box covers this page, and closing it quits Setup.
+    // It opens a moment before or after the page does.
+    ErrorBox { id: errorBox }
+    Timer {
+        property int looks: 0
+        interval: 50
+        repeat: true
+        running: config.failed && looks < 100
+        onTriggered: looks = errorBox.putAway() ? 100 : looks + 1
+    }
+
     Timer {
         id: logTimer
         interval: 1000

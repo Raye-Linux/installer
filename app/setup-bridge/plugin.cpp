@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "errorbox.h"
 #include "installerdaemonbridge.h"
 
 #include <QQmlExtensionPlugin>
@@ -13,6 +14,7 @@ public:
     void registerTypes(const char *uri) override
     {
         qmlRegisterType<InstallerDaemonBridge>(uri, 1, 0, "InstallerDaemonBridge");
+        qmlRegisterType<ErrorBox>(uri, 1, 0, "ErrorBox");
     }
 };
 

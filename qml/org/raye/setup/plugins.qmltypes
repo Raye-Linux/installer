@@ -4,6 +4,15 @@ import QtQuick.tooling 1.2
 // librayesetupplugin.so shipped in qml6-module-org-raye-setup.
 Module {
     Component {
+        file: "errorbox.h"
+        name: "ErrorBox"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["org.raye.setup/ErrorBox 1.0"]
+        exportMetaObjectRevisions: [256]
+        Method { name: "putAway"; type: "bool" }
+    }
+    Component {
         file: "installerdaemonbridge.h"
         name: "InstallerDaemonBridge"
         accessSemantics: "reference"
