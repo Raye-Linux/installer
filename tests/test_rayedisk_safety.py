@@ -205,7 +205,10 @@ def test_every_reason_a_disk_is_blocked_has_words_in_both_languages():
     strings = (ROOT / "etc/calamares/branding/raye/strings.js").read_text()
     assert 'case "unreadable": return S.t(lang, "diskBlockedUnreadable")' in logic
     assert strings.count("diskBlockedUnreadable:") == 9
+    assert 'case "read-only": return S.t(lang, "diskBlockedReadOnly")' in logic
+    assert strings.count("diskBlockedReadOnly:") == 9
     job = (FOLDER / "main.py").read_text()
+    assert job.count('"read-only":') == 9
     assert job.count('"unreadable":') == 9 and job.count('"unsafe-folder":') == 9
 
 

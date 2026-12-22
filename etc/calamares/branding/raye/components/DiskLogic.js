@@ -183,6 +183,7 @@ function blockedText(blocked, lang) {
     case "small": return S.t(lang, "diskBlockedSmall")
     case "in-use": return S.t(lang, "diskBlockedInUse")
     case "unreadable": return S.t(lang, "diskBlockedUnreadable")
+    case "read-only": return S.t(lang, "diskBlockedReadOnly")
     }
     return ""
 }

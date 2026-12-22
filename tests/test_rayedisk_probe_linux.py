@@ -172,3 +172,20 @@ def test_every_new_message_exists_in_both_languages(job):
                  "linux-unknown", "full-table"):
         assert job.TEXT["en"][code] and job.TEXT["fr"][code], code
         assert job.TEXT["en"][code] != job.TEXT["fr"][code], code
+
+
+@pytest.mark.parametrize("flag, locked", [(True, True), (False, False), (None, False)])
+def test_a_disk_that_only_allows_reading_is_noticed(flag, locked):
+    # an SSD at the end of its life, or a drive with its lock switch on
+    tree = {"blockdevices": [{**LSBLK["blockdevices"][0], "ro": flag}]}
+    asked = []
+
+    def run(argv, *_rest, **_more):
+        if argv[0] == "lsblk":
+            asked.append(argv[argv.index("--output") + 1].split(","))
+            return 0, json.dumps(tree)
+        return fake(argv)
+
+    _firmware, disks = probe.read_machine(run, look=False)
+    assert disks[0]["read_only"] is locked
+    assert "RO" in asked[0]

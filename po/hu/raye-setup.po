@@ -807,6 +807,11 @@ msgctxt "words:diskBlockedUnreadable"
 msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
 msgstr "a Raye nem tudta beolvasni, ezért nem nyúl hozzá. Ellenőrizze a kábelt, vagy indítsa újra a számítógépet, és próbálja újra."
 
+#. diskBlockedReadOnly
+msgctxt "words:diskBlockedReadOnly"
+msgid "it only allows reading, so Raye can't be installed on it. Some drives lock themselves when they wear out."
+msgstr "csak olvasható, ezért a Raye nem telepíthető rá. Egyes meghajtók zárolják magukat, amikor elhasználódnak."
+
 # Machine translation (2026-12), please review.
 #. diskSize
 msgctxt "words:diskSize"
