@@ -26,7 +26,8 @@ RayeFrame {
     readonly property var catalog: ["pet", "city", "teacher", "street", "friend", "food", "car", "school"]
     readonly property var chosen: [row1.questionId, row2.questionId, row3.questionId]
     readonly property bool distinct: new Set(chosen).size === 3
-    readonly property bool ready: distinct && [row1, row2, row3].every(r => r.answer.trim() !== "")
+    readonly property bool ready: complete()
+    function complete() { return distinct && [row1, row2, row3].every(r => r.answer.trim() !== "") }
 
     // a Raye account signed in on the account page that already has its
     // questions: this PC takes them (the job writes the account's check),
@@ -44,6 +45,8 @@ RayeFrame {
             Qt.callLater(() => backward ? ViewManager.back() : ViewManager.next())
     }
 
+    // Called while a letter lands, before the bindings follow: it reads the
+    // fields themselves, or the last letter typed would be missing.
     function save() {
         if (fromAccount) {
             Requests.answer("questions", "account")
@@ -52,8 +55,9 @@ RayeFrame {
             return
         }
         Requests.answer("questions", "")
-        Requests.secret("answer-questions", ready ? JSON.stringify({ ids: chosen, answers: [row1.answer, row2.answer, row3.answer] }) : "")
-        Requests.write("questions-ready", ready ? "1" : "0")
+        const done = complete()
+        Requests.secret("answer-questions", done ? JSON.stringify({ ids: chosen, answers: [row1.answer, row2.answer, row3.answer] }) : "")
+        Requests.write("questions-ready", done ? "1" : "0")
     }
     onReadyChanged: save()
 
@@ -62,7 +66,7 @@ RayeFrame {
         property int number
         property int firstIndex
         readonly property string questionId: page.catalog[choice.currentIndex] || ""
-        readonly property string answer: field.text
+        property alias answer: field.text
         Layout.fillWidth: true
         spacing: 4
 
@@ -89,7 +93,7 @@ RayeFrame {
             placeholderText: S.t(page.lang, "answerLabel")
             Accessible.name: S.t(page.lang, "answerLabel") + " " + row.number
             error: !page.distinct && page.chosen.indexOf(row.questionId) !== page.chosen.lastIndexOf(row.questionId)
-            onTextEdited: page.save()
+            onTextChanged: page.save()
         }
     }
 
