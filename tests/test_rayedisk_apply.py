@@ -392,3 +392,18 @@ def test_a_partition_the_desktop_holds_for_a_moment_is_waited_for(monkeypatch):
 
     apply.Writer(run, None).unmount(["/dev/sdz1"])
     assert [a[0] for a in calls].count("umount") == 3
+
+
+def test_what_a_stopped_setup_left_mounted_is_freed_with_everything_inside_it():
+    """Setup killed in the middle of the copy: /dev, /run and the rest are
+    still mounted inside the old target, and a plain umount says busy until
+    the PC restarts (VM 190, 2026-12-22)."""
+    mounted = ["/tmp/calamares-root-x", "/tmp/calamares-root-x/dev", "/tmp/calamares-root-x/run"]
+
+    def run(argv, feed=None, tolerate=False):
+        if argv[0] == "umount" and "--recursive" in argv and "--all-targets" in argv:
+            mounted.clear()
+        return "\n".join(mounted) if argv[0] == "lsblk" else ""
+
+    apply.Writer(run, lambda node: {}).unmount(["/dev/sdz3"])
+    assert mounted == []
