@@ -225,6 +225,22 @@ def run_rsync(source, root, total):
     return code, first + list(last)
 
 
+def flush(root):
+    """Everything copied is written to the disk now. [] or what went wrong."""
+    try:
+        done = subprocess.run(["findmnt", "-rnRo", "TARGET", root], capture_output=True, text=True, timeout=20)
+        targets = done.stdout.split() or [root]
+    except (OSError, subprocess.SubprocessError):
+        targets = [root]
+    said = []
+    for target in targets:
+        done = subprocess.run(["sync", "-f", target], capture_output=True, text=True, errors="replace",
+                              env=dict(os.environ, LC_ALL="C"))
+        if done.returncode != 0:
+            said.append(done.stderr.strip() or f"sync {done.returncode}")
+    return said
+
+
 def copy(root, total):
     source = tempfile.mkdtemp(prefix="raye-image-")
     kernel = KernelLog()
@@ -237,6 +253,7 @@ def copy(root, total):
             return refusal(core.STICK if any("SQUASHFS error" in k for k in said) else core.UNKNOWN,
                            [mounted.stderr.strip(), *core.useful([], said)])
         code, errors = run_rsync(source, root, total)
+        unflushed = flush(root)
         said = kernel.lines()
     finally:
         subprocess.run(["umount", "-l", source], capture_output=True)
@@ -246,7 +263,12 @@ def copy(root, total):
             pass
     # 23 with nothing kept: every line was harmless
     if code == 0 or (code == core.RSYNC_PARTIAL and not errors):
-        return None
+        lost = unflushed + core.lost_writes(said, names)
+        if not lost:
+            return None
+        if any("No space left" in line for line in unflushed):
+            return refusal(core.FULL, lost[:3], total + SPARE, free_bytes(root))
+        return refusal(core.DISK, lost[:3])
     for line in errors:
         libcalamares.utils.debug("rayecopy: " + line)
     why = core.cause(code, errors, said, names)
