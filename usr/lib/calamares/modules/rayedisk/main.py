@@ -28,7 +28,7 @@ import rayedisk_keep as keep
 from rayedisk_apply import BACKUP_DIR, CommandFailed, Writer, write_private
 from rayedisk_core import Refused, plan
 from rayedisk_finish import keep_storage
-from rayedisk_probe import find_files_to_keep, hardware_of, mounted_read_only, read_machine, table_of
+from rayedisk_probe import find_efi_owners, find_files_to_keep, hardware_of, mounted_read_only, read_machine, table_of
 
 ANSWERS = "/run/raye-setup"
 ANSWER = os.path.join(ANSWERS, "answer-disk")
@@ -469,6 +469,8 @@ def run():
         if answer.get("mode") == "keep":
             # read the chosen volume again, mounted read only, right before the plan
             find_files_to_keep(disks, only=answer.get("partition"))
+        if firmware == "efi" and answer.get("mode") in ("keep", "replace"):
+            find_efi_owners(disks)
         made_plan = plan(disk, firmware, answer, bool(passphrase), disks)
     except Refused as no:
         libcalamares.utils.warning(f"rayedisk: refused: {no}")

@@ -42,6 +42,14 @@
 set -u
 [ "$(id -u)" = 0 ] || { echo "raye-preflight: run as root" >&2; exit 1; }
 
+# What this mounts stays out of the desktop's sight: it opens a volume the
+# moment it appears, umount then says busy, and a partition left mounted stops
+# the install ("contains a mounted filesystem"). Everything goes with the
+# namespace when the script ends.
+if [ -z "${RAYE_PREFLIGHT_PRIVATE:-}" ] && unshare --mount -- true 2>/dev/null; then
+    RAYE_PREFLIGHT_PRIVATE=1 exec unshare --mount -- sh "$0" "$@"
+fi
+
 # The finding for one ntfs-3g.probe exit code, "" when the volume is fine.
 ntfs_finding() {
     case "$1" in
@@ -75,7 +83,7 @@ lsblk -rnpo PATH,FSTYPE,PARTTYPE | while read -r dev fstype parttype; do
                 mnt=$(mktemp -d /run/raye-esp.XXXXXX)
                 if mount -o ro "$dev" "$mnt" 2>/dev/null; then
                     [ -f "$mnt/EFI/ubuntu/grub.cfg" ] && echo "shared-efi $dev"
-                    umount "$mnt"
+                    umount "$mnt" || { sleep 1; umount "$mnt" || umount -l "$mnt"; }
                 fi
                 rmdir "$mnt"
             fi

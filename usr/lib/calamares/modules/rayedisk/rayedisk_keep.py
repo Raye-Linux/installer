@@ -542,8 +542,12 @@ def look_linux(top, fstype, uuid):
     # where it mounts its EFI partition and /boot: the installer reuses the EFI
     # partition of the system it replaces (rayedisk_core.owned_esp)
     efi, boot = fstab_entry(entries, "/boot/efi"), fstab_entry(entries, "/boot")
+    # some systems mount it on /efi or right on /boot
+    specs = [e[0] for e in (efi, fstab_entry(entries, "/efi")) if e]
+    if boot and boot[2] in ("vfat", "auto"):
+        specs.append(boot[0])
     return {"name": name, "root": root, "home": place,
-            "efi": efi[0] if efi else None, "boot": boot[0] if boot else None}
+            "efi": efi[0] if efi else None, "efi_specs": specs, "boot": boot[0] if boot else None}
 
 
 def _same_volume(spec, uuid):
