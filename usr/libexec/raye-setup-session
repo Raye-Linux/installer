@@ -3,9 +3,10 @@
 # in it. No desktop, no taskbar, nothing else to start. SDDM's autologin
 # starts it (casper-bottom/16raye_setup points the live account at it).
 #
-# If Setup cannot start at all (raye-setup-run gives up and leaves
-# /run/raye-setup/rescue), the desktop comes up instead: a person never
-# ends on a black screen.
+# If Setup's first page is not there in time (it writes /run/raye-setup/shown),
+# or Setup cannot start at all (raye-setup-run gives up and leaves
+# /run/raye-setup/rescue), the desktop comes up instead, with Setup opened
+# on it: a person never ends on a black screen or a still picture.
 
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=KDE
@@ -21,14 +22,46 @@ cp /usr/share/raye/setup/kwinrc "$HOME/.config/kwinrc"
 
 grep -qw nomodeset /proc/cmdline && export QT_QUICK_BACKEND=software KWIN_COMPOSE=Q
 
+dir=${RAYE_SETUP_DIR:-/run/raye-setup}
+sudo -n install -d -o "$(id -u)" -g "$(id -g)" -m 0755 "$dir"
+rm -f "$dir/shown"
+
+# Seconds until the first page; a cheap USB stick needs about 20.
+limit=${RAYE_SETUP_LIMIT:-120}
+watch_setup() {
+    while [ "$limit" -gt 0 ]; do
+        sleep 1
+        [ -e "$dir/shown" ] && return
+        limit=$((limit - 1))
+    done
+    echo "raye-setup-session: Setup did not show, opening the desktop" >&2
+    sudo -n pkill -KILL -x calamares
+    pkill -KILL -u "$(id -u)" -f /usr/libexec/raye-setup-run
+    pkill -KILL -u "$(id -u)" -x kwin_wayland
+}
+watch_setup &
+watcher=$!
+
 # no locking, no sleep, no dimming while someone installs
 systemd-inhibit --what=idle:sleep:handle-lid-switch --who="Raye Setup" \
     --why="Installing Raye Linux" --mode=block \
     kwin_wayland --xwayland --no-lockscreen --no-global-shortcuts --no-kactivities \
         --exit-with-session /usr/libexec/raye-setup-run
 
-if [ -e /run/raye-setup/rescue ]; then
+kill "$watcher" 2>/dev/null
+
+if [ -e "$dir/rescue" ] || [ ! -e "$dir/shown" ]; then
     rm -f "$HOME/.config/kwinrc"
     unset KWIN_COMPOSE
-    exec /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+    mkdir -p "$HOME/.config/autostart"
+    cat > "$HOME/.config/autostart/raye-install.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install Raye Linux
+Exec=/usr/bin/raye-install
+Icon=raye-eye
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+EOF
+    exec ${RAYE_PLASMA:-/usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland}
 fi

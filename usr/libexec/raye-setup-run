@@ -15,10 +15,10 @@
 #   again                           after a failed install: free the disk, start Setup over
 #   savelog                         write the install log to another USB stick
 #
-# It also leaves for the pages, before Calamares starts:
+# It also leaves for the pages:
 #   /run/raye-setup/flags       key=value: osk, account_preview, account_server,
 #                               desktop, hyprland_offline
-#   /run/raye-setup/preflight   what raye-preflight found on the disks
+#   /run/raye-setup/preflight   what raye-preflight found on the disks, then "checked"
 #   /run/raye-setup/cpu         whether the processor runs Raye (raye-cpu-check)
 #   /run/raye-setup/disks.json  what the disk page may offer (raye-disks)
 #   /run/raye-setup/media       whether the stick reads back as written (raye-media-check)
@@ -41,7 +41,7 @@ if [ "$desktop" = 1 ] && [ -z "${RAYE_SETUP_INHIBITED:-}" ] && command -v system
         --who="Raye Setup" --why="Installing Raye Linux" "$0" "$@"
 fi
 
-dir=/run/raye-setup
+dir=${RAYE_SETUP_DIR:-/run/raye-setup}
 requests=$dir/requests
 
 sudo -n install -d -o "$(id -u)" -g "$(id -g)" -m 0755 "$dir"
@@ -107,7 +107,15 @@ hyprland_offline() {
     fi
 } > "$dir/flags"
 
-sudo -n /usr/libexec/raye-preflight > "$dir/preflight" 2>/dev/null
+# In the background: a slow or failing Windows disk can hold its probe for
+# minutes, and Setup's window does not wait for it. Nothing in the
+# background keeps the lock (9), or the next Setup could not start.
+look_at_windows() {
+    { sudo -n /usr/libexec/raye-preflight; echo checked; } >"$dir/preflight.tmp" 2>/dev/null
+    mv -f "$dir/preflight.tmp" "$dir/preflight"
+}
+rm -f "$dir/preflight"
+look_at_windows 9>&- &
 /usr/libexec/raye-cpu-check > "$dir/cpu" 2>/dev/null
 
 # In the background: os-prober takes its time on a disk with several systems,
@@ -116,7 +124,7 @@ read_disks() {
     sudo -n /usr/libexec/raye-disks > "$dir/disks.tmp" 2>/dev/null &&
         mv -f "$dir/disks.tmp" "$dir/disks.json"
 }
-read_disks &
+read_disks 9>&- &
 check_media() {
     # not the lock (9): a check still reading would keep the next Setup away
     /usr/libexec/raye-media-check "$dir/media" >/dev/null 2>&1 9>&- &
@@ -172,7 +180,7 @@ serve() {
             keyboard) keyboard "$a" "$b" ;;
             osk) osk "$a" >/dev/null 2>&1 ;;
             reader) reader ;;
-            disks) read_disks & ;;
+            disks) read_disks 9>&- & ;;
             account-signin) account_signin & ;;
             account-cancel)
                 pkill -u "$(id -u)" -f -- 'raye-accountd setup-signin'
@@ -200,7 +208,7 @@ serve() {
         esac
     done
 }
-serve &
+serve 9>&- &
 server=$!
 
 # The screen reader runs as this account and Calamares as root: the
@@ -233,7 +241,7 @@ while :; do
     if [ -e "$dir/again" ]; then
         rm -f "$dir/again" "$dir/savelog" "$dir/disks.json"
         sudo -n /usr/libexec/raye-setup-private release
-        read_disks &
+        read_disks 9>&- &
         # the copy stopped the check; a stick found bad stays bad
         grep -qs '^state=bad' "$dir/media" || check_media
         quick=0
