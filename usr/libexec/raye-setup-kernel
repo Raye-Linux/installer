@@ -4,13 +4,15 @@
 #
 #   raye-setup-kernel <root of the new system>
 #
+# The kernel goes on the disk now, while Setup shows its progress, and the
+# first start has nothing left to install in front of the sign-in screen.
+#
 # With Secure Boot on, raye-kernel-setup queues the Raye key for the
 # firmware and prints the six-digit code MokManager asks for at the
 # restart; it goes to Setup's private folder, where the last page reads it
-# and shows the steps. At the first start the key is in, the kernel goes
-# in and is tried once; Ubuntu's kernel stays until the Raye kernel has
-# started. Without Secure Boot there is nothing to enroll: the kernel goes
-# in now and the first start is its trial. If the person turns the key
+# and shows the steps. The first start is still Ubuntu's kernel; the next
+# restart tries the Raye kernel once. Without Secure Boot there is nothing
+# to enroll: the first start is the trial. If the person turns the key
 # down at the blue screen, nothing breaks: Raye starts on Ubuntu's kernel
 # and Raye Update asks again later.
 #
@@ -23,7 +25,9 @@ setup=/usr/libexec/raye-kernel-setup
 
 rm -f "$private/kernel-code"
 "$chroot" "$root" "$setup" switch-due >/dev/null 2>&1 || exit 0
-code=$("$chroot" "$root" "$setup" enroll 2>/dev/null) || exit 0
+# failed or not known to this raye-base: enroll and the new system finish it
+"$chroot" "$root" "$setup" preinstall
+code=$("$chroot" "$root" "$setup" enroll) || exit 0
 case $code in
 [0-9][0-9][0-9][0-9][0-9][0-9]) ;;
 *) exit 0 ;;
