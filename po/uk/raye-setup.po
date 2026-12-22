@@ -319,6 +319,11 @@ msgctxt "words:languageSearch"
 msgid "Search for a language"
 msgstr "Пошук мови"
 
+#. checkingPc
+msgctxt "words:checkingPc"
+msgid "Checking your PC…"
+msgstr "Перевірка вашого ПК…"
+
 #. notReadyTitle
 msgctxt "words:notReadyTitle"
 msgid "This PC can't run Raye"
