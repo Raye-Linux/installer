@@ -427,3 +427,15 @@ def test_a_second_disk_without_a_linux_does_not_stop_the_reuse(more):
     d = raye_installed()
     other = disk([], node="/dev/sdb", **more)
     assert core.owned_esp(d, d["parts"][2], [d, other])["node"] == "/dev/sda1"
+
+
+@pytest.mark.parametrize("mode", ["replace", "keep"])
+def test_the_efi_partition_of_the_replaced_raye_wins_over_one_that_could_be_shared(mode):
+    d = raye_installed()
+    d["parts"].append(part(4, align(2048 + sectors(70)), 2, core.ESP_TYPE, "vfat", uuid="FREE-0001"))
+    if mode == "keep":
+        d["parts"][2].update(shrink_minimum=5 * GIB, keep={
+            "system": "linux", "name": "Raye", "base": "@home", "users": [
+                {"name": "a", "home": "a", "folders": [{"kind": "documents", "path": "Documents", "bytes": 10, "files": 1}]}]})
+    result = core.plan(d, "efi", answer(mode, partition="/dev/sda3"), False, disks=[d])
+    assert result["reuse_esp"] == "/dev/sda1"

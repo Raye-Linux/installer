@@ -565,7 +565,7 @@ def plan(disk, firmware, answer, encrypt_passphrase_given, disks=None):
     part = _partition(disk, answer.get("partition"))
     if part["type"].upper() in HIDDEN_TYPES:
         raise Refused("not-offered", part["node"])
-    if mode in ("replace", "keep") and firmware == "efi" and extra == "esp":
+    if mode in ("replace", "keep") and firmware == "efi":
         mine = owned_esp(disk, part, disks)
         if mine is not None:
             extra = None
