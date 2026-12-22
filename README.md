@@ -18,6 +18,16 @@ is [Calamares](https://calamares.io) with Raye's pages and look.
 To build the packages: `dpkg-buildpackage -b -us -uc`. `VERSION` mirrors
 the one in the iso repository; a test keeps the two equal.
 
+## Packages and help
+
+Packages: `calamares-settings-raye`, `qml6-module-org-raye-setup`, `raye-first-run`. The tag `calamares-settings-raye/<version>` marks the commit a version was built from; older versions may have none.
+Every published file is also in [package-files](https://github.com/Raye-Linux/package-files/releases).
+
+- Where everything is: [the map of Raye's repositories](https://github.com/Raye-Linux)
+- Send a change: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Ask a question: `#development` on [Discord](https://discord.gg/rayelinux)
+- Report a bug: [an issue here](https://github.com/Raye-Linux/installer/issues)
+
 ## License
 
 GPL-3.0-or-later (`LICENSE`), artwork CC BY-SA 4.0.
