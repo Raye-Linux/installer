@@ -17,7 +17,7 @@ SCRIPT = REPO / "usr/libexec/raye-setup-kernel"
 ETC = REPO / "etc/calamares"
 
 
-def run(tmp_path, due=0, enroll_out="", enroll_rc=0):
+def run(tmp_path, due=0, enroll_out="", enroll_rc=0, preinstall_rc=0):
     log = tmp_path / "log"
     stub = tmp_path / "chroot"
     # chroot <root> /usr/libexec/raye-kernel-setup <command>
@@ -25,6 +25,7 @@ def run(tmp_path, due=0, enroll_out="", enroll_rc=0):
 echo "$*" >> "{log}"
 case "$3" in
 switch-due) [ {due} = 0 ] && echo yes || echo no; exit {due} ;;
+preinstall) echo "no room" >&2; exit {preinstall_rc} ;;
 enroll) printf '%s' '{enroll_out}'; exit {enroll_rc} ;;
 esac
 exit 9
@@ -43,6 +44,7 @@ def test_secure_boot_code_goes_to_the_last_page(tmp_path):
     r, calls, code, path = run(tmp_path, enroll_out="042137\n")
     assert r.returncode == 0
     assert calls == [f"{tmp_path}/target /usr/libexec/raye-kernel-setup switch-due",
+                     f"{tmp_path}/target /usr/libexec/raye-kernel-setup preinstall",
                      f"{tmp_path}/target /usr/libexec/raye-kernel-setup enroll"]
     assert code == "042137"
     assert oct(path.stat().st_mode & 0o777) == "0o600"
@@ -65,6 +67,20 @@ def test_not_due_nothing_is_asked(tmp_path):
 def test_a_failed_enroll_never_stops_the_install(tmp_path):
     r, _, code, _ = run(tmp_path, enroll_out="could not queue the key", enroll_rc=1)
     assert r.returncode == 0 and code is None
+
+
+def test_the_switch_goes_on_when_the_kernel_did_not_go_in(tmp_path):
+    # an older raye-base without preinstall, or packages that failed: the key
+    # is still queued and the new system finishes the switch by itself
+    r, calls, code, _ = run(tmp_path, enroll_out="042137\n", preinstall_rc=2)
+    assert r.returncode == 0 and code == "042137"
+    assert "no room" in r.stdout + r.stderr, "the reason is not in Setup's log"
+
+
+def test_a_slow_disk_has_time_for_the_packages():
+    # cut off halfway, dpkg would be left unfinished in the new system
+    conf = (ETC / "modules/shellprocess_raye_kernel.conf").read_text()
+    assert "timeout: 2700" in conf
 
 
 def test_only_six_digits_are_ever_shown(tmp_path):
