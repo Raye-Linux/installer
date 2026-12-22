@@ -264,7 +264,7 @@ def _shrink_option(disk, part, firmware="efi"):
     minimum = part.get("shrink_minimum")
     if not minimum:
         return None, {"mode": "shrink", "node": part["node"], "name": _name(part),
-                      "finding": "ntfs-unknown" if fstype == "ntfs" else "linux-unknown"}
+                      "finding": "ntfs-check" if fstype == "ntfs" else "linux-unknown"}
     need = need_on(disk, firmware)
     size = disk["sector"] * part["sectors"]
     behind = disk["sector"] * _room_after(disk, part)

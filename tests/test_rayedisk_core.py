@@ -94,7 +94,9 @@ def test_a_volume_whose_size_nobody_read_is_not_shrunk():
     del parts[2]["shrink_minimum"]
     options, refused = core.options_for(disk(parts))
     assert option(options, "shrink") == []
-    assert refused[0]["finding"] == "ntfs-unknown"
+    # raye-preflight could open it, ntfsresize would not: Windows has a check
+    # to run. The page must send people to Windows, not tell them to erase it
+    assert refused[0]["finding"] == "ntfs-check"
 
 
 def test_a_full_windows_is_not_offered():
