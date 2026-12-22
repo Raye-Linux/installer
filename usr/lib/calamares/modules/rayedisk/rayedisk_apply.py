@@ -144,7 +144,8 @@ class Writer:
         for node in nodes:
             self.run(["swapoff", node], tolerate=True)
             for _ in range(UMOUNT_TRIES):
-                self.run(["umount", "--all-targets", node], tolerate=True)
+                # recursive: a Setup that stopped half way leaves /dev and /run inside
+                self.run(["umount", "--recursive", "--all-targets", node], tolerate=True)
                 still = self.run(["lsblk", "--noheadings", "--output", "MOUNTPOINTS", node], tolerate=True)
                 if not still.strip():
                     break
