@@ -37,10 +37,25 @@ RayeFrame {
     // language packs come with the image.
     readonly property bool everyLanguage: false
     Component.onCompleted: {
-        Requests.preflight(found => findings = found)
+        Requests.write("shown", "1")
         Requests.cpu(found => { if (found.verdict) cpu = found })
         if (daemonBridge.daemonAvailable)
             daemonBridge.probe()
+    }
+
+    // raye-preflight is still reading the disks when this page opens
+    Timer {
+        id: windowsPoll
+        interval: 1000
+        repeat: true
+        running: true
+        triggeredOnStart: true
+        onTriggered: Requests.preflight(found => {
+            if (found.indexOf("checked") < 0)
+                return
+            page.findings = found
+            windowsPoll.stop()
+        })
     }
 
     InstallerDaemonBridge {

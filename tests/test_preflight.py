@@ -170,16 +170,16 @@ def test_the_volume_is_probed_for_WRITING(tmp_path):
     assert "--readonly" not in PREFLIGHT.read_text()
 
 
-def test_the_findings_are_ready_before_calamares_starts():
-    """The card is on the very first page, so the file has to be there
-    before Calamares is. raye-setup-run writes it, then starts Calamares --
-    in that order, and a warning that arrives after the disk page has been
-    passed is no warning.
+def test_the_first_page_waits_for_the_findings():
+    """The probe of a slow Windows disk runs beside Setup (test_setup_start.py):
+    the first page asks again until the file ends in "checked", so a warning
+    is not lost because the page opened first.
     """
     run = (REPO / "usr/libexec/raye-setup-run").read_text()
-    written = run.index("/usr/libexec/raye-preflight >")
-    started = run.index("        calamares\n")
-    assert written < started, "the findings are written after Calamares starts"
+    assert "/usr/libexec/raye-preflight; echo checked;" in run
+    page = (REPO / "etc/calamares/branding/raye/pages/Language.qml").read_text()
+    poll = page.split("id: windowsPoll", 1)[1].split("InstallerDaemonBridge", 1)[0]
+    assert 'indexOf("checked") < 0' in poll and "windowsPoll.stop()" in poll
 
 
 def test_nothing_here_ever_forces_ntfsresize():
