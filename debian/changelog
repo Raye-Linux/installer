@@ -1,3 +1,15 @@
+calamares-settings-raye (3.0.3) resolute; urgency=high
+
+  * Raye 3.0.2: Setup checks the USB stick before it copies, refuses a damaged
+    one before the disk is touched, and stops when files are missing instead of
+    finishing with an incomplete system.
+  * Setup checks the room on the disk first, and the failure page names the real
+    cause, shows the last useful lines, offers another try and saves the log.
+  * Calamares' own error box no longer hides that page or quits Setup.
+  * The first-run welcome stays closed in the live session.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 00:30:00 +0000
+
 calamares-settings-raye (3.0.2) resolute; urgency=high
 
   * Raye 3.0.1: show real grub-install and efibootmgr stderr on failure,
