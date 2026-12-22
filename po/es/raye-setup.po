@@ -1542,8 +1542,8 @@ msgstr "Instalando Raye"
 
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
-msgstr "Esto tarda unos minutos. Puedes dejar el PC solo."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
+msgstr "Esto tarda unos minutos, más en un disco lento. Puedes dejar el PC solo."
 
 #. installingKeepStick
 msgctxt "words:installingKeepStick"
@@ -1584,6 +1584,11 @@ msgstr "Instalando controladores"
 msgctxt "words:installSetup"
 msgid "Setting things up"
 msgstr "Configurando todo"
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
+msgstr "Instalando el kernel de Raye"
 
 #. installFinish
 msgctxt "words:installFinish"

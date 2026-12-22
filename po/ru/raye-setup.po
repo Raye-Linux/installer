@@ -1816,8 +1816,8 @@ msgstr "Установка Raye"
 # Machine translation (2026-12), please review.
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
-msgstr "Это займёт несколько минут. ПК можно оставить без присмотра."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
+msgstr "Это займёт несколько минут, на медленном диске дольше. ПК можно оставить без присмотра."
 
 #. installingKeepStick
 msgctxt "words:installingKeepStick"
@@ -1865,6 +1865,11 @@ msgstr "Установка драйверов"
 msgctxt "words:installSetup"
 msgid "Setting things up"
 msgstr "Настройка"
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
+msgstr "Установка ядра Raye"
 
 # Machine translation (2026-12), please review.
 #. installFinish

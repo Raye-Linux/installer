@@ -1816,8 +1816,8 @@ msgstr "A Raye telepítése"
 # Machine translation (2026-12), please review.
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
-msgstr "Ez néhány percig tart. A számítógépet magára hagyhatja."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
+msgstr "Ez néhány percig tart, lassú lemezen tovább. A számítógépet magára hagyhatja."
 
 #. installingKeepStick
 msgctxt "words:installingKeepStick"
@@ -1865,6 +1865,11 @@ msgstr "Illesztőprogramok telepítése"
 msgctxt "words:installSetup"
 msgid "Setting things up"
 msgstr "Beállítások elvégzése"
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
+msgstr "A Raye-kernel telepítése"
 
 # Machine translation (2026-12), please review.
 #. installFinish
