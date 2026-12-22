@@ -28,6 +28,8 @@ DEVICE = re.compile(r"(?:I/O error, dev |on dev |\(device )([\w-]+)")
 KERNEL_TROUBLE = re.compile(r"I/O error|error \(device|SQUASHFS error|forced readonly|"
                             r"Remounting filesystem read-only|Killed process|device offline|"
                             r"USB disconnect|reset SuperSpeed|reset high-speed", re.I)
+LOST_WRITE = re.compile(r"op 0x[0-9a-f]+:\(WRITE|\bwr [1-9]|lost \w* ?page write|forced readonly|"
+                        r"Remounting filesystem read-only", re.I)
 PROGRESS = re.compile(r"^\s*([\d,]+)B?\s+\d+%")
 QUOTED = re.compile(r'"(/[^"]+)"')
 
@@ -51,6 +53,12 @@ def failed(code, errors):
 def devices_in(kernel):
     """Devices the kernel complains about, not every one it mentions."""
     return {found for line in kernel if KERNEL_TROUBLE.search(line) for found in DEVICE.findall(line)}
+
+
+def lost_writes(kernel, target):
+    """The kernel's lines about writes the target disk did not keep. rsync does
+    not see them: its files are still in memory when it ends."""
+    return [line for line in kernel if LOST_WRITE.search(line) and set(DEVICE.findall(line)) & set(target)]
 
 
 def cause(code, errors, kernel, target=()):

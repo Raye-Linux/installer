@@ -150,6 +150,46 @@ def test_a_stick_that_cannot_be_read_never_counts_as_installed(job, monkeypatch)
     assert "rsync 23" in details and "read errors mapping" in details and "SQUASHFS error" in details
 
 
+LOST_BTRFS = ["I/O error, dev sda, sector 20971520 op 0x1:(WRITE) flags 0x4000 phys_seg 8 prio class 0",
+              "BTRFS error (device sda3): bdev /dev/sda3 errs: wr 1, rd 0, flush 0, corrupt 0, gen 0"]
+
+
+@pytest.mark.parametrize("kernel, target, lost", [
+    (LOST_BTRFS, {"sda", "sda3"}, True),
+    (["Buffer I/O error on dev sda2, logical block 5, lost async page write"], {"sda2"}, True),
+    (["EXT4-fs (sda2): mounted filesystem", "I/O error, dev sda, sector 9 op 0x0:(READ) flags 0x0"], {"sda", "sda2"}, False),
+    (["BTRFS error (device sda3): bdev /dev/sda3 errs: wr 0, rd 1, flush 0, corrupt 0, gen 0"], {"sda3"}, False),
+    (LOST_BTRFS, {"nvme0n1", "nvme0n1p3"}, False),
+])
+def test_a_write_the_disk_lost_is_told_from_the_rest(kernel, target, lost):
+    assert bool(core.lost_writes(kernel, target)) is lost
+
+
+def test_a_disk_that_loses_writes_after_the_copy_never_counts_as_installed(job, monkeypatch):
+    # rsync hands its files to the memory and ends in 0; the disk fails later
+    rsync_that(monkeypatch, job, 0, [], LOST_BTRFS)
+    monkeypatch.setattr(job, "target_names", lambda root: {"sda", "sda3"})
+    details = job.copy(str(job.home / "root"), 0)[1]
+    assert "COPY-DISK" in details.split("\n") and "sector 20971520" in details
+
+
+@pytest.mark.parametrize("said, code", [("Input/output error", core.DISK), ("No space left on device", core.FULL)])
+def test_what_the_last_flush_says_counts_too(job, monkeypatch, said, code):
+    rsync_that(monkeypatch, job, 0, [])
+    monkeypatch.setattr(job, "flush", lambda root: [f"sync: error syncing '/t': {said}"])
+    monkeypatch.setattr(job, "free_bytes", lambda p: 0)
+    assert code in job.copy(str(job.home / "root"), 0)[1].split("\n")
+
+
+def test_the_copy_is_flushed_before_the_kernel_is_asked(job, monkeypatch):
+    order = []
+    rsync_that(monkeypatch, job, 0, [])
+    monkeypatch.setattr(job, "flush", lambda root: order.append("flush") or [])
+    monkeypatch.setattr(job.KernelLog, "lines", lambda self: order.append("kernel") or [])
+    assert job.copy(str(job.home / "root"), 0) is None
+    assert order == ["flush", "kernel"]
+
+
 def test_harmless_attribute_errors_are_a_success(job, monkeypatch):
     rsync_that(monkeypatch, job, 23, [SUMMARY])
     assert job.copy(str(job.home / "root"), 0) is None
