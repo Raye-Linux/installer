@@ -230,7 +230,7 @@ def read_disk(blk, findings, names, run=run_text, look=True):
                 "type": str(entry.get("type", "")), "name": entry.get("name") or "",
                 "fstype": info.get("fstype") or "", "label": info.get("label") or "",
                 "uuid": info.get("uuid") or "", "partuuid": info.get("partuuid") or "",
-                "mounted": bool(mounts), "findings": found}
+                "mounted": bool(mounts), "open_at": mounts[0] if mounts else "", "findings": found}
         if look:
             if part["fstype"] == "ntfs" and not part["findings"]:
                 part["shrink_minimum"] = ntfs_minimum(entry["node"], run)
@@ -392,14 +392,19 @@ def find_what_is_used(disks, run=run_text, opener=None):
         if disk.get("live") or disk.get("unreadable") or disk.get("holders"):
             continue
         for part in disk["parts"]:
-            if part["mounted"] or part["findings"] or part["type"].upper() in HIDDEN_TYPES:
+            if part["findings"] or part["type"].upper() in HIDDEN_TYPES:
                 continue
             if part["fstype"] not in LINUX_FS | {"xfs", "ntfs", "vfat", "exfat"}:
                 continue
-            with opener(part) as top:
+            # the live desktop opens a USB stick by itself: look where it is
+            opened = contextlib.nullcontext(part.get("open_at")) if part["mounted"] else opener(part)
+            with opened as top:
                 if not top:
                     continue
-                room = os.statvfs(top)
+                try:
+                    room = os.statvfs(top)
+                except OSError:  # pulled out just now
+                    continue
                 part["used"] = (room.f_blocks - room.f_bfree) * room.f_frsize
                 if part.get("os") == "Windows":
                     part["os_name"] = place.windows_name(top)

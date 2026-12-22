@@ -110,11 +110,11 @@ RayeFrame {
     // a card that deletes or resizes asks first; the others are picked at once
     property int asking: -1
     readonly property var question: asking >= 0 && asking < options.length
-                                    ? Logic.confirm(options[asking], disk, lang) : null
+                                    ? Logic.confirm(options[asking], disk, lang, disks) : null
     function ask(index) {
         if (index === optionIndex)
             return
-        if (Logic.confirm(options[index], disk, lang) === null) {
+        if (Logic.confirm(options[index], disk, lang, disks) === null) {
             pick(index)
             return
         }

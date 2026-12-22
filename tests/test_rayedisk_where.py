@@ -196,3 +196,13 @@ def test_how_much_is_used_is_read_where_it_can_be(tmp_path):
     probe.find_what_is_used([disk], opener=opener)
     assert disk["parts"][0]["used"] > 0
     assert all("used" not in p for p in disk["parts"][1:])
+
+
+def test_a_stick_the_desktop_opened_still_says_how_full_it_is(sys_tree, monkeypatch, tmp_path):
+    stick = {"path": "/dev/sdc1", "type": "part", "size": 40 * GIB, "fstype": "exfat", "label": "", "mountpoints": [str(tmp_path)]}
+    disk = machine([device("/dev/sdc", children=[stick])], monkeypatch)["/dev/sdc"]
+
+    def opener(_part):
+        raise AssertionError("it is open already")
+    probe.find_what_is_used([disk], opener=opener)
+    assert disk["parts"][0]["mounted"] and disk["parts"][0]["used"] > 0
