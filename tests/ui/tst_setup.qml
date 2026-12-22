@@ -459,7 +459,9 @@ Item {
             // our own python steps are logged by module name (read in the
             // log of a real install, 2026-12-21)
             { job: "rayedisk", stage: "installDisk" },
-            { job: "rayecopy", stage: "installCopy" }
+            { job: "rayecopy", stage: "installCopy" },
+            // the name shellprocess_raye_kernel.conf gives its two minutes
+            { job: "Raye kernel", stage: "installKernel" }
         ]
 
         function test_every_real_job_name_lands_on_its_stage() {

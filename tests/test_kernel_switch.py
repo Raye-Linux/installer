@@ -10,6 +10,7 @@ and nothing is shown. chroot and raye-kernel-setup are stubs here.
 """
 import os
 import pathlib
+import re
 import subprocess
 
 REPO = pathlib.Path(__file__).parent.parent
@@ -103,3 +104,10 @@ def test_runs_after_the_driver_and_before_the_logs():
 def test_shipped():
     paths = (REPO / "debian/raye-paths").read_text()
     assert "calamares-settings-raye  usr/libexec/raye-setup-kernel" in paths
+
+
+def test_the_kernel_step_has_the_name_the_install_page_knows():
+    """Without a name Calamares calls it "Running shell processes" and the
+    page keeps the words of the step before for two minutes."""
+    conf = (REPO / "etc/calamares/modules/shellprocess_raye_kernel.conf").read_text()
+    assert re.search(r'^i18n:\n    name: "Raye kernel"$', conf, re.M)

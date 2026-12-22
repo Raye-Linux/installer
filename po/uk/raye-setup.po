@@ -1536,8 +1536,8 @@ msgstr "Встановлення Raye"
 
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
-msgstr "Це триватиме кілька хвилин. Можете залишити ПК без нагляду."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
+msgstr "Це триватиме кілька хвилин, на повільному диску довше. Можете залишити ПК без нагляду."
 
 #. installStarting
 msgctxt "words:installStarting"
@@ -1573,6 +1573,11 @@ msgstr "Встановлення драйверів"
 msgctxt "words:installSetup"
 msgid "Setting things up"
 msgstr "Налаштування системи"
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
+msgstr "Встановлення ядра Raye"
 
 #. installFinish
 msgctxt "words:installFinish"

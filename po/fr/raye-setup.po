@@ -1536,8 +1536,8 @@ msgstr "Installation de Raye"
 
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
-msgstr "Cela prend quelques minutes. Vous pouvez laisser votre PC tranquille."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
+msgstr "Cela prend quelques minutes, plus longtemps sur un disque lent. Vous pouvez laisser votre PC tranquille."
 
 #. installStarting
 msgctxt "words:installStarting"
@@ -1573,6 +1573,11 @@ msgstr "Installation des pilotes"
 msgctxt "words:installSetup"
 msgid "Setting things up"
 msgstr "Configuration"
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
+msgstr "Installation du noyau Raye"
 
 #. installFinish
 msgctxt "words:installFinish"

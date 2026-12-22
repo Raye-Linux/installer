@@ -1536,7 +1536,7 @@ msgstr ""
 
 #. installingText
 msgctxt "words:installingText"
-msgid "This takes a few minutes. You can leave your PC alone."
+msgid "This takes a few minutes, longer on a slow disk. You can leave your PC alone."
 msgstr ""
 
 #. installStarting
@@ -1572,6 +1572,11 @@ msgstr ""
 #. installSetup
 msgctxt "words:installSetup"
 msgid "Setting things up"
+msgstr ""
+
+#. installKernel
+msgctxt "words:installKernel"
+msgid "Installing the Raye kernel"
 msgstr ""
 
 #. installFinish

@@ -330,7 +330,7 @@ var words = {
         readyDetailsHide: "Hide disk details",
 
         installingTitle: "Installing Raye",
-        installingText: "This takes a few minutes. You can leave your PC alone.",
+        installingText: "This takes a few minutes, longer on a slow disk. You can leave your PC alone.",
         installStarting: "Getting ready",
         installStepOf: "Step %1 of %2",
         installDisk: "Getting the disk ready",
@@ -338,6 +338,7 @@ var words = {
         installDownload: "Downloading updates and language packs",
         installDrivers: "Installing drivers",
         installSetup: "Setting things up",
+        installKernel: "Installing the Raye kernel",
         installFinish: "Finishing up",
         showDetails: "Show details",
         hideDetails: "Hide details",
@@ -703,7 +704,7 @@ var words = {
         readyDetailsHide: "Masquer les détails du disque",
 
         installingTitle: "Installation de Raye",
-        installingText: "Cela prend quelques minutes. Vous pouvez laisser votre PC tranquille.",
+        installingText: "Cela prend quelques minutes, plus longtemps sur un disque lent. Vous pouvez laisser votre PC tranquille.",
         installStarting: "Préparation",
         installStepOf: "Étape %1 sur %2",
         installDisk: "Préparation du disque",
@@ -711,6 +712,7 @@ var words = {
         installDownload: "Téléchargement des mises à jour et des langues",
         installDrivers: "Installation des pilotes",
         installSetup: "Configuration",
+        installKernel: "Installation du noyau Raye",
         installFinish: "Finalisation",
         showDetails: "Afficher les détails",
         hideDetails: "Masquer les détails",
@@ -1061,7 +1063,7 @@ var words = {
         readyDetailsShow: "Mostrar detalles del disco",
         readyDetailsHide: "Ocultar detalles del disco",
         installingTitle: "Instalando Raye",
-        installingText: "Esto tarda unos minutos. Puedes dejar el PC solo.",
+        installingText: "Esto tarda unos minutos, más en un disco lento. Puedes dejar el PC solo.",
         installStarting: "Preparando",
         installStepOf: "Paso %1 de %2",
         installDisk: "Preparando el disco",
@@ -1069,6 +1071,7 @@ var words = {
         installDownload: "Descargando actualizaciones y paquetes de idioma",
         installDrivers: "Instalando controladores",
         installSetup: "Configurando todo",
+        installKernel: "Instalando el kernel de Raye",
         installFinish: "Terminando",
         showDetails: "Mostrar detalles",
         hideDetails: "Ocultar detalles",
@@ -1418,7 +1421,7 @@ var words = {
         readyDetailsShow: "Datenträgerdetails anzeigen",
         readyDetailsHide: "Datenträgerdetails ausblenden",
         installingTitle: "Raye wird installiert",
-        installingText: "Dies dauert einige Minuten. Sie müssen nichts tun.",
+        installingText: "Dies dauert einige Minuten, auf einem langsamen Laufwerk länger. Sie müssen nichts tun.",
         installStarting: "Vorbereitung",
         installStepOf: "Schritt %1 von %2",
         installDisk: "Datenträger wird vorbereitet",
@@ -1426,6 +1429,7 @@ var words = {
         installDownload: "Updates und Sprachpakete werden heruntergeladen",
         installDrivers: "Treiber werden installiert",
         installSetup: "Einstellungen werden vorgenommen",
+        installKernel: "Der Raye-Kernel wird installiert",
         installFinish: "Abschluss",
         showDetails: "Details anzeigen",
         hideDetails: "Details ausblenden",
@@ -1775,7 +1779,7 @@ var words = {
         readyDetailsShow: "Mostrar detalhes do disco",
         readyDetailsHide: "Ocultar detalhes do disco",
         installingTitle: "Instalando o Raye",
-        installingText: "Isso leva alguns minutos. Você pode deixar o PC sozinho.",
+        installingText: "Isso leva alguns minutos, mais em um disco lento. Você pode deixar o PC sozinho.",
         installStarting: "Preparando",
         installStepOf: "Etapa %1 de %2",
         installDisk: "Preparando o disco",
@@ -1783,6 +1787,7 @@ var words = {
         installDownload: "Baixando atualizações e pacotes de idioma",
         installDrivers: "Instalando drivers",
         installSetup: "Configurando tudo",
+        installKernel: "Instalando o kernel do Raye",
         installFinish: "Concluindo",
         showDetails: "Mostrar detalhes",
         hideDetails: "Ocultar detalhes",
@@ -2132,7 +2137,7 @@ var words = {
         readyDetailsShow: "Mostra dettagli disco",
         readyDetailsHide: "Nascondi dettagli disco",
         installingTitle: "Installazione di Raye in corso",
-        installingText: "Ci vorranno alcuni minuti. Puoi lasciare il PC da solo.",
+        installingText: "Ci vorranno alcuni minuti, di più su un disco lento. Puoi lasciare il PC da solo.",
         installStarting: "Preparazione",
         installStepOf: "Passaggio %1 di %2",
         installDisk: "Preparazione del disco",
@@ -2140,6 +2145,7 @@ var words = {
         installDownload: "Download di aggiornamenti e Language Pack",
         installDrivers: "Installazione dei driver",
         installSetup: "Configurazione in corso",
+        installKernel: "Installazione del kernel di Raye",
         installFinish: "Completamento",
         showDetails: "Mostra dettagli",
         hideDetails: "Nascondi dettagli",
@@ -2489,7 +2495,7 @@ var words = {
         readyDetailsShow: "Показати деталі диска",
         readyDetailsHide: "Сховати деталі диска",
         installingTitle: "Встановлення Raye",
-        installingText: "Це триватиме кілька хвилин. Можете залишити ПК без нагляду.",
+        installingText: "Це триватиме кілька хвилин, на повільному диску довше. Можете залишити ПК без нагляду.",
         installStarting: "Підготовка",
         installStepOf: "Крок %1 з %2",
         installDisk: "Підготовка диска",
@@ -2497,6 +2503,7 @@ var words = {
         installDownload: "Завантаження оновлень і мовних пакетів",
         installDrivers: "Встановлення драйверів",
         installSetup: "Налаштування системи",
+        installKernel: "Встановлення ядра Raye",
         installFinish: "Завершення",
         showDetails: "Показати деталі",
         hideDetails: "Сховати деталі",
@@ -2728,12 +2735,14 @@ function canTryAgain(message, details) {
 //                      rules by the display order would put the end of the
 //                      install back at its beginning, in silence.
 var installStageOrder = ["installDisk", "installCopy", "installDownload",
-                         "installDrivers", "installSetup", "installFinish"]
+                         "installDrivers", "installSetup", "installKernel",
+                         "installFinish"]
 
 // Calamares' jobs, by words of their names in English and French. The
 // names were read off the installed modules on 2026-11-06, French from
 // /usr/share/locale/fr/LC_MESSAGES/calamares-python.mo.
 var installStageRules = [
+    { key: "installKernel", words: ["raye kernel"] },
     // "filling"/"remplir" is unpackfs -- "Filling up filesystems." and
     // "Remplir les systèmes de fichiers." -- and NO word of this table
     // matched it until 2026-11-06. Copying is the longest part of an
