@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import time
 
 import rayedisk_extras as extras
 import rayedisk_keep as keep
@@ -261,6 +262,10 @@ def read_disk(blk, findings, names, run=run_text, look=True):
             "id": fingerprint(node, size, blk.get("fstype"), run, hardware, blk.get("uuid") or "")}
 
 
+UMOUNT_TRIES = 10
+UMOUNT_PAUSE = 0.5
+
+
 @contextlib.contextmanager
 def mounted_read_only(part, run=run_text):
     """Where a volume is, mounted read only for as long as the block lasts.
@@ -284,8 +289,13 @@ def mounted_read_only(part, run=run_text):
     try:
         yield where
     finally:
-        code, _ = run(["umount", where])
-        if code != 0:
+        # the desktop opens a volume that appears, for a moment
+        for _ in range(UMOUNT_TRIES):
+            code, _ = run(["umount", where])
+            if code == 0:
+                break
+            time.sleep(UMOUNT_PAUSE)
+        else:
             part["mounted"] = True
 
 
@@ -369,6 +379,36 @@ def find_files_to_keep(disks, run=run_text, only=None, opener=None):
             found = look_for_files(part, everything, opener)
             if found and found["users"]:
                 part["keep"] = found
+
+
+def efi_mounts(part, opener):
+    """{"own": what it mounts on /boot/efi, "specs": all that may be its EFI
+    partition}, None for a volume no system starts from.
+
+    No specs at all means it can't be told which one the system uses.
+    """
+    unknown = {"own": None, "specs": []}
+    if part["mounted"] or part["findings"]:
+        return unknown
+    with opener(part) as top:
+        if not top:
+            return unknown
+        info = keep.look_linux(top, part["fstype"], part.get("uuid"))
+    if info is None:
+        # a system may sit in a subvolume Setup doesn't know
+        return unknown if part["fstype"] == "btrfs" else None
+    return {"own": info["efi"], "specs": info["efi_specs"]}
+
+
+def find_efi_owners(disks, run=run_text, opener=None):
+    """Adds "efi" to each volume with another Linux, read again right before the plan."""
+    opener = opener or (lambda part: mounted_read_only(part, run))
+    for disk in disks:
+        if disk.get("live"):
+            continue
+        for part in disk["parts"]:
+            if part["fstype"] in LINUX_FS | {"xfs"}:
+                part["efi"] = efi_mounts(part, opener)
 
 
 def read_machine(run=run_text, look=True):

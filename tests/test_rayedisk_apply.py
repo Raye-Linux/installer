@@ -362,3 +362,33 @@ def test_new_partitions_are_free_again_right_before_they_are_formatted(image):
     formatted = next(i for i, a in enumerate(calls) if a[0].startswith("mkfs."))
     freed = {a[-1] for a in calls[table_written:formatted] if a[0] == "umount"}
     assert freed == {p["node"] for p in table(image)["partitions"]}
+
+
+def test_a_partition_opened_after_the_look_is_freed_before_the_table_is_written(image):
+    """Seen in a VM on 2026-12-22: an EFI partition was still mounted from
+    Setup's own look at the disks, and the plan did not know."""
+    d, plan = erase_plan(image)
+    assert plan["unmount"] == []
+    run = Recording()
+
+    def with_children(argv, feed=None, tolerate=False):
+        said = run(argv, feed, tolerate)
+        return "/dev/sdz disk\n/dev/sdz1 part\n/dev/sdz3 part\n" if "PATH,TYPE" in argv else said
+
+    writer(with_children).apply(plan, d, "")
+    calls = [a for a, _ in run.calls]
+    written = next(i for i, a in enumerate(calls) if a[0] == "sfdisk" and "--wipe" in a)
+    assert {a[-1] for a in calls[:written] if a[0] == "umount"} == {"/dev/sdz1", "/dev/sdz3"}
+
+
+def test_a_partition_the_desktop_holds_for_a_moment_is_waited_for(monkeypatch):
+    monkeypatch.setattr(apply.time, "sleep", lambda s: None)
+    left = ["/run/look\n", "/run/look\n", ""]
+    calls = []
+
+    def run(argv, feed=None, tolerate=False):
+        calls.append(argv)
+        return left.pop(0) if argv[0] == "lsblk" else ""
+
+    apply.Writer(run, None).unmount(["/dev/sdz1"])
+    assert [a[0] for a in calls].count("umount") == 3

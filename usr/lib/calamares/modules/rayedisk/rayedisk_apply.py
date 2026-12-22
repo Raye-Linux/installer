@@ -36,6 +36,8 @@ from rayedisk_core import Refused, btrfs_info, check_written, ext_info, keep_ste
 # live account: a name opened there could be a link to any file root can write.
 BACKUP_DIR = "/run/raye-setup-root"
 SETTLE_SECONDS = 15
+UMOUNT_TRIES = 10
+UMOUNT_PAUSE = 0.5
 
 
 class CommandFailed(Exception):
@@ -141,10 +143,27 @@ class Writer:
         # the other kind. What counts is whether it is still in use afterwards.
         for node in nodes:
             self.run(["swapoff", node], tolerate=True)
-            self.run(["umount", "--all-targets", node], tolerate=True)
-            still = self.run(["lsblk", "--noheadings", "--output", "MOUNTPOINTS", node], tolerate=True)
-            if still.strip():
+            for _ in range(UMOUNT_TRIES):
+                self.run(["umount", "--all-targets", node], tolerate=True)
+                still = self.run(["lsblk", "--noheadings", "--output", "MOUNTPOINTS", node], tolerate=True)
+                if not still.strip():
+                    break
+                # the live desktop opens a volume that appears, for a moment
+                time.sleep(UMOUNT_PAUSE)
+            else:
                 raise Refused("in-use", node)
+
+    def release(self, plan):
+        """Frees what the new table replaces, as it is now: something can have
+        opened it since the plan was made."""
+        if plan["wipe"]:
+            listed = self.run(["lsblk", "--noheadings", "--raw", "--paths", "--output", "PATH,TYPE", plan["disk"]],
+                              tolerate=True)
+            rows = [line.split() for line in listed.splitlines()]
+            nodes = [row[0] for row in rows if len(row) == 2 and row[1] == "part"]
+        else:
+            nodes = [plan[what]["node"] for what in ("shrink", "delete") if plan[what]]
+        self.unmount(nodes)
 
     def shrink_filesystem(self, shrink):
         fstype = shrink.get("fstype") or "ntfs"
@@ -222,6 +241,7 @@ class Writer:
 
     def write_table(self, plan):
         disk = plan["disk"]
+        self.release(plan)
         self.note(f"writing the partition table of {disk}")
         common = ["sfdisk", "--lock", "--no-reread", "--no-tell-kernel"]
         if plan["wipe"]:

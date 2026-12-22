@@ -339,13 +339,11 @@ def raye_installed(other_on_same_esp=False):
     boot = part(2, align(2048 + sectors(1)), 2, core.LINUX_TYPE, "ext4", label="raye_boot",
                 uuid="b007")
     root = part(3, align(2048 + sectors(3)), 60, core.LINUX_TYPE, "btrfs", label="raye",
-                uuid="r007", keep={"name": "Raye Linux", "root": "@", "efi": "UUID=AAAA-1111",
-                                   "boot": "UUID=b007", "home": {"on": "self", "path": "@home"}})
+                uuid="r007", efi={"own": "UUID=AAAA-1111", "specs": ["UUID=AAAA-1111"]})
     parts = [esp, boot, root]
     if other_on_same_esp:
         parts.append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, "ext4", uuid="u0b",
-                          keep={"name": "Ubuntu", "root": "", "efi": "UUID=aaaa-1111",
-                                "home": {"on": "self", "path": "home"}}))
+                          efi={"own": "UUID=aaaa-1111", "specs": ["UUID=aaaa-1111"]}))
     return disk(parts)
 
 
@@ -366,5 +364,66 @@ def test_an_efi_partition_another_system_also_uses_is_still_not_shared():
 def test_the_owner_of_an_efi_partition_is_read_from_its_fstab():
     d = raye_installed()
     assert core.owned_esp(d, d["parts"][2], [d])["node"] == "/dev/sda1"
-    d["parts"][2]["keep"]["efi"] = None
+    d["parts"][2]["efi"]["own"] = None
     assert core.owned_esp(d, d["parts"][2], [d]) is None
+
+
+@pytest.mark.parametrize("fstype", ["crypto_LUKS", "LVM2_member", "linux_raid_member", "f2fs"])
+def test_an_efi_partition_is_not_reused_next_to_a_system_nobody_can_look_into(fstype):
+    d = raye_installed()
+    d["parts"].append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, fstype, uuid="hidden"))
+    result = core.plan(d, "efi", answer("replace", partition="/dev/sda3"), False, disks=[d])
+    assert result["reuse_esp"] is None
+
+
+@pytest.mark.parametrize("theirs", [
+    {"own": None, "specs": ["UUID=AAAA-1111"]},     # on /efi or /boot
+    {"own": None, "specs": []}])                    # can't be told
+def test_an_efi_partition_another_linux_may_start_from_is_not_reused(theirs):
+    d = raye_installed()
+    d["parts"].append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, "ext4", uuid="u0b", efi=theirs))
+    assert core.owned_esp(d, d["parts"][2], [d]) is None
+
+
+def test_a_volume_with_files_only_does_not_stop_the_reuse():
+    d = raye_installed()
+    d["parts"].append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, "ext4", uuid="u0b", efi=None))
+    assert core.owned_esp(d, d["parts"][2], [d])["node"] == "/dev/sda1"
+
+
+def second_linux(spec):
+    d = raye_installed()
+    d["parts"][0].update(partuuid="PP-1")
+    d["parts"].append(part(4, align(2048 + sectors(70)), 40, core.LINUX_TYPE, "ext4", uuid="u0b",
+                           efi={"own": spec, "specs": [spec]}))
+    return d
+
+
+@pytest.mark.parametrize("spec", [
+    "/dev/disk/by-uuid/AAAA-1111", "/dev/disk/by-partuuid/pp-1", "/dev/disk/by-label/EFI", "PARTUUID=pp-1",
+    "/dev/disk/by-id/ata-disk-part1", "PARTLABEL=esp", "/dev/sdb1", "UUID=GONE-0000"])
+def test_another_linux_that_may_mean_this_efi_partition_keeps_it(spec):
+    d = second_linux(spec)
+    assert core.owned_esp(d, d["parts"][2], [d]) is None
+
+
+def test_another_linux_with_its_own_efi_partition_does_not_stop_the_reuse():
+    d = second_linux("/dev/disk/by-uuid/BBBB-2222")
+    other = disk([part(1, 2048, 1, core.ESP_TYPE, "vfat", uuid="bbbb-2222")], node="/dev/sdb")
+    assert core.owned_esp(d, d["parts"][2], [d, other])["node"] == "/dev/sda1"
+
+
+@pytest.mark.parametrize("more", [
+    {"signature": "crypto_LUKS"}, {"signature": "LVM2_member"}, {"signature": "linux_raid_member"},
+    {"signature": "btrfs"}, {"signature": "ext4"}, {"unreadable": True}])
+def test_a_system_on_a_whole_second_disk_may_start_from_the_efi_partition(more):
+    d = raye_installed()
+    other = disk([], node="/dev/sdb", **more)
+    assert core.owned_esp(d, d["parts"][2], [d, other]) is None
+
+
+@pytest.mark.parametrize("more", [{}, {"signature": "ntfs"}, {"unreadable": True, "live": True}])
+def test_a_second_disk_without_a_linux_does_not_stop_the_reuse(more):
+    d = raye_installed()
+    other = disk([], node="/dev/sdb", **more)
+    assert core.owned_esp(d, d["parts"][2], [d, other])["node"] == "/dev/sda1"

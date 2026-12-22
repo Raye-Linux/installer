@@ -198,3 +198,20 @@ def test_a_hibernated_linux_swap_is_named(tmp_path):
     code, lines = run(tmp_path, "/dev/sda3 swsuspend 0657fd6d-a4ab-43c4-84e5-0933c84b4f4f\n/dev/sda2 ext4 -\n",
                       no_probe=True)
     assert lines == ["linux-hibernated /dev/sda3"], lines
+
+
+def test_the_efi_partition_is_mounted_where_the_desktop_cannot_see_it(tmp_path):
+    """The desktop opens a volume the moment it appears: umount then said busy
+    and the partition stayed mounted for the whole install (2026-12-22)."""
+    stub = tmp_path / "stub"
+    stub.mkdir()
+    log = tmp_path / "log"
+    for name, body in {"id": "echo 0", "lsblk": f"echo /dev/sda1 vfat {ESP}",
+                       "unshare": f'echo "unshare $*" >> {log}; while [ "$1" != -- ]; do [ "$1" = true ] && exit 0; shift; done; shift; INSIDE=1 exec "$@"',
+                       "mount": f'echo "mount inside=$INSIDE" >> {log}; exit 0', "umount": "exit 0"}.items():
+        (stub / name).write_text("#!/bin/sh\n" + body + "\n")
+        (stub / name).chmod(0o755)
+    (stub / "mktemp").write_text(f"#!/bin/sh\nmkdir -p {tmp_path}/esp; echo {tmp_path}/esp\n")
+    (stub / "mktemp").chmod(0o755)
+    subprocess.run(["sh", str(PREFLIGHT)], check=True, capture_output=True, env={"PATH": f"{stub}:/usr/bin:/bin"})
+    assert "mount inside=1" in log.read_text()

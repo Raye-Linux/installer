@@ -62,6 +62,8 @@ DOS_LINUX = "83"
 
 LINUX_FS = {"ext2", "ext3", "ext4", "btrfs"}
 RESIZABLE = LINUX_FS | {"ntfs"}
+# what can hold a system that Setup never opens
+CLOSED_FS = {"crypto_LUKS", "LVM2_member", "linux_raid_member", "zfs_member", "f2fs", "bcachefs"}
 # room another Linux keeps on top of what it uses
 LINUX_ROOM = 10 * GIB
 # volumes Raye never makes smaller, and the finding that says why
@@ -149,42 +151,62 @@ def esp_to_share(disk):
     return esp
 
 
-def resolve_spec(spec, parts):
-    """The partition an fstab spec names (UUID=, PARTUUID=, LABEL= or a node);
-    the same rule as rayedisk_keep.resolve_spec, which this module cannot import."""
+def fstab_names(spec, part):
+    """Does this fstab spec name this partition? A plain /dev/sda1 never
+    counts: the other system may have seen the disks in another order."""
     key, sep, value = spec.partition("=")
-    value = value.strip("\"'")
+    if not sep and spec.startswith("/dev/disk/by-"):
+        key, _, value = spec[len("/dev/disk/by-"):].partition("/")
     wanted = {"UUID": "uuid", "LABEL": "label", "PARTUUID": "partuuid"}.get(key.upper())
-    for part in parts:
-        if not sep and spec == part["node"]:
-            return part
-        if sep and wanted and value and str(part.get(wanted) or "").lower() == value.lower():
-            return part
-    return None
+    value = value.strip("\"'")
+    return bool(wanted and value) and str(part.get(wanted) or "").lower() == value.lower()
+
+
+def may_start_from(esp, efi, everything):
+    """Can the system whose fstab said this start from that EFI partition?
+    Also yes when it can't be told."""
+    if not efi["specs"]:
+        return True
+    return any(fstab_names(spec, esp) or not any(fstab_names(spec, p) for p in everything)
+               for spec in efi["specs"])
+
+
+def hides_a_system(disk):
+    """A disk that may hold a Linux which isn't among its partitions."""
+    if disk.get("live"):
+        return False
+    return bool(disk.get("unreadable")) or (
+        not disk["parts"] and disk.get("signature") in CLOSED_FS | LINUX_FS | {"xfs"})
 
 
 def owned_esp(disk, part, disks=None):
     """The EFI partition of this disk that the system on `part` mounts on
-    /boot/efi, when no other system found mounts it too; else None.
+    /boot/efi, when no other system can start from it too; else None.
 
     Replacing that system (or keeping its files) reuses it: making a second
     one left the disk's fallback path on the old GRUB, which then looked for a
-    root that no longer exists and rebooted in a loop (D3, 2026-12-09)."""
-    spec = (part.get("keep") or {}).get("efi")
+    root that no longer exists and rebooted in a loop (D3, 2026-12-09).
+    rayedisk_probe.find_efi_owners filled in "efi"."""
+    spec = (part.get("efi") or {}).get("own")
     if not spec:
         return None
-    esp = resolve_spec(spec, disk["parts"])
+    esp = next((p for p in disk["parts"] if fstab_names(spec, p)), None)
     if esp is None or esp["type"].upper() != ESP_TYPE or esp.get("mounted"):
         return None
     if esp["sectors"] * disk["sector"] < ESP_MINIMUM:
         return None
-    for other_disk in disks or [disk]:
-        for other in other_disk["parts"]:
-            if other is part or other.get("node") == part.get("node"):
-                continue
-            other_spec = (other.get("keep") or {}).get("efi")
-            if other_spec and resolve_spec(other_spec, disk["parts"]) is esp:
-                return None
+    disks = disks or [disk]
+    if any(hides_a_system(d) for d in disks):
+        return None
+    everything = [p for d in disks for p in d["parts"]]
+    for other in everything:
+        if other is part or other.get("node") == part.get("node"):
+            continue
+        # it may start from this EFI partition too, and nobody can look
+        if other.get("fstype") in CLOSED_FS:
+            return None
+        if other.get("efi") and may_start_from(esp, other["efi"], everything):
+            return None
     return esp
 
 

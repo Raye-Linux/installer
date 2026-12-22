@@ -268,3 +268,21 @@ def test_keeping_more_than_2_gib_on_a_big_disk_fits_global_storage(job):
     kept = json.loads(job.stored["rayeKeep"])
     assert kept["bytes"] == big and kept["rootSectors"] == 3_900_000_000
     assert kept["users"][0]["folders"][0]["bytes"] == big
+
+
+@pytest.mark.parametrize("mode, firmware, looked", [
+    ("replace", "efi", True), ("keep", "efi", True), ("erase", "efi", False), ("replace", "bios", False)])
+def test_the_job_itself_looks_who_uses_the_efi_partition(job, monkeypatch, mode, firmware, looked):
+    (job.folder / "answer-disk").write_text(json.dumps({"mode": mode, "disk": "/dev/sda", "partition": "/dev/sda3"}))
+    disk = {"node": "/dev/sda", "parts": []}
+    monkeypatch.setattr(job, "read_machine", lambda look=False: (firmware, [disk]))
+    monkeypatch.setattr(job, "find_files_to_keep", lambda disks, only=None: None)
+    calls = []
+    monkeypatch.setattr(job, "find_efi_owners", lambda disks: calls.append("look"))
+
+    def plan(*a):
+        calls.append("plan")
+        raise job.Refused("disk-changed")
+    monkeypatch.setattr(job, "plan", plan)
+    job.run()
+    assert calls == (["look", "plan"] if looked else ["plan"])

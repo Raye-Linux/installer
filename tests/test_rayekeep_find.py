@@ -9,6 +9,8 @@ import os
 import pathlib
 import sys
 
+import pytest
+
 FOLDER = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/rayedisk"
 sys.path.insert(0, str(FOLDER))
 import rayedisk_keep as keep  # noqa: E402
@@ -228,3 +230,44 @@ def test_probe_reads_the_windows_wallpaper(tmp_path):
     ann = disk["parts"][0]["keep"]["users"][0]
     assert ann["wallpaper"]["path"].endswith("Themes/TranscodedWallpaper")
     assert [f["kind"] for f in ann["folders"]] == ["pictures"]
+
+
+def opened(path):
+    return lambda part: contextlib.nullcontext(str(path))
+
+
+def test_a_look_waits_for_the_desktop_to_let_go(monkeypatch, tmp_path):
+    monkeypatch.setattr(probe.time, "sleep", lambda s: None)
+    monkeypatch.setattr(probe, "look_dir", lambda: str(tmp_path / "raye" / "look"))
+    codes = [32, 32, 0]
+    part = {"node": "/dev/sda1", "fstype": "ext4"}
+    run = lambda argv: (codes.pop(0) if argv[0] == "umount" else 0, "")  # noqa: E731
+    with probe.mounted_read_only(part, run) as where:
+        assert where
+    assert "mounted" not in part and codes == []
+
+
+def volume(node, fstype, **more):
+    return {"node": node, "fstype": fstype, "uuid": node[-1] * 4, "label": "", "partuuid": "",
+            "mounted": False, "findings": [], "type": "x", **more}
+
+
+def test_the_efi_partition_of_each_linux_is_read(tmp_path):
+    tops = {n: tmp_path / n for n in ("raye", "arch", "odd", "files", "strange")}
+    for top in tops.values():
+        top.mkdir()
+    linux_root(tops["raye"] / "@", "UUID=r / btrfs subvol=@ 0 0\nUUID=E1 /boot/efi vfat umask=0077 0 1\n")
+    linux_root(tops["arch"], "UUID=a / ext4 rw 0 1\nUUID=E1 /boot vfat rw 0 2\n")
+    linux_root(tops["odd"], "UUID=o / ext4 rw 0 1\n")
+    write(tops["files"] / "photos/a.jpg")
+    write(tops["strange"] / "snapshots/1/etc/fstab")
+    parts = [volume("/dev/sda2", "btrfs"), volume("/dev/sda3", "ext4"), volume("/dev/sda4", "ext4"),
+             volume("/dev/sda5", "ext4"), volume("/dev/sda6", "btrfs"), volume("/dev/sda7", "ntfs"),
+             volume("/dev/sda8", "ext4", findings=["hibernated"])]
+    opened = opener_of({p["node"]: str(t) for p, t in zip(parts, tops.values())})
+    probe.find_efi_owners([{"parts": parts}], opener=opened)
+    unknown = {"own": None, "specs": []}
+    assert parts[0]["efi"] == {"own": "UUID=E1", "specs": ["UUID=E1"]}
+    assert parts[1]["efi"] == {"own": None, "specs": ["UUID=E1"]}
+    assert parts[2]["efi"] == unknown and parts[3]["efi"] is None
+    assert parts[4]["efi"] == unknown and "efi" not in parts[5] and parts[6]["efi"] == unknown
