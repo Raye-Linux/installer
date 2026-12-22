@@ -674,6 +674,11 @@ msgctxt "words:diskBlockedUnreadable"
 msgid "Raye couldn't read it, so it won't touch it. Check the cable, or restart the PC and try again."
 msgstr "O Raye não conseguiu lê-lo, então não vai mexer nele. Verifique o cabo ou reinicie o PC e tente novamente."
 
+#. diskBlockedReadOnly
+msgctxt "words:diskBlockedReadOnly"
+msgid "it only allows reading, so Raye can't be installed on it. Some drives lock themselves when they wear out."
+msgstr "ele só permite leitura, então o Raye não pode ser instalado nele. Algumas unidades se bloqueiam quando ficam desgastadas."
+
 #. diskSize
 msgctxt "words:diskSize"
 msgid "%1 GB"

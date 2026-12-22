@@ -441,3 +441,14 @@ def test_the_efi_partition_of_the_replaced_raye_wins_over_one_that_could_be_shar
                 {"name": "a", "home": "a", "folders": [{"kind": "documents", "path": "Documents", "bytes": 10, "files": 1}]}]})
     result = core.plan(d, "efi", answer(mode, partition="/dev/sda3"), False, disks=[d])
     assert result["reuse_esp"] == "/dev/sda1"
+
+
+@pytest.mark.parametrize("firmware", ["efi", "bios"])
+def test_a_disk_that_only_allows_reading_is_refused_before_anything_is_chosen(firmware):
+    locked = disk([], read_only=True)
+    shown = core.report(firmware, [locked])["disks"][0]
+    assert shown["blocked"] == "read-only"
+    assert shown["options"] == []
+    with pytest.raises(core.Refused) as refused:
+        core.plan(locked, firmware, {"mode": "erase", "disk": locked["node"], "id": locked.get("id")}, False)
+    assert refused.value.code == "read-only"

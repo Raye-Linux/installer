@@ -448,6 +448,8 @@ def report(firmware, disks):
             entry["blocked"] = "live"
         elif disk.get("unreadable"):
             entry["blocked"] = "unreadable"
+        elif disk.get("read_only"):
+            entry["blocked"] = "read-only"
         elif disk.get("holders"):
             entry["blocked"] = "in-use"
         elif disk["size"] < RAYE_NEEDS + ESP_SIZE + 2 * MIB:
@@ -507,6 +509,8 @@ def plan(disk, firmware, answer, encrypt_passphrase_given, disks=None):
         raise Refused("live", disk["node"])
     if disk.get("unreadable"):
         raise Refused("unreadable", disk["node"])
+    if disk.get("read_only"):
+        raise Refused("read-only", disk["node"])
     if disk.get("holders"):
         raise Refused("in-use", disk["node"])
     if answer.get("disk") != disk["node"] or answer.get("id") != disk.get("id"):

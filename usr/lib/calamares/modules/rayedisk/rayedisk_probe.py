@@ -258,6 +258,7 @@ def read_disk(blk, findings, names, run=run_text, look=True):
             "first": int(table.get("firstlba") or 2048),
             "last": int(table.get("lastlba") or last_default),
             "parts": parts, "holders": holders, "live": live, "unreadable": unreadable,
+            "read_only": bool(blk.get("ro")),
             "signature": blk.get("fstype") or "", "hardware": hardware,
             "id": fingerprint(node, size, blk.get("fstype"), run, hardware, blk.get("uuid") or "")}
 
@@ -415,7 +416,7 @@ def read_machine(run=run_text, look=True):
     """(firmware, [disks]). look=False skips os-prober and the look for files to keep."""
     # --tree: with an --output list and no NAME, lsblk's JSON comes out flat
     code, text = run(["lsblk", "--json", "--tree=PATH", "--bytes", "--paths", "--output",
-                      "PATH,TYPE,SIZE,MODEL,RM,TRAN,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS,LOG-SEC"])
+                      "PATH,TYPE,SIZE,MODEL,RM,TRAN,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS,LOG-SEC,RO"])
     tree = json.loads(text).get("blockdevices", []) if code == 0 and text.strip() else []
     findings = preflight_findings(run)
     names = os_names(run) if look else {}
