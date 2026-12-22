@@ -116,17 +116,35 @@ RayeFrame {
             wrapMode: Text.WordWrap
         }
 
+        // Calamares answers "not satisfied" until its check has ended, and has
+        // no rows until then
+        Repeater {
+            id: checkedRequirements
+            model: config.requirementsModel
+            Item { visible: false }
+        }
+        Text {
+            visible: !config.requirementsModel.satisfiedRequirements && checkedRequirements.count === 0
+            Layout.topMargin: 8
+            Layout.fillWidth: true
+            text: S.t(page.lang, "checkingPc")
+            font: Theme.body
+            color: Theme.textSecondary
+            wrapMode: Text.WordWrap
+        }
+
         // what keeps this PC from running Raye
         Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 8
-            visible: !config.requirementsModel.satisfiedRequirements
+            visible: !config.requirementsModel.satisfiedRequirements && checkedRequirements.count > 0
             implicitHeight: needs.implicitHeight + 24
             radius: Theme.radiusControl
-            color: Qt.alpha(config.requirementsModel.satisfiedMandatory ? Theme.caution : Theme.error, 0.12)
-            border.color: Qt.alpha(config.requirementsModel.satisfiedMandatory ? Theme.caution : Theme.error, 0.4)
+            color: Qt.alpha(needs.tone, 0.12)
+            border.color: Qt.alpha(needs.tone, 0.4)
             ColumnLayout {
                 id: needs
+                readonly property color tone: config.requirementsModel.satisfiedMandatory ? Theme.caution : Theme.error
                 anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
                 spacing: 4
                 Text {

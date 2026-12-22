@@ -21,6 +21,13 @@ Item {
     width: 1280
     height: 800
 
+    // RequirementsModel: no rows and both answers false until the check ends
+    ListModel {
+        id: requirementRows
+        property bool satisfiedRequirements: true
+        property bool satisfiedMandatory: true
+    }
+
     // Calamares gives each page this; a Loader's page sees it the same way
     property var config: QtObject {
         property var summaryModel: entries
@@ -32,10 +39,7 @@ Item {
         property bool failed: false
         property string failureMessage: ""
         property string failureDetails: ""
-        property var requirementsModel: QtObject {
-            property bool satisfiedRequirements: true
-            property bool satisfiedMandatory: true
-        }
+        property var requirementsModel: requirementRows
 
         // localeq's Config as far as the region page and the formats go:
         // the language follows every location call, the formats only a
@@ -648,6 +652,42 @@ Item {
             const words = shown(page).join(" | ")
             for (const key of ["cpuOldTitle", "cpuTooOldTitle"])
                 verify(words.indexOf(S.t("en", key)) < 0, words)
+        }
+
+        // ---- "This PC can't run Raye" only once the check has said so
+        function requirements(rows, all, mandatory) {
+            requirementRows.clear()
+            for (const row of rows)
+                requirementRows.append(row)
+            requirementRows.satisfiedRequirements = all
+            requirementRows.satisfiedMandatory = mandatory
+            root.config.unsatisfiedRequirements = rows.filter(r => !r.satisfied)
+            wait(20)
+        }
+        function test_a_running_check_is_not_a_failed_one_data() {
+            return [{ tag: "en", lang: "en" }, { tag: "fr", lang: "fr" }]
+        }
+        function test_a_running_check_is_not_a_failed_one(data) {
+            const checking = S.t(data.lang, "checkingPc"), failed = S.t(data.lang, "notReadyTitle")
+            const row = (name, ok, must) => ({ name: name, negatedText: name + " missing", satisfied: ok, mandatory: must })
+            requirements([], false, false)
+            const page = load("Language.qml", "language")
+            page.lang = data.lang
+            wait(20)
+            verify(shown(page).indexOf(failed) < 0, "red before the check has ended")
+            verify(shown(page).indexOf(checking) >= 0, shown(page).join(" | "))
+
+            requirements([row("storage", false, true)], false, false)
+            verify(shown(page).indexOf(failed) >= 0, "a check that failed is not said")
+            verify(shown(page).indexOf(checking) < 0)
+
+            requirements([row("storage", true, true), row("ram", false, false)], false, true)
+            verify(shown(page).indexOf(failed) < 0)
+            verify(shown(page).indexOf("• " + S.t(data.lang, "lowMemory")) >= 0, shown(page).join(" | "))
+
+            requirements([row("storage", true, true)], true, true)
+            for (const words of [checking, failed])
+                verify(shown(page).indexOf(words) < 0, words)
         }
 
         function test_the_language_list_says_english_not_american() {

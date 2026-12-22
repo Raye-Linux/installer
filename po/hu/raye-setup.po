@@ -381,6 +381,11 @@ msgctxt "words:languageSearch"
 msgid "Search for a language"
 msgstr "Nyelv keresése"
 
+#. checkingPc
+msgctxt "words:checkingPc"
+msgid "Checking your PC…"
+msgstr "A számítógép ellenőrzése…"
+
 # Machine translation (2026-12), please review.
 #. notReadyTitle
 msgctxt "words:notReadyTitle"

@@ -325,6 +325,11 @@ msgctxt "words:languageSearch"
 msgid "Search for a language"
 msgstr "Cerca una lingua"
 
+#. checkingPc
+msgctxt "words:checkingPc"
+msgid "Checking your PC…"
+msgstr "Controllo del PC in corso…"
+
 #. notReadyTitle
 msgctxt "words:notReadyTitle"
 msgid "This PC can't run Raye"
