@@ -644,6 +644,126 @@ msgctxt "words:diskText"
 msgid "Choose how Raye uses this disk."
 msgstr "Оберіть, як Raye використовуватиме цей диск."
 
+#. diskPickTitle
+msgctxt "words:diskPickTitle"
+msgid "Choose a disk"
+msgstr "Виберіть диск"
+
+#. diskWhereInside
+msgctxt "words:diskWhereInside"
+msgid "Disk inside this PC"
+msgstr "Диск усередині цього ПК"
+
+#. diskWhereStick
+msgctxt "words:diskWhereStick"
+msgid "USB stick"
+msgstr "USB-накопичувач"
+
+#. diskWhereExternal
+msgctxt "words:diskWhereExternal"
+msgid "External USB disk"
+msgstr "Зовнішній USB-диск"
+
+#. diskWhereCard
+msgctxt "words:diskWhereCard"
+msgid "Memory card"
+msgstr "Карта пам'яті"
+
+#. diskWhereUnknown
+msgctxt "words:diskWhereUnknown"
+msgid "Another disk"
+msgstr "Інший диск"
+
+#. diskUnknownLine
+msgctxt "words:diskUnknownLine"
+msgid "Raye can't tell whether this is inside the PC."
+msgstr "Raye не може визначити, чи він усередині ПК."
+
+#. diskUsbTitle
+msgctxt "words:diskUsbTitle"
+msgid "Plugged into this PC"
+msgstr "Під'єднано до цього ПК"
+
+#. diskUsbLine
+msgctxt "words:diskUsbLine"
+msgid "If you install Raye on one of these, it only starts while it is plugged in."
+msgstr "Якщо встановити Raye сюди, він запускатиметься, лише поки накопичувач під'єднано."
+
+#. diskStartStick
+msgctxt "words:diskStartStick"
+msgid "The USB stick you started from. You can't choose it."
+msgstr "USB-накопичувач, з якого ви запустилися. Його не можна вибрати."
+
+#. diskStartDisk
+msgctxt "words:diskStartDisk"
+msgid "The disk Raye started from. You can't choose it."
+msgstr "Диск, з якого запущено Raye. Його не можна вибрати."
+
+#. diskOnEmpty
+msgctxt "words:diskOnEmpty"
+msgid "empty"
+msgstr "порожній"
+
+#. diskOnUsed
+msgctxt "words:diskOnUsed"
+msgid "%1 used"
+msgstr "використано %1"
+
+#. diskOnFiles
+msgctxt "words:diskOnFiles"
+msgid "your files: %1 used"
+msgstr "ваші файли: використано %1"
+
+#. diskOnSomething
+msgctxt "words:diskOnSomething"
+msgid "not empty"
+msgstr "не порожній"
+
+#. diskSerialEnds
+msgctxt "words:diskSerialEnds"
+msgid "serial number ends in %1"
+msgstr "серійний номер закінчується на %1"
+
+#. diskInInside
+msgctxt "words:diskInInside"
+msgid "inside this PC"
+msgstr "усередині цього ПК"
+
+#. diskInStick
+msgctxt "words:diskInStick"
+msgid "USB stick"
+msgstr "USB-накопичувач"
+
+#. diskInExternal
+msgctxt "words:diskInExternal"
+msgid "external USB disk"
+msgstr "зовнішній USB-диск"
+
+#. diskInCard
+msgctxt "words:diskInCard"
+msgid "memory card"
+msgstr "карта пам'яті"
+
+#. diskInUnknown
+msgctxt "words:diskInUnknown"
+msgid "may not be inside this PC"
+msgstr "можливо, не всередині цього ПК"
+
+#. readyLose
+msgctxt "words:readyLose"
+msgid "Everything on %1 will be deleted."
+msgstr "Буде видалено все на цьому диску: %1."
+
+#. readyLosePart
+msgctxt "words:readyLosePart"
+msgid "%1 on %2 will be deleted."
+msgstr "Буде видалено: %1, на диску %2."
+
+#. readyUsbTick
+msgctxt "words:readyUsbTick"
+msgid "I understand that Raye only starts while %1 is plugged in."
+msgstr "Я розумію, що Raye запускається, лише поки під'єднано %1."
+
 #. diskScanning
 msgctxt "words:diskScanning"
 msgid "Checking your disks…"

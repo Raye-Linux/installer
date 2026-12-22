@@ -60,6 +60,123 @@ TestCase {
         return disk
     }
 
+    // ---- telling the disks apart
+
+    function named_disk(node, where, model, more) {
+        return Object.assign(blank(), { node: node, where: where, name: model, model: model, id: node, serial: "" }, more || {})
+    }
+    function fullPc() {
+        const windows = used().parts
+        windows[0].os_name = "Windows 11"
+        windows[0].used = 212 * gib
+        return [
+            named_disk("/dev/sdb", "usb-stick", "Kingston DataTraveler", { empty: false, blocked: "live", options: [] }),
+            named_disk("/dev/sdc", "usb-stick", "SanDisk Ultra"),
+            named_disk("/dev/sdd", "usb-disk", "WD Elements", { empty: false, options: [{ mode: "erase" }],
+                       parts: [{ node: "/dev/sdd1", start: 2048, sectors: 9999, used: 40 * gib }] }),
+            named_disk("/dev/nvme0n1", "inside", "Samsung SSD 980", { empty: false, size: 931 * gib, serial: "S5GX1234",
+                       parts: windows, options: used().options })]
+    }
+    function card(made, node) { return named(made, "disk:" + node) }
+
+    function test_nothing_is_picked_when_there_is_a_choice() {
+        const made = page(fullPc())
+        made.choose(Logic.onlyChoice(made.usable))
+        compare(made.disk, null)
+        verify(!made.complete)
+        compare(made.options.length, 0)
+        verify(!card(made, "/dev/sdc").checked)
+    }
+    function test_only_a_disk_inside_the_pc_is_ever_picked_for_you_data() {
+        return [{ tag: "inside", where: "inside", index: 0 }, { tag: "stick", where: "usb-stick", index: -1 },
+                { tag: "external", where: "usb-disk", index: -1 }, { tag: "card", where: "card", index: -1 },
+                { tag: "unknown", where: "unknown", index: -1 }, { tag: "missing", where: undefined, index: -1 }]
+    }
+    function test_only_a_disk_inside_the_pc_is_ever_picked_for_you(data) {
+        compare(Logic.onlyChoice([named_disk("/dev/sda", data.where, "X")]), data.index)
+        compare(Logic.onlyChoice([named_disk("/dev/sda", data.where, "X"), named_disk("/dev/sdb", "inside", "Y")]), -1)
+    }
+    function test_disks_inside_come_first_and_usb_last() {
+        const order = Logic.sorted(fullPc().concat(named_disk("/dev/sde", "unknown", "Odd"))).map(d => d.node)
+        compare(order.join(" "), "/dev/nvme0n1 /dev/sde /dev/sdb /dev/sdc /dev/sdd")
+    }
+    function test_each_card_says_where_what_and_how_full() {
+        const made = page(fullPc())
+        compare(card(made, "/dev/nvme0n1").title, "Disk inside this PC")
+        compare(card(made, "/dev/nvme0n1").description, "Samsung SSD 980, 931 GB\nWindows 11 · 212 GB used")
+        compare(card(made, "/dev/sdc").title, "USB stick")
+        compare(card(made, "/dev/sdc").description, "SanDisk Ultra, 64 GB\nEmpty")
+        compare(card(made, "/dev/sdd").title, "External USB disk")
+        compare(card(made, "/dev/sdd").description, "WD Elements, 64 GB\nYour files: 40 GB used")
+        compare(card(made, "/dev/sdd").Accessible.name, "External USB disk. WD Elements, 64 GB. Your files: 40 GB used")
+        verify(named(made, "usbLine").visible)
+    }
+    function test_the_start_stick_is_shown_and_cannot_be_picked() {
+        const made = page(fullPc())
+        const start = card(made, "/dev/sdb")
+        verify(start.visible && !start.enabled)
+        verify(start.description.indexOf("The USB stick you started from. You can't choose it.") > 0)
+        mouseClick(start)
+        verify(!made.disk || made.disk.node !== "/dev/sdb")
+    }
+    function test_a_click_picks_that_disk() {
+        const made = page(fullPc())
+        card(made, "/dev/sdc").clicked()
+        compare(made.disk.node, "/dev/sdc")
+        verify(card(made, "/dev/sdc").checked && !card(made, "/dev/nvme0n1").checked)
+        card(made, "/dev/nvme0n1").clicked()
+        compare(made.disk.node, "/dev/nvme0n1")
+        verify(!card(made, "/dev/sdc").checked)
+        compare(named(made, "chosenDisk").text, "Samsung SSD 980, 931 GB, inside this PC")
+    }
+    function test_twins_are_told_apart() {
+        const a = named_disk("/dev/sda", "inside", "WD Blue", { serial: "WX1111" })
+        const b = named_disk("/dev/sdb", "inside", "WD Blue", { serial: "WX2222" })
+        compare(Logic.named(a, [a, b], "en"), "WD Blue, 64 GB, serial number ends in 1111")
+        b.serial = "ZZ1111"
+        compare(Logic.named(a, [a, b], "en"), "WD Blue, 64 GB, sda")
+        compare(Logic.named(a, [a], "en"), "WD Blue, 64 GB")
+    }
+    function test_a_disk_nobody_can_place_says_so() {
+        const odd = named_disk("/dev/sda", "unknown", "Odd")
+        compare(Logic.whereTitle(odd, "en"), "Another disk")
+        verify(Logic.cardText(odd, [odd], "en").indexOf("Raye can't tell whether this is inside the PC.") > 0)
+        verify(Logic.placed(odd, [odd], "en").indexOf(", inside this PC") < 0)
+    }
+    function test_the_answer_names_what_is_lost_and_what_can_be_unplugged() {
+        const disks = fullPc()
+        const inside = Logic.answer(disks[3], { mode: "erase" }, 0, false, "en", disks)
+        compare(inside.loses, "Everything on Samsung SSD 980, 931 GB, inside this PC (Windows 11 · 212 GB used) will be deleted.")
+        compare(inside.plugged, "")
+        const stick = Logic.answer(disks[1], { mode: "erase" }, 0, false, "en", disks)
+        compare(stick.plugged, "SanDisk Ultra, 64 GB")
+        compare(Logic.answer(disks[3], { mode: "free", bytes: gib, start: 1 }, 0, false, "en", disks).loses, "")
+    }
+    function test_the_page_fits_in_every_language_and_size_data() {
+        const rows = []
+        for (const size of [[1280, 800], [1024, 768]])
+            for (const lang of ["en", "fr", "es", "de", "pt", "it", "uk"])
+                rows.push({ tag: lang + size[0], lang: lang, w: size[0], h: size[1] })
+        return rows
+    }
+    function test_the_page_fits_in_every_language_and_size(data) {
+        loader.width = data.w; loader.height = data.h
+        const made = page(fullPc())
+        made.lang = data.lang
+        made.choose(0)
+        wait(50)
+        const inner = card(made, "/dev/nvme0n1").parent.parent
+        for (const node of ["/dev/nvme0n1", "/dev/sdb", "/dev/sdc", "/dev/sdd"]) {
+            const one = card(made, node)
+            const right = one.mapToItem(inner, one.width, 0).x
+            verify(right <= inner.width + 0.5, node + " " + right + " > " + inner.width)
+            verify(one.height >= one.implicitHeight - 0.5)
+            const texts = []
+            shown(one, texts)
+        }
+        loader.width = 1280; loader.height = 800
+    }
+
     function test_an_empty_disk_is_picked_for_you() {
         const made = page([blank()])
         verify(made.option !== null)
@@ -542,7 +659,7 @@ TestCase {
         compare(made.keep, 60 * gib)
         compare(made.encrypt, true)
         compare(made.install, "alongside")
-        compare(made.diskLabel, "Test SSD (/dev/sda)")
+        compare(made.diskLabel, "Test SSD, 256 GB, may not be inside this PC")
         verify(made.details.indexOf("60 GB") >= 0, made.details)
         verify(JSON.stringify(made).indexOf("pass") < 0, "the password travels on its own")
         compare(Logic.answer(disk, { mode: "erase" }, 0, false, "en").install, "erase")

@@ -644,6 +644,126 @@ msgctxt "words:diskText"
 msgid "Choose how Raye uses this disk."
 msgstr "Escolha como o Raye usa este disco."
 
+#. diskPickTitle
+msgctxt "words:diskPickTitle"
+msgid "Choose a disk"
+msgstr "Escolha um disco"
+
+#. diskWhereInside
+msgctxt "words:diskWhereInside"
+msgid "Disk inside this PC"
+msgstr "Disco dentro deste PC"
+
+#. diskWhereStick
+msgctxt "words:diskWhereStick"
+msgid "USB stick"
+msgstr "Pen drive"
+
+#. diskWhereExternal
+msgctxt "words:diskWhereExternal"
+msgid "External USB disk"
+msgstr "Disco USB externo"
+
+#. diskWhereCard
+msgctxt "words:diskWhereCard"
+msgid "Memory card"
+msgstr "Cartão de memória"
+
+#. diskWhereUnknown
+msgctxt "words:diskWhereUnknown"
+msgid "Another disk"
+msgstr "Outro disco"
+
+#. diskUnknownLine
+msgctxt "words:diskUnknownLine"
+msgid "Raye can't tell whether this is inside the PC."
+msgstr "O Raye não consegue saber se ele está dentro do PC."
+
+#. diskUsbTitle
+msgctxt "words:diskUsbTitle"
+msgid "Plugged into this PC"
+msgstr "Conectado a este PC"
+
+#. diskUsbLine
+msgctxt "words:diskUsbLine"
+msgid "If you install Raye on one of these, it only starts while it is plugged in."
+msgstr "Se você instalar o Raye em um destes, ele só inicia enquanto estiver conectado."
+
+#. diskStartStick
+msgctxt "words:diskStartStick"
+msgid "The USB stick you started from. You can't choose it."
+msgstr "O pen drive pelo qual você iniciou. Não é possível escolhê-lo."
+
+#. diskStartDisk
+msgctxt "words:diskStartDisk"
+msgid "The disk Raye started from. You can't choose it."
+msgstr "O disco pelo qual o Raye iniciou. Não é possível escolhê-lo."
+
+#. diskOnEmpty
+msgctxt "words:diskOnEmpty"
+msgid "empty"
+msgstr "vazio"
+
+#. diskOnUsed
+msgctxt "words:diskOnUsed"
+msgid "%1 used"
+msgstr "%1 usados"
+
+#. diskOnFiles
+msgctxt "words:diskOnFiles"
+msgid "your files: %1 used"
+msgstr "seus arquivos: %1 usados"
+
+#. diskOnSomething
+msgctxt "words:diskOnSomething"
+msgid "not empty"
+msgstr "não está vazio"
+
+#. diskSerialEnds
+msgctxt "words:diskSerialEnds"
+msgid "serial number ends in %1"
+msgstr "número de série termina em %1"
+
+#. diskInInside
+msgctxt "words:diskInInside"
+msgid "inside this PC"
+msgstr "dentro deste PC"
+
+#. diskInStick
+msgctxt "words:diskInStick"
+msgid "USB stick"
+msgstr "pen drive"
+
+#. diskInExternal
+msgctxt "words:diskInExternal"
+msgid "external USB disk"
+msgstr "disco USB externo"
+
+#. diskInCard
+msgctxt "words:diskInCard"
+msgid "memory card"
+msgstr "cartão de memória"
+
+#. diskInUnknown
+msgctxt "words:diskInUnknown"
+msgid "may not be inside this PC"
+msgstr "talvez não esteja dentro deste PC"
+
+#. readyLose
+msgctxt "words:readyLose"
+msgid "Everything on %1 will be deleted."
+msgstr "Será excluído tudo o que está em %1."
+
+#. readyLosePart
+msgctxt "words:readyLosePart"
+msgid "%1 on %2 will be deleted."
+msgstr "Será excluído: %1, em %2."
+
+#. readyUsbTick
+msgctxt "words:readyUsbTick"
+msgid "I understand that Raye only starts while %1 is plugged in."
+msgstr "Entendo que o Raye só inicia enquanto %1 estiver conectado."
+
 #. diskScanning
 msgctxt "words:diskScanning"
 msgid "Checking your disks…"

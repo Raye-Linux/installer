@@ -350,6 +350,28 @@ Item {
             verify(words.indexOf("raye-test") >= 0, words)
             verify(words.indexOf("English (US)") >= 0, words)
         }
+        // installs on a disk that can be unplugged wait for one more tick
+        function test_the_last_page_names_the_disk_and_what_goes() {
+            ready("en", false)
+            const page = loader.item
+            page.loses = "Everything on Samsung SSD 980, 931 GB, inside this PC (Windows 11) will be deleted."
+            wait(50)
+            verify(shown(page).indexOf(page.loses) >= 0)
+            verify(shown(page).indexOf(S.t("en", "readyErase")) < 0)
+            verify(page.mayInstall)
+        }
+        function test_a_usb_target_needs_one_more_tick() {
+            ready("en", false)
+            const page = loader.item
+            page.plugged = "SanDisk Ultra, 64 GB"
+            wait(50)
+            verify(!page.mayInstall)
+            verify(shown(page).indexOf("I understand that Raye only starts while SanDisk Ultra, 64 GB is plugged in.") >= 0)
+            const tick = findChild(page, "usbTick")
+            compare(tick.Accessible.name, "I understand that Raye only starts while SanDisk Ultra, 64 GB is plugged in.")
+            tick.toggle()
+            verify(page.mayInstall)
+        }
         function test_erasing_still_has_its_red_line() {
             verify(ready("en", true).indexOf(S.t("en", "readyErase")) >= 0)
         }

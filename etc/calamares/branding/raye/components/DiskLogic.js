@@ -25,6 +25,110 @@ function diskLine(disk, lang) {
     return diskLabel(disk) + " · " + size(disk.size, lang)
 }
 
+// Where the disk is, as a heading, or inside a sentence ("inside this PC").
+// Only raye-disks' "inside" is ever called inside.
+function whereTitle(disk, lang) {
+    switch (disk.where) {
+    case "inside": return S.t(lang, "diskWhereInside")
+    case "usb-stick": return S.t(lang, "diskWhereStick")
+    case "usb-disk": return S.t(lang, "diskWhereExternal")
+    case "card": return S.t(lang, "diskWhereCard")
+    }
+    return S.t(lang, "diskWhereUnknown")
+}
+
+function whereWords(disk, lang) {
+    switch (disk.where) {
+    case "inside": return S.t(lang, "diskInInside")
+    case "usb-stick": return S.t(lang, "diskInStick")
+    case "usb-disk": return S.t(lang, "diskInExternal")
+    case "card": return S.t(lang, "diskInCard")
+    }
+    return S.t(lang, "diskInUnknown")
+}
+
+function pluggedIn(disk) {
+    return ["usb-stick", "usb-disk", "card"].indexOf(disk.where) >= 0
+}
+
+// The order of the page: inside the PC, what can't be told, what is plugged in
+function sorted(disks) {
+    function rank(d) { return d.where === "inside" ? 0 : pluggedIn(d) ? 2 : 1 }
+    return disks.map(function(d, i) { return [d, i] })
+        .sort(function(a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1] })
+        .map(function(pair) { return pair[0] })
+}
+
+// The disk picked without asking: the only one there is, inside the PC
+function onlyChoice(usable) {
+    return usable.length === 1 && usable[0].where === "inside" ? 0 : -1
+}
+
+// "Samsung SSD 980, 931 GB", and for twins what tells them apart
+function named(disk, disks, lang) {
+    var words = [disk.name || disk.model || disk.node, size(disk.size, lang)]
+    var twins = (disks || []).filter(function(d) {
+        return d.node !== disk.node && (d.name || d.model) === (disk.name || disk.model) })
+    if (twins.length > 0) {
+        var end = String(disk.serial || "").slice(-4)
+        var alone = end !== "" && twins.every(function(d) { return String(d.serial || "").slice(-4) !== end })
+        words.push(alone ? S.t(lang, "diskSerialEnds", [end]) : String(disk.node).replace("/dev/", ""))
+    }
+    return words.join(", ")
+}
+
+// "Windows 11 · 212 GB used", "your files: 40 GB used", "empty"
+function contents(disk, lang) {
+    if (disk.empty)
+        return S.t(lang, "diskOnEmpty")
+    var systems = []
+    var used = 0
+    var parts = disk.parts || []
+    for (var i = 0; i < parts.length; ++i) {
+        var system = parts[i].os_name || parts[i].os || ""
+        if (system && systems.indexOf(system) < 0)
+            systems.push(system)
+        used += Number(parts[i].used) || 0
+    }
+    // less than what an empty volume writes about itself is nobody's files
+    var counted = used >= GIB / 10
+    if (systems.length === 0)
+        return counted ? S.t(lang, "diskOnFiles", [size(used, lang)]) : S.t(lang, "diskOnSomething")
+    return systems.join(", ") + (counted ? " · " + S.t(lang, "diskOnUsed", [size(used, lang)]) : "")
+}
+
+// The two or three lines under the heading of a disk's card
+function cardText(disk, disks, lang) {
+    var lines = [named(disk, disks, lang)]
+    if (disk.blocked === "live")
+        return lines.concat(S.t(lang, disk.where === "inside" ? "diskStartDisk" : "diskStartStick")).join("\n")
+    if (disk.blocked) {
+        var why = blockedText(disk.blocked, lang)
+        return lines.concat(why.charAt(0).toUpperCase() + why.slice(1)).join("\n")
+    }
+    var on = contents(disk, lang)
+    lines.push(on.charAt(0).toUpperCase() + on.slice(1))
+    if (disk.where !== "inside" && !pluggedIn(disk))
+        lines.push(S.t(lang, "diskUnknownLine"))
+    return lines.join("\n")
+}
+
+// "Samsung SSD 980, 931 GB, inside this PC"
+function placed(disk, disks, lang) {
+    return named(disk, disks, lang) + ", " + whereWords(disk, lang)
+}
+
+// What the last page says in red, "" when nothing is deleted
+function loses(disk, option, disks, lang) {
+    if (option.mode === "erase")
+        return S.t(lang, "readyLose", [placed(disk, disks, lang) + " (" + contents(disk, lang) + ")"])
+    if (option.mode === "replace") {
+        var said = S.t(lang, "readyLosePart", [systemName(option, lang), placed(disk, disks, lang)])
+        return said.charAt(0).toUpperCase() + said.slice(1)
+    }
+    return ""
+}
+
 // What the person calls the thing a card changes: the system os-prober
 // named, else the partition itself ("partition sda3 (ext4)"), never a bare
 // file system name
@@ -311,11 +415,13 @@ function details(disk, option, keep, encrypt, lang) {
 }
 
 // What the rayedisk job reads. keep in whole MiB, as the page's slider moves.
-function answer(disk, option, keep, encrypt, lang) {
+function answer(disk, option, keep, encrypt, lang, disks) {
     var result = { mode: option.mode, disk: disk.node, id: disk.id, encrypt: !!encrypt,
                    install: option.mode === "erase" ? "erase"
                           : option.mode === "replace" || option.mode === "keep" ? "replace" : "alongside",
-                   diskLabel: diskLabel(disk),
+                   diskLabel: placed(disk, disks, lang),
+                   loses: loses(disk, option, disks, lang),
+                   plugged: pluggedIn(disk) ? named(disk, disks, lang) : "",
                    details: details(disk, option, keep, encrypt, lang) }
     if (option.mode === "shrink") {
         result.partition = option.node
