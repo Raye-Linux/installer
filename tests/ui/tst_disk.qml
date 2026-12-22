@@ -129,6 +129,11 @@ TestCase {
         verify(!card(made, "/dev/sdc").checked)
         compare(named(made, "chosenDisk").text, "Samsung SSD 980, 931 GB, inside this PC")
     }
+    function test_the_erase_question_names_the_disk_in_plain_words() {
+        const disks = fullPc()
+        const text = Logic.confirm({ mode: "erase" }, disks[1 + 2], "en", disks).text
+        verify(text.indexOf("Everything on Samsung SSD 980, 931 GB, inside this PC will be deleted") === 0, text)
+    }
     function test_twins_are_told_apart() {
         const a = named_disk("/dev/sda", "inside", "WD Blue", { serial: "WX1111" })
         const b = named_disk("/dev/sdb", "inside", "WD Blue", { serial: "WX2222" })

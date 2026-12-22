@@ -256,12 +256,12 @@ function shrinkNote(option, lang) {
 // The question asked before a card that deletes or resizes something is
 // picked, as Windows asks before it deletes a partition. null: nothing to ask.
 // Keeping files adds the list of what is kept (kept) and a line under it.
-function confirm(option, disk, lang) {
+function confirm(option, disk, lang, disks) {
     if (!option)
         return null
     if (option.mode === "erase" && !disk.empty)
         return { title: S.t(lang, "confirmEraseTitle"),
-                 text: S.t(lang, "confirmEraseText", [diskLabel(disk)]),
+                 text: S.t(lang, "confirmEraseText", [placed(disk, disks, lang)]),
                  button: S.t(lang, "confirmErase"), danger: true }
     if (option.mode === "replace")
         return { title: S.t(lang, "confirmReplaceTitle", [systemName(option, lang)]),
