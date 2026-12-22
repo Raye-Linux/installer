@@ -191,3 +191,12 @@ def test_the_picture_follows_the_language():
     assert re.search(r'pictureLanguages\.indexOf\(show\.lang\) >= 0 \? show\.lang : "en"', CODE), (
         "show.qml no longer picks the pictures by language"
     )
+
+
+def test_the_page_asks_to_keep_the_stick_plugged_in():
+    """The desktop Setup runs in lives on the stick: without it the screen
+    goes black and nothing can say why any more."""
+    assert 'S.t(show.lang, "installingKeepStick")' in CODE
+    words = (BRANDING / "strings.js").read_text()
+    assert words.count("installingKeepStick:") == words.count("installingText:")
+    assert "Keep the USB stick plugged in until Setup is finished." in words

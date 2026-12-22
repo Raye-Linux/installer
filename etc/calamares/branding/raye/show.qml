@@ -182,6 +182,13 @@ Item {
                 color: Theme.textSecondary
                 wrapMode: Text.WordWrap
             }
+            Text {
+                Layout.fillWidth: true
+                text: S.t(show.lang, "installingKeepStick")
+                font: Theme.bodyStrong
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+            }
             RowLayout {
                 Layout.topMargin: 14
                 spacing: 12

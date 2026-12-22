@@ -1429,6 +1429,11 @@ msgctxt "words:installingText"
 msgid "This takes a few minutes. You can leave your PC alone."
 msgstr "Ci vorranno alcuni minuti. Puoi lasciare il PC da solo."
 
+#. installingKeepStick
+msgctxt "words:installingKeepStick"
+msgid "Keep the USB stick plugged in until Setup is finished."
+msgstr "Lascia la chiavetta USB collegata fino alla fine dell'installazione."
+
 #. installStarting
 msgctxt "words:installStarting"
 msgid "Getting ready"
