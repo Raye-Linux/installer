@@ -29,18 +29,18 @@ RayeFrame {
     step: "disk"
     illustration: "disk"
     title: S.t(lang, "diskTitle")
-    text: S.t(lang, "diskText")
+    text: S.t(lang, disk || usable.length === 0 ? "diskText" : "diskPickTitle")
 
     property var report: null
-    property int diskIndex: 0
+    property int diskIndex: -1
     property int optionIndex: -1
     property real keep: 0
     property bool scanning: true
     property int waited: 0
 
-    readonly property var disks: report ? report.disks : []
+    readonly property var disks: report ? Logic.sorted(report.disks) : []
     readonly property var usable: disks.filter(d => !d.blocked)
-    readonly property var disk: usable.length > diskIndex ? usable[diskIndex] : null
+    readonly property var disk: diskIndex >= 0 && usable.length > diskIndex ? usable[diskIndex] : null
     readonly property var options: disk ? disk.options : []
     readonly property var option: optionIndex >= 0 && optionIndex < options.length ? options[optionIndex] : null
     readonly property var picture: disk ? Logic.bars(disk, option, keep, lang) : null
@@ -48,19 +48,6 @@ RayeFrame {
     readonly property bool complete: option !== null && passProblem === ""
     readonly property string passShown: Logic.passphraseShown(encrypt.checked, pass.text, again.text, lang)
     readonly property alias daemonBridge: daemonBridge
-    readonly property var daemonTargetDisks: daemonBridge.probedDisks.filter(d => !d.isLiveMedia)
-
-    function formatDaemonDisk(diskObj) {
-        const name = diskObj.model ? diskObj.model : diskObj.path
-        const parts = diskObj.partitions || []
-        let partDesc = S.t(page.lang, "diskProbeEmpty")
-        if (parts.length === 1)
-            partDesc = S.t(page.lang, "diskProbeOnePartition")
-        else if (parts.length > 1)
-            partDesc = S.t(page.lang, "diskProbePartitions", [parts.length])
-        const tableTag = diskObj.table && diskObj.table !== "none" ? String(diskObj.table).toUpperCase() + " · " + partDesc : partDesc
-        return S.t(page.lang, "diskProbeEntry", [name, Logic.size(diskObj.sizeBytes, page.lang), tableTag])
-    }
 
     InstallerDaemonBridge {
         id: daemonBridge
@@ -82,7 +69,7 @@ RayeFrame {
             if (found) {
                 report = found
                 scanning = false
-                choose(0)
+                choose(Logic.onlyChoice(usable))
             } else {
                 // raye-disks takes seconds. After two minutes something is
                 // wrong: say so and offer to look again, keep listening
@@ -153,9 +140,11 @@ RayeFrame {
 
     function save() {
         Requests.write("disk-ready", complete ? "1" : "0")
+        // the last page says again whether Install may be clicked
+        Requests.write("ready-ready", "0")
         Requests.answer("windows-files", Logic.windowsFilesAnswer(disk, option, complete, windowsFiles.checked))
         Requests.write("answer-disk", complete
-                       ? JSON.stringify(Logic.answer(disk, option, keep, encrypt.checked, lang)) : "{}")
+                       ? JSON.stringify(Logic.answer(disk, option, keep, encrypt.checked, lang, disks)) : "{}")
         // root's own folder, a 0600 file; the job takes it away as soon as it
         // has read it, and the session empties it whenever Setup ends
         Requests.secret("answer-disk-passphrase", complete && encrypt.checked ? pass.text : "")
@@ -200,41 +189,66 @@ RayeFrame {
                 color: Theme.textPrimary
                 wrapMode: Text.WordWrap
             }
+
+            // every disk, the ones inside the PC first
             Repeater {
-                model: page.disks.filter(d => d.blocked && d.blocked !== "live")
-                Text {
+                model: page.disks.filter(d => !Logic.pluggedIn(d))
+                DiskCard {
                     required property var modelData
-                    Layout.fillWidth: true
-                    text: S.t(page.lang, "diskShare", [Logic.diskLine(modelData, page.lang), Logic.blockedText(modelData.blocked, page.lang)])
-                    font: Theme.caption
-                    color: Theme.textTertiary
-                    wrapMode: Text.WordWrap
+                    disk: modelData
+                    disks: page.disks
+                    lang: page.lang
+                    chosen: page.disk !== null && page.disk.node === modelData.node
+                    onPicked: page.choose(page.usable.findIndex(d => d.node === modelData.node))
+                }
+            }
+            // what can be unplugged, in a part of its own
+            Text {
+                Layout.fillWidth: true
+                Layout.topMargin: 6
+                visible: plugged.count > 0
+                text: S.t(page.lang, "diskUsbTitle")
+                font: Theme.bodyStrong
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+                Accessible.role: Accessible.Heading
+                Accessible.name: text
+            }
+            Text {
+                objectName: "usbLine"
+                Layout.fillWidth: true
+                Layout.topMargin: -4
+                visible: page.usable.some(d => Logic.pluggedIn(d))
+                text: S.t(page.lang, "diskUsbLine")
+                font: Theme.caption
+                color: Theme.textSecondary
+                wrapMode: Text.WordWrap
+            }
+            Repeater {
+                id: plugged
+                model: page.disks.filter(d => Logic.pluggedIn(d))
+                DiskCard {
+                    required property var modelData
+                    disk: modelData
+                    disks: page.disks
+                    lang: page.lang
+                    chosen: page.disk !== null && page.disk.node === modelData.node
+                    onPicked: page.choose(page.usable.findIndex(d => d.node === modelData.node))
                 }
             }
 
-            // which disk, when there is more than one
+            // what to do with the one that is picked
             Text {
+                objectName: "chosenDisk"
                 Layout.fillWidth: true
-                visible: page.usable.length === 1
-                text: page.disk ? Logic.diskLine(page.disk, page.lang) : ""
+                Layout.topMargin: 10
+                visible: page.disk !== null
+                text: page.disk ? Logic.placed(page.disk, page.disks, page.lang) : ""
                 font: Theme.bodyStrong
                 color: Theme.textPrimary
-                elide: Text.ElideRight
-            }
-            Flow {
-                Layout.fillWidth: true
-                visible: page.usable.length > 1
-                spacing: 8
-                Repeater {
-                    model: page.usable
-                    SubtleButton {
-                        required property var modelData
-                        required property int index
-                        text: Logic.diskLine(modelData, page.lang)
-                        accent: index === page.diskIndex
-                        onClicked: page.choose(index)
-                    }
-                }
+                wrapMode: Text.WordWrap
+                Accessible.role: Accessible.Heading
+                Accessible.name: text
             }
 
             // the choices
@@ -453,40 +467,6 @@ RayeFrame {
                 visible: !page.scanning
                 text: S.t(page.lang, "diskLookAgain")
                 onClicked: page.lookAgain()
-            }
-
-            // probed disk and GPT partition summary from raye-installer-daemon when available
-            Rectangle {
-                objectName: "daemonDiskSummary"
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                visible: daemonBridge.daemonAvailable && page.daemonTargetDisks.length > 0
-                implicitHeight: daemonDiskRows.implicitHeight + 16
-                radius: Theme.radiusControl
-                color: Theme.controlFill
-                border.color: Theme.controlStroke
-                ColumnLayout {
-                    id: daemonDiskRows
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
-                    spacing: 4
-                    Text {
-                        Layout.fillWidth: true
-                        text: S.t(page.lang, "diskProbeSummaryTitle")
-                        font: Theme.caption
-                        color: Theme.textTertiary
-                    }
-                    Repeater {
-                        model: page.daemonTargetDisks
-                        Text {
-                            required property var modelData
-                            Layout.fillWidth: true
-                            text: page.formatDaemonDisk(modelData)
-                            font: Theme.caption
-                            color: Theme.textSecondary
-                            wrapMode: Text.WordWrap
-                        }
-                    }
-                }
             }
         }
     }

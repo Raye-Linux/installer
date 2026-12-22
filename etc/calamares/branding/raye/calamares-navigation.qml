@@ -52,8 +52,9 @@ Rectangle {
         onTriggered: Requests.read("disk-ready", text => bar.diskReady = text.trim() === "1")
     }
     onStepNameChanged: { diskReady = false; pageReady = false }
-    // the sign-in and security question pages say it the same way
-    readonly property var gatedSteps: ["signin", "questions"]
+    // these pages say it the same way: the last one waits when Raye goes on a
+    // disk that can be unplugged
+    readonly property var gatedSteps: ["signin", "questions", "ready"]
     property bool pageReady: false
     Timer {
         running: bar.gatedSteps.indexOf(bar.stepName) >= 0

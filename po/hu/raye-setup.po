@@ -771,6 +771,126 @@ msgctxt "words:diskText"
 msgid "Choose how Raye uses this disk."
 msgstr "Válassza ki, hogyan használja a Raye ezt a lemezt."
 
+#. diskPickTitle
+msgctxt "words:diskPickTitle"
+msgid "Choose a disk"
+msgstr "Válasszon lemezt"
+
+#. diskWhereInside
+msgctxt "words:diskWhereInside"
+msgid "Disk inside this PC"
+msgstr "Lemez ebben a számítógépben"
+
+#. diskWhereStick
+msgctxt "words:diskWhereStick"
+msgid "USB stick"
+msgstr "USB-kulcs"
+
+#. diskWhereExternal
+msgctxt "words:diskWhereExternal"
+msgid "External USB disk"
+msgstr "Külső USB-lemez"
+
+#. diskWhereCard
+msgctxt "words:diskWhereCard"
+msgid "Memory card"
+msgstr "Memóriakártya"
+
+#. diskWhereUnknown
+msgctxt "words:diskWhereUnknown"
+msgid "Another disk"
+msgstr "Másik lemez"
+
+#. diskUnknownLine
+msgctxt "words:diskUnknownLine"
+msgid "Raye can't tell whether this is inside the PC."
+msgstr "A Raye nem tudja megállapítani, hogy a számítógépben van-e."
+
+#. diskUsbTitle
+msgctxt "words:diskUsbTitle"
+msgid "Plugged into this PC"
+msgstr "A számítógéphez csatlakoztatva"
+
+#. diskUsbLine
+msgctxt "words:diskUsbLine"
+msgid "If you install Raye on one of these, it only starts while it is plugged in."
+msgstr "Ha ezek egyikére telepíti a Raye-t, csak addig indul el, amíg csatlakoztatva van."
+
+#. diskStartStick
+msgctxt "words:diskStartStick"
+msgid "The USB stick you started from. You can't choose it."
+msgstr "Az USB-kulcs, amelyről elindította a gépet. Nem választható."
+
+#. diskStartDisk
+msgctxt "words:diskStartDisk"
+msgid "The disk Raye started from. You can't choose it."
+msgstr "A lemez, amelyről a Raye elindult. Nem választható."
+
+#. diskOnEmpty
+msgctxt "words:diskOnEmpty"
+msgid "empty"
+msgstr "üres"
+
+#. diskOnUsed
+msgctxt "words:diskOnUsed"
+msgid "%1 used"
+msgstr "%1 foglalt"
+
+#. diskOnFiles
+msgctxt "words:diskOnFiles"
+msgid "your files: %1 used"
+msgstr "az Ön fájljai: %1 foglalt"
+
+#. diskOnSomething
+msgctxt "words:diskOnSomething"
+msgid "not empty"
+msgstr "nem üres"
+
+#. diskSerialEnds
+msgctxt "words:diskSerialEnds"
+msgid "serial number ends in %1"
+msgstr "a sorozatszám vége: %1"
+
+#. diskInInside
+msgctxt "words:diskInInside"
+msgid "inside this PC"
+msgstr "ebben a számítógépben"
+
+#. diskInStick
+msgctxt "words:diskInStick"
+msgid "USB stick"
+msgstr "USB-kulcs"
+
+#. diskInExternal
+msgctxt "words:diskInExternal"
+msgid "external USB disk"
+msgstr "külső USB-lemez"
+
+#. diskInCard
+msgctxt "words:diskInCard"
+msgid "memory card"
+msgstr "memóriakártya"
+
+#. diskInUnknown
+msgctxt "words:diskInUnknown"
+msgid "may not be inside this PC"
+msgstr "lehet, hogy nem ebben a számítógépben van"
+
+#. readyLose
+msgctxt "words:readyLose"
+msgid "Everything on %1 will be deleted."
+msgstr "Minden törlődik erről: %1."
+
+#. readyLosePart
+msgctxt "words:readyLosePart"
+msgid "%1 on %2 will be deleted."
+msgstr "Ez törlődik: %1, itt: %2."
+
+#. readyUsbTick
+msgctxt "words:readyUsbTick"
+msgid "I understand that Raye only starts while %1 is plugged in."
+msgstr "Tudomásul veszem, hogy a Raye csak addig indul el, amíg ez csatlakoztatva van: %1."
+
 # Machine translation (2026-12), please review.
 #. diskScanning
 msgctxt "words:diskScanning"

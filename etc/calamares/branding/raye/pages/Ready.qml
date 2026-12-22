@@ -31,6 +31,12 @@ RayeFrame {
     // the disk page's answer: answer-disk
     property string diskLabel: ""
     property string diskDetails: ""
+    property string loses: ""
+    // the name of the target when it can be unplugged: one more tick then
+    property string plugged: ""
+    readonly property bool mayInstall: plugged === "" || usbTick.checked
+    onMayInstallChanged: gate()
+    function gate() { Requests.write("ready-ready", mayInstall ? "1" : "0") }
     property bool encrypted: false
     // the desktop page's answer: answer-desktop
     property string desktop: "plasma"
@@ -50,6 +56,7 @@ RayeFrame {
         zone = region && city ? region + "/" + city : ""
         fullName = Global.value("fullname") || ""
         detailsOpen = false
+        usbTick.checked = false
         Requests.answerOf("keyboard-label", text => keyboard = text.trim())
         Requests.answerOf("desktop", text => desktop = text.trim() || "plasma")
         Requests.read("media", text => badStick = text.indexOf("state=bad") === 0)
@@ -60,7 +67,10 @@ RayeFrame {
             install = answer.install || ""
             diskLabel = answer.diskLabel || ""
             diskDetails = answer.details || ""
+            loses = answer.loses || ""
+            plugged = answer.plugged || ""
             encrypted = !!answer.encrypt
+            gate()
         })
     }
 
@@ -88,7 +98,8 @@ RayeFrame {
 
         Rectangle {
             Layout.fillWidth: true
-            visible: page.erasing
+            visible: page.erasing || page.loses !== ""
+            objectName: "losesCard"
             implicitHeight: eraseText.implicitHeight + 20
             radius: Theme.radiusControl
             color: Qt.alpha(Theme.error, 0.12)
@@ -96,10 +107,32 @@ RayeFrame {
             Text {
                 id: eraseText
                 anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 12 }
-                text: S.t(page.lang, "readyErase")
+                text: page.loses || S.t(page.lang, "readyErase")
                 font: Theme.bodyStrong
                 color: Theme.textPrimary
                 wrapMode: Text.WordWrap
+            }
+        }
+
+        // a check box doesn't wrap its own words
+        RowLayout {
+            Layout.fillWidth: true
+            visible: page.plugged !== ""
+            spacing: 4
+            CheckBox {
+                id: usbTick
+                objectName: "usbTick"
+                Accessible.name: usbWords.text
+            }
+            Text {
+                id: usbWords
+                Layout.fillWidth: true
+                text: S.t(page.lang, "readyUsbTick", [page.plugged])
+                font: Theme.body
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+                Accessible.ignored: true
+                MouseArea { anchors.fill: parent; onClicked: usbTick.toggle() }
             }
         }
 

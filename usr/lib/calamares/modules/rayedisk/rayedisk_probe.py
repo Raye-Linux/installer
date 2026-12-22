@@ -14,6 +14,7 @@ import time
 
 import rayedisk_extras as extras
 import rayedisk_keep as keep
+import rayedisk_where as place
 from rayedisk_core import (ESP_TYPE, HIDDEN_TYPES, LINUX_FS, Refused, btrfs_info, bytes_of_ntfsresize,
                            ext_info, ext_minimum)
 
@@ -258,7 +259,8 @@ def read_disk(blk, findings, names, run=run_text, look=True):
             "first": int(table.get("firstlba") or 2048),
             "last": int(table.get("lastlba") or last_default),
             "parts": parts, "holders": holders, "live": live, "unreadable": unreadable,
-            "read_only": bool(blk.get("ro")),
+            "read_only": bool(blk.get("ro")), "where": place.where_is(blk),
+            "name": place.name_of(blk), "serial": place.serial_of(hardware),
             "signature": blk.get("fstype") or "", "hardware": hardware,
             "id": fingerprint(node, size, blk.get("fstype"), run, hardware, blk.get("uuid") or "")}
 
@@ -382,6 +384,27 @@ def find_files_to_keep(disks, run=run_text, only=None, opener=None):
                 part["keep"] = found
 
 
+def find_what_is_used(disks, run=run_text, opener=None):
+    """Adds "used", in bytes, to each volume that can be looked at, and which
+    Windows it is: what tells two disks apart for the person."""
+    opener = opener or (lambda part: mounted_read_only(part, run))
+    for disk in disks:
+        if disk.get("live") or disk.get("unreadable") or disk.get("holders"):
+            continue
+        for part in disk["parts"]:
+            if part["mounted"] or part["findings"] or part["type"].upper() in HIDDEN_TYPES:
+                continue
+            if part["fstype"] not in LINUX_FS | {"xfs", "ntfs", "vfat", "exfat"}:
+                continue
+            with opener(part) as top:
+                if not top:
+                    continue
+                room = os.statvfs(top)
+                part["used"] = (room.f_blocks - room.f_bfree) * room.f_frsize
+                if part.get("os") == "Windows":
+                    part["os_name"] = place.windows_name(top)
+
+
 def efi_mounts(part, opener):
     """{"own": what it mounts on /boot/efi, "specs": all that may be its EFI
     partition}, None for a volume no system starts from.
@@ -416,14 +439,16 @@ def read_machine(run=run_text, look=True):
     """(firmware, [disks]). look=False skips os-prober and the look for files to keep."""
     # --tree: with an --output list and no NAME, lsblk's JSON comes out flat
     code, text = run(["lsblk", "--json", "--tree=PATH", "--bytes", "--paths", "--output",
-                      "PATH,TYPE,SIZE,MODEL,RM,TRAN,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS,LOG-SEC,RO"])
+                      "PATH,TYPE,SIZE,MODEL,RM,TRAN,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS,LOG-SEC,RO,VENDOR"])
     tree = json.loads(text).get("blockdevices", []) if code == 0 and text.strip() else []
     findings = preflight_findings(run)
     names = os_names(run) if look else {}
     disks = [read_disk(blk, findings, names, run, look) for blk in tree
              if blk.get("type") == "disk" and int(blk.get("size") or 0) > 0
              and not blk["path"].startswith(NOT_DISKS)]
+    place.mark_start_stick(disks)
     if look:
         find_files_to_keep(disks, run)
+        find_what_is_used(disks, run)
     firmware = "efi" if os.path.isdir("/sys/firmware/efi") else "bios"
     return firmware, disks

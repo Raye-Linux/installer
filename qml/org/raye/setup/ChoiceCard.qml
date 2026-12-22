@@ -30,6 +30,9 @@ T.AbstractButton {
     // choosing this card deletes something: the line under the title says so in red
     property bool danger: false
 
+    // a card that can't be picked says why: that line stays readable
+    property bool explains: false
+
     readonly property color fillColor: !enabled ? Theme.controlFillDisabled
                                      : accent ? (down ? Theme.accentPressed
                                                       : hovered ? Theme.accentHover : Theme.accent)
@@ -38,7 +41,7 @@ T.AbstractButton {
                                      : hovered ? Theme.controlFillHover : Theme.controlFill
     readonly property color titleColor: !enabled ? Theme.textDisabled
                                       : accent ? Theme.textOnAccent : Theme.textPrimary
-    readonly property color lineColor: !enabled ? Theme.textDisabled
+    readonly property color lineColor: !enabled ? (explains ? Theme.textSecondary : Theme.textDisabled)
                                      : danger ? Qt.lighter(Theme.error, 1.35)
                                      : accent ? Qt.alpha(Theme.textOnAccent, 0.82) : Theme.textSecondary
 
