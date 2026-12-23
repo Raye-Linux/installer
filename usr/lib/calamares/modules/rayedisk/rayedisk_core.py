@@ -77,6 +77,9 @@ SHRINK_BLOCKERS = {"bitlocker", "hibernated", "ntfs-dirty", "ntfs-check",
                    "linux-check", "btrfs-multi", "linux-hibernated", "linux-unknown"}
 FIRMWARES = ("efi", "bios")
 
+# the partition where the files to keep wait during an install
+KEPT_FILES = "raye_files"
+
 MODES = ("erase", "shrink", "free", "replace", "keep")
 
 # Left in the old volume on top of its minimum while its files are copied
@@ -376,6 +379,16 @@ def _beside_table(disk, firmware):
     return False, "old-table"
 
 
+def holds_kept_files(part):
+    """Files an install that stopped was keeping, their only copy."""
+    return part.get("label") == KEPT_FILES and part.get("fstype") == "ext4"
+
+
+def leftover(part):
+    """What an install that stopped left: nothing to make smaller or to keep."""
+    return holds_kept_files(part) or "unfinished" in part.get("findings", [])
+
+
 def options_for(disk, firmware="efi", disks=None):
     """Everything the page can offer for one disk, with what it refuses."""
     options, refused = [], []
@@ -390,7 +403,7 @@ def options_for(disk, firmware="efi", disks=None):
             refused.append({"mode": "beside", "reason": "full-table"})
         for part in sorted(disk["parts"], key=lambda p: p["start"]):
             fstype = part.get("fstype")
-            if part.get("mounted") or part["type"].upper() in HIDDEN_TYPES or not two_fit:
+            if part.get("mounted") or part["type"].upper() in HIDDEN_TYPES or not two_fit or leftover(part):
                 continue
             size = part["sectors"] * disk["sector"]
             if fstype in NEVER_SHRUNK:
@@ -415,7 +428,7 @@ def options_for(disk, firmware="efi", disks=None):
         # Staging adds a partition before Raye's two are made
         if not dos or slots >= 2:
             for part in sorted(disk["parts"], key=lambda p: p["start"]):
-                if part["type"].upper() in HIDDEN_TYPES:
+                if part["type"].upper() in HIDDEN_TYPES or leftover(part):
                     continue
                 option, refusal = _keep_option(disk, part, firmware, disks)
                 if option:
@@ -426,7 +439,7 @@ def options_for(disk, firmware="efi", disks=None):
         if not dos or slots + 1 >= 2:
             for part in sorted(disk["parts"], key=lambda p: p["start"]):
                 size = part["sectors"] * disk["sector"]
-                if part["type"].upper() in HIDDEN_TYPES or part.get("mounted"):
+                if part["type"].upper() in HIDDEN_TYPES or part.get("mounted") or holds_kept_files(part):
                     continue
                 if size >= need:
                     options.append({"mode": "replace", "node": part["node"], "number": part["number"],
@@ -457,6 +470,8 @@ def report(firmware, disks):
         else:
             entry["blocked"] = ""
             entry["options"], entry["refused"] = options_for(disk, firmware, disks)
+        # erasing it deletes the only copy: the question says so
+        entry["keptFiles"] = any(holds_kept_files(p) for p in disk["parts"])
         entry["empty"] = not disk.get("unreadable") and not disk["parts"] and not disk.get("signature")
         shown.append(entry)
     return {"firmware": firmware, "disks": shown}
@@ -654,7 +669,7 @@ def _plan_keep(disk, firmware, part, extra, label, result, disks):
         raise Refused("keep-room", part["node"])
     stage_type = DOS_LINUX if label == "dos" else LINUX_TYPE
     result["stage"] = {"role": "stage", "start": stage_start, "sectors": end - stage_start,
-                       "type": stage_type, "name": "raye_files", "bootable": False}
+                       "type": stage_type, "name": KEPT_FILES, "bootable": False}
     result["add"] = _layout(disk, start, region, extra, label, False)
     return result
 

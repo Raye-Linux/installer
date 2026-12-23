@@ -452,3 +452,22 @@ def test_a_disk_that_only_allows_reading_is_refused_before_anything_is_chosen(fi
     with pytest.raises(core.Refused) as refused:
         core.plan(locked, firmware, {"mode": "erase", "disk": locked["node"], "id": locked.get("id")}, False)
     assert refused.value.code == "read-only"
+
+
+# ---- what an install that stopped left behind
+
+def test_the_only_copy_of_kept_files_is_never_a_place_for_raye():
+    d = disk([part(1, 2048, 60, fstype="ext4", label="raye_files", shrink_minimum=GIB)])
+    options, refused = core.options_for(d)
+    assert not option(options, "replace") and not option(options, "shrink") and refused == []
+    shown = core.report("efi", [d])["disks"][0]
+    assert shown["keptFiles"] is True
+    d["parts"][0]["label"] = "home"
+    assert option(core.options_for(d)[0], "replace")
+    assert core.report("efi", [d])["disks"][0]["keptFiles"] is False
+
+
+def test_an_unfinished_raye_is_replaced_not_made_smaller():
+    d = disk([part(1, 2048, 120, fstype="btrfs", label="raye", shrink_minimum=GIB, findings=["unfinished"])])
+    options, refused = core.options_for(d)
+    assert option(options, "replace") and not option(options, "shrink") and refused == []

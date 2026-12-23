@@ -13,4 +13,6 @@ cp /cdrom/.disk/info "$dir/media-info" 2>/dev/null
 # the old partition table, kept by the rayedisk job in root's own folder
 cp /run/raye-setup-root/disk-before-* "$dir/" 2>/dev/null
 chmod 600 "$dir"/* 2>/dev/null
+# the last step that writes: this copy of Raye is whole (rayecopy)
+rm -f "$root/.raye-unfinished"
 exit 0

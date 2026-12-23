@@ -261,7 +261,8 @@ function confirm(option, disk, lang, disks) {
         return null
     if (option.mode === "erase" && !disk.empty)
         return { title: S.t(lang, "confirmEraseTitle"),
-                 text: S.t(lang, "confirmEraseText", [placed(disk, disks, lang)]),
+                 text: S.t(lang, "confirmEraseText", [placed(disk, disks, lang)])
+                       + (disk.keptFiles ? " " + S.t(lang, "confirmEraseFiles") : ""),
                  button: S.t(lang, "confirmErase"), danger: true }
     if (option.mode === "replace")
         return { title: S.t(lang, "confirmReplaceTitle", [systemName(option, lang)]),

@@ -215,3 +215,30 @@ def test_the_efi_partition_is_mounted_where_the_desktop_cannot_see_it(tmp_path):
     (stub / "mktemp").chmod(0o755)
     subprocess.run(["sh", str(PREFLIGHT)], check=True, capture_output=True, env={"PATH": f"{stub}:/usr/bin:/bin"})
     assert "mount inside=1" in log.read_text()
+
+
+# ---- what an install that stopped left behind
+
+def leftovers(tmp_path, labels, marked):
+    """raye-preflight with lsblk answering each question on its own."""
+    code, _ = run(tmp_path, "")
+    old, stub = tmp_path / "esp", tmp_path / "stub"
+    (stub / "lsblk").write_text(f"#!/bin/sh\ncase \"$*\" in *LABEL*) printf '{labels}' ;; esac\n")
+    (stub / "mount").write_text(f"#!/bin/sh\necho \"$*\" >> {tmp_path}/mounts\nmkdir -p {old}/@\n"
+                                + (f"touch {old}/@/.raye-unfinished\n" if marked else ""))
+    done = subprocess.run(["sh", str(PREFLIGHT)], capture_output=True, text=True,
+                          env={"PATH": f"{stub}:/usr/bin:/bin"})
+    return done.stdout.splitlines()
+
+
+def test_a_copy_cut_short_is_named_and_a_whole_one_is_not(tmp_path):
+    assert leftovers(tmp_path, "/dev/sda2 raye\\n", True) == ["unfinished /dev/sda2"]
+    assert "ro,rescue=nologreplay" in (tmp_path / "mounts").read_text()
+
+
+def test_an_installed_raye_is_not_unfinished(tmp_path):
+    assert leftovers(tmp_path, "/dev/sda2 raye\\n/dev/sdb1 Photos\\n", False) == []
+
+
+def test_files_that_wait_are_named(tmp_path):
+    assert leftovers(tmp_path, "/dev/sda4 raye_files\\n", False) == ["raye-files /dev/sda4"]

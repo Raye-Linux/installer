@@ -11,6 +11,8 @@
 #   shared-efi <device>    another system of the same family owns EFI/ubuntu
 #   linux-hibernated <device>  a swap holding a Linux hibernation image: the
 #                          system it belongs to must not have its disk touched
+#   raye-files <device>    files an install that stopped was keeping, their only copy
+#   unfinished <device>    a copy of Raye that a power cut or a crash stopped
 #
 # Read only: nothing is written, the ESPs are mounted read-only.
 #
@@ -87,6 +89,23 @@ lsblk -rnpo PATH,FSTYPE,PARTTYPE | while read -r dev fstype parttype; do
                 fi
                 rmdir "$mnt"
             fi
+            ;;
+    esac
+done
+
+lsblk -rnpo PATH,LABEL | while read -r dev label; do
+    case "$label" in
+        raye_files)
+            echo "raye-files $dev"
+            ;;
+        raye)
+            mnt=$(mktemp -d /run/raye-old.XXXXXX)
+            # nothing is written, not even the journal of a disk that lost power
+            if mount -t btrfs -o ro,rescue=nologreplay "$dev" "$mnt" 2>/dev/null; then
+                [ -e "$mnt/@/.raye-unfinished" ] && echo "unfinished $dev"
+                umount "$mnt" || { sleep 1; umount "$mnt" || umount -l "$mnt"; }
+            fi
+            rmdir "$mnt"
             ;;
     esac
 done

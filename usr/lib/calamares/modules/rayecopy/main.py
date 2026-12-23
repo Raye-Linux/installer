@@ -34,6 +34,7 @@ CHOICES = "/run/raye-setup/choices"
 MEDIA = "/run/raye-setup/media"
 CHECKER = "/usr/libexec/raye-media-check"
 KMSG = "/dev/kmsg"
+UNFINISHED = ".raye-unfinished"
 # what the steps after the copy write: initramfs, language packs, drivers
 SPARE = 2 * 1000 ** 3
 KEPT_LINES = 40
@@ -289,6 +290,13 @@ def run():
     free = free_bytes(root)
     if total and free < total + SPARE:
         return refusal(core.FULL, [], total + SPARE, free)
+    # until raye-install-logs, the last step, takes it away: a power cut in
+    # between leaves it, and the next Setup says what happened (raye-preflight)
+    try:
+        with open(os.path.join(root, UNFINISHED), "w", encoding="ascii"):
+            pass
+    except OSError as error:
+        libcalamares.utils.warning(f"rayecopy: no mark: {error}")
     # the copy reads the same stick, and says so itself when it can't
     subprocess.run(["pkill", "-TERM", "-f", CHECKER], capture_output=True)
     return copy(root, total)

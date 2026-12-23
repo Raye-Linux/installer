@@ -353,3 +353,12 @@ def test_try_again_closes_an_encrypted_disk_calamares_already_unmounted(tmp_path
     subprocess.run(["sh", str(REPO / "usr/libexec/raye-setup-private"), "release"], check=True,
                    env={"PATH": f"{tools}:{os.environ['PATH']}"})
     assert said.read_text().split() == ["close", "luks-12ab-34"]
+
+
+# ------------------------------------------------- a power cut in the middle
+def test_the_mark_of_an_unfinished_copy_goes_with_the_last_step(tmp_path):
+    main = (MODULE / "main.py").read_text()
+    assert main.index("UNFINISHED), ") < main.index("return copy(root, total)")
+    (tmp_path / ".raye-unfinished").touch()
+    subprocess.run(["sh", str(REPO / "usr/libexec/raye-install-logs"), str(tmp_path)], check=True)
+    assert not (tmp_path / ".raye-unfinished").exists()
