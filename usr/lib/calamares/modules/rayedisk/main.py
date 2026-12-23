@@ -13,6 +13,7 @@
 
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -461,13 +462,24 @@ def stick_is_bad():
         return False
 
 
+# what a command says when the disk itself gives up
+DISK_TROUBLE = re.compile(r"Input/output error|No such device|Read-only file system|Remote I/O error")
+
+
+def failure(words, refused, *more):
+    """What the last page shows: the reason in the person's language, then the
+    codes it reads (strings.js, failures)."""
+    code = "COPY-FULL" if refused.code == "too-small" else "SETUP-REFUSED"
+    return (words["title"], "\n".join([words.get(refused.code, refused.code), code, *more]))
+
+
 def run():
     words = TEXT[chosen_lang()]
     answer = read_answer()
     passphrase = take_passphrase()
     if stick_is_bad():
         libcalamares.utils.warning("rayedisk: refused: bad stick")
-        return (words["title"], words["bad-stick"] + " " + words["untouched"] + "\nCOPY-STICK")
+        return (words["title"], words["bad-stick"] + " " + words["untouched"] + "\nCOPY-STICK\nSETUP-UNTOUCHED")
     if not answer.get("encrypt"):
         passphrase = ""
     try:
@@ -483,7 +495,7 @@ def run():
         made_plan = plan(disk, firmware, answer, bool(passphrase), disks)
     except Refused as no:
         libcalamares.utils.warning(f"rayedisk: refused: {no}")
-        return (words["title"], words.get(no.code, no.code) + " " + words["untouched"])
+        return failure(words, no, "SETUP-UNTOUCHED")
 
     def read_table(node):
         table = table_of(node)
@@ -506,9 +518,10 @@ def run():
             made.append(writer._entry(kept["home"], "/home", kept["homeFs"], "", False))
     except Refused as no:
         libcalamares.utils.warning(f"rayedisk: refused: {no}")
-        return (words["title"], words.get(no.code, no.code))
+        return failure(words, no)
     except CommandFailed as failed:
         libcalamares.utils.warning(f"rayedisk: {failed}")
-        return (words["title"], f"{words['failed']} {failed}")
+        code = "COPY-DISK" if DISK_TROUBLE.search(str(failed)) else "SETUP-PREPARE"
+        return (words["title"], f"{words['failed']} {failed}\n{code}")
     fill_storage(libcalamares.globalstorage, made, made_plan)
     return None

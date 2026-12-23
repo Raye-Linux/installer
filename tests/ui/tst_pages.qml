@@ -10,6 +10,7 @@
 import QtQuick
 import QtTest
 import io.calamares.core 1.0
+import io.calamares.ui 1.0 as Ui
 import org.kde.plasma.networkmanagement as PlasmaNM
 import org.raye.setup
 
@@ -563,21 +564,61 @@ Item {
             wait(2200)
             compare(page.secondsLeft, left)
         }
-        function test_a_failed_install_offers_another_try_unless_files_wait_on_the_disk() {
+        function failedPage(details) {
             config.failed = true
-            config.failureDetails = "COPY-FULL"
+            config.failureMessage = "Raw title"
+            config.failureDetails = details
             const page = load("Done.qml", "done")
             page.lang = "en"
             wait(50)
-            verify(findObject(page, "tryAgainButton").visible)
+            return page
+        }
+        function cleanup() {
+            config.failed = false
+            config.failureMessage = ""
+            config.failureDetails = ""
+        }
+        function test_a_failed_install_says_one_thing_and_has_one_main_button() {
+            const page = failedPage("rsync: write failed\nCOPY-FULL\nrsync 11")
+            compare(page.title, S.t("en", "failedRoomTitle"))
+            verify(shown(page).indexOf(S.t("en", "failedDiskFull")) >= 0)
+            compare(findObject(page, "mainButton").text, S.t("en", "tryAgain"))
+            verify(findObject(page, "restartInstead").visible)
             verify(!findObject(page, "filesWaitLine").visible)
+            // the raw words and the code only for who asks
+            verify(!findObject(page, "failureDetails").visible)
+            verify(shown(page).indexOf("RAYE-SETUP") < 0)
+            findObject(page, "detailsButton").clicked()
+            verify(findObject(page, "failureDetails").visible)
+            compare(findObject(page, "codeLine").text, S.t("en", "failedCode", ["RAYE-SETUP-01"]))
+            verify(findObject(page, "saveLogButton").visible)
+        }
+        function test_a_failed_install_does_not_start_over_while_files_wait_on_the_disk() {
+            const page = failedPage("COPY-FULL")
             // "keep my files": the old system is gone, its files are staged
             page.keepStaged = "/dev/sda4"
             wait(50)
-            verify(!findObject(page, "tryAgainButton").visible, "starting over could erase them")
+            compare(findObject(page, "mainButton").text, S.t("en", "restartNow"), "starting over could erase them")
+            verify(!findObject(page, "restartInstead").visible)
             verify(shown(page).indexOf(S.t("en", "failedFilesWait")) >= 0)
-            config.failed = false
-            config.failureDetails = ""
+        }
+        function test_a_bad_stick_only_offers_a_restart() {
+            const page = failedPage("The USB stick is damaged.\nCOPY-STICK\nSETUP-UNTOUCHED")
+            compare(page.title, S.t("en", "failedMediumTitle"))
+            compare(page.text, S.t("en", "failedUntouched"))
+            compare(findObject(page, "mainButton").text, S.t("en", "restartNow"))
+            verify(!findObject(page, "restartInstead").visible)
+        }
+        function test_the_last_page_is_made_before_the_stick_can_be_gone() {
+            const made = Qt.createComponent("../../etc/calamares/branding/raye/finishedq.qml")
+            compare(made.status, Component.Ready, made.errorString())
+            Ui.ViewManager.currentStepIndex = S.steps.indexOf("ready")
+            const lazy = made.createObject(root)
+            verify(!lazy.active)
+            Ui.ViewManager.currentStepIndex = S.steps.indexOf("installing")
+            Ui.ViewManager.currentStepChanged()
+            verify(lazy.active)
+            lazy.destroy()
         }
         function test_done_says_when_hyprland_could_not_be_added() {
             const page = load("Done.qml", "done")

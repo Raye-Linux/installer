@@ -2,8 +2,9 @@
 // itself after a short countdown (Restart now does it at once), like
 // Windows setup. With Secure Boot on, the restart shows the firmware's
 // blue screen to enroll the Raye key (raye-setup-kernel): the page then
-// shows the code and the steps, and waits for Restart now. If the install failed: plain words for the cause,
-// what was said, Save the log, Try again when it can help, and Restart.
+// shows the code and the steps, and waits for Restart now. If the install failed: what
+// happened, what became of the disk, what to do, and the one button that
+// does it. What the step said and the log wait behind "Show details".
 
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
@@ -22,8 +23,15 @@ RayeFrame {
     id: page
     step: "done"
     illustration: config.failed ? "error" : "done"
-    title: S.t(lang, config.failed ? "failedTitle" : "doneTitle")
-    text: S.t(lang, config.failed ? "failedText" : "doneText")
+    title: S.t(lang, config.failed ? failure.title : "doneTitle")
+    text: S.t(lang, !config.failed ? "doneText"
+                  : S.failureUntouched(config.failureMessage, config.failureDetails) ? "failedUntouched" : "failedText")
+
+    readonly property var failure: S.failureOf(config.failureMessage, config.failureDetails)
+    readonly property string advice: S.failureText(lang, config.failureMessage, config.failureDetails)
+    // starting over could erase the partition the files wait on
+    readonly property bool canTryAgain: failure.again && !filesWait
+    property bool detailsOpen: false
 
     readonly property int countdownSeconds: 15
     property int secondsLeft: countdownSeconds
@@ -54,7 +62,7 @@ RayeFrame {
     also: {
         const lines = []
         if (config.failed) {
-            lines.push(S.t(lang, S.failureKey(config.failureMessage, config.failureDetails)), config.failureMessage)
+            lines.push(advice)
             if (filesWait)
                 lines.push(S.t(lang, "failedFilesWait"))
             lines.push(S.savedLogText(lang, logState))
@@ -192,44 +200,66 @@ RayeFrame {
         }
 
         Text {
+            objectName: "adviceLine"
             Layout.fillWidth: true
             visible: config.failed
-            text: S.t(page.lang, S.failureKey(config.failureMessage, config.failureDetails))
-            font: Theme.body
-            color: Theme.textSecondary
+            text: page.advice
+            font: Theme.bodyLarge
+            color: Theme.textPrimary
             wrapMode: Text.WordWrap
         }
-        Text {
-            visible: config.failed && config.failureMessage !== ""
-            text: S.t(page.lang, "failedDetails")
-            font: Theme.bodyStrong
-            color: Theme.textPrimary
+        LinkButton {
+            objectName: "detailsButton"
+            Layout.topMargin: 8
+            visible: config.failed
+            text: S.t(page.lang, page.detailsOpen ? "hideDetails" : "showDetails")
+            onClicked: page.detailsOpen = !page.detailsOpen
         }
-        ScrollView {
+        ColumnLayout {
+            objectName: "failureDetails"
             Layout.fillWidth: true
             Layout.fillHeight: true
-            visible: config.failed
-            clip: true
-            TextArea {
-                readOnly: true
-                wrapMode: TextEdit.Wrap
-                textFormat: TextEdit.PlainText
-                text: config.failureMessage + (config.failureDetails ? "\n\n" + config.failureDetails : "")
-                font: Theme.caption
+            visible: config.failed && page.detailsOpen
+            spacing: 8
+            Text {
+                objectName: "codeLine"
+                Layout.fillWidth: true
+                text: S.t(page.lang, "failedCode", [S.failureCode(config.failureMessage, config.failureDetails)])
+                font: Theme.body
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+            }
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                TextArea {
+                    readOnly: true
+                    wrapMode: TextEdit.Wrap
+                    textFormat: TextEdit.PlainText
+                    text: config.failureMessage + (config.failureDetails ? "\n\n" + config.failureDetails : "")
+                    font: Theme.caption
+                    color: Theme.textSecondary
+                    background: null
+                }
+            }
+            Text {
+                objectName: "logLine"
+                Layout.fillWidth: true
+                visible: text !== ""
+                text: S.savedLogText(page.lang, page.logState)
+                font: Theme.body
                 color: Theme.textSecondary
-                background: null
+                wrapMode: Text.WordWrap
+            }
+            SubtleButton {
+                objectName: "saveLogButton"
+                enabled: page.logState !== "state=working"
+                text: S.t(page.lang, "saveLog")
+                onClicked: page.saveLog()
             }
         }
-        Text {
-            objectName: "logLine"
-            Layout.fillWidth: true
-            visible: config.failed && text !== ""
-            text: S.savedLogText(page.lang, page.logState)
-            font: Theme.body
-            color: Theme.textSecondary
-            wrapMode: Text.WordWrap
-        }
-        Item { Layout.fillHeight: true; visible: !config.failed }
+        Item { Layout.fillHeight: true; visible: !config.failed || !page.detailsOpen }
 
         // the installer's licence wants its notice reachable from the
         // interface: one click away here, never on the main screens
@@ -250,24 +280,19 @@ RayeFrame {
             }
             Item { Layout.fillWidth: true }
             SubtleButton {
-                objectName: "saveLogButton"
-                visible: config.failed
-                enabled: page.logState !== "state=working"
-                text: S.t(page.lang, "saveLog")
-                onClicked: page.saveLog()
-            }
-            SubtleButton {
-                objectName: "tryAgainButton"
-                // starting over could erase the partition the files wait on
-                visible: config.failed && !page.filesWait && S.canTryAgain(config.failureMessage, config.failureDetails)
-                text: S.t(page.lang, "tryAgain")
-                onClicked: Requests.send("again")
-            }
-            PrimaryButton {
-                // the label changes with the language after the page is laid out
-                Layout.preferredWidth: implicitWidth
+                objectName: "restartInstead"
+                visible: config.failed && page.canTryAgain
                 text: S.t(page.lang, "restartNow")
                 onClicked: page.restart()
+            }
+            // the one button: what helps with this failure
+            PrimaryButton {
+                objectName: "mainButton"
+                // the label changes with the language after the page is laid out
+                Layout.preferredWidth: implicitWidth
+                readonly property bool again: config.failed && page.canTryAgain
+                text: S.t(page.lang, again ? "tryAgain" : "restartNow")
+                onClicked: again ? Requests.send("again") : page.restart()
             }
         }
     }

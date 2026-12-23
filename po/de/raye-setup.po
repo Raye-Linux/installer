@@ -375,13 +375,13 @@ msgstr "Vor der Installation"
 
 #. bitlocker
 msgctxt "words:bitlocker"
-msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
-msgstr "Windows ist mit BitLocker verschlüsselt. Um Raye daneben zu installieren, starten Sie Windows, öffnen Sie „BitLocker verwalten“, wählen Sie „Schutz anhalten“, und kehren Sie dann zurück. Halten Sie Ihren BitLocker-Wiederherstellungsschlüssel bereit."
+msgid "Windows is encrypted (BitLocker), so Raye can't make room next to it. In Windows, search for BitLocker in Start, turn it off and wait until it has finished. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows ist verschlüsselt (BitLocker), daher kann Raye daneben keinen Platz schaffen. Suchen Sie in Windows im Startmenü nach BitLocker, deaktivieren Sie es, und warten Sie, bis es fertig ist. Halten Sie dann die Umschalttaste gedrückt, während Sie Herunterfahren wählen, und starten Sie wieder vom USB-Stick."
 
 #. hibernated
 msgctxt "words:hibernated"
-msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
-msgstr "Windows ist nicht vollständig heruntergefahren (Schnellstart oder Ruhezustand). Öffnen Sie in Windows „Systemsteuerung > Energieoptionen > Auswählen, was beim Drücken von Netzschaltern geschehen soll“, deaktivieren Sie „Schnellstart aktivieren“, und fahren Sie dann herunter."
+msgid "Windows isn't fully shut down, so Raye can't make room next to it. Start Windows, then hold Shift while you select Shut down in Start, and start from the USB stick again."
+msgstr "Windows ist nicht vollständig heruntergefahren, daher kann Raye daneben keinen Platz schaffen. Starten Sie Windows, halten Sie die Umschalttaste gedrückt, während Sie im Startmenü Herunterfahren wählen, und starten Sie wieder vom USB-Stick."
 
 #. ntfsDirty
 msgctxt "words:ntfsDirty"
@@ -390,8 +390,8 @@ msgstr "Windows wurde nicht ordnungsgemäß heruntergefahren, daher kann Raye da
 
 #. ntfsCheck
 msgctxt "words:ntfsCheck"
-msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
-msgstr "Windows möchte diesen Datenträger prüfen, bevor etwas anderes darauf zugreift. Starten Sie Windows, öffnen Sie eine Eingabeaufforderung als Administrator, führen Sie chkdsk /f aus, und starten Sie Windows zweimal neu, damit die Prüfung abgeschlossen wird."
+msgid "Windows wants to check this disk first. Start Windows and let it finish. If no check starts, right-click the disk in File Explorer, open Properties, then Tools, and select Check. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows möchte diesen Datenträger zuerst prüfen. Starten Sie Windows, und lassen Sie es fertig werden. Beginnt keine Prüfung, klicken Sie im Datei-Explorer mit der rechten Maustaste auf den Datenträger, öffnen Sie Eigenschaften, dann Tools, und wählen Sie Prüfen. Halten Sie dann die Umschalttaste gedrückt, während Sie Herunterfahren wählen, und starten Sie wieder vom USB-Stick."
 
 #. ntfsBusy
 msgctxt "words:ntfsBusy"
@@ -780,8 +780,8 @@ msgstr "Datenträger werden überprüft…"
 
 #. diskNone
 msgctxt "words:diskNone"
-msgid "Raye can't find a disk to install on."
-msgstr "Raye findet keinen Datenträger für die Installation."
+msgid "Raye can't find a disk to install on. Plug one in, then select Refresh."
+msgstr "Raye findet keinen Datenträger für die Installation. Schließen Sie einen an, und wählen Sie Aktualisieren."
 
 #. diskBlockedLive
 msgctxt "words:diskBlockedLive"
@@ -1673,6 +1673,86 @@ msgctxt "words:failedTitle"
 msgid "Something went wrong"
 msgstr "Ein Fehler ist aufgetreten"
 
+#. failedRoomTitle
+msgctxt "words:failedRoomTitle"
+msgid "There isn't enough room on this disk"
+msgstr "Auf diesem Datenträger ist nicht genug Platz"
+
+#. failedBrokenTitle
+msgctxt "words:failedBrokenTitle"
+msgid "The disk stopped working"
+msgstr "Der Datenträger hat aufgehört zu arbeiten"
+
+#. failedMediumTitle
+msgctxt "words:failedMediumTitle"
+msgid "The USB stick can't be read"
+msgstr "Der USB-Stick kann nicht gelesen werden"
+
+#. failedMemoryTitle
+msgctxt "words:failedMemoryTitle"
+msgid "Your PC ran out of memory"
+msgstr "Ihrem PC ist der Arbeitsspeicher ausgegangen"
+
+#. failedPrepareTitle
+msgctxt "words:failedPrepareTitle"
+msgid "Raye couldn't get the disk ready"
+msgstr "Raye konnte den Datenträger nicht vorbereiten"
+
+#. failedStartTitle
+msgctxt "words:failedStartTitle"
+msgid "This PC can't start Raye yet"
+msgstr "Dieser PC kann Raye noch nicht starten"
+
+#. failedUntouched
+msgctxt "words:failedUntouched"
+msgid "Raye isn't installed. Nothing on the disk was changed."
+msgstr "Raye ist nicht installiert. Auf dem Datenträger wurde nichts geändert."
+
+#. failedPrepare
+msgctxt "words:failedPrepare"
+msgid "Try again. If it happens again, pick another disk."
+msgstr "Versuchen Sie es erneut. Wenn es wieder passiert, wählen Sie einen anderen Datenträger."
+
+#. failedStart
+msgctxt "words:failedStart"
+msgid "Raye was copied, but this PC wouldn't be able to start it. Try again. If it happens again, restart from the USB stick and start Setup once more."
+msgstr "Raye wurde kopiert, aber dieser PC könnte es nicht starten. Versuchen Sie es erneut. Wenn es wieder passiert, starten Sie den PC vom USB-Stick neu und beginnen Sie die Installation noch einmal."
+
+#. failedCode
+msgctxt "words:failedCode"
+msgid "If you ask for help, give this code: %1"
+msgstr "Wenn Sie um Hilfe bitten, nennen Sie diesen Code: %1"
+
+#. stickGoneTitle
+msgctxt "words:stickGoneTitle"
+msgid "The USB stick was taken out"
+msgstr "Der USB-Stick wurde entfernt"
+
+#. stickGoneText
+msgctxt "words:stickGoneText"
+msgid "Raye needs it until Setup is finished. Put it back in, then restart the PC and start Setup again."
+msgstr "Raye braucht ihn, bis die Installation abgeschlossen ist. Stecken Sie ihn wieder ein, starten Sie den PC neu, und beginnen Sie die Installation noch einmal."
+
+#. startWindows
+msgctxt "words:startWindows"
+msgid "Restart into Windows"
+msgstr "In Windows neu starten"
+
+#. unfinished
+msgctxt "words:unfinished"
+msgid "An earlier install of Raye on this PC didn't finish, for example because of a power cut. That copy can't start. Go on with Setup to install Raye again."
+msgstr "Eine frühere Installation von Raye auf diesem PC wurde nicht abgeschlossen, zum Beispiel wegen eines Stromausfalls. Diese Kopie kann nicht starten. Fahren Sie fort, um Raye erneut zu installieren."
+
+#. rayeFiles
+msgctxt "words:rayeFiles"
+msgid "Files saved by an earlier install wait on this PC, in the partition named raye_files. Copy them to another disk before you erase the disk they are on."
+msgstr "Auf diesem PC warten Dateien, die eine frühere Installation gesichert hat, auf der Partition raye_files. Kopieren Sie sie auf einen anderen Datenträger, bevor Sie ihren Datenträger löschen."
+
+#. confirmEraseFiles
+msgctxt "words:confirmEraseFiles"
+msgid "Your files saved by an earlier install (raye_files) are on this disk and will be deleted too."
+msgstr "Ihre von einer früheren Installation gesicherten Dateien (raye_files) liegen auf diesem Datenträger und werden ebenfalls gelöscht."
+
 #. failedText
 msgctxt "words:failedText"
 msgid "Raye couldn't be installed."
@@ -1685,8 +1765,8 @@ msgstr "Was passiert ist"
 
 #. failedRestart
 msgctxt "words:failedRestart"
-msgid "Restart your PC and try again. If it happens again, the details below help find out why."
-msgstr "Starten Sie den PC neu, und versuchen Sie es erneut. Wenn es wieder passiert, helfen die Details unten, die Ursache zu finden."
+msgid "Try again. If it happens again, restart the PC from the USB stick. The details can help someone find out why."
+msgstr "Versuchen Sie es erneut. Wenn es wieder passiert, starten Sie den PC vom USB-Stick neu. Die Details können jemandem helfen, die Ursache zu finden."
 
 #. failedMedium
 msgctxt "words:failedMedium"

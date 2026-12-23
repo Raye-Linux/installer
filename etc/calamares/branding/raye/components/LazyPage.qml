@@ -20,7 +20,10 @@ Loader {
     asynchronous: false
 
     function arrive() {
-        if (ViewManager.currentStepIndex === index)
+        const now = ViewManager.currentStepIndex
+        // the last page is made while Raye installs: if the stick is taken
+        // out or breaks, nothing can be read from it when the page is needed
+        if (now === index || (step === "done" && now === index - 1))
             active = true
     }
     Connections {

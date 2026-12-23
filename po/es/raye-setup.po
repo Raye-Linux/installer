@@ -373,13 +373,13 @@ msgstr "Antes de instalar"
 
 #. bitlocker
 msgctxt "words:bitlocker"
-msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
-msgstr "Windows está cifrado con BitLocker. Para instalar Raye junto a él, inicia Windows, abre Administrar BitLocker y elige Suspender protección; después vuelve. Ten a mano tu clave de recuperación de BitLocker."
+msgid "Windows is encrypted (BitLocker), so Raye can't make room next to it. In Windows, search for BitLocker in Start, turn it off and wait until it has finished. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows está cifrado (BitLocker), así que Raye no puede hacer espacio junto a él. En Windows, busca BitLocker en Inicio, desactívalo y espera a que termine. Después mantén pulsada Mayús mientras eliges Apagar y vuelve a iniciar desde la memoria USB."
 
 #. hibernated
 msgctxt "words:hibernated"
-msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
-msgstr "Windows no está apagado por completo (inicio rápido o hibernación). En Windows, abre Panel de control > Opciones de energía > Elegir el comportamiento de los botones de inicio/apagado, desactiva Activar inicio rápido y apaga."
+msgid "Windows isn't fully shut down, so Raye can't make room next to it. Start Windows, then hold Shift while you select Shut down in Start, and start from the USB stick again."
+msgstr "Windows no está apagado del todo, así que Raye no puede hacer espacio junto a él. Inicia Windows, mantén pulsada Mayús mientras eliges Apagar en Inicio y vuelve a iniciar desde la memoria USB."
 
 #. ntfsDirty
 msgctxt "words:ntfsDirty"
@@ -388,8 +388,8 @@ msgstr "Windows no se apagó correctamente, así que Raye no puede hacer espacio
 
 #. ntfsCheck
 msgctxt "words:ntfsCheck"
-msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
-msgstr "Windows quiere revisar este disco antes de que se toque. Inicia Windows, abre un símbolo del sistema como administrador, ejecuta chkdsk /f y reinicia Windows dos veces para que termine."
+msgid "Windows wants to check this disk first. Start Windows and let it finish. If no check starts, right-click the disk in File Explorer, open Properties, then Tools, and select Check. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows quiere revisar antes este disco. Inicia Windows y deja que termine. Si no empieza ninguna revisión, haz clic derecho en el disco en el Explorador de archivos, abre Propiedades, luego Herramientas, y elige Comprobar. Después mantén pulsada Mayús mientras eliges Apagar y vuelve a iniciar desde la memoria USB."
 
 #. ntfsBusy
 msgctxt "words:ntfsBusy"
@@ -778,8 +778,8 @@ msgstr "Revisando los discos…"
 
 #. diskNone
 msgctxt "words:diskNone"
-msgid "Raye can't find a disk to install on."
-msgstr "Raye no encuentra ningún disco donde instalarse."
+msgid "Raye can't find a disk to install on. Plug one in, then select Refresh."
+msgstr "Raye no encuentra ningún disco donde instalarse. Conecta uno y elige Actualizar."
 
 #. diskBlockedLive
 msgctxt "words:diskBlockedLive"
@@ -1665,6 +1665,86 @@ msgctxt "words:failedTitle"
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
+#. failedRoomTitle
+msgctxt "words:failedRoomTitle"
+msgid "There isn't enough room on this disk"
+msgstr "No hay espacio suficiente en este disco"
+
+#. failedBrokenTitle
+msgctxt "words:failedBrokenTitle"
+msgid "The disk stopped working"
+msgstr "El disco dejó de funcionar"
+
+#. failedMediumTitle
+msgctxt "words:failedMediumTitle"
+msgid "The USB stick can't be read"
+msgstr "No se puede leer la memoria USB"
+
+#. failedMemoryTitle
+msgctxt "words:failedMemoryTitle"
+msgid "Your PC ran out of memory"
+msgstr "Tu PC se quedó sin memoria"
+
+#. failedPrepareTitle
+msgctxt "words:failedPrepareTitle"
+msgid "Raye couldn't get the disk ready"
+msgstr "Raye no pudo preparar el disco"
+
+#. failedStartTitle
+msgctxt "words:failedStartTitle"
+msgid "This PC can't start Raye yet"
+msgstr "Este PC todavía no puede iniciar Raye"
+
+#. failedUntouched
+msgctxt "words:failedUntouched"
+msgid "Raye isn't installed. Nothing on the disk was changed."
+msgstr "Raye no está instalado. No se cambió nada en el disco."
+
+#. failedPrepare
+msgctxt "words:failedPrepare"
+msgid "Try again. If it happens again, pick another disk."
+msgstr "Inténtalo de nuevo. Si vuelve a ocurrir, elige otro disco."
+
+#. failedStart
+msgctxt "words:failedStart"
+msgid "Raye was copied, but this PC wouldn't be able to start it. Try again. If it happens again, restart from the USB stick and start Setup once more."
+msgstr "Raye se copió, pero este PC no podría iniciarlo. Inténtalo de nuevo. Si vuelve a ocurrir, reinicia desde la memoria USB y vuelve a empezar la instalación."
+
+#. failedCode
+msgctxt "words:failedCode"
+msgid "If you ask for help, give this code: %1"
+msgstr "Si pides ayuda, da este código: %1"
+
+#. stickGoneTitle
+msgctxt "words:stickGoneTitle"
+msgid "The USB stick was taken out"
+msgstr "Se quitó la memoria USB"
+
+#. stickGoneText
+msgctxt "words:stickGoneText"
+msgid "Raye needs it until Setup is finished. Put it back in, then restart the PC and start Setup again."
+msgstr "Raye la necesita hasta que termine la instalación. Vuelve a conectarla, reinicia el PC y empieza la instalación de nuevo."
+
+#. startWindows
+msgctxt "words:startWindows"
+msgid "Restart into Windows"
+msgstr "Reiniciar en Windows"
+
+#. unfinished
+msgctxt "words:unfinished"
+msgid "An earlier install of Raye on this PC didn't finish, for example because of a power cut. That copy can't start. Go on with Setup to install Raye again."
+msgstr "Una instalación anterior de Raye en este PC no terminó, por ejemplo por un corte de luz. Esa copia no puede iniciarse. Continúa para instalar Raye de nuevo."
+
+#. rayeFiles
+msgctxt "words:rayeFiles"
+msgid "Files saved by an earlier install wait on this PC, in the partition named raye_files. Copy them to another disk before you erase the disk they are on."
+msgstr "En este PC hay archivos guardados por una instalación anterior, en la partición llamada raye_files. Cópialos a otro disco antes de borrar el disco donde están."
+
+#. confirmEraseFiles
+msgctxt "words:confirmEraseFiles"
+msgid "Your files saved by an earlier install (raye_files) are on this disk and will be deleted too."
+msgstr "Tus archivos guardados por una instalación anterior (raye_files) están en este disco y también se eliminarán."
+
 #. failedText
 msgctxt "words:failedText"
 msgid "Raye couldn't be installed."
@@ -1677,8 +1757,8 @@ msgstr "Qué ocurrió"
 
 #. failedRestart
 msgctxt "words:failedRestart"
-msgid "Restart your PC and try again. If it happens again, the details below help find out why."
-msgstr "Reinicia el PC e inténtalo de nuevo. Si vuelve a ocurrir, los detalles de abajo ayudan a saber por qué."
+msgid "Try again. If it happens again, restart the PC from the USB stick. The details can help someone find out why."
+msgstr "Inténtalo de nuevo. Si vuelve a ocurrir, reinicia el PC desde la memoria USB. Los detalles pueden ayudar a alguien a saber por qué."
 
 #. failedMedium
 msgctxt "words:failedMedium"

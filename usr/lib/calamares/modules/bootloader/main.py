@@ -489,6 +489,7 @@ def run(run_target=None, live_disks=None):
         run_grub_mkconfig(grub_mkconfig_cmd, grub_cfg, runner)
     except BootloaderError as err:
         libcalamares.utils.warning(f"bootloader: {err.summary}: {err.details}")
-        return (err.summary, err.details)
+        # the last page's words for it (strings.js, failures)
+        return (err.summary, f"{err.details}\nSETUP-START")
 
     return None

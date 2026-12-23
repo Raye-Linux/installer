@@ -1,16 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Setup says root and sudo, never administrator.
-
-One exception: ntfsCheck tells people what to do in Windows, and there
-the command prompt really is "Run as administrator".
-"""
+"""Setup says root and sudo, never administrator."""
 import pathlib
 import re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 OLD = re.compile(r"administrat|\badmin\b", re.I)
 COMMENT = re.compile(r"^\s*(#|//|\*|/\*)")
-WINDOWS_WORDS = ("ntfsCheck:",)
 
 
 def shown_lines():
@@ -28,10 +23,5 @@ def shown_lines():
 
 
 def test_no_administrator_in_setup():
-    bad = [where for where, line in shown_lines() if not any(w in line for w in WINDOWS_WORDS)]
+    bad = [where for where, _ in shown_lines()]
     assert bad == []
-
-
-def test_windows_advice_keeps_the_windows_word():
-    found = [line for _, line in shown_lines() if "ntfsCheck:" in line]
-    assert len(found) >= 2

@@ -142,7 +142,7 @@ def test_no_answer_stops_the_install_before_any_write(job, monkeypatch):
     monkeypatch.setattr(job, "Writer", lambda *a, **k: writes.append(a))
     monkeypatch.setattr(job, "read_machine", lambda look=False: ("efi", []))
     title, text = job.run()
-    assert "Nothing on the disk was changed" in text
+    assert text.split("\n") == [job.TEXT["en"]["no-choice"], "SETUP-REFUSED", "SETUP-UNTOUCHED"]
     assert writes == [] and job.stored == {}
 
 
@@ -152,7 +152,7 @@ def test_a_damaged_stick_stops_the_install_before_any_write(job, monkeypatch, tm
     monkeypatch.setattr(job, "MEDIA", str(media))
     monkeypatch.setattr(job, "read_machine", lambda *a, **k: pytest.fail("the disks were read"))
     title, text = job.run()
-    assert job.TEXT["en"]["untouched"] in text and "COPY-STICK" in text.split("\n")
+    assert {"COPY-STICK", "SETUP-UNTOUCHED"} <= set(text.split("\n"))
 
 
 def test_a_disk_that_changed_stops_the_install_before_any_write(job, monkeypatch):
@@ -191,6 +191,34 @@ def test_a_failed_command_never_shows_what_it_was_fed(job, monkeypatch):
     monkeypatch.setattr(job, "Writer", Failing)
     title, text = job.run()
     assert "s3cret" not in title + text and "cryptsetup" in text
+    assert text.split("\n")[-1] == "SETUP-PREPARE"
+
+
+@pytest.mark.parametrize("said, code", [
+    ("mkfs.btrfs: error: Input/output error", "COPY-DISK"),
+    ("sfdisk: cannot open /dev/sda: No such device or address", "COPY-DISK"),
+    ("mkfs.ext4: invalid option", "SETUP-PREPARE")])
+def test_a_disk_that_gives_up_is_named(job, monkeypatch, said, code):
+    (job.folder / "answer-disk").write_text(json.dumps(
+        {"mode": "erase", "disk": "/dev/sda", "id": "same", "encrypt": False}))
+    disk = {"node": "/dev/sda", "id": "same", "size": 256 * GIB, "sector": 512, "table": "none",
+            "first": 2048, "last": 500000000, "parts": [], "holders": [], "live": False}
+    monkeypatch.setattr(job, "read_machine", lambda look=False: ("efi", [disk]))
+
+    class Failing:
+        def __init__(self, *a, **k):
+            pass
+
+        def apply(self, plan, before, passphrase):
+            raise job.CommandFailed(["mkfs"], 1, said)
+
+    monkeypatch.setattr(job, "Writer", Failing)
+    assert job.run()[1].split("\n")[-1] == code
+
+
+def test_a_disk_too_small_gets_the_words_for_no_room(job):
+    title, text = job.failure(job.TEXT["en"], job.Refused("too-small", "/dev/sda"))
+    assert "COPY-FULL" in text.split("\n")
 
 
 def test_what_the_next_jobs_read_is_left_behind(job):

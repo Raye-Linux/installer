@@ -144,8 +144,8 @@ ENGLISH_ON_PURPOSE = {"Some of Setup is shown in English."}
 # translation that kept the English labels would be the real defect.
 NTFS_REMEDIES = {
     "hibernated": {
-        "en": ("fast startup", "shut down"),
-        "fr": ("démarrage rapide", "décochez"),
+        "en": ("hold Shift", "Shut down"),
+        "fr": ("maintenez Maj", "Arrêter"),
     },
     "ntfsDirty": {
         # shut down from the Start menu -- and NOT the two things that
@@ -154,9 +154,9 @@ NTFS_REMEDIES = {
         "fr": ("menu Démarrer", "Veille", "Redémarrer"),
     },
     "ntfsCheck": {
-        # the command, the privilege it needs, and twice.
-        "en": ("chkdsk /f", "administrator", "twice"),
-        "fr": ("chkdsk /f", "administrateur", "deux fois"),
+        # where Windows keeps its own check, and a shut down that is a whole one
+        "en": ("File Explorer", "Properties", "Tools", "hold Shift"),
+        "fr": ("Explorateur de fichiers", "Propriétés", "Outils", "Maintenez ensuite Maj"),
     },
     "ntfsUnknown": {
         "en": ("Erase the disk", "another"),
@@ -428,11 +428,11 @@ class WindowsRefusals(unittest.TestCase):
                         f"disk Windows has not finished with; a remedy missing "
                         f"a step sends them to force it.\n  got: {text!r}")
 
-    def test_the_command_is_never_translated(self):
-        """chkdsk /f is typed at a prompt, so it must survive word for word."""
+    def test_no_remedy_asks_for_a_command(self):
+        """Setup is read by people who never saw a command prompt."""
         for lang in ("en", "fr"):
-            self.assertIn("chkdsk /f", language_block(lang)["ntfsCheck"],
-                          f"{lang}.ntfsCheck lost the literal command")
+            for key in NTFS_REMEDIES:
+                self.assertNotRegex(language_block(lang)[key], r"(?i)chkdsk|powershell|/f\b", f"{lang}.{key}")
 
 
 class FrenchAgreement(unittest.TestCase):

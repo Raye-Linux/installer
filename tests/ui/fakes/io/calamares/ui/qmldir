@@ -1,2 +1,3 @@
 module io.calamares.ui
 singleton Branding 1.0 Branding.qml
+singleton ViewManager 1.0 ../core/ViewManager.qml

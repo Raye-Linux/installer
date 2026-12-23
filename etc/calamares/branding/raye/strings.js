@@ -86,10 +86,10 @@ var words = {
         cpuTooOldText: "Raye needs a 64-bit processor with SSE2. It won't start on this one.",
         beforeTitle: "Before you install next to Windows",
         beforeTitleDisk: "Before you install",
-        bitlocker: "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand.",
-        hibernated: "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down.",
+        bitlocker: "Windows is encrypted (BitLocker), so Raye can't make room next to it. In Windows, search for BitLocker in Start, turn it off and wait until it has finished. Then hold Shift while you select Shut down, and start from the USB stick again.",
+        hibernated: "Windows isn't fully shut down, so Raye can't make room next to it. Start Windows, then hold Shift while you select Shut down in Start, and start from the USB stick again.",
         ntfsDirty: "Windows wasn't shut down properly, so Raye can't make room next to it. Start Windows, then shut it down from the Start menu -- not Sleep, not Restart -- and come back.",
-        ntfsCheck: "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes.",
+        ntfsCheck: "Windows wants to check this disk first. Start Windows and let it finish. If no check starts, right-click the disk in File Explorer, open Properties, then Tools, and select Check. Then hold Shift while you select Shut down, and start from the USB stick again.",
         ntfsBusy: "Something else is holding this Windows volume -- another system that is still running, or a RAID set the firmware set up. Raye can't make room next to it.",
         ntfsUnknown: "Raye couldn't make sense of the Windows volume on this disk, so it won't try to resize it. Erase the disk or pick another one.",
         sharedEfi: "Another Linux system starts from this disk. Raye gets a boot partition of its own next to it, so that system keeps starting the way it does now.",
@@ -171,7 +171,7 @@ var words = {
         readyLosePart: "%1 on %2 will be deleted.",
         readyUsbTick: "I understand that Raye only starts while %1 is plugged in.",
         diskScanning: "Checking your disks…",
-        diskNone: "Raye can't find a disk to install on.",
+        diskNone: "Raye can't find a disk to install on. Plug one in, then select Refresh.",
         diskBlockedLive: "this is the USB stick Raye started from.",
         diskBlockedSmall: "too small. Raye needs at least 28 GB.",
         diskBlockedInUse: "something on it is in use, so Raye won't touch it.",
@@ -356,9 +356,25 @@ var words = {
         doneKernelTitle: "One last step after the restart",
         doneKernelSteps: "A blue screen shows for 10 seconds. Press any key, choose Enroll MOK, then Continue, then Yes, and type this code. This code works at that restart only: if you miss it, Raye starts as usual and shows a new code to use instead.",
         failedTitle: "Something went wrong",
+        failedRoomTitle: "There isn't enough room on this disk",
+        failedBrokenTitle: "The disk stopped working",
+        failedMediumTitle: "The USB stick can't be read",
+        failedMemoryTitle: "Your PC ran out of memory",
+        failedPrepareTitle: "Raye couldn't get the disk ready",
+        failedStartTitle: "This PC can't start Raye yet",
+        failedUntouched: "Raye isn't installed. Nothing on the disk was changed.",
+        failedPrepare: "Try again. If it happens again, pick another disk.",
+        failedStart: "Raye was copied, but this PC wouldn't be able to start it. Try again. If it happens again, restart from the USB stick and start Setup once more.",
+        failedCode: "If you ask for help, give this code: %1",
+        stickGoneTitle: "The USB stick was taken out",
+        stickGoneText: "Raye needs it until Setup is finished. Put it back in, then restart the PC and start Setup again.",
+        startWindows: "Restart into Windows",
+        unfinished: "An earlier install of Raye on this PC didn't finish, for example because of a power cut. That copy can't start. Go on with Setup to install Raye again.",
+        rayeFiles: "Files saved by an earlier install wait on this PC, in the partition named raye_files. Copy them to another disk before you erase the disk they are on.",
+        confirmEraseFiles: "Your files saved by an earlier install (raye_files) are on this disk and will be deleted too.",
         failedText: "Raye couldn't be installed.",
         failedDetails: "What happened",
-        failedRestart: "Restart your PC and try again. If it happens again, the details below help find out why.",
+        failedRestart: "Try again. If it happens again, restart the PC from the USB stick. The details can help someone find out why.",
         failedMedium: "Raye couldn't read the USB stick it started from: it may have been written badly or be worn out. Write the stick again, on another one if you can, and start over.",
         failedDiskFull: "The disk you picked doesn't have enough room. Free some space on it, or start over and pick another disk or a bigger part of this one.",
         failedDiskBroken: "The disk you picked stopped working while Raye was being written. If it is an external disk, check its cable. If it happens again, the disk may be failing: save what matters on it and try another one.",
@@ -463,10 +479,10 @@ var words = {
         cpuTooOldText: "Raye a besoin d'un processeur 64 bits avec SSE2. Il ne démarrera pas sur celui-ci.",
         beforeTitle: "Avant d'installer à côté de Windows",
         beforeTitleDisk: "Avant d'installer",
-        bitlocker: "Windows est chiffré avec BitLocker. Pour installer Raye à côté, démarrez Windows, ouvrez Gérer BitLocker et choisissez Suspendre la protection, puis revenez ici. Gardez votre clé de récupération BitLocker sous la main.",
-        hibernated: "Windows n'est pas complètement éteint (démarrage rapide ou veille prolongée). Dans Windows, ouvrez Panneau de configuration > Options d'alimentation > Choisir l'action des boutons d'alimentation, décochez Activer le démarrage rapide, puis arrêtez le PC.",
+        bitlocker: "Windows est chiffré (BitLocker), Raye ne peut donc pas faire de place à côté. Dans Windows, cherchez BitLocker dans le menu Démarrer, désactivez-le et attendez la fin. Maintenez ensuite Maj en choisissant Arrêter, puis redémarrez depuis la clé USB.",
+        hibernated: "Windows n'est pas complètement éteint, Raye ne peut donc pas faire de place à côté. Démarrez Windows, maintenez Maj en choisissant Arrêter dans le menu Démarrer, puis redémarrez depuis la clé USB.",
         ntfsDirty: "Windows n'a pas été arrêté correctement, Raye ne peut donc pas faire de place à côté. Démarrez Windows, puis arrêtez-le depuis le menu Démarrer\u00a0: ni Veille, ni Redémarrer. Revenez ensuite ici.",
-        ntfsCheck: "Windows veut vérifier ce disque avant que quoi que ce soit d'autre y touche. Démarrez Windows, ouvrez une invite de commandes en administrateur, lancez chkdsk /f, puis redémarrez Windows deux fois pour qu'il termine.",
+        ntfsCheck: "Windows veut d'abord vérifier ce disque. Démarrez Windows et laissez-le finir. Si aucune vérification ne démarre, faites un clic droit sur le disque dans l'Explorateur de fichiers, ouvrez Propriétés, puis Outils, et choisissez Vérifier. Maintenez ensuite Maj en choisissant Arrêter, puis redémarrez depuis la clé USB.",
         ntfsBusy: "Quelque chose retient ce volume Windows\u00a0: un autre système encore en marche, ou un ensemble RAID monté par le firmware. Raye ne peut pas faire de place à côté.",
         ntfsUnknown: "Raye n'a pas réussi à lire le volume Windows de ce disque, il n'essaiera donc pas de le redimensionner. Effacez le disque ou choisissez-en un autre.",
         sharedEfi: "Un autre système Linux démarre depuis ce disque. Raye y crée sa propre partition de démarrage, et cet autre système continue de démarrer comme avant.",
@@ -548,7 +564,7 @@ var words = {
         readyLosePart: "Ceci sera supprimé\u00a0: %1, sur %2.",
         readyUsbTick: "Je comprends que Raye ne démarre que quand %1 est branché.",
         diskScanning: "Vérification de vos disques…",
-        diskNone: "Raye ne trouve aucun disque où s'installer.",
+        diskNone: "Raye ne trouve aucun disque où s'installer. Branchez-en un, puis choisissez Actualiser.",
         diskBlockedLive: "c'est la clé USB depuis laquelle Raye a démarré.",
         diskBlockedSmall: "trop petit. Raye a besoin d'au moins 28 Go.",
         diskBlockedInUse: "une partie est utilisée, Raye n'y touche donc pas.",
@@ -733,9 +749,25 @@ var words = {
         doneKernelTitle: "Une dernière étape après le redémarrage",
         doneKernelSteps: "Un écran bleu s'affiche 10 secondes. Appuyez sur une touche, choisissez Enroll MOK, puis Continue, puis Yes, et tapez ce code. Ce code ne vaut que pour ce redémarrage\u00a0: si vous le manquez, Raye démarre normalement et affiche un nouveau code à utiliser à sa place.",
         failedTitle: "Un problème est survenu",
+        failedRoomTitle: "Il n'y a pas assez de place sur ce disque",
+        failedBrokenTitle: "Le disque a cessé de fonctionner",
+        failedMediumTitle: "La clé USB est illisible",
+        failedMemoryTitle: "Votre PC a manqué de mémoire",
+        failedPrepareTitle: "Raye n'a pas pu préparer le disque",
+        failedStartTitle: "Ce PC ne peut pas encore démarrer Raye",
+        failedUntouched: "Raye n'est pas installé. Rien n'a été modifié sur le disque.",
+        failedPrepare: "Réessayez. Si cela se reproduit, choisissez un autre disque.",
+        failedStart: "Raye a été copié, mais ce PC ne pourrait pas le démarrer. Réessayez. Si cela se reproduit, redémarrez depuis la clé USB et relancez l'installation.",
+        failedCode: "Si vous demandez de l'aide, donnez ce code\u00a0: %1",
+        stickGoneTitle: "La clé USB a été retirée",
+        stickGoneText: "Raye en a besoin jusqu'à la fin de l'installation. Rebranchez-la, puis redémarrez le PC et relancez l'installation.",
+        startWindows: "Redémarrer sous Windows",
+        unfinished: "Une installation précédente de Raye sur ce PC ne s'est pas terminée, par exemple à cause d'une coupure de courant. Cette copie ne peut pas démarrer. Continuez pour installer Raye de nouveau.",
+        rayeFiles: "Des fichiers gardés par une installation précédente attendent sur ce PC, dans la partition nommée raye_files. Copiez-les sur un autre disque avant d'effacer celui où ils se trouvent.",
+        confirmEraseFiles: "Vos fichiers gardés par une installation précédente (raye_files) sont sur ce disque et seront supprimés aussi.",
         failedText: "Raye n'a pas pu être installé.",
         failedDetails: "Ce qui s'est passé",
-        failedRestart: "Redémarrez votre PC et réessayez. Si cela se reproduit, les détails ci-dessous aident à en trouver la cause.",
+        failedRestart: "Réessayez. Si cela se reproduit, redémarrez le PC depuis la clé USB. Les détails peuvent aider quelqu'un à en trouver la cause.",
         failedMedium: "La clé USB de démarrage n'a pas pu être lue correctement\u00a0: mal écrite ou usée, sans doute. Écrivez-la de nouveau, sur une autre clé si possible, et recommencez.",
         failedDiskFull: "Le disque choisi n'a pas assez de place. Libérez de l'espace, ou recommencez en choisissant un autre disque ou une plus grande partie de celui-ci.",
         failedDiskBroken: "Le disque choisi a cessé de répondre pendant l'écriture de Raye. S'il est externe, vérifiez son câble. Si cela se reproduit, il est peut-être en fin de vie\u00a0: sauvegardez ce qui compte et essayez un autre disque.",
@@ -836,10 +868,10 @@ var words = {
         cpuTooOldText: "Raye necesita un procesador de 64 bits con SSE2. No se iniciará en este.",
         beforeTitle: "Antes de instalar junto a Windows",
         beforeTitleDisk: "Antes de instalar",
-        bitlocker: "Windows está cifrado con BitLocker. Para instalar Raye junto a él, inicia Windows, abre Administrar BitLocker y elige Suspender protección; después vuelve. Ten a mano tu clave de recuperación de BitLocker.",
-        hibernated: "Windows no está apagado por completo (inicio rápido o hibernación). En Windows, abre Panel de control > Opciones de energía > Elegir el comportamiento de los botones de inicio/apagado, desactiva Activar inicio rápido y apaga.",
+        bitlocker: "Windows está cifrado (BitLocker), así que Raye no puede hacer espacio junto a él. En Windows, busca BitLocker en Inicio, desactívalo y espera a que termine. Después mantén pulsada Mayús mientras eliges Apagar y vuelve a iniciar desde la memoria USB.",
+        hibernated: "Windows no está apagado del todo, así que Raye no puede hacer espacio junto a él. Inicia Windows, mantén pulsada Mayús mientras eliges Apagar en Inicio y vuelve a iniciar desde la memoria USB.",
         ntfsDirty: "Windows no se apagó correctamente, así que Raye no puede hacer espacio junto a él. Inicia Windows, apágalo desde el menú Inicio (no Suspender ni Reiniciar) y vuelve.",
-        ntfsCheck: "Windows quiere revisar este disco antes de que se toque. Inicia Windows, abre un símbolo del sistema como administrador, ejecuta chkdsk /f y reinicia Windows dos veces para que termine.",
+        ntfsCheck: "Windows quiere revisar antes este disco. Inicia Windows y deja que termine. Si no empieza ninguna revisión, haz clic derecho en el disco en el Explorador de archivos, abre Propiedades, luego Herramientas, y elige Comprobar. Después mantén pulsada Mayús mientras eliges Apagar y vuelve a iniciar desde la memoria USB.",
         ntfsBusy: "Hay algo más usando este volumen de Windows: otro sistema que sigue en ejecución o un conjunto RAID configurado por el firmware. Raye no puede hacer espacio junto a él.",
         ntfsUnknown: "Raye no pudo interpretar el volumen de Windows de este disco, así que no intentará cambiar su tamaño. Borra el disco o elige otro.",
         sharedEfi: "Otro sistema Linux se inicia desde este disco. Raye tendrá su propia partición de arranque junto a él, así que ese sistema seguirá iniciándose como ahora.",
@@ -917,7 +949,7 @@ var words = {
         readyLosePart: "Se eliminará: %1, en %2.",
         readyUsbTick: "Entiendo que Raye solo arranca mientras %1 esté conectado.",
         diskScanning: "Revisando los discos…",
-        diskNone: "Raye no encuentra ningún disco donde instalarse.",
+        diskNone: "Raye no encuentra ningún disco donde instalarse. Conecta uno y elige Actualizar.",
         diskBlockedLive: "es la memoria USB desde la que se inició Raye.",
         diskBlockedSmall: "demasiado pequeño. Raye necesita al menos 28 GB.",
         diskBlockedInUse: "algo en él está en uso, así que Raye no lo tocará.",
@@ -1094,9 +1126,25 @@ var words = {
         doneKernelTitle: "Un último paso después del reinicio",
         doneKernelSteps: "Aparece una pantalla azul durante 10 segundos. Presiona cualquier tecla, elige Enroll MOK, luego Continue, luego Yes, y escribe este código. Este código solo sirve en ese reinicio: si te lo pierdes, Raye se inicia como siempre y muestra un código nuevo para usar en su lugar.",
         failedTitle: "Algo salió mal",
+        failedRoomTitle: "No hay espacio suficiente en este disco",
+        failedBrokenTitle: "El disco dejó de funcionar",
+        failedMediumTitle: "No se puede leer la memoria USB",
+        failedMemoryTitle: "Tu PC se quedó sin memoria",
+        failedPrepareTitle: "Raye no pudo preparar el disco",
+        failedStartTitle: "Este PC todavía no puede iniciar Raye",
+        failedUntouched: "Raye no está instalado. No se cambió nada en el disco.",
+        failedPrepare: "Inténtalo de nuevo. Si vuelve a ocurrir, elige otro disco.",
+        failedStart: "Raye se copió, pero este PC no podría iniciarlo. Inténtalo de nuevo. Si vuelve a ocurrir, reinicia desde la memoria USB y vuelve a empezar la instalación.",
+        failedCode: "Si pides ayuda, da este código: %1",
+        stickGoneTitle: "Se quitó la memoria USB",
+        stickGoneText: "Raye la necesita hasta que termine la instalación. Vuelve a conectarla, reinicia el PC y empieza la instalación de nuevo.",
+        startWindows: "Reiniciar en Windows",
+        unfinished: "Una instalación anterior de Raye en este PC no terminó, por ejemplo por un corte de luz. Esa copia no puede iniciarse. Continúa para instalar Raye de nuevo.",
+        rayeFiles: "En este PC hay archivos guardados por una instalación anterior, en la partición llamada raye_files. Cópialos a otro disco antes de borrar el disco donde están.",
+        confirmEraseFiles: "Tus archivos guardados por una instalación anterior (raye_files) están en este disco y también se eliminarán.",
         failedText: "No se pudo instalar Raye.",
         failedDetails: "Qué ocurrió",
-        failedRestart: "Reinicia el PC e inténtalo de nuevo. Si vuelve a ocurrir, los detalles de abajo ayudan a saber por qué.",
+        failedRestart: "Inténtalo de nuevo. Si vuelve a ocurrir, reinicia el PC desde la memoria USB. Los detalles pueden ayudar a alguien a saber por qué.",
         failedMedium: "Raye no pudo leer la memoria USB desde la que se inició: puede estar mal grabada o desgastada. Vuelve a grabarla, en otra si puedes, y empieza de nuevo.",
         failedDiskFull: "El disco elegido no tiene espacio suficiente. Libera espacio, o empieza de nuevo y elige otro disco o una parte más grande de este.",
         failedDiskBroken: "El disco elegido dejó de funcionar mientras se escribía Raye. Si es externo, revisa el cable. Si vuelve a ocurrir, puede estar fallando: guarda lo importante y prueba con otro.",
@@ -1197,10 +1245,10 @@ var words = {
         cpuTooOldText: "Raye benötigt einen 64-Bit-Prozessor mit SSE2. Auf diesem Prozessor startet es nicht.",
         beforeTitle: "Vor der Installation neben Windows",
         beforeTitleDisk: "Vor der Installation",
-        bitlocker: "Windows ist mit BitLocker verschlüsselt. Um Raye daneben zu installieren, starten Sie Windows, öffnen Sie „BitLocker verwalten“, wählen Sie „Schutz anhalten“, und kehren Sie dann zurück. Halten Sie Ihren BitLocker-Wiederherstellungsschlüssel bereit.",
-        hibernated: "Windows ist nicht vollständig heruntergefahren (Schnellstart oder Ruhezustand). Öffnen Sie in Windows „Systemsteuerung > Energieoptionen > Auswählen, was beim Drücken von Netzschaltern geschehen soll“, deaktivieren Sie „Schnellstart aktivieren“, und fahren Sie dann herunter.",
+        bitlocker: "Windows ist verschlüsselt (BitLocker), daher kann Raye daneben keinen Platz schaffen. Suchen Sie in Windows im Startmenü nach BitLocker, deaktivieren Sie es, und warten Sie, bis es fertig ist. Halten Sie dann die Umschalttaste gedrückt, während Sie Herunterfahren wählen, und starten Sie wieder vom USB-Stick.",
+        hibernated: "Windows ist nicht vollständig heruntergefahren, daher kann Raye daneben keinen Platz schaffen. Starten Sie Windows, halten Sie die Umschalttaste gedrückt, während Sie im Startmenü Herunterfahren wählen, und starten Sie wieder vom USB-Stick.",
         ntfsDirty: "Windows wurde nicht ordnungsgemäß heruntergefahren, daher kann Raye daneben keinen Platz schaffen. Starten Sie Windows, fahren Sie es über das Startmenü herunter (nicht Energie sparen, nicht Neu starten), und kehren Sie dann zurück.",
-        ntfsCheck: "Windows möchte diesen Datenträger prüfen, bevor etwas anderes darauf zugreift. Starten Sie Windows, öffnen Sie eine Eingabeaufforderung als Administrator, führen Sie chkdsk /f aus, und starten Sie Windows zweimal neu, damit die Prüfung abgeschlossen wird.",
+        ntfsCheck: "Windows möchte diesen Datenträger zuerst prüfen. Starten Sie Windows, und lassen Sie es fertig werden. Beginnt keine Prüfung, klicken Sie im Datei-Explorer mit der rechten Maustaste auf den Datenträger, öffnen Sie Eigenschaften, dann Tools, und wählen Sie Prüfen. Halten Sie dann die Umschalttaste gedrückt, während Sie Herunterfahren wählen, und starten Sie wieder vom USB-Stick.",
         ntfsBusy: "Etwas anderes belegt dieses Windows-Volume: ein anderes System, das noch läuft, oder ein von der Firmware eingerichtetes RAID. Raye kann daneben keinen Platz schaffen.",
         ntfsUnknown: "Raye konnte das Windows-Volume auf diesem Datenträger nicht auswerten und versucht daher nicht, seine Größe zu ändern. Löschen Sie den Datenträger, oder wählen Sie einen anderen aus.",
         sharedEfi: "Ein anderes Linux-System startet von diesem Datenträger. Raye erhält daneben eine eigene Startpartition, damit dieses System weiterhin wie bisher startet.",
@@ -1278,7 +1326,7 @@ var words = {
         readyLosePart: "Das wird gelöscht: %1, auf %2.",
         readyUsbTick: "Mir ist klar, dass Raye nur startet, solange %1 angeschlossen ist.",
         diskScanning: "Datenträger werden überprüft…",
-        diskNone: "Raye findet keinen Datenträger für die Installation.",
+        diskNone: "Raye findet keinen Datenträger für die Installation. Schließen Sie einen an, und wählen Sie Aktualisieren.",
         diskBlockedLive: "dies ist der USB-Stick, von dem Raye gestartet wurde.",
         diskBlockedSmall: "zu klein. Raye benötigt mindestens 28 GB.",
         diskBlockedInUse: "etwas darauf wird verwendet, daher verändert Raye ihn nicht.",
@@ -1455,9 +1503,25 @@ var words = {
         doneKernelTitle: "Ein letzter Schritt nach dem Neustart",
         doneKernelSteps: "Ein blauer Bildschirm erscheint 10 Sekunden lang. Drücken Sie eine beliebige Taste, wählen Sie „Enroll MOK“, dann „Continue“, dann „Yes“, und geben Sie diesen Code ein. Dieser Code gilt nur für diesen Neustart: Wenn Sie ihn verpassen, startet Raye normal und zeigt einen neuen Code an, den Sie stattdessen verwenden.",
         failedTitle: "Ein Fehler ist aufgetreten",
+        failedRoomTitle: "Auf diesem Datenträger ist nicht genug Platz",
+        failedBrokenTitle: "Der Datenträger hat aufgehört zu arbeiten",
+        failedMediumTitle: "Der USB-Stick kann nicht gelesen werden",
+        failedMemoryTitle: "Ihrem PC ist der Arbeitsspeicher ausgegangen",
+        failedPrepareTitle: "Raye konnte den Datenträger nicht vorbereiten",
+        failedStartTitle: "Dieser PC kann Raye noch nicht starten",
+        failedUntouched: "Raye ist nicht installiert. Auf dem Datenträger wurde nichts geändert.",
+        failedPrepare: "Versuchen Sie es erneut. Wenn es wieder passiert, wählen Sie einen anderen Datenträger.",
+        failedStart: "Raye wurde kopiert, aber dieser PC könnte es nicht starten. Versuchen Sie es erneut. Wenn es wieder passiert, starten Sie den PC vom USB-Stick neu und beginnen Sie die Installation noch einmal.",
+        failedCode: "Wenn Sie um Hilfe bitten, nennen Sie diesen Code: %1",
+        stickGoneTitle: "Der USB-Stick wurde entfernt",
+        stickGoneText: "Raye braucht ihn, bis die Installation abgeschlossen ist. Stecken Sie ihn wieder ein, starten Sie den PC neu, und beginnen Sie die Installation noch einmal.",
+        startWindows: "In Windows neu starten",
+        unfinished: "Eine frühere Installation von Raye auf diesem PC wurde nicht abgeschlossen, zum Beispiel wegen eines Stromausfalls. Diese Kopie kann nicht starten. Fahren Sie fort, um Raye erneut zu installieren.",
+        rayeFiles: "Auf diesem PC warten Dateien, die eine frühere Installation gesichert hat, auf der Partition raye_files. Kopieren Sie sie auf einen anderen Datenträger, bevor Sie ihren Datenträger löschen.",
+        confirmEraseFiles: "Ihre von einer früheren Installation gesicherten Dateien (raye_files) liegen auf diesem Datenträger und werden ebenfalls gelöscht.",
         failedText: "Raye konnte nicht installiert werden.",
         failedDetails: "Was passiert ist",
-        failedRestart: "Starten Sie den PC neu, und versuchen Sie es erneut. Wenn es wieder passiert, helfen die Details unten, die Ursache zu finden.",
+        failedRestart: "Versuchen Sie es erneut. Wenn es wieder passiert, starten Sie den PC vom USB-Stick neu. Die Details können jemandem helfen, die Ursache zu finden.",
         failedMedium: "Raye konnte den USB-Stick, von dem es gestartet wurde, nicht lesen: Er wurde möglicherweise fehlerhaft beschrieben oder ist abgenutzt. Beschreiben Sie den Stick erneut, möglichst einen anderen, und beginnen Sie von vorn.",
         failedDiskFull: "Auf dem gewählten Datenträger ist nicht genug Platz. Geben Sie Speicherplatz frei, oder beginnen Sie von vorn und wählen Sie einen anderen Datenträger oder einen größeren Teil von diesem.",
         failedDiskBroken: "Der gewählte Datenträger hat aufgehört zu arbeiten, während Raye geschrieben wurde. Prüfen Sie bei einem externen Datenträger das Kabel. Wenn es wieder passiert, ist er vielleicht defekt: Sichern Sie wichtige Daten, und nehmen Sie einen anderen.",
@@ -1558,10 +1622,10 @@ var words = {
         cpuTooOldText: "O Raye precisa de um processador de 64 bits com SSE2. Ele não iniciará neste.",
         beforeTitle: "Antes de instalar ao lado do Windows",
         beforeTitleDisk: "Antes de instalar",
-        bitlocker: "O Windows está criptografado com o BitLocker. Para instalar o Raye ao lado dele, inicie o Windows, abra Gerenciar o BitLocker e escolha Suspender proteção; depois volte. Tenha sua chave de recuperação do BitLocker em mãos.",
-        hibernated: "O Windows não está totalmente desligado (Inicialização rápida ou hibernação). No Windows, abra Painel de Controle > Opções de Energia > Escolher a função dos botões de energia, desmarque Ligar inicialização rápida e desligue.",
+        bitlocker: "O Windows está criptografado (BitLocker), então o Raye não pode abrir espaço ao lado dele. No Windows, procure BitLocker no menu Iniciar, desative-o e espere terminar. Depois segure Shift enquanto escolhe Desligar e inicie pelo pen drive de novo.",
+        hibernated: "O Windows não está totalmente desligado, então o Raye não pode abrir espaço ao lado dele. Inicie o Windows, segure Shift enquanto escolhe Desligar no menu Iniciar e inicie pelo pen drive de novo.",
         ntfsDirty: "O Windows não foi desligado corretamente, então o Raye não pode abrir espaço ao lado dele. Inicie o Windows, desligue-o pelo menu Iniciar (não Suspender nem Reiniciar) e volte.",
-        ntfsCheck: "O Windows quer verificar este disco antes de qualquer outra coisa. Inicie o Windows, abra um prompt de comando como administrador, execute chkdsk /f e reinicie o Windows duas vezes para que termine.",
+        ntfsCheck: "O Windows quer verificar este disco antes. Inicie o Windows e deixe terminar. Se nenhuma verificação começar, clique com o botão direito no disco no Explorador de Arquivos, abra Propriedades, depois Ferramentas, e escolha Verificar. Depois segure Shift enquanto escolhe Desligar e inicie pelo pen drive de novo.",
         ntfsBusy: "Outra coisa está usando este volume do Windows: outro sistema ainda em execução ou um conjunto RAID configurado pelo firmware. O Raye não pode abrir espaço ao lado dele.",
         ntfsUnknown: "O Raye não conseguiu interpretar o volume do Windows neste disco, então não tentará redimensioná-lo. Apague o disco ou escolha outro.",
         sharedEfi: "Outro sistema Linux inicia a partir deste disco. O Raye terá sua própria partição de inicialização ao lado, então esse sistema continuará iniciando como agora.",
@@ -1639,7 +1703,7 @@ var words = {
         readyLosePart: "Será excluído: %1, em %2.",
         readyUsbTick: "Entendo que o Raye só inicia enquanto %1 estiver conectado.",
         diskScanning: "Verificando os discos…",
-        diskNone: "O Raye não encontrou nenhum disco para instalar.",
+        diskNone: "O Raye não encontrou nenhum disco para instalar. Conecte um e escolha Atualizar.",
         diskBlockedLive: "é o pen drive a partir do qual o Raye foi iniciado.",
         diskBlockedSmall: "pequeno demais. O Raye precisa de pelo menos 28 GB.",
         diskBlockedInUse: "algo nele está em uso, então o Raye não vai mexer nele.",
@@ -1816,9 +1880,25 @@ var words = {
         doneKernelTitle: "Uma última etapa após a reinicialização",
         doneKernelSteps: "Uma tela azul aparece por 10 segundos. Pressione qualquer tecla, escolha Enroll MOK, depois Continue, depois Yes e digite este código. Este código só vale para essa reinicialização: se você perder, o Raye inicia normalmente e mostra um código novo para usar no lugar.",
         failedTitle: "Algo deu errado",
+        failedRoomTitle: "Não há espaço suficiente neste disco",
+        failedBrokenTitle: "O disco parou de funcionar",
+        failedMediumTitle: "Não é possível ler o pen drive",
+        failedMemoryTitle: "Seu PC ficou sem memória",
+        failedPrepareTitle: "O Raye não conseguiu preparar o disco",
+        failedStartTitle: "Este PC ainda não consegue iniciar o Raye",
+        failedUntouched: "O Raye não está instalado. Nada foi alterado no disco.",
+        failedPrepare: "Tente novamente. Se acontecer de novo, escolha outro disco.",
+        failedStart: "O Raye foi copiado, mas este PC não conseguiria iniciá-lo. Tente novamente. Se acontecer de novo, reinicie pelo pen drive e recomece a instalação.",
+        failedCode: "Se pedir ajuda, informe este código: %1",
+        stickGoneTitle: "O pen drive foi removido",
+        stickGoneText: "O Raye precisa dele até o fim da instalação. Conecte-o de novo, reinicie o PC e recomece a instalação.",
+        startWindows: "Reiniciar no Windows",
+        unfinished: "Uma instalação anterior do Raye neste PC não terminou, por exemplo por falta de energia. Essa cópia não pode iniciar. Continue para instalar o Raye de novo.",
+        rayeFiles: "Há arquivos guardados por uma instalação anterior neste PC, na partição chamada raye_files. Copie-os para outro disco antes de apagar o disco em que estão.",
+        confirmEraseFiles: "Seus arquivos guardados por uma instalação anterior (raye_files) estão neste disco e também serão excluídos.",
         failedText: "Não foi possível instalar o Raye.",
         failedDetails: "O que aconteceu",
-        failedRestart: "Reinicie o PC e tente novamente. Se acontecer de novo, os detalhes abaixo ajudam a descobrir o motivo.",
+        failedRestart: "Tente novamente. Se acontecer de novo, reinicie o PC pelo pen drive. Os detalhes podem ajudar alguém a descobrir o motivo.",
         failedMedium: "O Raye não conseguiu ler o pen drive a partir do qual foi iniciado: ele pode ter sido gravado com erro ou estar desgastado. Grave o pen drive de novo, em outro se puder, e comece outra vez.",
         failedDiskFull: "O disco escolhido não tem espaço suficiente. Libere espaço, ou comece de novo e escolha outro disco ou uma parte maior deste.",
         failedDiskBroken: "O disco escolhido parou de funcionar enquanto o Raye era gravado. Se for externo, verifique o cabo. Se acontecer de novo, ele pode estar com defeito: salve o que for importante e tente outro.",
@@ -1919,10 +1999,10 @@ var words = {
         cpuTooOldText: "Raye richiede un processore a 64 bit con SSE2. Su questo non si avvierà.",
         beforeTitle: "Prima di installare accanto a Windows",
         beforeTitleDisk: "Prima di installare",
-        bitlocker: "Windows è crittografato con BitLocker. Per installare Raye accanto, avvia Windows, apri Gestione BitLocker, scegli Sospendi protezione e poi torna qui. Tieni a portata di mano la chiave di ripristino di BitLocker.",
-        hibernated: "Windows non è completamente arrestato (avvio rapido o ibernazione). In Windows apri Pannello di controllo > Opzioni risparmio energia > Specifica comportamento pulsanti di alimentazione, deseleziona Attiva avvio rapido e arresta il sistema.",
+        bitlocker: "Windows è crittografato (BitLocker), quindi Raye non può creare spazio accanto. In Windows cerca BitLocker nel menu Start, disattivalo e attendi che finisca. Poi tieni premuto Maiusc mentre scegli Arresta il sistema e riavvia dalla chiavetta USB.",
+        hibernated: "Windows non è completamente arrestato, quindi Raye non può creare spazio accanto. Avvia Windows, tieni premuto Maiusc mentre scegli Arresta il sistema nel menu Start e riavvia dalla chiavetta USB.",
         ntfsDirty: "Windows non è stato arrestato correttamente, quindi Raye non può creare spazio accanto. Avvia Windows, arrestalo dal menu Start (non Sospendi né Riavvia) e torna qui.",
-        ntfsCheck: "Windows vuole controllare questo disco prima di ogni altra cosa. Avvia Windows, apri un prompt dei comandi come amministratore, esegui chkdsk /f e riavvia Windows due volte perché termini.",
+        ntfsCheck: "Windows vuole prima controllare questo disco. Avvia Windows e lascialo finire. Se non parte alcun controllo, fai clic con il pulsante destro sul disco in Esplora file, apri Proprietà, poi Strumenti, e scegli Controlla. Poi tieni premuto Maiusc mentre scegli Arresta il sistema e riavvia dalla chiavetta USB.",
         ntfsBusy: "Qualcos'altro sta usando questo volume di Windows: un altro sistema ancora in esecuzione o un RAID configurato dal firmware. Raye non può creare spazio accanto.",
         ntfsUnknown: "Raye non è riuscito a interpretare il volume di Windows su questo disco, quindi non proverà a ridimensionarlo. Cancella il disco o scegline un altro.",
         sharedEfi: "Un altro sistema Linux si avvia da questo disco. Raye avrà una partizione di avvio propria accanto, così quel sistema continuerà ad avviarsi come ora.",
@@ -2000,7 +2080,7 @@ var words = {
         readyLosePart: "Verrà eliminato: %1, su %2.",
         readyUsbTick: "Ho capito che Raye si avvia solo finché %1 è collegato.",
         diskScanning: "Controllo dei dischi in corso…",
-        diskNone: "Raye non trova alcun disco su cui installarsi.",
+        diskNone: "Raye non trova alcun disco su cui installarsi. Collegane uno, poi scegli Aggiorna.",
         diskBlockedLive: "è la chiavetta USB da cui è stato avviato Raye.",
         diskBlockedSmall: "troppo piccolo. Raye richiede almeno 28 GB.",
         diskBlockedInUse: "qualcosa su di esso è in uso, quindi Raye non lo toccherà.",
@@ -2177,9 +2257,25 @@ var words = {
         doneKernelTitle: "Un ultimo passaggio dopo il riavvio",
         doneKernelSteps: "Viene visualizzata una schermata blu per 10 secondi. Premi un tasto qualsiasi, scegli Enroll MOK, poi Continue, poi Yes e digita questo codice. Questo codice vale solo per quel riavvio: se te lo perdi, Raye si avvia come sempre e mostra un nuovo codice da usare al suo posto.",
         failedTitle: "Si è verificato un problema",
+        failedRoomTitle: "Non c'è abbastanza spazio su questo disco",
+        failedBrokenTitle: "Il disco ha smesso di funzionare",
+        failedMediumTitle: "Impossibile leggere la chiavetta USB",
+        failedMemoryTitle: "Il PC ha esaurito la memoria",
+        failedPrepareTitle: "Raye non è riuscito a preparare il disco",
+        failedStartTitle: "Questo PC non può ancora avviare Raye",
+        failedUntouched: "Raye non è installato. Nulla è stato modificato sul disco.",
+        failedPrepare: "Riprova. Se succede di nuovo, scegli un altro disco.",
+        failedStart: "Raye è stato copiato, ma questo PC non riuscirebbe ad avviarlo. Riprova. Se succede di nuovo, riavvia dalla chiavetta USB e ricomincia l'installazione.",
+        failedCode: "Se chiedi aiuto, comunica questo codice: %1",
+        stickGoneTitle: "La chiavetta USB è stata rimossa",
+        stickGoneText: "Raye ne ha bisogno fino alla fine dell'installazione. Ricollegala, riavvia il PC e ricomincia l'installazione.",
+        startWindows: "Riavvia in Windows",
+        unfinished: "Un'installazione precedente di Raye su questo PC non è terminata, per esempio per un'interruzione di corrente. Quella copia non può avviarsi. Continua per installare di nuovo Raye.",
+        rayeFiles: "Su questo PC ci sono file salvati da un'installazione precedente, nella partizione chiamata raye_files. Copiali su un altro disco prima di cancellare quello in cui si trovano.",
+        confirmEraseFiles: "I tuoi file salvati da un'installazione precedente (raye_files) sono su questo disco e verranno eliminati anch'essi.",
         failedText: "Impossibile installare Raye.",
         failedDetails: "Cosa è successo",
-        failedRestart: "Riavvia il PC e riprova. Se succede di nuovo, i dettagli qui sotto aiutano a capire perché.",
+        failedRestart: "Riprova. Se succede di nuovo, riavvia il PC dalla chiavetta USB. I dettagli possono aiutare qualcuno a capire perché.",
         failedMedium: "Raye non è riuscito a leggere la chiavetta USB da cui è stato avviato: potrebbe essere stata scritta male o essere usurata. Riscrivi la chiavetta, possibilmente un'altra, e ricomincia.",
         failedDiskFull: "Il disco scelto non ha abbastanza spazio. Libera spazio, oppure ricomincia e scegli un altro disco o una parte più grande di questo.",
         failedDiskBroken: "Il disco scelto ha smesso di funzionare durante la scrittura di Raye. Se è esterno, controlla il cavo. Se succede di nuovo, il disco potrebbe essere guasto: salva ciò che conta e provane un altro.",
@@ -2280,10 +2376,10 @@ var words = {
         cpuTooOldText: "Raye потрібен 64-розрядний процесор із підтримкою SSE2. На цьому процесорі система не запуститься.",
         beforeTitle: "Перед встановленням поруч із Windows",
         beforeTitleDisk: "Перед встановленням",
-        bitlocker: "Windows зашифровано за допомогою BitLocker. Щоб встановити Raye поруч, запустіть Windows, відкрийте «Керування BitLocker» і виберіть «Призупинити захист», а потім поверніться сюди. Тримайте ключ відновлення BitLocker під рукою.",
-        hibernated: "Windows не вимкнено повністю (швидкий запуск або гібернація). У Windows відкрийте Панель керування > Електроживлення > Дії кнопок живлення, зніміть прапорець «Увімкнути швидкий запуск» і вимкніть комп’ютер.",
+        bitlocker: "Windows зашифровано (BitLocker), тому Raye не може звільнити місце поруч. У Windows знайдіть BitLocker у меню «Пуск», вимкніть його й дочекайтеся завершення. Потім, утримуючи Shift, виберіть «Завершити роботу» і знову запустіть ПК з USB-накопичувача.",
+        hibernated: "Windows не вимкнено повністю, тому Raye не може звільнити місце поруч. Запустіть Windows, утримуючи Shift, виберіть «Завершити роботу» в меню «Пуск» і знову запустіть ПК з USB-накопичувача.",
         ntfsDirty: "Windows було завершено некоректно, тому Raye не може звільнити місце поруч із нею. Запустіть Windows, вимкніть її через меню «Пуск» — не «Сон» і не «Перезавантаження» — і поверніться сюди.",
-        ntfsCheck: "Windows вимагає перевірити цей диск, перш ніж щось інше його змінюватиме. Запустіть Windows, відкрийте командний рядок від імені адміністратора, виконайте chkdsk /f і перезавантажте Windows двічі, щоб перевірка завершилася.",
+        ntfsCheck: "Windows хоче спершу перевірити цей диск. Запустіть Windows і дайте їй завершити. Якщо перевірка не почнеться, клацніть диск правою кнопкою в Провіднику, відкрийте «Властивості», потім «Знаряддя» і виберіть «Перевірити». Потім, утримуючи Shift, виберіть «Завершити роботу» і знову запустіть ПК з USB-накопичувача.",
         ntfsBusy: "Цей том Windows зайнятий чимось іншим — іншою запущеною системою або масивом RAID, налаштованим у прошивці. Raye не може звільнити місце поруч із ним.",
         ntfsUnknown: "Raye не зміг розпізнати том Windows на цьому диску, тому не намагатиметься змінити його розмір. Очистіть диск або виберіть інший.",
         sharedEfi: "Із цього диска запускається інша система Linux. Raye створить власний завантажувальний розділ поруч із нею, щоб та система й надалі запускалася як раніше.",
@@ -2361,7 +2457,7 @@ var words = {
         readyLosePart: "Буде видалено: %1, на диску %2.",
         readyUsbTick: "Я розумію, що Raye запускається, лише поки під'єднано %1.",
         diskScanning: "Перевірка дисків…",
-        diskNone: "Raye не може знайти диск для встановлення.",
+        diskNone: "Raye не може знайти диск для встановлення. Під'єднайте його й виберіть «Оновити».",
         diskBlockedLive: "це USB-накопичувач, із якого запущено Raye.",
         diskBlockedSmall: "замалий. Raye потрібно щонайменше 28 ГБ.",
         diskBlockedInUse: "щось на ньому зараз використовується, тому Raye його не чіпатиме.",
@@ -2538,9 +2634,25 @@ var words = {
         doneKernelTitle: "Останній крок після перезавантаження",
         doneKernelSteps: "На 10 секунд з’явиться синій екран. Натисніть будь-яку клавішу, оберіть Enroll MOK, далі Continue, потім Yes і введіть цей код. Цей код діє лише для цього перезапуску: якщо пропустите, Raye запуститься як зазвичай і покаже новий код, який треба ввести замість нього.",
         failedTitle: "Щось пішло не так",
+        failedRoomTitle: "На цьому диску недостатньо місця",
+        failedBrokenTitle: "Диск перестав працювати",
+        failedMediumTitle: "Не вдається прочитати USB-накопичувач",
+        failedMemoryTitle: "На вашому ПК закінчилася пам'ять",
+        failedPrepareTitle: "Raye не вдалося підготувати диск",
+        failedStartTitle: "Цей ПК ще не може запустити Raye",
+        failedUntouched: "Raye не встановлено. На диску нічого не змінено.",
+        failedPrepare: "Спробуйте ще раз. Якщо це повториться, виберіть інший диск.",
+        failedStart: "Raye скопійовано, але цей ПК не зможе її запустити. Спробуйте ще раз. Якщо це повториться, перезавантажте ПК з USB-накопичувача й почніть встановлення знову.",
+        failedCode: "Якщо проситимете допомоги, назвіть цей код: %1",
+        stickGoneTitle: "USB-накопичувач від'єднано",
+        stickGoneText: "Raye потребує його до кінця встановлення. Під'єднайте його знову, перезавантажте ПК і почніть встановлення ще раз.",
+        startWindows: "Перезавантажити у Windows",
+        unfinished: "Попереднє встановлення Raye на цьому ПК не завершилося, наприклад через вимкнення світла. Та копія не може запуститися. Продовжуйте, щоб установити Raye знову.",
+        rayeFiles: "На цьому ПК чекають файли, збережені попереднім встановленням, у розділі raye_files. Скопіюйте їх на інший диск, перш ніж стирати диск, на якому вони містяться.",
+        confirmEraseFiles: "Ваші файли, збережені попереднім встановленням (raye_files), містяться на цьому диску й теж будуть видалені.",
         failedText: "Не вдалося встановити Raye.",
         failedDetails: "Що сталося",
-        failedRestart: "Перезавантажте ПК і спробуйте знову. Якщо це повториться, деталі нижче допоможуть з’ясувати причину.",
+        failedRestart: "Спробуйте ще раз. Якщо це повториться, перезавантажте ПК з USB-накопичувача. Подробиці допоможуть комусь знайти причину.",
         failedMedium: "Raye не зміг прочитати USB-накопичувач, із якого запустився: можливо, образ записано з помилками або накопичувач зношений. Запишіть образ наново, за можливості на інший накопичувач, і почніть знову.",
         failedDiskFull: "На вибраному диску недостатньо місця. Звільніть місце або почніть знову й виберіть інший диск чи більшу частину цього.",
         failedDiskBroken: "Вибраний диск перестав працювати під час запису Raye. Якщо він зовнішній, перевірте кабель. Якщо це повториться, диск може бути несправний: збережіть важливе та спробуйте інший.",
@@ -2641,10 +2753,10 @@ var words = {
         cpuTooOldText: "Raye нужен 64-разрядный процессор с SSE2. На этом она не запустится.",
         beforeTitle: "Прежде чем установить рядом с Windows",
         beforeTitleDisk: "Перед установкой",
-        bitlocker: "Windows зашифрована с помощью BitLocker. Чтобы установить Raye рядом с ней, запустите Windows, откройте «Управление BitLocker», выберите «Приостановить защиту», а затем вернитесь. Держите ключ восстановления BitLocker под рукой.",
-        hibernated: "Windows не завершила работу полностью (быстрый запуск или гибернация). В Windows откройте «Панель управления» > «Электропитание» > «Действия кнопок питания», снимите флажок «Включить быстрый запуск», затем завершите работу.",
+        bitlocker: "Windows зашифрована (BitLocker), поэтому Raye не может освободить место рядом. В Windows найдите BitLocker в меню «Пуск», отключите его и дождитесь завершения. Затем, удерживая Shift, выберите «Завершение работы» и снова запустите ПК с USB-накопителя.",
+        hibernated: "Windows не завершила работу полностью, поэтому Raye не может освободить место рядом. Запустите Windows, удерживая Shift, выберите «Завершение работы» в меню «Пуск» и снова запустите ПК с USB-накопителя.",
         ntfsDirty: "Работа Windows была завершена неправильно, поэтому Raye не может освободить место рядом с ней. Запустите Windows, затем завершите работу через меню «Пуск» (не «Сон» и не «Перезагрузка») и вернитесь.",
-        ntfsCheck: "Windows хочет проверить этот диск, прежде чем с ним что-либо делать. Запустите Windows, откройте командную строку от имени администратора, выполните chkdsk /f и дважды перезагрузите Windows, чтобы проверка завершилась.",
+        ntfsCheck: "Windows хочет сначала проверить этот диск. Запустите Windows и дайте ей закончить. Если проверка не начнётся, щёлкните диск правой кнопкой в Проводнике, откройте «Свойства», затем «Сервис» и выберите «Проверить». Затем, удерживая Shift, выберите «Завершение работы» и снова запустите ПК с USB-накопителя.",
         ntfsBusy: "Этот том Windows занят чем-то другим: другой ещё работающей системой или RAID-массивом, настроенным прошивкой. Raye не может освободить место рядом с ним.",
         ntfsUnknown: "Raye не смогла разобраться в томе Windows на этом диске и не будет пытаться изменить его размер. Очистите диск или выберите другой.",
         sharedEfi: "С этого диска запускается другая система Linux. Raye получит рядом с ней собственный загрузочный раздел, поэтому та система будет запускаться как прежде.",
@@ -2722,7 +2834,7 @@ var words = {
         readyLosePart: "Будет удалено: %1, на диске %2.",
         readyUsbTick: "Я понимаю, что Raye запускается, только пока подключён %1.",
         diskScanning: "Проверка дисков…",
-        diskNone: "Raye не находит диск для установки.",
+        diskNone: "Raye не находит диск для установки. Подключите его и выберите «Обновить».",
         diskBlockedLive: "это USB-накопитель, с которого запущена Raye.",
         diskBlockedSmall: "слишком мал. Raye нужно не менее 28 ГБ.",
         diskBlockedInUse: "что-то на нём используется, поэтому Raye его не тронет.",
@@ -2899,9 +3011,25 @@ var words = {
         doneKernelTitle: "Последний шаг после перезагрузки",
         doneKernelSteps: "На 10 секунд появится синий экран. Нажмите любую клавишу, выберите Enroll MOK, затем Continue, затем Yes и введите этот код. Он действует только при этой перезагрузке: если не успеете, Raye запустится как обычно и покажет новый код.",
         failedTitle: "Что-то пошло не так",
+        failedRoomTitle: "На этом диске недостаточно места",
+        failedBrokenTitle: "Диск перестал работать",
+        failedMediumTitle: "Не удаётся прочитать USB-накопитель",
+        failedMemoryTitle: "На вашем ПК закончилась память",
+        failedPrepareTitle: "Raye не удалось подготовить диск",
+        failedStartTitle: "Этот ПК пока не может запустить Raye",
+        failedUntouched: "Raye не установлена. На диске ничего не изменено.",
+        failedPrepare: "Попробуйте ещё раз. Если это повторится, выберите другой диск.",
+        failedStart: "Raye скопирована, но этот ПК не сможет её запустить. Попробуйте ещё раз. Если это повторится, перезагрузите ПК с USB-накопителя и начните установку заново.",
+        failedCode: "Если обратитесь за помощью, назовите этот код: %1",
+        stickGoneTitle: "USB-накопитель отключён",
+        stickGoneText: "Raye нужен этот накопитель до конца установки. Подключите его снова, перезагрузите ПК и начните установку заново.",
+        startWindows: "Перезагрузить в Windows",
+        unfinished: "Предыдущая установка Raye на этом ПК не завершилась, например из-за отключения электричества. Эта копия не может запуститься. Продолжайте, чтобы установить Raye снова.",
+        rayeFiles: "На этом ПК ждут файлы, сохранённые предыдущей установкой, в разделе raye_files. Скопируйте их на другой диск, прежде чем стирать диск, на котором они находятся.",
+        confirmEraseFiles: "Ваши файлы, сохранённые предыдущей установкой (raye_files), находятся на этом диске и тоже будут удалены.",
         failedText: "Не удалось установить Raye.",
         failedDetails: "Что произошло",
-        failedRestart: "Перезагрузите ПК и повторите попытку. Если это повторится, сведения ниже помогут выяснить причину.",
+        failedRestart: "Попробуйте ещё раз. Если это повторится, перезагрузите ПК с USB-накопителя. Подробности помогут кому-нибудь найти причину.",
         failedMedium: "Raye не смогла прочитать USB-накопитель, с которого запущена: возможно, он записан с ошибками или изношен. Запишите накопитель заново, по возможности другой, и начните сначала.",
         failedDiskFull: "На выбранном диске недостаточно места. Освободите место или начните заново и выберите другой диск либо большую часть этого.",
         failedDiskBroken: "Выбранный диск перестал работать во время записи Raye. Если он внешний, проверьте кабель. Если это повторится, диск может быть неисправен: сохраните важное и попробуйте другой.",
@@ -3003,10 +3131,10 @@ var words = {
         cpuTooOldText: "A Raye-hez 64 bites, SSE2-támogatású processzor szükséges. Ezen nem indul el.",
         beforeTitle: "Mielőtt a Windows mellé telepít",
         beforeTitleDisk: "Telepítés előtt",
-        bitlocker: "A Windows BitLockerrel van titkosítva. Ha mellé szeretné telepíteni a Raye-t, indítsa el a Windowst, nyissa meg A BitLocker kezelése lehetőséget, válassza a Védelem felfüggesztése parancsot, majd jöjjön vissza. A BitLocker helyreállítási kulcsát tartsa kéznél.",
-        hibernated: "A Windows nincs teljesen leállítva (gyorsindítás vagy hibernálás). A Windowsban nyissa meg: Vezérlőpult > Energiagazdálkodási lehetőségek > A főkapcsológombok funkciójának megadása, törölje a Gyorsindítás bekapcsolása jelölését, majd állítsa le a számítógépet.",
+        bitlocker: "A Windows titkosítva van (BitLocker), ezért a Raye nem tud helyet csinálni mellette. A Windowsban keressen rá a BitLockerre a Start menüben, kapcsolja ki, és várja meg, amíg befejeződik. Ezután a Shift lenyomva tartása mellett válassza a Leállítás lehetőséget, majd indítsa a gépet újra az USB-kulcsról.",
+        hibernated: "A Windows nincs teljesen leállítva, ezért a Raye nem tud helyet csinálni mellette. Indítsa el a Windowst, a Shift lenyomva tartása mellett válassza a Start menü Leállítás parancsát, majd indítsa a gépet újra az USB-kulcsról.",
         ntfsDirty: "A Windows nem lett szabályosan leállítva, ezért a Raye nem tud helyet csinálni mellette. Indítsa el a Windowst, majd állítsa le a Start menüből -- ne Alvó állapotot és ne Újraindítást válasszon --, és jöjjön vissza.",
-        ntfsCheck: "A Windows ellenőrizni szeretné ezt a lemezt, mielőtt bármi más hozzányúlna. Indítsa el a Windowst, nyisson meg egy rendszergazdai parancssort, futtassa a chkdsk /f parancsot, és indítsa újra kétszer a Windowst, hogy befejeződjön.",
+        ntfsCheck: "A Windows előbb ellenőrizni szeretné ezt a lemezt. Indítsa el a Windowst, és hagyja befejezni. Ha nem indul ellenőrzés, kattintson a jobb gombbal a lemezre a Fájlkezelőben, nyissa meg a Tulajdonságok, majd az Eszközök lapot, és válassza az Ellenőrzés gombot. Ezután a Shift lenyomva tartása mellett válassza a Leállítás lehetőséget, majd indítsa a gépet újra az USB-kulcsról.",
         ntfsBusy: "Valami más használja ezt a Windows-kötetet -- egy másik, még futó rendszer vagy a firmware által beállított RAID-tömb. A Raye nem tud helyet csinálni mellette.",
         ntfsUnknown: "A Raye nem tudta értelmezni a lemezen lévő Windows-kötetet, ezért nem próbálja átméretezni. Törölje a lemezt, vagy válasszon másikat.",
         sharedEfi: "Erről a lemezről egy másik Linux rendszer indul. A Raye saját rendszerindító partíciót kap mellette, így az a rendszer ugyanúgy indul, mint most.",
@@ -3084,7 +3212,7 @@ var words = {
         readyLosePart: "Ez törlődik: %1, itt: %2.",
         readyUsbTick: "Tudomásul veszem, hogy a Raye csak addig indul el, amíg ez csatlakoztatva van: %1.",
         diskScanning: "Lemezek ellenőrzése…",
-        diskNone: "A Raye nem talál lemezt, amelyre telepíthetne.",
+        diskNone: "A Raye nem talál lemezt, amelyre telepíthetne. Csatlakoztasson egyet, majd válassza a Frissítés lehetőséget.",
         diskBlockedLive: "ez az az USB-meghajtó, amelyről a Raye elindult.",
         diskBlockedSmall: "túl kicsi. A Raye-nek legalább 28 GB szükséges.",
         diskBlockedInUse: "valami használatban van rajta, ezért a Raye nem nyúl hozzá.",
@@ -3261,9 +3389,25 @@ var words = {
         doneKernelTitle: "Még egy utolsó lépés az újraindítás után",
         doneKernelSteps: "10 másodpercre megjelenik egy kék képernyő. Nyomjon meg egy billentyűt, válassza az Enroll MOK, majd a Continue, majd a Yes lehetőséget, és írja be ezt a kódot. A kód csak ennél az újraindításnál érvényes: ha lemarad róla, a Raye a szokásos módon indul el, és helyette egy új kódot mutat.",
         failedTitle: "Hiba történt",
+        failedRoomTitle: "Nincs elég hely ezen a lemezen",
+        failedBrokenTitle: "A lemez működése leállt",
+        failedMediumTitle: "Az USB-kulcs nem olvasható",
+        failedMemoryTitle: "Elfogyott a számítógép memóriája",
+        failedPrepareTitle: "A Raye nem tudta előkészíteni a lemezt",
+        failedStartTitle: "Ez a számítógép még nem tudja elindítani a Raye-t",
+        failedUntouched: "A Raye nincs telepítve. A lemezen semmi sem változott.",
+        failedPrepare: "Próbálja újra. Ha ismét előfordul, válasszon másik lemezt.",
+        failedStart: "A Raye fel lett másolva, de ez a számítógép nem tudná elindítani. Próbálja újra. Ha ismét előfordul, indítsa újra a gépet az USB-kulcsról, és kezdje elölről a telepítést.",
+        failedCode: "Ha segítséget kér, adja meg ezt a kódot: %1",
+        stickGoneTitle: "Az USB-kulcsot kihúzták",
+        stickGoneText: "A Raye-nek a telepítés végéig szüksége van rá. Dugja vissza, indítsa újra a számítógépet, és kezdje elölről a telepítést.",
+        startWindows: "Újraindítás a Windowsba",
+        unfinished: "A Raye egy korábbi telepítése ezen a számítógépen nem fejeződött be, például áramszünet miatt. Az a másolat nem tud elindulni. Folytassa a Raye újbóli telepítéséhez.",
+        rayeFiles: "Egy korábbi telepítés által elmentett fájlok várnak ezen a számítógépen, a raye_files nevű partíción. Másolja őket egy másik lemezre, mielőtt törli azt, amelyiken vannak.",
+        confirmEraseFiles: "A korábbi telepítés által elmentett fájljai (raye_files) ezen a lemezen vannak, és szintén törlődnek.",
         failedText: "A Raye-t nem sikerült telepíteni.",
         failedDetails: "Mi történt",
-        failedRestart: "Indítsa újra a számítógépet, és próbálja újra. Ha ismét előfordul, az alábbi részletek segítenek kideríteni az okát.",
+        failedRestart: "Próbálja újra. Ha ismét előfordul, indítsa újra a számítógépet az USB-kulcsról. A részletek segíthetnek valakinek megtalálni az okot.",
         failedMedium: "A Raye nem tudta beolvasni az USB-meghajtót, amelyről elindult: lehet, hogy hibásan lett megírva vagy elhasználódott. Írja meg újra a meghajtót, lehetőleg egy másikat, és kezdje elölről.",
         failedDiskFull: "A kiválasztott lemezen nincs elég hely. Szabadítson fel helyet, vagy kezdje újra, és válasszon másik lemezt vagy ennek egy nagyobb részét.",
         failedDiskBroken: "A kiválasztott lemez leállt a Raye írása közben. Ha külső lemez, ellenőrizze a kábelét. Ha újra előfordul, a lemez hibás lehet: mentse le a fontos adatokat, és próbáljon másikat.",
@@ -3383,7 +3527,8 @@ function cpuNotice(verdict) {
 
 // What raye-preflight can print, in the order the card shows them.
 var diskFindings = ["bitlocker", "hibernated", "ntfs-dirty", "ntfs-check",
-                    "ntfs-busy", "ntfs-unknown", "shared-efi", "linux-hibernated"]
+                    "ntfs-busy", "ntfs-unknown", "shared-efi", "linux-hibernated",
+                    "raye-files", "unfinished"]
 
 // What the disk page can say about one volume it won't make smaller, on
 // top of those: none of them comes from raye-preflight.
@@ -3410,30 +3555,55 @@ function findingKey(finding) {
     })
 }
 
+function forWindows(found) {
+    return found.some(function(f) { return windowsFindings.indexOf(f) >= 0 })
+}
 function beforeKey(found) {
-    for (var i = 0; i < found.length; ++i)
-        if (windowsFindings.indexOf(found[i]) >= 0)
-            return "beforeTitle"
-    return "beforeTitleDisk"
+    return forWindows(found) ? "beforeTitle" : "beforeTitleDisk"
+}
+// what stands in the way next to another system, not on an erased disk
+function eraseStillFine(found) {
+    return warnings(found).some(function(f) { return f !== "raye-files" && f !== "unfinished" })
 }
 
-// What to tell the person under a failed install. The copy step names what
-// it found (rayecopy_core.py): that code is the only reason to blame the
-// stick or the disk. Anything else says what is always true.
-var failureCodes = {
-    "COPY-FULL": "failedDiskFull",
-    "COPY-DISK": "failedDiskBroken",
-    "COPY-STICK": "failedMedium",
-    "COPY-MEMORY": "failedMemory"
+// What to tell the person when an install failed. The step that stopped
+// names what it found, on a line of its own: that is the only reason to
+// blame the stick or the disk. Anything else says what is always true.
+//   title, text   what happened and what to do
+//   again         starting Setup over can help (the button does it)
+//   help          the number someone who asks for help can give
+var failures = {
+    "COPY-FULL": { title: "failedRoomTitle", text: "failedDiskFull", again: true, help: 1 },
+    "COPY-DISK": { title: "failedBrokenTitle", text: "failedDiskBroken", again: true, help: 2 },
+    "COPY-STICK": { title: "failedMediumTitle", text: "failedMedium", again: false, help: 3 },
+    "COPY-MEMORY": { title: "failedMemoryTitle", text: "failedMemory", again: true, help: 4 },
+    "SETUP-PREPARE": { title: "failedPrepareTitle", text: "failedPrepare", again: true, help: 5 },
+    // the disk step says in the person's language why it stopped
+    "SETUP-REFUSED": { title: "failedPrepareTitle", text: "", again: true, help: 6 },
+    "SETUP-START": { title: "failedStartTitle", text: "failedStart", again: true, help: 7 }
 }
-function failureKey(message, details) {
-    var lines = (String(message || "") + "\n" + String(details || "")).split("\n")
-    for (var i = 0; i < lines.length; ++i) {
-        var key = failureCodes[lines[i].trim()]
-        if (key)
-            return key
-    }
-    return "failedRestart"
+var unknownFailure = { title: "failedTitle", text: "failedRestart", again: true, help: 0 }
+
+function failureLines(message, details) {
+    return (String(message || "") + "\n" + String(details || "")).split("\n")
+        .map(function(line) { return line.trim() })
+}
+function failureOf(message, details) {
+    var lines = failureLines(message, details)
+    for (var i = 0; i < lines.length; ++i)
+        if (failures[lines[i]])
+            return failures[lines[i]]
+    return unknownFailure
+}
+function failureText(lang, message, details) {
+    var found = failureOf(message, details)
+    return found.text !== "" ? t(lang, found.text) : String(details || "").split("\n")[0]
+}
+function failureUntouched(message, details) {
+    return failureLines(message, details).indexOf("SETUP-UNTOUCHED") >= 0
+}
+function failureCode(message, details) {
+    return "RAYE-SETUP-0" + failureOf(message, details).help
 }
 
 // raye-save-log's answer in words, "" while there is none
@@ -3443,11 +3613,6 @@ function savedLogText(lang, state) {
     if (state === "state=none")
         return t(lang, "saveLogNone")
     return state === "state=failed" ? t(lang, "saveLogFailed") : ""
-}
-
-// Starting Setup over only helps when the stick can still be read.
-function canTryAgain(message, details) {
-    return failureKey(message, details) !== "failedMedium"
 }
 
 // ------------------------------------------------ while Raye installs

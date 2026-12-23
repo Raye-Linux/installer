@@ -561,27 +561,44 @@ Item {
             }
         }
     
-        // the advice follows the cause the copy step named, never the step:
-        // a disk that could not be written used to be blamed on the stick
-        function test_a_failed_copy_gets_the_advice_of_its_cause() {
-            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-FULL\nrsync 11"), "failedDiskFull")
-            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-DISK\nrsync 23"), "failedDiskBroken")
-            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-STICK\nrsync 23"), "failedMedium")
-            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-MEMORY\nrsync -9"), "failedMemory")
-            compare(S.failureKey("Raye couldn't be copied", "x\nCOPY-UNKNOWN\nrsync 12"), "failedRestart")
+        // the advice follows the cause the step named, never the step: a disk
+        // that could not be written used to be blamed on the stick
+        function test_a_failure_gets_the_words_of_its_cause_data() {
+            return [{ tag: "COPY-FULL", title: "failedRoomTitle", text: "failedDiskFull", again: true },
+                    { tag: "COPY-DISK", title: "failedBrokenTitle", text: "failedDiskBroken", again: true },
+                    { tag: "COPY-STICK", title: "failedMediumTitle", text: "failedMedium", again: false },
+                    { tag: "COPY-MEMORY", title: "failedMemoryTitle", text: "failedMemory", again: true },
+                    { tag: "COPY-UNKNOWN", title: "failedTitle", text: "failedRestart", again: true },
+                    { tag: "SETUP-PREPARE", title: "failedPrepareTitle", text: "failedPrepare", again: true },
+                    { tag: "SETUP-START", title: "failedStartTitle", text: "failedStart", again: true }]
         }
-
+        function test_a_failure_gets_the_words_of_its_cause(data) {
+            const details = "raw words\n" + data.tag + "\nrsync 23"
+            const found = S.failureOf("Raye couldn't be copied", details)
+            compare(found.title, data.title)
+            compare(S.failureText("en", "Raye couldn't be copied", details), S.t("en", data.text))
+            compare(found.again, data.again)
+        }
+        function test_a_refused_disk_is_said_in_the_words_of_the_disk_step() {
+            const said = "The disk changed after you chose how to use it."
+            compare(S.failureText("en", "Raye couldn't get the disk ready", said + "\nSETUP-REFUSED\nSETUP-UNTOUCHED"), said)
+            verify(S.failureUntouched("", said + "\nSETUP-REFUSED\nSETUP-UNTOUCHED"))
+            verify(!S.failureUntouched("", said + "\nSETUP-REFUSED"))
+        }
         function test_the_stick_is_not_blamed_without_proof() {
-            compare(S.failureKey("Failed to unpack image \"/cdrom/casper/filesystem.squashfs\"",
-                                 "rsync failed with error code 11."), "failedRestart")
-            compare(S.failureKey("Raye couldn't get the disk ready", "mkfs.btrfs: Input/output error"), "failedRestart")
-            compare(S.failureKey("Bootloader installation error", "grub-install: error"), "failedRestart")
+            compare(S.failureOf("Failed to unpack image \"/cdrom/casper/filesystem.squashfs\"",
+                                "rsync failed with error code 11.").title, "failedTitle")
+            compare(S.failureOf("Bootloader installation error", "grub-install: error").title, "failedTitle")
         }
-
-        function test_try_again_shows_unless_the_stick_is_the_cause() {
-            verify(S.canTryAgain("", "COPY-FULL"))
-            verify(S.canTryAgain("Bootloader installation error", ""))
-            verify(!S.canTryAgain("", "COPY-STICK"))
+        function test_each_failure_has_its_own_code_for_help() {
+            const codes = Object.keys(S.failures).map(name => S.failureCode("", name)).concat(S.failureCode("", ""))
+            compare(new Set(codes).size, codes.length)
+            verify(codes.every(code => /^RAYE-SETUP-0\d$/.test(code)), codes.join(" "))
+        }
+        // no advice asks for a command or a setting nobody finds
+        function test_no_message_asks_for_a_command() {
+            for (const key of S.diskFindings.map(S.findingKey))
+                verify(!/chkdsk|command|sudo|terminal/i.test(S.t("en", key)), key)
         }
 
         function test_what_saving_the_log_answers() {

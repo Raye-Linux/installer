@@ -371,13 +371,13 @@ msgstr "Перед встановленням"
 
 #. bitlocker
 msgctxt "words:bitlocker"
-msgid "Windows is encrypted with BitLocker. To install Raye next to it, start Windows, open Manage BitLocker and choose Suspend protection, then come back. Keep your BitLocker recovery key at hand."
-msgstr "Windows зашифровано за допомогою BitLocker. Щоб встановити Raye поруч, запустіть Windows, відкрийте «Керування BitLocker» і виберіть «Призупинити захист», а потім поверніться сюди. Тримайте ключ відновлення BitLocker під рукою."
+msgid "Windows is encrypted (BitLocker), so Raye can't make room next to it. In Windows, search for BitLocker in Start, turn it off and wait until it has finished. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows зашифровано (BitLocker), тому Raye не може звільнити місце поруч. У Windows знайдіть BitLocker у меню «Пуск», вимкніть його й дочекайтеся завершення. Потім, утримуючи Shift, виберіть «Завершити роботу» і знову запустіть ПК з USB-накопичувача."
 
 #. hibernated
 msgctxt "words:hibernated"
-msgid "Windows isn't fully shut down (Fast Startup or hibernation). In Windows, open Control Panel > Power Options > Choose what the power buttons do, untick Turn on fast startup, then shut down."
-msgstr "Windows не вимкнено повністю (швидкий запуск або гібернація). У Windows відкрийте Панель керування > Електроживлення > Дії кнопок живлення, зніміть прапорець «Увімкнути швидкий запуск» і вимкніть комп’ютер."
+msgid "Windows isn't fully shut down, so Raye can't make room next to it. Start Windows, then hold Shift while you select Shut down in Start, and start from the USB stick again."
+msgstr "Windows не вимкнено повністю, тому Raye не може звільнити місце поруч. Запустіть Windows, утримуючи Shift, виберіть «Завершити роботу» в меню «Пуск» і знову запустіть ПК з USB-накопичувача."
 
 #. ntfsDirty
 msgctxt "words:ntfsDirty"
@@ -386,8 +386,8 @@ msgstr "Windows було завершено некоректно, тому Raye 
 
 #. ntfsCheck
 msgctxt "words:ntfsCheck"
-msgid "Windows wants to check this disk before anything else touches it. Start Windows, open a command prompt as administrator, run chkdsk /f, and restart Windows twice so it finishes."
-msgstr "Windows вимагає перевірити цей диск, перш ніж щось інше його змінюватиме. Запустіть Windows, відкрийте командний рядок від імені адміністратора, виконайте chkdsk /f і перезавантажте Windows двічі, щоб перевірка завершилася."
+msgid "Windows wants to check this disk first. Start Windows and let it finish. If no check starts, right-click the disk in File Explorer, open Properties, then Tools, and select Check. Then hold Shift while you select Shut down, and start from the USB stick again."
+msgstr "Windows хоче спершу перевірити цей диск. Запустіть Windows і дайте їй завершити. Якщо перевірка не почнеться, клацніть диск правою кнопкою в Провіднику, відкрийте «Властивості», потім «Знаряддя» і виберіть «Перевірити». Потім, утримуючи Shift, виберіть «Завершити роботу» і знову запустіть ПК з USB-накопичувача."
 
 #. ntfsBusy
 msgctxt "words:ntfsBusy"
@@ -776,8 +776,8 @@ msgstr "Перевірка дисків…"
 
 #. diskNone
 msgctxt "words:diskNone"
-msgid "Raye can't find a disk to install on."
-msgstr "Raye не може знайти диск для встановлення."
+msgid "Raye can't find a disk to install on. Plug one in, then select Refresh."
+msgstr "Raye не може знайти диск для встановлення. Під'єднайте його й виберіть «Оновити»."
 
 #. diskBlockedLive
 msgctxt "words:diskBlockedLive"
@@ -1662,6 +1662,86 @@ msgctxt "words:failedTitle"
 msgid "Something went wrong"
 msgstr "Щось пішло не так"
 
+#. failedRoomTitle
+msgctxt "words:failedRoomTitle"
+msgid "There isn't enough room on this disk"
+msgstr "На цьому диску недостатньо місця"
+
+#. failedBrokenTitle
+msgctxt "words:failedBrokenTitle"
+msgid "The disk stopped working"
+msgstr "Диск перестав працювати"
+
+#. failedMediumTitle
+msgctxt "words:failedMediumTitle"
+msgid "The USB stick can't be read"
+msgstr "Не вдається прочитати USB-накопичувач"
+
+#. failedMemoryTitle
+msgctxt "words:failedMemoryTitle"
+msgid "Your PC ran out of memory"
+msgstr "На вашому ПК закінчилася пам'ять"
+
+#. failedPrepareTitle
+msgctxt "words:failedPrepareTitle"
+msgid "Raye couldn't get the disk ready"
+msgstr "Raye не вдалося підготувати диск"
+
+#. failedStartTitle
+msgctxt "words:failedStartTitle"
+msgid "This PC can't start Raye yet"
+msgstr "Цей ПК ще не може запустити Raye"
+
+#. failedUntouched
+msgctxt "words:failedUntouched"
+msgid "Raye isn't installed. Nothing on the disk was changed."
+msgstr "Raye не встановлено. На диску нічого не змінено."
+
+#. failedPrepare
+msgctxt "words:failedPrepare"
+msgid "Try again. If it happens again, pick another disk."
+msgstr "Спробуйте ще раз. Якщо це повториться, виберіть інший диск."
+
+#. failedStart
+msgctxt "words:failedStart"
+msgid "Raye was copied, but this PC wouldn't be able to start it. Try again. If it happens again, restart from the USB stick and start Setup once more."
+msgstr "Raye скопійовано, але цей ПК не зможе її запустити. Спробуйте ще раз. Якщо це повториться, перезавантажте ПК з USB-накопичувача й почніть встановлення знову."
+
+#. failedCode
+msgctxt "words:failedCode"
+msgid "If you ask for help, give this code: %1"
+msgstr "Якщо проситимете допомоги, назвіть цей код: %1"
+
+#. stickGoneTitle
+msgctxt "words:stickGoneTitle"
+msgid "The USB stick was taken out"
+msgstr "USB-накопичувач від'єднано"
+
+#. stickGoneText
+msgctxt "words:stickGoneText"
+msgid "Raye needs it until Setup is finished. Put it back in, then restart the PC and start Setup again."
+msgstr "Raye потребує його до кінця встановлення. Під'єднайте його знову, перезавантажте ПК і почніть встановлення ще раз."
+
+#. startWindows
+msgctxt "words:startWindows"
+msgid "Restart into Windows"
+msgstr "Перезавантажити у Windows"
+
+#. unfinished
+msgctxt "words:unfinished"
+msgid "An earlier install of Raye on this PC didn't finish, for example because of a power cut. That copy can't start. Go on with Setup to install Raye again."
+msgstr "Попереднє встановлення Raye на цьому ПК не завершилося, наприклад через вимкнення світла. Та копія не може запуститися. Продовжуйте, щоб установити Raye знову."
+
+#. rayeFiles
+msgctxt "words:rayeFiles"
+msgid "Files saved by an earlier install wait on this PC, in the partition named raye_files. Copy them to another disk before you erase the disk they are on."
+msgstr "На цьому ПК чекають файли, збережені попереднім встановленням, у розділі raye_files. Скопіюйте їх на інший диск, перш ніж стирати диск, на якому вони містяться."
+
+#. confirmEraseFiles
+msgctxt "words:confirmEraseFiles"
+msgid "Your files saved by an earlier install (raye_files) are on this disk and will be deleted too."
+msgstr "Ваші файли, збережені попереднім встановленням (raye_files), містяться на цьому диску й теж будуть видалені."
+
 #. failedText
 msgctxt "words:failedText"
 msgid "Raye couldn't be installed."
@@ -1674,8 +1754,8 @@ msgstr "Що сталося"
 
 #. failedRestart
 msgctxt "words:failedRestart"
-msgid "Restart your PC and try again. If it happens again, the details below help find out why."
-msgstr "Перезавантажте ПК і спробуйте знову. Якщо це повториться, деталі нижче допоможуть з’ясувати причину."
+msgid "Try again. If it happens again, restart the PC from the USB stick. The details can help someone find out why."
+msgstr "Спробуйте ще раз. Якщо це повториться, перезавантажте ПК з USB-накопичувача. Подробиці допоможуть комусь знайти причину."
 
 #. failedMedium
 msgctxt "words:failedMedium"
