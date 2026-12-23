@@ -277,6 +277,33 @@ Item {
             compare(keeper.doneWrites, 0)
         }
 
+        function cutText(item) {
+            return item.truncated === true || Array.from(item.children).some(cutText)
+        }
+
+        // the buttons are one column: one width, one right edge, no cut word
+        function test_the_buttons_are_one_column_data() {
+            return ["en", "fr", "de", "ru", "uk", "es", "pt", "it", "hu"].map(language => ({ tag: language }))
+        }
+        function test_the_buttons_are_one_column(data) {
+            Theme.language = data.tag
+            const window = open()
+            waitForRendering(window.contentItem)
+            const buttons = ["openDrivers", "openUpdates", "openApps", "openAccount", "closeButton"]
+                .map(name => findByName(window.contentItem, name))
+            const right = button => button.mapToItem(window.contentItem, button.width, 0).x
+            const top = button => button.mapToItem(window.contentItem, 0, 0).y
+            for (const button of buttons) {
+                compare(button.width, buttons[0].width, button.objectName)
+                compare(button.height, buttons[0].height, button.objectName)
+                fuzzyCompare(right(button), right(buttons[0]), 0.5, button.objectName)
+                verify(button.width >= button.implicitWidth, button.objectName)
+                verify(!cutText(button), button.objectName)
+            }
+            for (let i = 2; i < 4; ++i)
+                fuzzyCompare(top(buttons[i]) - top(buttons[i - 1]), top(buttons[1]) - top(buttons[0]), 0.5)
+        }
+
         // three buttons say "Open Settings": a reader says which is which
         function test_every_button_has_its_own_spoken_name() {
             const window = open()

@@ -23,6 +23,14 @@ Rectangle {
     // the height that shows everything without scrolling
     readonly property real wantedHeight: column.implicitHeight + column.y + footer.height + 16
 
+    // every button of the right column is as wide as the longest text needs
+    readonly property real buttonWidth: {
+        let widest = closeButton.implicitWidth
+        for (let i = 0; i < places.count; ++i)
+            widest = Math.max(widest, places.itemAt(i)?.wanted ?? 0)
+        return Math.ceil(widest)
+    }
+
     color: Tokens.bgBase
 
     Flickable {
@@ -101,6 +109,7 @@ Rectangle {
             Item { width: 1; height: 20 }
 
             Repeater {
+                id: places
                 model: [
                     { name: "Drivers", heading: "driversHeading", line: "driversLine", button: "openSettings", app: "raye-settings", args: ["update/drivers"] },
                     { name: "Updates", heading: "updatesHeading", line: "updatesLine", button: "openSettings", app: "raye-settings", args: ["update"] },
@@ -109,6 +118,7 @@ Rectangle {
                 ]
 
                 Item {
+                    readonly property real wanted: button.implicitWidth
                     width: column.width
                     height: Math.max(48, Math.max(heading.implicitHeight, line.implicitHeight) + 16)
 
@@ -138,6 +148,7 @@ Rectangle {
                     AccentButton {
                         id: button
                         objectName: "open" + modelData.name
+                        width: page.buttonWidth
                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         accent: false
                         text: W.t(Theme.language, modelData.button)
@@ -178,7 +189,8 @@ Rectangle {
         }
 
         Row {
-            anchors { left: parent.left; leftMargin: page.side; verticalCenter: parent.verticalCenter }
+            // the text of a link starts 2 px inside it
+            anchors { left: parent.left; leftMargin: page.side - 2; verticalCenter: parent.verticalCenter }
             visible: page.error === ""
             spacing: 24
             Repeater {
@@ -196,6 +208,7 @@ Rectangle {
         AccentButton {
             id: closeButton
             objectName: "closeButton"
+            width: page.buttonWidth
             anchors { right: parent.right; rightMargin: page.side; verticalCenter: parent.verticalCenter }
             text: W.t(Theme.language, "closeWelcome")
             onClicked: page.finished()
