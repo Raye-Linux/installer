@@ -13,6 +13,8 @@ set -u
 dir=${1:?"usage: raye-stick-watch <folder>"}
 blocks=${RAYE_BLOCKS:-/sys/class/block}
 trigger=${RAYE_SYSRQ:-/proc/sysrq-trigger}
+procs=${RAYE_PROC:-/proc}
+hold=${RAYE_HOLD:-/usr/libexec/raye-stick-hold}
 
 # Setup started again: the first one still watches
 exec 9>"$dir/stick-lock"
@@ -27,10 +29,24 @@ case $name in sr*|loop*) exit 0 ;; esac
 mkfifo "$dir/stick-wait" 2>/dev/null
 exec 3<>"$dir/stick-wait"
 pause() { read -r -t 1 _ <&3; }
+# is there still a screen to show anything on?
+screen() {
+    local comm name
+    for comm in "$procs"/[0-9]*/comm; do
+        read -r name 2>/dev/null < "$comm" && [ "$name" = kwin_wayland ] && return 0
+    done
+    return 1
+}
 
+"$hold" "$dir" 3>&- 9>&- &
 while [ -e "$blocks/$name" ]; do pause; done
 echo gone > "$dir/stick"
-while [ ! -e "$dir/stick-restart" ]; do pause; done
+# without a screen nobody can press the button, and a black one says nothing
+dark=0
+while [ ! -e "$dir/stick-restart" ] && [ $dark -lt 10 ]; do
+    pause
+    if screen; then dark=0; else dark=$((dark + 1)); fi
+done
 echo s > "$trigger"
 pause; pause
 echo u > "$trigger"

@@ -5,13 +5,14 @@ kernel said, never from the exit code alone. The lines below were measured on
 import importlib.machinery
 import importlib.util
 import json
+import mmap
 import os
-import re
-import time
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
+import time
 import types
 
 import pytest
@@ -366,26 +367,80 @@ def test_the_mark_of_an_unfinished_copy_goes_with_the_last_step(tmp_path):
 
 
 # ------------------------------------------------------ the stick taken out
-def test_a_stick_taken_out_is_said_and_the_restart_needs_no_program(tmp_path):
+def stick_watch(tmp_path):
+    """raye-stick-watch with a stick, a screen and a kernel of its own."""
     blocks, tools, trigger = tmp_path / "block", tmp_path / "tools", tmp_path / "sysrq"
     (blocks / "sdb1").mkdir(parents=True)
+    (tmp_path / "proc/7").mkdir(parents=True)
+    (tmp_path / "proc/7/comm").write_text("kwin_wayland\n")
     tools.mkdir()
     (tools / "findmnt").write_text("#!/bin/sh\necho /dev/sdb1\n")
     (tools / "findmnt").chmod(0o755)
     trigger.touch()
-    watch = subprocess.Popen(["bash", str(REPO / "usr/libexec/raye-stick-watch"), str(tmp_path)],
-                             env={"PATH": f"{tools}:/usr/bin:/bin", "RAYE_BLOCKS": str(blocks), "RAYE_SYSRQ": str(trigger)})
+    watch = subprocess.Popen(["bash", str(REPO / "usr/libexec/raye-stick-watch"), str(tmp_path)], env={
+        "PATH": f"{tools}:/usr/bin:/bin", "RAYE_BLOCKS": str(blocks), "RAYE_SYSRQ": str(trigger),
+        "RAYE_PROC": str(tmp_path / "proc"), "RAYE_HOLD": "true"})
+    time.sleep(1.5)
+    assert not (tmp_path / "stick").exists()
+    # from here on nothing can be started
+    (tools / "findmnt").unlink()
+    (blocks / "sdb1").rmdir()
+    time.sleep(2)
+    assert (tmp_path / "stick").read_text() == "gone\n" and trigger.read_text() == ""
+    return watch, trigger
+
+
+def test_a_stick_taken_out_is_said_and_the_restart_needs_no_program(tmp_path):
+    watch, trigger = stick_watch(tmp_path)
     try:
-        time.sleep(1.5)
-        assert not (tmp_path / "stick").exists()
-        # from here on nothing can be started
-        for tool in tools.iterdir():
-            tool.unlink()
-        (blocks / "sdb1").rmdir()
-        time.sleep(2)
-        assert (tmp_path / "stick").read_text() == "gone\n" and trigger.read_text() == ""
+        time.sleep(11)
+        assert trigger.read_text() == "", "it never restarts by itself while there is a screen"
         (tmp_path / "stick-restart").write_text("1")
         assert watch.wait(10) == 0
         assert trigger.read_text() == "b\n"
     finally:
         watch.kill()
+
+
+def test_without_a_screen_the_pc_restarts_by_itself(tmp_path):
+    watch, trigger = stick_watch(tmp_path)
+    try:
+        (tmp_path / "proc/7/comm").write_text("bash\n")
+        assert watch.wait(25) == 0
+        assert trigger.read_text() == "b\n"
+    finally:
+        watch.kill()
+
+
+@pytest.fixture
+def hold():
+    path = REPO / "usr/libexec/raye-stick-hold"
+    loader = importlib.machinery.SourceFileLoader("raye_stick_hold", str(path))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("raye_stick_hold", loader))
+    loader.exec_module(module)
+    return module
+
+
+def test_blocks_that_follow_each_other_are_locked_together(hold):
+    assert hold.runs({7, 1, 2, 3, 9, 8}) == [(1, 3), (7, 3)]
+
+
+@pytest.mark.skipif(os.geteuid() != 0, reason="the page map is for root")
+def test_what_a_program_uses_is_locked_once(hold, tmp_path):
+    file = tmp_path / "program"
+    file.write_bytes(b"x" * (hold.BLOCK * hold.PAGE * 4 + 5))
+    with open(file, "rb") as handle, mmap.mmap(handle.fileno(), 0, prot=mmap.PROT_READ) as mapped:
+        assert mapped[hold.BLOCK * hold.PAGE * 2] == ord("x")
+        used = hold.used_blocks(os.getpid())[str(file)]
+    assert 2 in used and 4 not in used
+    holder = hold.Holder()
+    assert holder.keep(str(file), used | {4}) == len(used) * hold.BLOCK * hold.PAGE + 5
+    assert holder.keep(str(file), used) == 0
+    assert holder.keep(str(tmp_path / "gone"), {0}) == 0
+
+
+def test_the_programs_setup_needs_are_found_under_their_short_name(hold, tmp_path):
+    for number, name in {"5": "kwin_wayland", "6": "raye-stick-watc", "7": "rsync"}.items():
+        (tmp_path / number).mkdir()
+        (tmp_path / number / "comm").write_text(name + "\n")
+    assert sorted(hold.programs(str(tmp_path))) == ["5", "6"]

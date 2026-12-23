@@ -1,0 +1,155 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Keeps what the screen and Setup run from in memory while Raye installs.
+
+  raye-stick-hold <folder>
+
+Copying Raye fills the memory, and the kernel makes room by forgetting parts
+of the running programs: it can read them from the USB stick again. Once the
+stick is taken out it can't, and the screen goes black instead of saying so
+(raye-stick-watch). Those parts are locked here. Nothing is locked on a PC
+where that memory is needed for the install itself.
+"""
+import ctypes
+import mmap
+import os
+import signal
+import struct
+import sys
+import time
+
+PAGE = mmap.PAGESIZE
+# whole blocks: the parts next to a used one are the likely next ones
+BLOCK = 16
+# a file up to this size is kept whole, of a bigger one the used parts
+SMALL = 1024 * 1024
+LEAVE_FREE = 1024 * 1024 * 1024
+EVERY = 10
+PROGRAMS = {"kwin_wayland", "calamares", "Xwayland", "dbus-daemon", "dbus-broker",
+            "systemd-logind", "sddm", "sddm-helper", "raye-setup-run", "raye-stick-watch"}
+PRESENT, FROM_FILE = 1 << 63, 1 << 61
+LIBC = ctypes.CDLL(None, use_errno=True)
+LIBC.mmap.restype = ctypes.c_void_p
+LIBC.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
+LIBC.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+
+
+def programs(proc="/proc"):
+    """Process numbers of PROGRAMS (the kernel cuts a name after 15 letters)."""
+    names = {name[:15] for name in PROGRAMS}
+    found = []
+    for entry in os.listdir(proc):
+        try:
+            with open(f"{proc}/{entry}/comm", encoding="utf-8") as comm:
+                if entry.isdigit() and comm.read().strip() in names:
+                    found.append(entry)
+        except OSError:
+            continue
+    return found
+
+
+def used_blocks(pid, proc="/proc"):
+    """{file: blocks of it this process has in memory}"""
+    used = {}
+    with open(f"{proc}/{pid}/maps", encoding="utf-8", errors="surrogateescape") as maps, \
+            open(f"{proc}/{pid}/pagemap", "rb", 0) as pagemap:
+        for line in maps:
+            fields = line.rstrip("\n").split(None, 5)
+            if len(fields) < 6 or not fields[5].startswith("/") or fields[5].endswith(" (deleted)"):
+                continue
+            start, end = (int(part, 16) for part in fields[0].split("-"))
+            first = int(fields[2], 16) // PAGE
+            pagemap.seek(start // PAGE * 8)
+            entries = pagemap.read((end - start) // PAGE * 8)
+            used.setdefault(fields[5], set()).update(
+                (first + number) // BLOCK for number, (entry,) in enumerate(struct.iter_unpack("=Q", entries))
+                if entry & PRESENT and entry & FROM_FILE)
+    return used
+
+
+def runs(blocks):
+    """Sorted (first, count) of blocks that follow each other."""
+    joined = []
+    for block in sorted(blocks):
+        if joined and block == sum(joined[-1]):
+            joined[-1] = (joined[-1][0], joined[-1][1] + 1)
+        else:
+            joined.append((block, 1))
+    return joined
+
+
+def free_memory():
+    with open("/proc/meminfo", encoding="ascii") as info:
+        return next(int(line.split()[1]) * 1024 for line in info if line.startswith("MemAvailable:"))
+
+
+class Holder:
+    def __init__(self):
+        self.files = {}     # path: (address, length) or None when it can't be kept
+        self.held = {}      # path: blocks locked
+
+    def place(self, path):
+        if path not in self.files:
+            self.files[path] = None
+            try:
+                handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+            except OSError:
+                return None
+            try:
+                size = os.fstat(handle).st_size
+                address = size and LIBC.mmap(None, size, mmap.PROT_READ, mmap.MAP_SHARED, handle, 0)
+                if address and address != ctypes.c_void_p(-1).value:
+                    self.files[path] = (address, size)
+            finally:
+                os.close(handle)
+        return self.files[path]
+
+    def keep(self, path, blocks):
+        """Locks these blocks of the file; how many bytes that added."""
+        place = self.place(path)
+        if not place:
+            return 0
+        address, size = place
+        held, added = self.held.setdefault(path, set()), 0
+        for first, count in runs(blocks - held):
+            start = first * BLOCK * PAGE
+            length = min(count * BLOCK * PAGE, size - start)
+            if length <= 0 or LIBC.mlock(address + start, length):
+                continue
+            held.update(range(first, first + count))
+            added += length
+        return added
+
+
+def one_round(holder, whole):
+    added = 0
+    for pid in programs():
+        try:
+            used = used_blocks(pid)
+        except OSError:
+            continue        # it ended
+        for path, blocks in used.items():
+            if free_memory() < LEAVE_FREE:
+                return added
+            place = holder.place(path)
+            if whole and place and place[1] <= SMALL:
+                blocks = set(range(-(-place[1] // (BLOCK * PAGE))))
+            added += holder.keep(path, blocks)
+    return added
+
+
+def main(folder):
+    holder, whole = Holder(), False
+    while not os.path.exists(os.path.join(folder, "stick")):
+        added = one_round(holder, whole)
+        if added:
+            total = sum(map(len, holder.held.values())) * BLOCK * PAGE
+            print(f"raye-stick-hold: {total >> 20} MB kept", flush=True)
+        # the first round reads nothing, the pages of Setup come up meanwhile
+        whole = True
+        time.sleep(EVERY)
+    signal.pause()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
