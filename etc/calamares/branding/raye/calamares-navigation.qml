@@ -94,6 +94,11 @@ Rectangle {
     }
 
     AbstractButton {
+    function toggleKeyboard() {
+        keyboardOn = !keyboardOn
+        Requests.send("osk " + (keyboardOn ? "on" : "off"))
+        Requests.write("osk-on", keyboardOn ? "1" : "0") // for the disk page
+    }
         id: access
         objectName: "accessButton"
         anchors.left: parent.left
@@ -200,8 +205,7 @@ Rectangle {
                     detail: bar.keyboardOn ? bar.t("on") : bar.t("off")
                     highlighted: bar.keyboardOn
                     onClicked: {
-                        bar.keyboardOn = !bar.keyboardOn
-                        Requests.send("osk " + (bar.keyboardOn ? "on" : "off"))
+                        bar.toggleKeyboard()
                         menu.hide()
                     }
                 }

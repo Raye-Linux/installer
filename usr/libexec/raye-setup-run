@@ -17,7 +17,10 @@
 #
 # It also leaves for the pages:
 #   /run/raye-setup/flags       key=value: osk, account_preview, account_server,
-#                               desktop, hyprland_offline
+#                               desktop, hyprland_offline, keyboard (one
+#                               is plugged in), reader (it talks
+#                               already), start_osk and start_reader (asked
+#                               for in Net Install, access= in choices)
 #   /run/raye-setup/preflight   what raye-preflight found on the disks, then "checked"
 #   /run/raye-setup/cpu         whether the processor runs Raye (raye-cpu-check)
 #   /run/raye-setup/disks.json  what the disk page may offer (raye-disks)
@@ -48,7 +51,7 @@ sudo -n install -d -o "$(id -u)" -g "$(id -g)" -m 0755 "$dir"
 # a second Setup would take the first one's FIFO and private folder
 exec 9>"$dir/lock"
 flock -n 9 || exit 0
-rm -f "$requests" "$dir/rescue"
+rm -f "$requests" "$dir/rescue" "$dir/osk-on"
 mkfifo -m 0600 "$requests"
 
 flag_on() {
@@ -97,7 +100,17 @@ hyprland_offline() {
 
 {
     echo "osk=$(osk_available && echo 1 || echo 0)"
+    # a keyboard reports repeat and lights besides its keys; power buttons,
+    # headsets and remotes do not
+    echo "keyboard=$(grep -qiE '^B: EV=12001[0-9a-f]$' "${RAYE_INPUT_DEVICES:-/proc/bus/input/devices}" && echo 1 || echo 0)"
     echo "desktop=$desktop"
+    # the reader may talk already: Win+Alt+S on the desktop starts it too
+    pgrep -u "$(id -u)" -x orca >/dev/null && echo "reader=1"
+    for wish in $(sed -n 's/^access=//p' "$dir/choices" 2>/dev/null | tr , ' '); do
+        case $wish in
+            osk | reader) echo "start_$wish=1" ;;
+        esac
+    done
     echo "hyprland_offline=$(hyprland_offline && echo 1 || echo 0)"
     if flag_on && [ -n "$(account_server)" ]; then
         echo "account_preview=1"

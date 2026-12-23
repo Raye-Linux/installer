@@ -1154,6 +1154,18 @@ msgid "If this PC is lost or stolen, nobody can read your files without this pas
 msgstr "Ha a számítógép elvész vagy ellopják, e jelszó nélkül senki nem olvashatja a fájljait."
 
 # Machine translation (2026-12), please review.
+#. diskKeyboardLine
+msgctxt "words:diskKeyboardLine"
+msgid "You need a keyboard plugged in to type this password at every start."
+msgstr "Csatlakoztatott billentyűzet kell ahhoz, hogy minden indításkor beírja ezt a jelszót."
+
+# Machine translation (2026-12), please review.
+#. rowChosen
+msgctxt "words:rowChosen"
+msgid "%1, selected"
+msgstr "%1, kiválasztva"
+
+# Machine translation (2026-12), please review.
 #. diskPassLabel
 msgctxt "words:diskPassLabel"
 msgid "Disk password"

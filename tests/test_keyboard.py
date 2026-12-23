@@ -212,3 +212,50 @@ def test_the_menu_hides_the_row_until_the_flag_says_otherwise():
                     NAVIGATION, re.S)
     assert row, "the on-screen keyboard row is gone"
     assert "visible: bar.hasKeyboard" in row.group(0), row.group(0)
+
+
+# ---- what the pages are told about keyboard and screen reader
+
+def flags(tmp_path, devices="", access=None, talking=False):
+    """The flags raye-setup-run writes, from its own block."""
+    for name, body in {"pgrep": f"exit {0 if talking else 1}", "sudo": "exit 1"}.items():
+        fake = tmp_path / name
+        fake.write_text(f"#!/bin/sh\n{body}\n")
+        fake.chmod(0o755)
+    (tmp_path / "devices").write_text(devices)
+    if access is not None:
+        (tmp_path / "choices").write_text(f"name=pc\naccess={access}\n")
+    block = "{\n    echo \"osk=" + RUN_TEXT.split("{\n    echo \"osk=", 1)[1].split('} > "$dir/flags"', 1)[0] + "}"
+    stubs = "osk_available() { false; }; hyprland_offline() { false; }; flag_on() { false; }; desktop=0; dir=$1\n"
+    out = subprocess.run(["bash", "-uc", stubs + block, "x", str(tmp_path)], capture_output=True, text=True,
+                         env={"PATH": f"{tmp_path}:/usr/bin:/bin", "RAYE_INPUT_DEVICES": str(tmp_path / "devices")})
+    assert out.returncode == 0, out.stderr
+    return dict(line.split("=", 1) for line in out.stdout.splitlines())
+
+
+POWER_BUTTON = 'N: Name="Power Button"\nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\n'
+MOUSE = 'N: Name="USB Mouse"\nB: EV=17\nB: KEY=1f0000 0 0 0 0\n\n'
+KEYBOARD = 'N: Name="AT Translated Set 2 keyboard"\nB: PROP=0\nB: EV=120013\nB: LED=7\n\n'
+
+
+def test_the_pages_know_whether_a_keyboard_is_plugged_in(tmp_path):
+    assert flags(tmp_path, POWER_BUTTON + MOUSE)["keyboard"] == "0"
+    assert flags(tmp_path, POWER_BUTTON + KEYBOARD + MOUSE)["keyboard"] == "1"
+
+
+def test_a_reader_that_talks_already_is_known(tmp_path):
+    assert "reader" not in flags(tmp_path)
+    assert flags(tmp_path, talking=True)["reader"] == "1"
+
+
+def test_help_asked_for_in_net_install_starts_in_setup(tmp_path):
+    both = flags(tmp_path, access="osk,reader")
+    assert both["start_osk"] == "1" and both["start_reader"] == "1"
+    one = flags(tmp_path, access="reader")
+    assert one["start_reader"] == "1" and "start_osk" not in one
+
+
+def test_nothing_else_in_the_choices_becomes_a_flag(tmp_path):
+    found = flags(tmp_path, access="contrast,osk;reboot,desktop")
+    assert not [name for name in found if name.startswith("start_")]
+    assert found["desktop"] == "0"

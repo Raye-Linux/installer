@@ -98,6 +98,21 @@ RayeFrame {
     }
 
     function choose(index) {
+    // no keyboard is plugged in, or the on-screen one is in use
+    property bool noKeyboard: false
+    property bool onScreen: false
+    readonly property bool keyboardNeeded: noKeyboard || onScreen
+    Timer {
+        running: page.index === ViewManager.currentStepIndex
+        interval: 1000
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            Requests.flags(found => page.noKeyboard = found.keyboard === "0")
+            Requests.read("osk-on", text => page.onScreen = text.trim() === "1")
+        }
+    }
+
         diskIndex = index
         picks.checkState = Qt.Unchecked
         optionIndex = -1
@@ -419,6 +434,16 @@ RayeFrame {
                 Layout.topMargin: 4
                 visible: encrypt.checked
                 columns: 2
+            // the PC asks for it before anything can show an on-screen keyboard
+            Text {
+                objectName: "keyboardLine"
+                Layout.fillWidth: true
+                visible: encrypt.visible && page.keyboardNeeded
+                text: S.t(page.lang, "diskKeyboardLine")
+                font: Theme.body
+                color: Theme.textPrimary
+                wrapMode: Text.WordWrap
+            }
                 columnSpacing: 12
                 rowSpacing: 6
                 FieldLabel {
