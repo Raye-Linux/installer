@@ -285,6 +285,21 @@ Item {
             PlasmaNM.World.connectivity = 3
             compare(page.also, t("limited") )
         }
+        function test_a_state_that_passes_by_is_not_said() {
+            PlasmaNM.World.wireless = false
+            PlasmaNM.World.wired = true
+            PlasmaNM.World.connectivity = 4
+            const page = load("Network", "network")
+            const online = page.also
+            tryCompare(page, "told", online, 2000)
+            PlasmaNM.World.connectivity = 3
+            const passing = page.also
+            wait(200)
+            verify(page.told !== passing, "said at once")
+            PlasmaNM.World.connectivity = 1
+            verify(page.also !== passing)
+            tryCompare(page, "told", page.also, 3000)
+        }
         function test_the_last_page_says_what_is_on_it() {
             const page = load("Done", "done")
             verify(page.also.indexOf(t("restartIn", [15])) === 0, page.also)
