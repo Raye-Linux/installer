@@ -18,6 +18,7 @@ import org.raye.setup
 
 import "../strings.js" as S
 import "../components"
+import "../components/Requests.js" as Requests
 
 RayeFrame {
     id: page
@@ -119,7 +120,16 @@ RayeFrame {
             wifiInUse = ""
     }
 
+    // Net Install downloads Raye: no way on without the internet
+    property bool needed: false
+    readonly property bool ready: online || !needed
+    onReadyChanged: gate()
+    function gate() { Requests.write("network-ready", ready ? "1" : "0") }
     onShown: (backward) => {
+        Requests.flags(found => {
+            needed = found.needs_network === "1"
+            gate()
+        })
         handler.requestScan()
     }
 
@@ -376,7 +386,7 @@ RayeFrame {
         }
 
         LinkButton {
-            visible: !page.online
+            visible: !page.online && !page.needed
             text: S.t(page.lang, "noInternet")
             onClicked: ViewManager.next()
         }

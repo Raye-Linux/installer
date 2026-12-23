@@ -216,7 +216,7 @@ def test_the_menu_hides_the_row_until_the_flag_says_otherwise():
 
 # ---- what the pages are told about keyboard and screen reader
 
-def flags(tmp_path, devices="", access=None, talking=False):
+def flags(tmp_path, devices="", access=None, talking=False, network=None):
     """The flags raye-setup-run writes, from its own block."""
     for name, body in {"pgrep": f"exit {0 if talking else 1}", "sudo": "exit 1"}.items():
         fake = tmp_path / name
@@ -225,6 +225,8 @@ def flags(tmp_path, devices="", access=None, talking=False):
     (tmp_path / "devices").write_text(devices)
     if access is not None:
         (tmp_path / "choices").write_text(f"name=pc\naccess={access}\n")
+    if network is not None:
+        (tmp_path / "choices").write_text(f"name=pc\nnetwork={network}\n")
     block = "{\n    echo \"osk=" + RUN_TEXT.split("{\n    echo \"osk=", 1)[1].split('} > "$dir/flags"', 1)[0] + "}"
     stubs = "osk_available() { false; }; hyprland_offline() { false; }; flag_on() { false; }; desktop=0; dir=$1\n"
     out = subprocess.run(["bash", "-uc", stubs + block, "x", str(tmp_path)], capture_output=True, text=True,
@@ -253,6 +255,12 @@ def test_help_asked_for_in_net_install_starts_in_setup(tmp_path):
     assert both["start_osk"] == "1" and both["start_reader"] == "1"
     one = flags(tmp_path, access="reader")
     assert one["start_reader"] == "1" and "start_osk" not in one
+
+
+def test_only_net_install_needs_the_internet(tmp_path):
+    assert "needs_network" not in flags(tmp_path)
+    assert "needs_network" not in flags(tmp_path, network="optional")
+    assert flags(tmp_path, network="required")["needs_network"] == "1"
 
 
 def test_nothing_else_in_the_choices_becomes_a_flag(tmp_path):

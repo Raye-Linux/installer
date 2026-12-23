@@ -193,6 +193,18 @@ Item {
             compare(root.written["answer-hostname"], "living-room")
         }
 
+        function test_net_install_waits_for_the_internet() {
+            PlasmaNM.World.wireless = false
+            PlasmaNM.World.wired = true
+            PlasmaNM.World.rows = []
+            PlasmaNM.World.connectivity = 1
+            const page = load("Network", "network")
+            compare(root.written["network-ready"], "1")
+            page.needed = true
+            compare(root.written["network-ready"], "0")
+            PlasmaNM.World.connectivity = 4
+            compare(root.written["network-ready"], "1")
+        }
         function test_wifi_password_data() { return ways(["keyField"]) }
         function test_wifi_password(data) {
             PlasmaNM.World.connectivity = 1
