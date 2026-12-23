@@ -113,6 +113,23 @@ private slots:
         QCOMPARE(seen, QStringList({"close", "next", "access", "erase", "disk"}));
     }
 
+    void theReadersKeysAreHeardFromEveryPart()
+    {
+        Setup s;
+        build(s, {"disk erase"});
+        int asked = 0;
+        connect(s.path, &KeyboardPath::readerAsked, this, [&asked] { ++asked; });
+        s.key(Qt::Key_S, Qt::MetaModifier | Qt::AltModifier);
+        QCOMPARE(asked, 1);
+        for (int part = 2; part < 7; ++part) { // the page, both bars, the page again
+            s.key(Qt::Key_Tab);
+            s.key(Qt::Key_S, Qt::MetaModifier | Qt::AltModifier);
+            QCOMPARE(asked, part);
+        }
+        s.key(Qt::Key_S);
+        QCOMPARE(asked, 6);
+    }
+
     void aPageWithNothingToChooseIsPassedBy()
     {
         Setup s;

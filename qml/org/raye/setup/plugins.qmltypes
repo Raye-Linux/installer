@@ -91,5 +91,6 @@ Module {
         exportMetaObjectRevisions: [256]
         Property { name: "step"; type: "int"; notify: "stepChanged" }
         Signal { name: "stepChanged" }
+        Signal { name: "readerAsked" }
     }
 }

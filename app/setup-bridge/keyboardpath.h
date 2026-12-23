@@ -36,6 +36,8 @@ public:
 
 Q_SIGNALS:
     void stepChanged();
+    // Win+Alt+S: a Shortcut in a bar never hears a key
+    void readerAsked();
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
