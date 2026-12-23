@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import re
+import time
 import pathlib
 import shutil
 import subprocess
@@ -362,3 +363,29 @@ def test_the_mark_of_an_unfinished_copy_goes_with_the_last_step(tmp_path):
     (tmp_path / ".raye-unfinished").touch()
     subprocess.run(["sh", str(REPO / "usr/libexec/raye-install-logs"), str(tmp_path)], check=True)
     assert not (tmp_path / ".raye-unfinished").exists()
+
+
+# ------------------------------------------------------ the stick taken out
+def test_a_stick_taken_out_is_said_and_the_restart_needs_no_program(tmp_path):
+    blocks, tools, trigger = tmp_path / "block", tmp_path / "tools", tmp_path / "sysrq"
+    (blocks / "sdb1").mkdir(parents=True)
+    tools.mkdir()
+    (tools / "findmnt").write_text("#!/bin/sh\necho /dev/sdb1\n")
+    (tools / "findmnt").chmod(0o755)
+    trigger.touch()
+    watch = subprocess.Popen(["bash", str(REPO / "usr/libexec/raye-stick-watch"), str(tmp_path)],
+                             env={"PATH": f"{tools}:/usr/bin:/bin", "RAYE_BLOCKS": str(blocks), "RAYE_SYSRQ": str(trigger)})
+    try:
+        time.sleep(1.5)
+        assert not (tmp_path / "stick").exists()
+        # from here on nothing can be started
+        for tool in tools.iterdir():
+            tool.unlink()
+        (blocks / "sdb1").rmdir()
+        time.sleep(2)
+        assert (tmp_path / "stick").read_text() == "gone\n" and trigger.read_text() == ""
+        (tmp_path / "stick-restart").write_text("1")
+        assert watch.wait(10) == 0
+        assert trigger.read_text() == "b\n"
+    finally:
+        watch.kill()

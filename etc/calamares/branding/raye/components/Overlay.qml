@@ -15,6 +15,8 @@ Window {
     // an item of the installer's window, to know which screen it is on
     property Item over
     property real dim: 0.72
+    // no click beside the box closes it
+    property bool stays: false
     default property alias card: holder.data
 
     function showOver() {
@@ -43,7 +45,7 @@ Window {
         opacity: overlay.dim
         MouseArea {
             anchors.fill: parent
-            onClicked: overlay.hide()
+            onClicked: if (!overlay.stays) overlay.hide()
         }
     }
     Item {

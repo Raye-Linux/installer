@@ -1,0 +1,38 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Sees the USB stick Raye runs from being taken out, and restarts the PC when
+# the person has read it.
+#
+#   raye-stick-watch <folder>
+#
+# <folder>/stick says "gone" from then on; Setup shows it (calamares-sidebar.qml)
+# and answers with <folder>/stick-restart. Without the stick no program can be
+# loaded any more: from here to the end only the shell's own words are used,
+# and the kernel does the restart after writing what waits for the disk.
+set -u
+dir=${1:?"usage: raye-stick-watch <folder>"}
+blocks=${RAYE_BLOCKS:-/sys/class/block}
+trigger=${RAYE_SYSRQ:-/proc/sysrq-trigger}
+
+# Setup started again: the first one still watches
+exec 9>"$dir/stick-lock"
+flock -n 9 || exit 0
+rm -f "$dir/stick" "$dir/stick-restart"
+source=$(findmnt -nro SOURCE /cdrom) || exit 0
+name=${source##*/}
+[ -e "$blocks/$name" ] || exit 0
+# a disc drive stays when its disc is taken out, and does not come loose
+case $name in sr*|loop*) exit 0 ;; esac
+
+mkfifo "$dir/stick-wait" 2>/dev/null
+exec 3<>"$dir/stick-wait"
+pause() { read -r -t 1 _ <&3; }
+
+while [ -e "$blocks/$name" ]; do pause; done
+echo gone > "$dir/stick"
+while [ ! -e "$dir/stick-restart" ]; do pause; done
+echo s > "$trigger"
+pause; pause
+echo u > "$trigger"
+pause
+echo b > "$trigger"

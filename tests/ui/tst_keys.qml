@@ -145,6 +145,17 @@ Item {
             compare(heard, 1)
         }
 
+        function test_a_stick_taken_out_opens_a_box_that_stays() {
+            const made = Qt.createComponent("../../etc/calamares/branding/raye/calamares-sidebar.qml")
+            compare(made.status, Component.Ready, made.errorString())
+            const bar = made.createObject(root, { width: 1280 })
+            const box = Array.from(bar.data).find(item => item.objectName === "stickBox")
+            verify(box && !box.visible && box.stays)
+            box.ask()
+            tryVerify(() => box.visible)
+            box.hide()
+            bar.destroy()
+        }
         function test_language() {
             const page = load("Language", "language")
             const list = reach("the languages", t("languageTitle"))

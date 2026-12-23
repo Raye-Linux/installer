@@ -148,6 +148,8 @@ check_media() {
     checker=$!
 }
 check_media
+# not the lock (9) either
+sudo -n /usr/libexec/raye-stick-watch "$dir" >/dev/null 2>&1 9>&- &
 
 keyboard() {
     local layouts=$1 variants=${2:-}

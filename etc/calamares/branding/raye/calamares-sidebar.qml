@@ -234,4 +234,67 @@ Rectangle {
             }
         }
     }
+
+    // The stick was taken out: nothing can be read from it any more, so this
+    // box is made at the start and needs nothing new (raye-stick-watch).
+    Timer {
+        interval: 1000
+        repeat: true
+        running: !stickBox.visible
+        onTriggered: Requests.read("stick", text => {
+            if (text.trim() === "gone" && !stickBox.visible)
+                stickBox.ask()
+        })
+    }
+    Overlay {
+        id: stickBox
+        objectName: "stickBox"
+        over: bar
+        stays: true
+        title: bar.t("stickGoneTitle")
+
+        function ask() {
+            quitBox.hide()
+            showOver()
+            stickRestart.forceActiveFocus(Qt.OtherFocusReason)
+            stickRestart.Accessible.announce(stickText.text, Accessible.Assertive)
+        }
+
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(480, parent.width - 48)
+            height: stickBody.implicitHeight + 2 * 28
+            radius: Theme.radiusCard
+            color: Qt.alpha(Theme.surface, 1)
+            border.color: Theme.surfaceStroke
+            ColumnLayout {
+                id: stickBody
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 28 }
+                spacing: 12
+                Text {
+                    Layout.fillWidth: true
+                    text: bar.t("stickGoneTitle")
+                    font: Theme.subtitle
+                    color: Theme.textPrimary
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    id: stickText
+                    Layout.fillWidth: true
+                    text: bar.t("stickGoneText")
+                    font: Theme.body
+                    color: Theme.textSecondary
+                    wrapMode: Text.WordWrap
+                }
+                PrimaryButton {
+                    id: stickRestart
+                    objectName: "stickRestart"
+                    Layout.topMargin: 12
+                    Layout.alignment: Qt.AlignRight
+                    text: bar.t("restartNow")
+                    onClicked: { enabled = false; Requests.write("stick-restart", "1") }
+                }
+            }
+        }
+    }
 }
