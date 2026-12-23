@@ -216,6 +216,52 @@ Item {
             verify(shown(page).indexOf(S.t(page.lang, "couldNotConnect", ["Home"])) >= 0, "no message about the refusal")
         }
 
+        // NetworkManager does not always say that it failed: the network goes
+        // back to unconnected, and the key could never be typed again
+        function test_a_refused_key_can_be_typed_again_data() {
+            return [{ tag: "key just typed", saved: "" }, { tag: "key saved before", saved: "/c/9" }]
+        }
+        function test_a_refused_key_can_be_typed_again(data) {
+            const page = network(1, true, false, [Object.assign(wifiRow("Home", 0), { ConnectionPath: data.saved, SecurityType: 2 })])
+            const list = named(page, "wifiList")
+            const state = value => { list.model.setProperty(0, "ConnectionState", value); wait(20) }
+            page.calm = 50
+            list.itemAtIndex(0).keyRow.clicked()
+            if (data.saved === "") {
+                verify(named(page, "keyRow").visible)
+                named(page, "keyField").text = "wrong key"
+                named(page, "joinButton").clicked()
+            }
+            verify(!named(page, "keyRow").visible)
+            if (data.saved === "")
+                list.model.setProperty(0, "ConnectionPath", "/c/9")
+            state(1)
+            verify(named(page, "joiningLine").visible)
+            state(4)
+            tryVerify(() => !named(page, "joiningLine").visible, 1000, "still says it is connecting")
+            verify(named(page, "keyRow").visible, "no box to type the key again")
+            verify(shown(page).indexOf(S.t(page.lang, "couldNotConnect", ["Home"])) >= 0, "no word about it")
+            const handler = named(page, "nmHandler")
+            compare(handler.removed.length, data.saved === "" ? 1 : 0, "the refused key stays saved")
+            named(page, "keyField").text = "right key"
+            named(page, "joinButton").clicked()
+            compare(named(page, "nmHandler").joined.slice(-1)[0], "right key")
+            state(1)
+            state(2)
+            verify(!named(page, "keyRow").visible)
+            compare(page.failed, "")
+        }
+        function test_a_connection_that_never_answers_gives_the_key_box_back() {
+            const page = network(1, true, false, [Object.assign(wifiRow("Home", 0), { ConnectionPath: "", SecurityType: 2 })])
+            page.patience = 200
+            named(page, "wifiList").itemAtIndex(0).keyRow.clicked()
+            named(page, "keyField").text = "some key"
+            named(page, "joinButton").clicked()
+            verify(!named(page, "keyRow").visible)
+            tryVerify(() => named(page, "keyRow").visible, 2000)
+            compare(page.failed, "Home")
+        }
+
         // ---- bottom bar: the accessibility icon sits in the middle of its
         // square, and the square is what answers a click (2026-11-21 photo)
         function test_the_accessibility_icon_is_centered_in_its_button() {
