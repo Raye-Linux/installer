@@ -28,12 +28,11 @@ its X11 clients. Window::setVirtualKeyboardGeometry (window.cpp:3061, the
 base class, so X11 windows too) moves the window up so the panel does not
 cover the field.
 
-The limit is textToKey (inputmethod.cpp:54): the committed text goes
-through QKeySequence::fromString and then needs a keycode IN THE CURRENT
-XKB LAYOUT; with none it returns {} and the character is dropped without a
-word. A keyboard that silently loses characters in a password field is
-worse than no keyboard, which is why this file only guards the gate --
-nothing here claims the feature works.
+Since then (kwin 6.6.7, inputmethod.cpp forwardKeySym): a character the
+keyboard layout does not have is sent through a keymap made for it, so none
+is lost. The panel still shows for touch and pen only unless
+KWIN_IM_SHOW_ALWAYS=1, and a window that reports no text field has to ask
+with forceActivate.
 
 Nothing ships one today: iso/packages/raye-base names keyboard-configuration
 and console-setup and no on-screen keyboard, plasma-keyboard is not in
@@ -139,10 +138,70 @@ def test_the_panel_never_comes_up_uninvited():
     assert re.search(r"^InputMethod\[\$e\]=/\S+\.desktop$", KWINRC, re.M)
 
 
-def test_turning_it_on_sets_enabled_before_active():
-    """setActive(true) returns at once while m_enabled is false."""
-    body = shell_function("osk")
-    assert body.index("VirtualKeyboard enabled") < body.index("VirtualKeyboard active"), body
+def press(tmp_path, word, visible_after, looks=0):
+    """Run the real osk function against a busctl that says the panel is
+    visible once forceActivate was called often enough, and `looks` looks
+    after that: the calls made."""
+    calls, stub = tmp_path / "calls", tmp_path / "busctl"
+    calls.write_text("")
+    stub.write_text(f"""#!/bin/bash
+printf '%s\\n' "$*" >> {calls}
+case "$*" in *" visible") [ "$(grep -c forceActivate {calls})" -ge {visible_after} ] &&
+    [ "$(grep -c visible {calls})" -gt {looks} ] && echo "b true" || echo "b false" ;; esac
+""")
+    stub.chmod(0o755)
+    subprocess.run(["bash", "-c", f"PATH={tmp_path}:$PATH; sleep() {{ :; }}\n" + shell_function("osk") + f"osk {word}"],
+                   check=True, timeout=20)
+    return [c.split("VirtualKeyboard ", 1)[1].replace("org.kde.kwin.VirtualKeyboard ", "")
+            for c in calls.read_text().splitlines()]
+
+
+def test_turning_it_on_only_starts_its_program(tmp_path):
+    """It covers the buttons of Setup: it comes with a text field."""
+    assert press(tmp_path, "on", 1) == ["enabled b true"]
+
+
+def test_a_text_field_asks_until_the_keyboard_is_there(tmp_path):
+    """setActive(true) returns at once while m_enabled is false, and the
+    keyboard's program needs a moment to start: one early call shows nothing."""
+    made = press(tmp_path, "show", 3)
+    assert made[0] == "enabled b true"
+    assert made.count("forceActivate") == 3, made
+
+
+def test_a_keyboard_that_is_there_is_left_alone(tmp_path):
+    """KWin puts it away when it is asked for a second time."""
+    assert press(tmp_path, "show", 0).count("forceActivate") == 0
+
+
+def test_a_keyboard_on_its_way_is_not_asked_for_again(tmp_path):
+    """On a slow PC the panel takes a second: the next call would hide it."""
+    assert press(tmp_path, "show", 1, looks=8).count("forceActivate") == 1
+
+
+def test_a_keyboard_that_never_comes_does_not_hold_setup(tmp_path):
+    assert press(tmp_path, "show", 999).count("forceActivate") == 4
+
+
+def test_leaving_the_field_puts_it_away_and_keeps_it_ready(tmp_path):
+    assert press(tmp_path, "hide", 0) == ["active b false"]
+
+
+def test_turning_it_off_puts_it_away(tmp_path):
+    assert press(tmp_path, "off", 0) == ["active b false", "enabled b false"]
+
+
+def test_the_bar_of_every_page_watches_the_text_fields():
+    """KeyboardRoom's own work is tested in app/setup-bridge."""
+    assert re.search(r"KeyboardRoom \{\s+active: bar\.keyboardOn", NAVIGATION)
+    assert 'wanted ? "osk show" : "osk hide"' in NAVIGATION
+
+
+def test_a_mouse_is_enough_to_see_it():
+    """KWin shows the panel for touch and pen only, unless this is set."""
+    session = (REPO / "usr/libexec/raye-setup-session").read_text()
+    assert session.index("export KWIN_IM_SHOW_ALWAYS=1") < session.index("    kwin_wayland --xwayland")
+    assert "unset KWIN_COMPOSE KWIN_IM_SHOW_ALWAYS" in session
 
 
 def test_the_menu_hides_the_row_until_the_flag_says_otherwise():

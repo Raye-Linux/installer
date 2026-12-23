@@ -20,6 +20,9 @@ export QT_QPA_PLATFORM=wayland
 mkdir -p "$HOME/.config"
 cp /usr/share/raye/setup/kwinrc "$HOME/.config/kwinrc"
 
+# KWin shows the on-screen keyboard for touch and pen only without this
+export KWIN_IM_SHOW_ALWAYS=1
+
 grep -qw nomodeset /proc/cmdline && export QT_QUICK_BACKEND=software KWIN_COMPOSE=Q
 
 dir=${RAYE_SETUP_DIR:-/run/raye-setup}
@@ -52,7 +55,7 @@ kill "$watcher" 2>/dev/null
 
 if [ -e "$dir/rescue" ] || [ ! -e "$dir/shown" ]; then
     rm -f "$HOME/.config/kwinrc"
-    unset KWIN_COMPOSE
+    unset KWIN_COMPOSE KWIN_IM_SHOW_ALWAYS
     mkdir -p "$HOME/.config/autostart"
     cat > "$HOME/.config/autostart/raye-install.desktop" <<'EOF'
 [Desktop Entry]

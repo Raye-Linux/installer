@@ -142,10 +142,31 @@ keyboard() {
 }
 
 osk() {
-    local on=false
-    [ "$1" = on ] && on=true
-    busctl --user set-property org.kde.KWin /VirtualKeyboard org.kde.kwin.VirtualKeyboard enabled b "$on"
-    busctl --user set-property org.kde.KWin /VirtualKeyboard org.kde.kwin.VirtualKeyboard active b "$on"
+    local vk="org.kde.KWin /VirtualKeyboard org.kde.kwin.VirtualKeyboard" i
+    case $1 in
+        off)
+            busctl --user set-property $vk active b false
+            busctl --user set-property $vk enabled b false
+            return ;;
+        hide)
+            busctl --user set-property $vk active b false
+            return ;;
+    esac
+    # KWin starts the keyboard's program here; it shows with the first field
+    busctl --user set-property $vk enabled b true
+    [ "$1" = show ] || return 0
+    # Setup is an X11 window: it can't tell KWin about its text fields, so
+    # the keyboard has to be asked for, and its program needs a moment
+    # asked for again while it is there or on its way, it goes away
+    for i in {0..39}; do
+        [ "$(busctl --user get-property $vk visible)" = "b true" ] && return
+        if [ $((i % 10)) = 0 ]; then
+            busctl --user set-property $vk active b false
+            busctl --user call $vk forceActivate
+        fi
+        sleep 0.15
+    done
+    return 0
 }
 
 # "Sign in with my Raye account": the browser sign-in of raye-accountd

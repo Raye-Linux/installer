@@ -67,4 +67,18 @@ Module {
         Method { name: "cancelInstall" }
         Method { name: "refreshAvailability" }
     }
+    Component {
+        file: "keyboardroom.h"
+        name: "KeyboardRoom"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["org.raye.setup/KeyboardRoom 1.0"]
+        exportMetaObjectRevisions: [256]
+        Property { name: "active"; type: "bool"; notify: "activeChanged" }
+        Property { name: "background"; type: "QColor" }
+        Property { name: "wanted"; type: "bool"; isReadonly: true; notify: "wantedChanged" }
+        Signal { name: "activeChanged" }
+        Signal { name: "wantedChanged" }
+        Signal { name: "askedAgain" }
+    }
 }
