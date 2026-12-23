@@ -102,7 +102,7 @@ endif()
 # hides the opposite mistake: a renamed or deleted file simply stops
 # being found, and the suite stays green on fewer checks. Both files are
 # named here so CMake stops when one moves.
-foreach(raye_qml_test tst_setup.qml tst_firstrun.qml tst_pages.qml tst_disk.qml tst_user.qml tst_typed.qml)
+foreach(raye_qml_test tst_setup.qml tst_firstrun.qml tst_pages.qml tst_disk.qml tst_user.qml tst_typed.qml tst_keys.qml)
     if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${raye_qml_test}")
         message(FATAL_ERROR "tests/ui/${raye_qml_test} is gone: the runner takes the \
 whole folder, so its checks would vanish without failing anything")

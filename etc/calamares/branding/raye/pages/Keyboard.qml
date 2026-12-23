@@ -80,19 +80,16 @@ RayeFrame {
             Accessible.name: placeholderText
         }
 
-        ListView {
+        PickList {
             id: layouts
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: page.picking !== "variant"
-            clip: true
             focus: visible
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: page.title
             model: config.keyboardLayoutsModel
-            currentIndex: page.picking === "layout" ? config.keyboardLayoutsModel.currentIndex : -1
+            chosenIndex: page.picking === "layout" ? config.keyboardLayoutsModel.currentIndex : -1
 
             delegate: ListRow {
                 required property int index
@@ -138,18 +135,15 @@ RayeFrame {
             }
         }
 
-        ListView {
+        PickList {
             id: variants
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: page.picking === "variant"
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: S.t(page.lang, "variant")
             model: config.keyboardVariantsModel
-            currentIndex: config.keyboardVariantsModel.currentIndex
+            chosenIndex: config.keyboardVariantsModel.currentIndex
             delegate: ListRow {
                 required property int index
                 required property string label
@@ -192,6 +186,7 @@ RayeFrame {
             LinkButton {
                 visible: variants.count > 1
                 text: S.t(page.lang, "change")
+                Accessible.name: S.t(page.lang, "variant") + ", " + text
                 onClicked: page.picking = "variant"
             }
         }
@@ -221,6 +216,7 @@ RayeFrame {
             LinkButton {
                 visible: page.secondKey !== ""
                 text: S.t(page.lang, "remove")
+                Accessible.name: page.secondLabel + ", " + text
                 onClicked: {
                     page.secondKey = ""
                     page.secondLabel = ""

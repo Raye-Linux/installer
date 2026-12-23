@@ -89,19 +89,16 @@ RayeFrame {
         }
 
         // every language Calamares is translated into, each in its own name
-        ListView {
+        PickList {
             id: languages
             Layout.fillWidth: true
             Layout.fillHeight: true
-            clip: true
             focus: true
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: page.title
             model: config.languagesModel
-            currentIndex: config.localeIndex
-            Component.onCompleted: positionViewAtIndex(currentIndex, ListView.Center)
+            chosenIndex: config.localeIndex
+            Component.onCompleted: positionViewAtIndex(chosenIndex, ListView.Center)
 
             delegate: ListRow {
                 required property int index
@@ -119,7 +116,6 @@ RayeFrame {
                 highlighted: index === config.localeIndex
                 onClicked: page.choose(index)
             }
-            Keys.onReturnPressed: page.choose(currentIndex)
         }
 
         Text {

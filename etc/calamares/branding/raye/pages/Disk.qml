@@ -16,6 +16,7 @@ import io.calamares.ui 1.0
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Window
 import QtQuick.Templates as T
 import org.raye.setup
 
@@ -97,7 +98,6 @@ RayeFrame {
             daemonBridge.probe()
     }
 
-    function choose(index) {
     // no keyboard is plugged in, or the on-screen one is in use
     property bool noKeyboard: false
     property bool onScreen: false
@@ -113,6 +113,7 @@ RayeFrame {
         }
     }
 
+    function choose(index) {
         diskIndex = index
         picks.checkState = Qt.Unchecked
         optionIndex = -1
@@ -141,6 +142,7 @@ RayeFrame {
         const index = asking
         asking = -1
         confirmBox.hide()
+        page.Window.window.requestActivate()
         if (yes && index >= 0)
             pick(index)
     }
@@ -177,6 +179,8 @@ RayeFrame {
         ScrollBar.vertical: ScrollBar {
             policy: scroller.contentHeight > scroller.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
         }
+
+        FollowFocus { view: scroller }
 
         ColumnLayout {
             id: column
@@ -427,13 +431,9 @@ RayeFrame {
                 Layout.topMargin: 4
                 visible: page.disk !== null
                 text: S.t(page.lang, "diskEncrypt")
+                Accessible.description: page.keyboardNeeded ? S.t(page.lang, "diskKeyboardLine") : ""
                 onToggled: { page.save(); if (checked) pass.forceActiveFocus() }
             }
-            GridLayout {
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                visible: encrypt.checked
-                columns: 2
             // the PC asks for it before anything can show an on-screen keyboard
             Text {
                 objectName: "keyboardLine"
@@ -444,6 +444,11 @@ RayeFrame {
                 color: Theme.textPrimary
                 wrapMode: Text.WordWrap
             }
+            GridLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                visible: encrypt.checked
+                columns: 2
                 columnSpacing: 12
                 rowSpacing: 6
                 FieldLabel {
@@ -463,7 +468,7 @@ RayeFrame {
                     objectName: "password"
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Accessible.name: S.t(page.lang, "diskPassLabel")
+                    label: S.t(page.lang, "diskPassLabel")
                     error: page.passShown !== "" && text.length < Logic.PASSPHRASE_MINIMUM
                     onTextChanged: page.save()
                 }
@@ -472,7 +477,7 @@ RayeFrame {
                     objectName: "passwordAgain"
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    Accessible.name: S.t(page.lang, "diskPassAgainLabel")
+                    label: S.t(page.lang, "diskPassAgainLabel")
                     error: page.passShown !== "" && pass.text.length >= Logic.PASSPHRASE_MINIMUM
                     errorText: page.passShown
                     onTextChanged: page.save()
@@ -517,6 +522,7 @@ RayeFrame {
             MouseArea { anchors.fill: parent }
             Accessible.role: Accessible.AlertMessage
             Accessible.name: page.question ? page.question.title : ""
+            Accessible.description: page.question ? page.question.text + " " + (page.question.note || "") : ""
 
             ColumnLayout {
                 id: box

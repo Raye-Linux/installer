@@ -336,7 +336,9 @@ TestCase {
         for (const key of ["diskPassLabel", "diskPassAgainLabel"])
             verify(words.indexOf(S.t(data.lang, key)) >= 0, key + " is not on the page: " + words)
         const first = named(made, "password")
-        compare(first.placeholderText, "", "the name is over the box, not inside it")
+        verify(!first.placeholderShown, "the name is over the box, not inside it")
+        // Qt 6.10 passes only the placeholder of a password to a screen reader
+        compare(first.placeholderText, S.t(data.lang, "diskPassLabel"))
         compare(first.Accessible.name, S.t(data.lang, "diskPassLabel"))
     }
     function test_the_disk_password_can_be_shown() {

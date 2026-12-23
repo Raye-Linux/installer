@@ -89,7 +89,7 @@ RayeFrame {
                 maximumLength: 12
                 inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhHiddenText
                 validator: RegularExpressionValidator { regularExpression: /[0-9]{0,12}/ }
-                Accessible.name: S.t(page.lang, "pin")
+                label: S.t(page.lang, "pin")
                 error: pin.text.length >= 4 && page.problem !== ""
                 onTextEdited: page.save()
             }
@@ -106,7 +106,7 @@ RayeFrame {
                 maximumLength: 12
                 inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhHiddenText
                 validator: RegularExpressionValidator { regularExpression: /[0-9]{0,12}/ }
-                Accessible.name: S.t(page.lang, "confirmPin")
+                label: S.t(page.lang, "confirmPin")
                 error: page.mismatch
                 onTextEdited: page.save()
             }

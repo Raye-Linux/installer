@@ -81,4 +81,15 @@ Module {
         Signal { name: "wantedChanged" }
         Signal { name: "askedAgain" }
     }
+    Component {
+        file: "keyboardpath.h"
+        name: "KeyboardPath"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        interfaces: ["QQmlParserStatus"]
+        exports: ["org.raye.setup/KeyboardPath 1.0"]
+        exportMetaObjectRevisions: [256]
+        Property { name: "step"; type: "int"; notify: "stepChanged" }
+        Signal { name: "stepChanged" }
+    }
 }

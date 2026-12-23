@@ -30,6 +30,10 @@ Item {
     property string illustration
     property string title
     property string text
+    // what else the page only shows (a warning, a state), for the screen
+    // reader: said after the title, and again when it changes
+    property string also
+    onAlsoChanged: if (index === ViewManager.currentStepIndex && also !== "" && !said.running) tell(also)
     // "en" or "fr": read again whenever the step moves, since the language
     // page can change it after every page has loaded
     property string lang: { ViewManager.currentStepIndex; ViewManager.nextLabel; return S.current(Qt.locale()) }
@@ -59,6 +63,7 @@ Item {
             backward = seen > now
             enter.enter(backward)
             shown(backward)
+            said.start()
         }
         seen = now
     }
@@ -67,6 +72,16 @@ Item {
         function onCurrentStepChanged() { frame.stepMoved() }
     }
     Component.onCompleted: stepMoved()
+
+    // The screen reader only follows the focus: say what page this is. A
+    // little later, or the button just pressed talks over it.
+    Timer {
+        id: said
+        interval: 400
+        onTriggered: if (frame.index === ViewManager.currentStepIndex) frame.say(frame.title.replace(/([^.?!])$/, "$1.") + " " + frame.text + " " + frame.also)
+    }
+    function tell(words) { heading.Accessible.announce(words, Accessible.Polite) }
+    function say(words) { heading.Accessible.announce(words, Accessible.Assertive) }
 
     SetupBackground {
         anchors.fill: parent
@@ -116,6 +131,8 @@ Item {
                 spacing: 0
 
                 Text {
+                    id: heading
+                    objectName: "pageTitle"
                     Layout.fillWidth: true
                     text: frame.title
                     font: Theme.title
