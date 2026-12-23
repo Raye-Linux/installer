@@ -1620,7 +1620,7 @@ msgstr "Натисніть клавішу Windows, щоб відкрити ме�
 #. tipStore
 msgctxt "words:tipStore"
 msgid "Get apps and games in one click from Raye Store."
-msgstr "Отримуйте програми та ігри в один клік із Крамниці Raye."
+msgstr "Отримуйте програми та ігри в один клік із Raye Store."
 
 #. tipFiles
 msgctxt "words:tipFiles"
