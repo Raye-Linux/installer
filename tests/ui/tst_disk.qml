@@ -257,6 +257,27 @@ TestCase {
     }
     // On the 2026-11-08 image "Use at least 8 characters." came up in
     // orange the moment the box was ticked, before one key was pressed.
+    function test_encrypting_needs_a_real_keyboard_data() {
+        return [{ tag: "keyboard", none: false, screen: false, said: false },
+                { tag: "no keyboard", none: true, screen: false, said: true },
+                { tag: "keyboard on the screen", none: false, screen: true, said: true }]
+    }
+    // the password is asked before anything can show keys on the screen
+    function test_encrypting_needs_a_real_keyboard(data) {
+        const made = page([blank()])
+        const line = named(made, "keyboardLine")
+        const box = named(made, "encrypt")
+        verify(line !== null && box !== null)
+        made.noKeyboard = data.none
+        made.onScreen = data.screen
+        wait(0)
+        compare(line.visible, data.said)
+        if (!data.said)
+            return
+        verify(!box.checked, "said before the box is ticked")
+        tryVerify(() => line.mapToItem(made, 0, 0).y >= box.mapToItem(made, 0, box.height).y - 1, 1000, "right under the choice")
+        compare(line.text, S.t(made.lang, "diskKeyboardLine"))
+    }
     function test_ticking_encrypt_blames_nothing_yet_data() {
         return [{ tag: "en", lang: "en" }, { tag: "fr", lang: "fr" }]
     }

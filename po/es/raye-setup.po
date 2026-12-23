@@ -984,6 +984,16 @@ msgctxt "words:diskEncryptLine"
 msgid "If this PC is lost or stolen, nobody can read your files without this password."
 msgstr "Si pierdes este PC o te lo roban, nadie podrá leer tus archivos sin esta contraseña."
 
+#. diskKeyboardLine
+msgctxt "words:diskKeyboardLine"
+msgid "You need a keyboard plugged in to type this password at every start."
+msgstr "Necesitas un teclado conectado para escribir esta contraseña en cada inicio."
+
+#. rowChosen
+msgctxt "words:rowChosen"
+msgid "%1, selected"
+msgstr "%1, seleccionado"
+
 #. diskPassLabel
 msgctxt "words:diskPassLabel"
 msgid "Disk password"
