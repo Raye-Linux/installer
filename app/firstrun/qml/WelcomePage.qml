@@ -141,8 +141,8 @@ Rectangle {
                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         accent: false
                         text: W.t(Theme.language, modelData.button)
-                        // four buttons, two names: a reader says which one this is
-                        Accessible.name: heading.text + ", " + text
+                        // three buttons say "Open Settings": a reader says which one this is
+                        Accessible.name: text + ", " + heading.text
                         Accessible.description: line.text
                         onClicked: page.appWanted(modelData.app, modelData.args)
                         onVisualFocusChanged: if (visualFocus) sheet.show(this)
