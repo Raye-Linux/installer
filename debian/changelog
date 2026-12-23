@@ -1,3 +1,12 @@
+calamares-settings-raye (4.0.0~dev2) resolute; urgency=medium
+
+  * The page with the recovery key fits small screens, so Done can always be
+    reached.
+  * Setup installs on disks sold as 20 GB and on PCs sold with 2 GB of memory.
+  * The welcome shows both desktop styles whole on a low screen.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 16:32:52 +0000
+
 calamares-settings-raye (4.0.0~dev1) resolute; urgency=medium
 
   * The welcome after the first sign-in is one page in a normal window: the
