@@ -917,8 +917,8 @@ msgstr "ez az az USB-meghajtó, amelyről a Raye elindult."
 # Machine translation (2026-12), please review.
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "túl kicsi. A Raye-nek legalább 28 GB szükséges."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "túl kicsi. A Raye-nek legalább 20 GB szükséges (40 GB ajánlott)."
 
 # Machine translation (2026-12), please review.
 #. diskBlockedInUse

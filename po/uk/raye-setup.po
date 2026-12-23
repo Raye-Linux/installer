@@ -786,8 +786,8 @@ msgstr "це USB-накопичувач, із якого запущено Raye."
 
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "замалий. Raye потрібно щонайменше 28 ГБ."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "замалий. Raye потрібно щонайменше 20 ГБ (рекомендовано 40 ГБ)."
 
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"

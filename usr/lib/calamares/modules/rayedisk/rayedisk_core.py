@@ -27,8 +27,8 @@ The rules that keep someone's data:
 MIB = 1024 ** 2
 GIB = 1024 ** 3
 
-# what welcomeq asks of the disk (requiredStorage)
-RAYE_MINIMUM = 25 * GIB
+# welcomeq asks for this with /boot and the EFI partition (requiredStorage)
+RAYE_MINIMUM = 15 * GIB
 ESP_SIZE = 1 * GIB
 # Windows creates its own at "100 MB", 95.37 MiB read as decimal
 ESP_MINIMUM = 64 * MIB

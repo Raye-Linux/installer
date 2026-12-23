@@ -788,8 +788,8 @@ msgstr "é o pen drive a partir do qual o Raye foi iniciado."
 
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "pequeno demais. O Raye precisa de pelo menos 28 GB."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "pequeno demais. O Raye precisa de pelo menos 20 GB (40 GB recomendados)."
 
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"

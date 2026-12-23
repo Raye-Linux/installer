@@ -917,8 +917,8 @@ msgstr "это USB-накопитель, с которого запущена Ra
 # Machine translation (2026-12), please review.
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "слишком мал. Raye нужно не менее 28 ГБ."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "слишком мал. Raye нужно не менее 20 ГБ (рекомендуется 40 ГБ)."
 
 # Machine translation (2026-12), please review.
 #. diskBlockedInUse

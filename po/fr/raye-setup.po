@@ -787,8 +787,8 @@ msgstr "c'est la clé USB depuis laquelle Raye a démarré."
 
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "trop petit. Raye a besoin d'au moins 28 Go."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "trop petit. Raye a besoin d'au moins 20 Go (40 Go recommandés)."
 
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"

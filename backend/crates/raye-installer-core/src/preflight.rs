@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use crate::config::{DevicePath, FirmwareMode};
 use crate::error::{InstallerError, Result};
 
-/// Minimum RAM required to run Raye Linux comfortably (2 GiB in MiB).
-pub const MIN_MEMORY_MIB: u64 = 2048;
+/// A PC sold with 2 GB: the firmware and the graphics keep up to 300 MiB of it.
+pub const MIN_MEMORY_MIB: u64 = 1650;
 
 /// x86-64 psABI microarchitecture feature levels as named in `/proc/cpuinfo`.
 const CPU_LEVELS: [&[&str]; 4] = [

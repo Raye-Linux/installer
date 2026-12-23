@@ -788,8 +788,8 @@ msgstr "es la memoria USB desde la que se inició Raye."
 
 #. diskBlockedSmall
 msgctxt "words:diskBlockedSmall"
-msgid "too small. Raye needs at least 28 GB."
-msgstr "demasiado pequeño. Raye necesita al menos 28 GB."
+msgid "too small. Raye needs at least 20 GB (40 GB recommended)."
+msgstr "demasiado pequeño. Raye necesita al menos 20 GB (se recomiendan 40 GB)."
 
 #. diskBlockedInUse
 msgctxt "words:diskBlockedInUse"

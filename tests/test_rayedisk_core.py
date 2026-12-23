@@ -107,7 +107,7 @@ def test_a_full_windows_is_not_offered():
 def test_free_space_is_offered_when_it_fits_and_not_when_it_does_not():
     roomy = disk(windows(size_gib=100))
     assert [o["mode"] for o in core.options_for(roomy)[0]].count("free") == 1
-    tight = disk(windows(size_gib=100), size_gib=120)
+    tight = disk(windows(size_gib=100), size_gib=115)
     assert option(core.options_for(tight)[0], "free") == []
 
 
@@ -128,7 +128,7 @@ def test_a_shared_efi_folder_gets_raye_its_own_instead():
 
 def test_the_usb_stick_and_small_or_busy_disks_offer_nothing():
     made = core.report("efi", [disk([], live=True),
-                               disk([], size_gib=20),
+                               disk([], size_gib=17),
                                disk([part(1, 2048, 100)], holders=["lvm"])])["disks"]
     assert [d["blocked"] for d in made] == ["live", "small", "in-use"]
     assert all(d["options"] == [] for d in made)

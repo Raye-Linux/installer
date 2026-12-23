@@ -110,7 +110,14 @@ fn old_cpu_is_blocked_unless_explicitly_acknowledged_and_low_ram_is_always_block
     let mut orch2 = InstallOrchestrator::new(&sys);
     assert!(orch2.run(&spec, &cancel, |_| {}).is_ok());
 
-    // Low RAM (< 2048 MiB) -> always blocked even with allow_old_cpu.
+    // A PC sold with 2 GB reports less, and installs.
+    let mut two_gb = old_cpu_report.clone();
+    two_gb.memory_mib = 1900;
+    let fresh = FakeSystem::realistic_uefi_fixture();
+    assert!(fresh.set_preflight(two_gb).is_ok());
+    assert!(InstallOrchestrator::new(&fresh).run(&spec, &cancel, |_| {}).is_ok());
+
+    // Low RAM -> always blocked even with allow_old_cpu.
     let mut low_ram = old_cpu_report;
     low_ram.memory_mib = 1024;
     assert!(sys.set_preflight(low_ram).is_ok());

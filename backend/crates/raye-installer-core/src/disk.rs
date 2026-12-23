@@ -10,8 +10,8 @@ use crate::preflight::{PreflightFinding, PreflightFindingKind};
 pub const MIB: u64 = 1024 * 1024;
 pub const GIB: u64 = 1024 * 1024 * 1024;
 
-/// Minimum root space Raye requires (25 GiB).
-pub const RAYE_MINIMUM: u64 = 25 * GIB;
+/// Minimum root space Raye requires (15 GiB).
+pub const RAYE_MINIMUM: u64 = 15 * GIB;
 /// Standard EFI System Partition size when Raye creates one (1 GiB).
 pub const ESP_SIZE: u64 = GIB;
 /// Minimum acceptable existing ESP size (64 MiB; Windows creates ~95 MiB).
