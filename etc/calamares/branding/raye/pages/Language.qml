@@ -28,6 +28,7 @@ RayeFrame {
     text: S.t(lang, "languageText")
 
     property var findings: []
+    property bool windowsStart: false
     property var cpu: ({})
     readonly property var cpuNotice: S.cpuNotice(cpu.verdict)
     readonly property alias daemonBridge: daemonBridge
@@ -54,6 +55,7 @@ RayeFrame {
             if (found.indexOf("checked") < 0)
                 return
             page.findings = found
+            Requests.flags(flags => page.windowsStart = flags.windows_start === "1")
             windowsPoll.stop()
         })
     }
@@ -246,10 +248,18 @@ RayeFrame {
                 }
                 Text {
                     Layout.fillWidth: true
+                    visible: S.eraseStillFine(page.findings)
                     text: S.t(page.lang, "eraseStillFine")
                     font: Theme.caption
                     color: Theme.textTertiary
                     wrapMode: Text.WordWrap
+                }
+                SubtleButton {
+                    objectName: "windowsButton"
+                    Layout.topMargin: 4
+                    visible: page.windowsStart && S.forWindows(page.findings)
+                    text: S.t(page.lang, "startWindows")
+                    onClicked: Requests.send("power windows")
                 }
             }
         }

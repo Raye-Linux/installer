@@ -9,7 +9,7 @@
 #   keyboard <layouts> <variants>   comma lists as in kxkbrc: us,ca  ,fr
 #   osk on|off                      the on-screen keyboard
 #   reader                          screen reader on or off
-#   power restart|poweroff          from the "Quit Setup?" box
+#   power restart|poweroff|windows  from the "Quit Setup?" box, or to fix something in Windows
 #   disks                           read the disks again for the disk page
 #   close                           quit Setup (--desktop only)
 #   again                           after a failed install: free the disk, start Setup over
@@ -21,7 +21,8 @@
 #                               is plugged in), reader (it talks
 #                               already), start_osk and start_reader (asked
 #                               for in Net Install, access= in choices),
-#                               needs_network (network=required there)
+#                               needs_network (network=required there),
+#                               windows_start (the firmware can start Windows next)
 #   /run/raye-setup/preflight   what raye-preflight found on the disks, then "checked"
 #   /run/raye-setup/cpu         whether the processor runs Raye (raye-cpu-check)
 #   /run/raye-setup/disks.json  what the disk page may offer (raye-disks)
@@ -112,6 +113,7 @@ hyprland_offline() {
             osk | reader) echo "start_$wish=1" ;;
         esac
     done
+    sudo -n /usr/libexec/raye-boot-windows --check >/dev/null 2>&1 && echo "windows_start=1"
     grep -qx 'network=required' "$dir/choices" 2>/dev/null && echo "needs_network=1"
     echo "hyprland_offline=$(hyprland_offline && echo 1 || echo 0)"
     if flag_on && [ -n "$(account_server)" ]; then
@@ -239,6 +241,10 @@ serve() {
                 case $a in
                     restart) sudo -n systemctl --no-wall reboot ;;
                     poweroff) sudo -n systemctl --no-wall poweroff ;;
+                    windows)
+                        sudo -n /usr/libexec/raye-boot-windows
+                        sudo -n systemctl --no-wall reboot
+                        ;;
                 esac
                 ;;
         esac
