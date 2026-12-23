@@ -342,6 +342,7 @@ QML_IMPORT_PACKAGES = {
     "QtQuick.Window": "qml6-module-qtquick-window",
     "QtQuick.Dialogs": "qml6-module-qtquick-dialogs",
     "org.raye.setup": "qml6-module-org-raye-setup",
+    "org.raye.ui": "raye-style",
 }
 
 

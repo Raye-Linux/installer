@@ -1,131 +1,204 @@
+// The welcome of the first sign-in: one page. The desktop style is picked on
+// its picture, everything else is a line with the button that opens it.
 import QtQuick
 import org.raye.setup
+import org.raye.ui
 
 import "words.js" as W
 
-SetupFrame {
+Rectangle {
     id: page
     objectName: "welcomePage"
 
-    property int step: 0
-    readonly property var steps: [
-        { name: "welcome", picture: "desktop" },
-        { name: "drivers", picture: "disk", route: "update/drivers" },
-        { name: "updates", picture: "install", route: "update" },
-        { name: "apps", picture: "apps", app: "raye-store" },
-        { name: "account", picture: "account", route: "accounts/raye-account" },
-        { name: "look", picture: "look", route: "personalization/themes" },
-        { name: "help", picture: "done" }
-    ]
-    readonly property var current: steps[step]
-    readonly property bool last: step === steps.length - 1
     // rayeshellrc [Appearance] Look as saved: "windows11" or "windows10"
     property string look: "windows11"
+    property string error: ""
 
     signal appWanted(string app, var args)
     signal lookWanted(string look)
     signal linkWanted(url url)
     signal finished()
 
-    illustration: current.picture
+    readonly property int side: width >= 900 ? 48 : 24
+    // the height that shows everything without scrolling
+    readonly property real wantedHeight: column.implicitHeight + column.y + footer.height + 16
 
-    Column {
-        width: page.pagePane.width
-        spacing: 16
+    color: Tokens.bgBase
 
-        Text {
-            objectName: "welcomeTitle"
-            width: parent.width
-            wrapMode: Text.WordWrap
-            color: Theme.textPrimary
-            font: Theme.titleFor(page.width)
-            text: W.t(Theme.language, page.current.name + "Heading")
+    Flickable {
+        id: sheet
+        objectName: "sheet"
+        anchors { left: parent.left; right: parent.right; top: parent.top; bottom: footer.top }
+        contentHeight: column.y + column.implicitHeight + 16
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+
+        // what the keyboard reaches is brought into view
+        function show(item) {
+            const top = item.mapToItem(contentItem, 0, 0).y
+            contentY = Math.max(0, Math.min(Math.max(contentY, top + item.height + 16 - height), top - 16))
         }
 
-        Text {
-            width: parent.width
-            wrapMode: Text.WordWrap
-            color: Theme.textSecondary
-            font: Theme.body
-            lineHeight: 1.35
-            text: W.t(Theme.language, page.current.name + "Body")
-        }
+        Column {
+            id: column
+            x: page.side
+            y: 32
+            width: sheet.width - 2 * page.side
 
-        // the one switch every Raye app follows (Settings > Personalization >
-        // Desktop style says the same)
-        Repeater {
-            model: page.current.name === "look" ? [
-                { look: "windows11", name: "lookWindows11", label: "lookEleven", line: "lookElevenLine" },
-                { look: "windows10", name: "lookWindows10", label: "lookTen", line: "lookTenLine" }
-            ] : []
-
-            ChoiceCard {
-                objectName: modelData.name
+            Text {
+                objectName: "welcomeTitle"
                 width: parent.width
-                checkable: true
-                showRadio: true
-                checked: page.look === modelData.look
-                title: W.t(Theme.language, modelData.label)
-                description: W.t(Theme.language, modelData.line)
-                onClicked: {
-                    page.lookWanted(modelData.look)
-                    checked = Qt.binding(() => page.look === modelData.look)
+                text: W.t(Theme.language, "sheetHeading")
+                font: Theme.title
+                color: Tokens.textPrimary
+                wrapMode: Text.WordWrap
+                Accessible.role: Accessible.Heading
+            }
+            Text {
+                width: parent.width
+                topPadding: 4
+                text: W.t(Theme.language, "sheetBody")
+                font: Tokens.body
+                color: Tokens.textSecondary
+                wrapMode: Text.WordWrap
+            }
+            Text {
+                width: parent.width
+                topPadding: 24
+                bottomPadding: 12
+                text: W.t(Theme.language, "lookHeading")
+                font: Tokens.bodyStrong
+                color: Tokens.textPrimary
+                wrapMode: Text.WordWrap
+            }
+
+            Row {
+                id: looks
+                width: parent.width
+                spacing: 24
+
+                Repeater {
+                    model: [
+                        { look: "windows11", name: "lookWindows11", label: "lookEleven" },
+                        { look: "windows10", name: "lookWindows10", label: "lookTen" }
+                    ]
+                    LookPicture {
+                        objectName: modelData.name
+                        look: modelData.look
+                        text: W.t(Theme.language, modelData.label)
+                        width: (looks.width - looks.spacing) / 2
+                        pictureHeight: Math.round(width * 0.5)
+                        checked: page.look === modelData.look
+                        onClicked: {
+                            page.lookWanted(modelData.look)
+                            checked = Qt.binding(() => page.look === modelData.look)
+                        }
+                        onVisualFocusChanged: if (visualFocus) sheet.show(this)
+                    }
                 }
             }
-        }
 
-        SubtleButton {
-            objectName: "openButton"
-            visible: !!(page.current.route || page.current.app)
-            text: W.t(Theme.language, page.current.app ? "openStore" : "openSettings")
-            onClicked: page.appWanted(page.current.app || "raye-settings",
-                                      page.current.route ? [page.current.route] : [])
-        }
+            Item { width: 1; height: 20 }
 
-        Repeater {
-            model: page.last ? [
-                { label: "helpDiscord", url: "https://discord.gg/rayelinux" },
-                { label: "helpWebsite", url: "https://rayelinux.com" },
-                { label: "helpHandbook", url: "https://github.com/Raye-Linux/handbook" }
-            ] : []
+            Repeater {
+                model: [
+                    { name: "Drivers", heading: "driversHeading", line: "driversLine", button: "openSettings", app: "raye-settings", args: ["update/drivers"] },
+                    { name: "Updates", heading: "updatesHeading", line: "updatesLine", button: "openSettings", app: "raye-settings", args: ["update"] },
+                    { name: "Apps", heading: "appsHeading", line: "appsLine", button: "openStore", app: "raye-store", args: [] },
+                    { name: "Account", heading: "accountHeading", line: "accountLine", button: "openSettings", app: "raye-settings", args: ["accounts/raye-account"] }
+                ]
 
-            LinkButton {
-                text: W.t(Theme.language, modelData.label)
-                onClicked: page.linkWanted(modelData.url)
+                Item {
+                    width: column.width
+                    height: Math.max(48, Math.max(heading.implicitHeight, line.implicitHeight) + 16)
+
+                    Rectangle {
+                        width: parent.width
+                        height: 1
+                        color: Tokens.strokeDivider
+                    }
+                    Text {
+                        id: heading
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.round(parent.width * 0.22)
+                        text: W.t(Theme.language, modelData.heading)
+                        font: Tokens.bodyStrong
+                        color: Tokens.textPrimary
+                        wrapMode: Text.WordWrap
+                    }
+                    Text {
+                        id: line
+                        objectName: "line" + modelData.name
+                        anchors { left: heading.right; leftMargin: 16; right: button.left; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                        text: W.t(Theme.language, modelData.line)
+                        font: Tokens.body
+                        color: Tokens.textSecondary
+                        wrapMode: Text.WordWrap
+                    }
+                    AccentButton {
+                        id: button
+                        objectName: "open" + modelData.name
+                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                        accent: false
+                        text: W.t(Theme.language, modelData.button)
+                        // four buttons, two names: a reader says which one this is
+                        Accessible.name: heading.text + ", " + text
+                        Accessible.description: line.text
+                        onClicked: page.appWanted(modelData.app, modelData.args)
+                        onVisualFocusChanged: if (visualFocus) sheet.show(this)
+                    }
+                }
             }
         }
     }
 
-    Flow {
-        anchors { left: page.pagePane.left; right: page.pagePane.right; bottom: page.pagePane.bottom }
-        spacing: 8
+    // where the page goes on below the window
+    Rectangle {
+        anchors { left: parent.left; right: parent.right; bottom: footer.top }
+        visible: sheet.contentHeight > sheet.height
+        height: 1
+        color: Tokens.strokeDivider
+    }
 
-        SubtleButton {
-            objectName: "backButton"
-            visible: page.step > 0
-            text: W.t(Theme.language, "welcomeBack")
-            onClicked: page.step--
+    Item {
+        id: footer
+        objectName: "footer"
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: 72
+
+        Text {
+            objectName: "errorLine"
+            anchors { left: parent.left; leftMargin: page.side; right: closeButton.left; rightMargin: 16; verticalCenter: parent.verticalCenter }
+            visible: page.error !== ""
+            text: page.error !== "" ? W.t(Theme.language, page.error) : ""
+            font: Tokens.body
+            color: Tokens.statusCritical
+            wrapMode: Text.WordWrap
+            Accessible.role: Accessible.AlertMessage
         }
-        SubtleButton {
-            objectName: "skipAllButton"
-            text: W.t(Theme.language, "welcomeSkipAll")
-            onClicked: page.finished()
-        }
-        SubtleButton {
-            objectName: "skipButton"
-            visible: !page.last
-            text: W.t(Theme.language, "welcomeSkip")
-            onClicked: page.step++
-        }
-        PrimaryButton {
-            objectName: "nextButton"
-            text: W.t(Theme.language, page.last ? "welcomeFinish" : "welcomeNext")
-            onClicked: {
-                if (page.last)
-                    page.finished()
-                else
-                    page.step++
+
+        Row {
+            anchors { left: parent.left; leftMargin: page.side; verticalCenter: parent.verticalCenter }
+            visible: page.error === ""
+            spacing: 24
+            Repeater {
+                model: [
+                    { label: "helpHandbook", url: "https://github.com/Raye-Linux/handbook" },
+                    { label: "helpDiscord", url: "https://discord.gg/rayelinux" }
+                ]
+                LinkButton {
+                    text: W.t(Theme.language, modelData.label)
+                    onClicked: page.linkWanted(modelData.url)
+                }
             }
+        }
+
+        AccentButton {
+            id: closeButton
+            objectName: "closeButton"
+            anchors { right: parent.right; rightMargin: page.side; verticalCenter: parent.verticalCenter }
+            text: W.t(Theme.language, "closeWelcome")
+            onClicked: page.finished()
         }
     }
 }

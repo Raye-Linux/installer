@@ -14,7 +14,9 @@ target_link_libraries(raye-first-run PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
 qt_add_resources(raye-first-run "firstrun"
     PREFIX /raye/firstrun
     BASE qml
-    FILES qml/Main.qml qml/RecoveryKeyPage.qml qml/WelcomePage.qml qml/words.js)
+    FILES qml/Main.qml qml/LookPicture.qml qml/RecoveryKeyPage.qml qml/WelcomePage.qml qml/words.js
+        qml/pictures/windows10-day.jpg qml/pictures/windows10-night.jpg
+        qml/pictures/windows11-day.jpg qml/pictures/windows11-night.jpg)
 install(TARGETS raye-first-run RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 if(BUILD_TESTING)

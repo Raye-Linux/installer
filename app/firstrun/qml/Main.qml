@@ -14,15 +14,26 @@ Window {
     property bool recoveryPending: recoveryKey !== ""
     property string errorKey: ""
 
-    visibility: Window.FullScreen
+    // The recovery key takes the screen. The welcome is a window like any
+    // other, so the desktop behind it shows the style that was picked.
+    visibility: recoveryPending ? Window.FullScreen : Window.Windowed
+    width: Math.min(1008, Screen.desktopAvailableWidth - 48)
+    height: Math.min(welcome.wantedHeight, Screen.desktopAvailableHeight - 64)
+    minimumWidth: 640
+    minimumHeight: 400
     color: Theme.backgroundTop
     title: W.t(Theme.language, recoveryPending ? "heading" : "welcomeHeading")
 
-    function finish() {
-        if (keeper.markWelcomeDone())
-            close()
-        else
-            errorKey = "welcomeSaveError"
+    // Closing is enough to be done with it, with the button or the window's
+    // own X. When that cannot be written the page says so once; the second
+    // time it closes anyway, and comes back at the next sign-in.
+    property bool closeRefused: false
+    onClosing: event => {
+        if (recoveryPending || closeRefused || keeper.markWelcomeDone())
+            return
+        closeRefused = true
+        errorKey = "welcomeSaveError"
+        event.accepted = false
     }
 
     RecoveryKeyPage {
@@ -45,7 +56,9 @@ Window {
     }
 
     WelcomePage {
+        id: welcome
         anchors.fill: parent
+        error: window.errorKey
         visible: !window.recoveryPending
         look: window.keeper.currentLook()
         onLookWanted: (wanted) => {
@@ -53,8 +66,7 @@ Window {
             window.errorKey = saved ? "" : "welcomeSaveError"
             look = window.keeper.currentLook()
         }
-        onFinished: window.finish()
-        onStepChanged: window.errorKey = ""
+        onFinished: window.close()
         onAppWanted: (app, args) => {
             window.errorKey = window.keeper.openApp(app, args) ? "" : "welcomeOpenError"
         }
@@ -67,7 +79,7 @@ Window {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 22
-        visible: window.errorKey !== ""
+        visible: window.recoveryPending && window.errorKey !== ""
         color: Theme.textPrimary
         font: Theme.body
         text: W.t(Theme.language, window.errorKey)

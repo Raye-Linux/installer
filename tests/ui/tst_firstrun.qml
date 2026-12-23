@@ -21,6 +21,7 @@ import QtQuick
 import QtQuick.Window
 import QtTest
 import org.raye.setup
+import org.raye.ui
 
 import "../../app/firstrun/qml" as FirstRun
 import "../../app/firstrun/qml/words.js" as W
@@ -197,6 +198,10 @@ Item {
         name: "Welcome"
         when: windowShown
 
+        property string language: ""
+        function initTestCase() { language = Theme.language }
+        function cleanup() { Theme.language = language }
+
         function click(window, name) {
             const button = findByName(window.contentItem, name)
             verify(button && button.visible, name)
@@ -213,23 +218,27 @@ Item {
             keeper.lookWrites = []
         }
 
-        function goToLook(window) {
-            const page = findByName(window.contentItem, "welcomePage")
-            while (page.current.name !== "look")
-                click(window, "skipButton")
-            return page
-        }
-
-        function test_look_step_offers_windows11_and_windows10() {
-            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
+        function open(properties) {
+            const window = createTemporaryObject(welcomeWindow, root, Object.assign({ keeper: keeper }, properties || {}))
             verify(window)
             tryCompare(window, "visible", true)
-            const page = goToLook(window)
+            return window
+        }
+
+        function test_the_style_is_chosen_on_its_picture() {
+            const window = open()
             const eleven = findByName(window.contentItem, "lookWindows11")
             const ten = findByName(window.contentItem, "lookWindows10")
             verify(eleven && eleven.visible && ten && ten.visible)
             // Windows 11 is the default, as on a fresh install
             verify(eleven.checked && !ten.checked)
+            // the picture is there, for the mode the desktop is in
+            for (const card of [eleven, ten]) {
+                const picture = findByName(card, "picture")
+                verify(picture, "no picture of the style")
+                tryCompare(picture, "status", Image.Ready)
+                verify(String(picture.source).indexOf(Tokens.night ? "night" : "day") > 0, picture.source)
+            }
             click(window, "lookWindows10")
             compare(keeper.lookWrites, ["windows10"])
             compare(keeper.savedLook, "windows10")
@@ -238,78 +247,104 @@ Item {
             click(window, "lookWindows11")
             compare(keeper.lookWrites, ["windows10", "windows11"])
             verify(eleven.checked && !ten.checked)
-            // the cards are only on the look step
-            click(window, "nextButton")
-            const gone = findByName(window.contentItem, "lookWindows10")
-            verify(!gone || !gone.visible)
         }
 
         function test_a_look_that_cannot_be_saved_says_so() {
-            const window = createTemporaryObject(welcomeWindow, root,
-                                                 { keeper: keeper })
-            verify(window)
-            tryCompare(window, "visible", true)
-            goToLook(window)
+            const window = open()
             keeper.canWrite = false
             click(window, "lookWindows10")
             compare(window.errorKey, "welcomeSaveError")
-            // the card shows what is really saved
+            // the page shows what is really saved
             verify(findByName(window.contentItem, "lookWindows11").checked)
+            const line = findByName(window.contentItem, "errorLine")
+            verify(line && line.visible)
+            compare(line.text, W.t(Theme.language, "welcomeSaveError"))
         }
 
-        function test_steps_and_launches() {
-            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
-            verify(window)
-            tryCompare(window, "visible", true)
-            const page = findByName(window.contentItem, "welcomePage")
-            const steps = ["welcome", "drivers", "updates", "apps", "account", "look", "help"]
-            const launches = [
-                ["raye-settings", ["update/drivers"]],
-                ["raye-settings", ["update"]],
-                ["raye-store", []],
-                ["raye-settings", ["accounts/raye-account"]],
-                ["raye-settings", ["personalization/themes"]]
+        function test_every_button_opens_its_place_and_the_page_stays() {
+            const window = open()
+            const places = [
+                ["openDrivers", "raye-settings", ["update/drivers"]],
+                ["openUpdates", "raye-settings", ["update"]],
+                ["openApps", "raye-store", []],
+                ["openAccount", "raye-settings", ["accounts/raye-account"]]
             ]
-            for (let i = 0; i < steps.length; ++i) {
-                compare(page.current.name, steps[i])
-                if (i > 0 && i < steps.length - 1) {
-                    click(window, "openButton")
-                    compare(keeper.launched, launches[i - 1])
-                    verify(window.visible)
-                    compare(page.current.name, steps[i])
-                }
-                if (i === 2) {
-                    click(window, "backButton")
-                    compare(page.current.name, "drivers")
-                    click(window, "skipButton")
-                    compare(page.current.name, "updates")
-                }
-                click(window, "nextButton")
+            for (const place of places) {
+                click(window, place[0])
+                compare(keeper.launched, [place[1], place[2]])
+                verify(window.visible)
             }
+            compare(keeper.doneWrites, 0)
+        }
+
+        // the window's own X counts too: a page closed once does not come back
+        function test_closing_keeps_it_closed_data() {
+            return [{ tag: "button", x: false }, { tag: "window", x: true }]
+        }
+        function test_closing_keeps_it_closed(data) {
+            const window = open()
+            if (data.x)
+                window.close()
+            else
+                click(window, "closeButton")
             compare(keeper.doneWrites, 1)
             tryCompare(window, "visible", false)
         }
 
-        function test_skip_all_waits_for_the_done_flag() {
-            const window = createTemporaryObject(welcomeWindow, root, { keeper: keeper })
-            verify(window)
-            tryCompare(window, "visible", true)
+        // it says so once, and never locks anybody in
+        function test_a_close_that_cannot_be_saved_says_so_then_closes() {
+            const window = open()
             keeper.canWrite = false
-            click(window, "skipAllButton")
-            compare(keeper.doneWrites, 1)
+            click(window, "closeButton")
             verify(window.visible)
             compare(window.errorKey, "welcomeSaveError")
-            keeper.canWrite = true
-            click(window, "skipAllButton")
-            compare(keeper.doneWrites, 2)
+            click(window, "closeButton")
             tryCompare(window, "visible", false)
+        }
+
+        function test_everything_can_be_reached_with_the_keyboard() {
+            const window = open()
+            window.requestActivate()
+            tryCompare(window, "active", true)
+            const wanted = ["lookWindows11", "lookWindows10", "openDrivers", "openUpdates",
+                            "openApps", "openAccount", "closeButton"]
+            const met = []
+            for (let i = 0; i < 14; ++i) {
+                keyClick(Qt.Key_Tab)
+                if (window.activeFocusItem && wanted.indexOf(window.activeFocusItem.objectName) >= 0)
+                    met.push(window.activeFocusItem.objectName)
+            }
+            for (const name of wanted)
+                verify(met.indexOf(name) >= 0, name + " is never reached: " + met)
+        }
+
+        // nothing is cut off or on top of something else, whatever the language and the screen
+        function test_it_fits_data() {
+            const rows = []
+            for (const lang of W.languages())
+                for (const size of [[1008, 700], [800, 520]])
+                    rows.push({ tag: lang + " " + size[0], lang: lang, w: size[0], h: size[1] })
+            return rows
+        }
+        function test_it_fits(data) {
+            Theme.language = data.lang
+            const window = open({ width: data.w, height: data.h })
+            waitForRendering(window.contentItem)
+            const sheet = findByName(window.contentItem, "sheet")
+            verify(sheet)
+            const footer = findByName(window.contentItem, "footer")
+            verify(sheet.mapToItem(null, 0, 0).y + sheet.height <= footer.mapToItem(null, 0, 0).y + 0.5)
+            for (const name of ["Drivers", "Updates", "Apps", "Account"]) {
+                const button = findByName(window.contentItem, "open" + name)
+                const line = findByName(window.contentItem, "line" + name)
+                verify(line.mapToItem(null, 0, 0).x + line.width <= button.mapToItem(null, 0, 0).x, name)
+                verify(button.mapToItem(null, 0, 0).x + button.width <= data.w - 24, name)
+                verify(!line.truncated, name)
+            }
         }
 
         function test_recovery_comes_first() {
-            const window = createTemporaryObject(welcomeWindow, root,
-                                                 { keeper: keeper, recoveryKey: root.fakeKey })
-            verify(window)
-            tryCompare(window, "visible", true)
+            const window = open({ recoveryKey: root.fakeKey })
             const page = findByName(window.contentItem, "welcomePage")
             verify(!page.visible)
             click(window, "savedCheck")
@@ -317,7 +352,13 @@ Item {
             compare(keeper.recoveryWrites, 1)
             compare(keeper.doneWrites, 0)
             verify(page.visible)
-            compare(page.current.name, "welcome")
+        }
+
+        function test_closing_the_recovery_page_is_not_the_welcome_done() {
+            const window = open({ recoveryKey: root.fakeKey })
+            window.close()
+            compare(keeper.doneWrites, 0)
+            tryCompare(window, "visible", false)
         }
     }
 
@@ -349,7 +390,7 @@ Item {
         function test_an_unknown_key_falls_back_to_english_text() {
             compare(W.t("ja", "done"), W.t("en", "done"))
             compare(W.t("de", "done"), "Fertig")
-            compare(W.t("ja", "welcomeBody"), W.t("en", "welcomeBody"))
+            compare(W.t("ja", "sheetBody"), W.t("en", "sheetBody"))
             compare(W.t("en", "nosuchkey"), "")
         }
     }

@@ -59,105 +59,85 @@ msgctxt "words:fileKind"
 msgid "Text file (*.txt)"
 msgstr "Текстовый файл (*.txt)"
 
+#. sheetHeading
+msgctxt "welcomeWords:sheetHeading"
+msgid "Set up this PC"
+msgstr "Настройка этого ПК"
+
+#. sheetBody
+msgctxt "welcomeWords:sheetBody"
+msgid "Everything here is also in Settings. You can close this page and do it later."
+msgstr "Всё это есть и в Параметрах. Вы можете закрыть эту страницу и сделать это позже."
+
+#. lookHeading
+msgctxt "welcomeWords:lookHeading"
+msgid "Desktop style"
+msgstr "Стиль рабочего стола"
+
+#. driversLine
+msgctxt "welcomeWords:driversLine"
+msgid "For example for your graphics card"
+msgstr "Например, для вашей видеокарты"
+
+#. updatesLine
+msgctxt "welcomeWords:updatesLine"
+msgid "Fixes that came out after your copy of Raye"
+msgstr "Исправления, вышедшие после вашей копии Raye"
+
+#. appsLine
+msgctxt "welcomeWords:appsLine"
+msgid "Browsers, games, office and music"
+msgstr "Браузеры, игры, офис и музыка"
+
+#. accountLine
+msgctxt "welcomeWords:accountLine"
+msgid "Optional, to use your settings on another PC"
+msgstr "Необязательно, чтобы иметь свои настройки на другом ПК"
+
+#. closeWelcome
+msgctxt "welcomeWords:closeWelcome"
+msgid "Close"
+msgstr "Закрыть"
+
 #. welcomeHeading
 msgctxt "welcomeWords:welcomeHeading"
 msgid "Welcome to Raye"
 msgstr "Добро пожаловать в Raye"
-
-#. welcomeBody
-msgctxt "welcomeWords:welcomeBody"
-msgid "Let’s finish setting up your PC. You can check for drivers and updates, install apps, set up a Raye account, and choose how your desktop looks."
-msgstr "Завершим настройку вашего ПК. Вы можете проверить драйверы и обновления, установить программы, настроить учётную запись Raye и выбрать оформление рабочего стола."
 
 #. driversHeading
 msgctxt "welcomeWords:driversHeading"
 msgid "Drivers"
 msgstr "Драйверы"
 
-#. driversBody
-msgctxt "welcomeWords:driversBody"
-msgid "Check for optional drivers for your hardware, such as your graphics card."
-msgstr "Проверьте наличие дополнительных драйверов для вашего оборудования, например для видеокарты."
-
 #. updatesHeading
 msgctxt "welcomeWords:updatesHeading"
 msgid "Updates"
 msgstr "Обновления"
-
-#. updatesBody
-msgctxt "welcomeWords:updatesBody"
-msgid "Check for updates to keep your PC secure and up to date."
-msgstr "Проверьте наличие обновлений, чтобы ваш ПК оставался защищённым и актуальным."
 
 #. appsHeading
 msgctxt "welcomeWords:appsHeading"
 msgid "Apps"
 msgstr "Программы"
 
-#. appsBody
-msgctxt "welcomeWords:appsBody"
-msgid "Open the Store to find and install apps."
-msgstr "Откройте Магазин, чтобы находить и устанавливать программы."
-
 #. accountHeading
 msgctxt "welcomeWords:accountHeading"
 msgid "Raye account"
 msgstr "Учётная запись Raye"
-
-#. accountBody
-msgctxt "welcomeWords:accountBody"
-msgid "Open Settings to sign in or create a Raye account."
-msgstr "Откройте Параметры, чтобы войти или создать учётную запись Raye."
-
-#. lookHeading
-msgctxt "welcomeWords:lookHeading"
-msgid "Make Raye yours"
-msgstr "Сделайте Raye своим"
-
-#. lookBody
-msgctxt "welcomeWords:lookBody"
-msgid "Pick the layout of your desktop. You can change it, and light or dark mode, in Settings at any time."
-msgstr "Выберите вид рабочего стола. Его, как и светлую или тёмную тему, можно в любой момент изменить в Параметрах."
 
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
 msgid "Windows 11 style"
 msgstr "Стиль Windows 11"
 
-#. lookElevenLine
-msgctxt "welcomeWords:lookElevenLine"
-msgid "Centered taskbar, rounded corners, Settings with a side list"
-msgstr "Панель задач по центру, скруглённые углы, Параметры с боковым списком"
-
 #. lookTen
 msgctxt "welcomeWords:lookTen"
 msgid "Windows 10 style"
 msgstr "Стиль Windows 10"
 
-#. lookTenLine
-msgctxt "welcomeWords:lookTenLine"
-msgid "Taskbar on the left, square corners, Start with tiles, tabs in Task Manager"
-msgstr "Панель задач слева, прямые углы, меню «Пуск» с плитками, вкладки в Диспетчере задач"
-
-#. helpHeading
-msgctxt "welcomeWords:helpHeading"
-msgid "Get help"
-msgstr "Помощь"
-
-#. helpBody
-msgctxt "welcomeWords:helpBody"
-msgid "Find guides in the handbook or ask the Raye community on Discord."
-msgstr "Ищите руководства в справочнике или задавайте вопросы сообществу Raye в Discord."
-
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
 msgid "Join the Raye Discord"
 msgstr "Присоединиться к Discord Raye"
-
-#. helpWebsite
-msgctxt "welcomeWords:helpWebsite"
-msgid "Visit the Raye website"
-msgstr "Посетить сайт Raye"
 
 #. helpHandbook
 msgctxt "welcomeWords:helpHandbook"
@@ -173,31 +153,6 @@ msgstr "Открыть Параметры"
 msgctxt "welcomeWords:openStore"
 msgid "Open the Store"
 msgstr "Открыть Магазин"
-
-#. welcomeBack
-msgctxt "welcomeWords:welcomeBack"
-msgid "Back"
-msgstr "Назад"
-
-#. welcomeNext
-msgctxt "welcomeWords:welcomeNext"
-msgid "Next"
-msgstr "Далее"
-
-#. welcomeSkip
-msgctxt "welcomeWords:welcomeSkip"
-msgid "Skip"
-msgstr "Пропустить"
-
-#. welcomeSkipAll
-msgctxt "welcomeWords:welcomeSkipAll"
-msgid "Skip all"
-msgstr "Пропустить все"
-
-#. welcomeFinish
-msgctxt "welcomeWords:welcomeFinish"
-msgid "Finish"
-msgstr "Завершить"
 
 #. welcomeSaveError
 msgctxt "welcomeWords:welcomeSaveError"
