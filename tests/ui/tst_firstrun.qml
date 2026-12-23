@@ -277,6 +277,14 @@ Item {
             compare(keeper.doneWrites, 0)
         }
 
+        // three buttons say "Open Settings": a reader says which is which
+        function test_every_button_has_its_own_spoken_name() {
+            const window = open()
+            const said = ["openDrivers", "openUpdates", "openApps", "openAccount"]
+                .map(name => findByName(window.contentItem, name).Accessible.name)
+            compare(said, ["Open Settings, Drivers", "Open Settings, Updates", "Open the Store, Apps", "Open Settings, Raye account"])
+        }
+
         // the window's own X counts too: a page closed once does not come back
         function test_closing_keeps_it_closed_data() {
             return [{ tag: "button", x: false }, { tag: "window", x: true }]
