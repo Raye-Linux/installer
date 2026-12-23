@@ -75,16 +75,17 @@ def test_branding_says_the_release():
     assert s["productName"] == PRODUCT, s["productName"]
     assert s["shortProductName"] == SHORT_PRODUCT, s["shortProductName"]
     # the release as people read it: VERSION, or VERSION with its name in
-    # place of the beta's number ("1.0 Beta 2" named Sundog: "1.0 Beta Sundog")
+    # place of the beta's number ("1.0 Beta 2" named Sundog: "1.0 Beta Sundog"),
+    # in brackets on a finished release ("4.0 (Moonbow)")
     number = re.escape(VERSION.split()[0])
-    assert re.fullmatch(number + r"(?: Beta)?(?: \d+| [A-Za-z]+)?", s["version"]), s["version"]
+    assert re.fullmatch(number + r"(?: Beta(?: \d+| [A-Za-z]+)?| \([A-Za-z]+\))?", s["version"]), s["version"]
     expected = release_name()
     if expected is not None:
         name, full = expected
         assert s["version"] == full, (
             f"branding says {s['version']!r}, iso/release-names makes this release {full!r}")
         if name:
-            assert s["version"].endswith(" " + name), s["version"]
+            assert s["version"].endswith((f" {name}", f" ({name})")), s["version"]
     # every line Setup can show says the same release (window title, welcome)
     assert s["shortVersion"] == s["version"], s["shortVersion"]
     assert s["versionedName"] == f"{PRODUCT} {s['version']}", s["versionedName"]
