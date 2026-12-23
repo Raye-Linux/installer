@@ -41,7 +41,71 @@ RayeFrame {
            hint, failed !== "" ? S.t(lang, "couldNotConnect", [failed]) : ""].filter(line => line !== "").join(" ")
     property string asking: ""      // network waiting for its key
     property string failed: ""      // network that refused the key
-    property string joining: ""     // network being joined with a key just typed
+    property string joining: ""     // network being joined now
+    property bool joiningSecured: false
+    property bool joiningTyped: false
+    property bool tried: false      // it was seen connecting
+    property bool backToKey: false  // the key box takes the focus once
+    property string wrongKey: ""    // network saved with a refused key
+    property int patience: 60000    // then the attempt counts as failed
+    property int calm: 700
+    function start(ssid, secured, typed) {
+        failed = ""
+        wrongKey = ""
+        tried = false
+        joiningSecured = secured
+        joiningTyped = typed
+        joining = ssid
+        waiting.restart()
+    }
+    // The key was refused, or nothing came of it: say so, with the box to
+    // type the key again.
+    function refuse(ssid) {
+        waiting.stop()
+        failed = ssid
+        if (joining === "")
+            return
+        if (joiningSecured) {
+            asking = joining
+            backToKey = true
+        }
+        if (joiningTyped)
+            wrongKey = joining
+        joining = ""
+    }
+    // The failure signal does not always come: a network that was
+    // connecting and stopped without being connected has failed too.
+    function follow(ssid, state) {
+        if (ssid.length === 0 || ssid !== joining)
+            return
+        if (state === PlasmaNM.Enums.Activated) {
+            joining = ""
+            waiting.stop()
+        } else if (state === PlasmaNM.Enums.Activating) {
+            tried = true
+        } else if (tried) {
+            stopped.restart()
+        }
+    }
+    function busy(ssid) {
+        for (let i = 0; i < wifi.count; ++i) {
+            const row = wifi.itemAtIndex(i)
+            if (row && row.ssid === ssid && (row.connecting || row.connected))
+                return true
+        }
+        return false
+    }
+    // a row can change or be replaced on the way: look once it is calm
+    Timer {
+        id: stopped
+        interval: page.calm
+        onTriggered: if (page.joining !== "" && page.tried && !page.busy(page.joining)) page.refuse(page.joining)
+    }
+    Timer {
+        id: waiting
+        interval: page.patience
+        onTriggered: if (page.joining !== "") page.refuse(page.joining)
+    }
     // the Wi-Fi network in use, "" when there is none. The model also lists
     // the cable's connection, with no SSID: taken for Wi-Fi, it hid the line
     // saying you are online, and a PC on a cable got an empty page.
@@ -65,13 +129,7 @@ RayeFrame {
         id: handler
         objectName: "nmHandler"
         onConnectionActivationFailed: (path, message) => {
-            const name = page.asking !== "" ? page.asking : (page.joining !== "" ? page.joining : message)
-            page.failed = name
-            // the key was refused: ask for it again, the box back in view
-            if (page.joining !== "") {
-                page.asking = page.joining
-                page.joining = ""
-            }
+            page.refuse(page.joining !== "" ? page.joining : (page.asking !== "" ? page.asking : message))
         }
     }
     PlasmaNM.AppletProxyModel {
@@ -152,6 +210,7 @@ RayeFrame {
 
         PickList {
             id: wifi
+            objectName: "wifiList"
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: devices.wirelessDeviceAvailable
@@ -195,16 +254,28 @@ RayeFrame {
                 height: visible ? implicitHeight : 0
                 width: ListView.view.width
                 spacing: 6
-                onConnectedChanged: {
+                onConnectedChanged: page.noteWifi(ssid, connected)
+                onConnectionStateChanged: page.follow(ssid, connectionState)
+                onKeyBoxShownChanged: takeKeys()
+                // a network that changes may get a new row
+                Component.onCompleted: {
                     page.noteWifi(ssid, connected)
-                    if (connected && page.joining === ssid)
-                        page.joining = ""
+                    page.follow(ssid, connectionState)
+                    takeKeys()
                 }
-                Component.onCompleted: page.noteWifi(ssid, connected)
+                // the key it was given is wrong: don't keep it
+                readonly property bool wrong: page.wrongKey === ssid && connectionPath.length > 0
+                onWrongChanged: if (wrong) handler.removeConnection(connectionPath)
+                function takeKeys() {
+                    if (!keyBoxShown || !page.backToKey)
+                        return
+                    page.backToKey = false
+                    key.forceActiveFocus()
+                }
                 Component.onDestruction: if (connected) page.noteWifi(ssid, false)
 
                 function join(key) {
-                    page.failed = ""
+                    page.start(ssid, secured, key.length > 0)
                     if (connectionPath.length > 0 && key.length === 0) {
                         handler.activateConnection(connectionPath, devicePath, specificPath)
                         return
@@ -212,7 +283,6 @@ RayeFrame {
                     // a key typed again replaces the profile the refused one left
                     if (connectionPath.length > 0)
                         handler.removeConnection(connectionPath)
-                    page.joining = ssid
                     handler.addAndActivateConnection(devicePath, specificPath, key)
                 }
 
@@ -232,7 +302,7 @@ RayeFrame {
                     onClicked: {
                         if (row.connected)
                             return
-                        if (row.secured && row.connectionPath.length === 0) {
+                        if (row.secured && (row.connectionPath.length === 0 || row.refusedHere)) {
                             page.asking = row.ssid
                             key.forceActiveFocus()
                         } else {
