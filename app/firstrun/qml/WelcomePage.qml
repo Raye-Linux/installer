@@ -87,7 +87,7 @@ Rectangle {
                         look: modelData.look
                         text: W.t(Theme.language, modelData.label)
                         width: (looks.width - looks.spacing) / 2
-                        pictureHeight: Math.round(width * 0.5)
+                        pictureHeight: Math.round(width * 0.625)
                         checked: page.look === modelData.look
                         onClicked: {
                             page.lookWanted(modelData.look)

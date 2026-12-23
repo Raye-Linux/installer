@@ -33,7 +33,7 @@ AccentButton {
             border.color: control.checked ? Tokens.accent
                         : control.hovered ? Tokens.strokeStrong : Tokens.strokeControl
 
-            // the lower part of the screen: Start and the taskbar are what differs
+            // the whole screen: Start and the taskbar are what differs
             Image {
                 objectName: "picture"
                 anchors.fill: parent

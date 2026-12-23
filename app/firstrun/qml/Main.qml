@@ -17,7 +17,7 @@ Window {
     // The recovery key takes the screen. The welcome is a window like any
     // other, so the desktop behind it shows the style that was picked.
     visibility: recoveryPending ? Window.FullScreen : Window.Windowed
-    width: Math.min(1008, Screen.desktopAvailableWidth - 48)
+    width: Math.min(944, Screen.desktopAvailableWidth - 48)
     height: Math.min(welcome.wantedHeight, Screen.desktopAvailableHeight - 64)
     minimumWidth: 640
     minimumHeight: 400
