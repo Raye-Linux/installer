@@ -33,7 +33,13 @@ Item {
     // what else the page only shows (a warning, a state), for the screen
     // reader: said after the title, and again when it changes
     property string also
-    onAlsoChanged: if (index === ViewManager.currentStepIndex && also !== "" && !said.running) tell(also)
+    onAlsoChanged: if (index === ViewManager.currentStepIndex && !said.running) settled.restart()
+    property string told
+    Timer {
+        id: settled
+        interval: 1200
+        onTriggered: if (frame.index === ViewManager.currentStepIndex && frame.also !== frame.told) frame.tell(frame.also)
+    }
     // "en" or "fr": read again whenever the step moves, since the language
     // page can change it after every page has loaded
     property string lang: { ViewManager.currentStepIndex; ViewManager.nextLabel; return S.current(Qt.locale()) }
@@ -78,9 +84,18 @@ Item {
     Timer {
         id: said
         interval: 400
-        onTriggered: if (frame.index === ViewManager.currentStepIndex) frame.say(frame.title.replace(/([^.?!])$/, "$1.") + " " + frame.text + " " + frame.also)
+        onTriggered: {
+            if (frame.index !== ViewManager.currentStepIndex)
+                return
+            frame.told = frame.also
+            frame.say(frame.title.replace(/([^.?!])$/, "$1.") + " " + frame.text + " " + frame.also)
+        }
     }
-    function tell(words) { heading.Accessible.announce(words, Accessible.Polite) }
+    function tell(words) {
+        told = words
+        if (words !== "")
+            heading.Accessible.announce(words, Accessible.Polite)
+    }
     function say(words) { heading.Accessible.announce(words, Accessible.Assertive) }
 
     SetupBackground {

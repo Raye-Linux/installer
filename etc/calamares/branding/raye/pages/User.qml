@@ -26,6 +26,7 @@ RayeFrame {
     property bool customHost: false
     readonly property bool mismatch: confirm.text !== "" && confirm.text !== password.text
     property bool hintLeaks: false
+    also: [config.loginNameStatus, passwordLine.text, hintLeaks ? S.t(lang, "hintHasPassword") : ""].filter(line => line !== "").join(" ")
 
     onShown: (backward) => {
         Requests.answerOf("hostname", text => {
@@ -166,6 +167,7 @@ RayeFrame {
         Text {
             Layout.fillWidth: true
             Layout.preferredHeight: lineHeight.height
+            id: passwordLine
             objectName: "passwordLine"
             text: page.mismatch ? S.t(page.lang, "passwordsDiffer")
                 : password.text !== "" && confirm.text === password.text && config.userPasswordValidity !== 0

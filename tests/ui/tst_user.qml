@@ -54,6 +54,16 @@ Item {
             wait(50)
             return loader.item
         }
+        function test_what_is_wrong_is_said() {
+            const page = load("en")
+            compare(page.also, "")
+            config.loginNameStatus = "Your username is too long."
+            verify(page.also.indexOf(config.loginNameStatus) >= 0)
+            config.loginNameStatus = ""
+            compare(page.also, "")
+            page.hintLeaks = true
+            compare(page.also, S.t("en", "hintHasPassword"))
+        }
         function fields(item, out) {
             out = out || []
             if (!item)
