@@ -103,6 +103,7 @@ RayeFrame {
                 }
                 LinkButton {
                     text: S.t(page.lang, "change")
+                    Accessible.name: S.t(page.lang, "userNameLine", [config.loginName]) + ", " + text
                     onClicked: {
                         page.editLogin = true
                         login.forceActiveFocus()
@@ -142,7 +143,7 @@ RayeFrame {
             id: password
             objectName: "password"
             Layout.fillWidth: true
-            Accessible.name: S.t(page.lang, "password")
+            label: S.t(page.lang, "password")
             onTextEdited: {
                 config.setUserPassword(text)
                 page.check()
@@ -158,7 +159,7 @@ RayeFrame {
             id: confirm
             objectName: "passwordAgain"
             Layout.fillWidth: true
-            Accessible.name: S.t(page.lang, "confirmPassword")
+            label: S.t(page.lang, "confirmPassword")
             error: page.mismatch
             onTextEdited: page.check()
         }

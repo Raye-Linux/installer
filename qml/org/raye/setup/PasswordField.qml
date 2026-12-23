@@ -4,12 +4,21 @@
 // eye stays out of the Tab order (name, password, confirm, ...).
 //
 //   PasswordField { placeholderText: strings.password }
+//   PasswordField { label: strings.password }    a FieldLabel says it above
+//
+// Name it with one of the two: Qt 6.10 keeps the Accessible.name of a
+// password box from the screen reader and lets only the placeholder through.
 import QtQuick
 import QtQuick.Templates as T
 import org.raye.setup
 
 TextField {
     id: control
+
+    property string label
+    placeholderText: label
+    placeholderShown: label === ""
+    Accessible.name: placeholderText
 
     property bool revealed: false
     // false where a page must never show what is typed

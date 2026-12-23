@@ -22,7 +22,7 @@ cd "$top"
 # 43 and said nothing about the 35 it had dropped. So the whole folder is
 # passed -- and because a folder hides a renamed file just as quietly,
 # every tst_*.qml expected in it is named here.
-for f in tst_setup.qml tst_firstrun.qml tst_pages.qml tst_disk.qml tst_user.qml tst_typed.qml; do
+for f in tst_setup.qml tst_firstrun.qml tst_pages.qml tst_disk.qml tst_user.qml tst_typed.qml tst_keys.qml; do
     if [ ! -f "$top/tests/ui/$f" ]; then
         echo "tests/ui/$f is gone: its checks would vanish without failing anything"
         exit 1

@@ -4,3 +4,5 @@ LazyPage 1.0 LazyPage.qml
 CablePlug 1.0 CablePlug.qml
 DiskPicture 1.0 DiskPicture.qml
 DiskCard 1.0 DiskCard.qml
+FollowFocus 1.0 FollowFocus.qml
+PickList 1.0 PickList.qml

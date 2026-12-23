@@ -31,8 +31,11 @@ T.ItemDelegate {
     // a word on the right end ("Recommended", "Connected")
     property string detail
 
+    // part of a bigger row of a list, which has the focus for it
+    property bool ringed: false
+
     readonly property bool inList: ListView.view !== null && ListView.view !== undefined
-    readonly property bool focusShown: inList ? ListView.view.activeFocus && highlighted : visualFocus
+    readonly property bool focusShown: inList ? ListView.view.activeFocus && ListView.isCurrentItem : activeFocus || ringed
     readonly property color fillColor: !enabled ? "transparent"
                                      : highlighted ? (down ? Qt.alpha(Theme.accent, 0.14) : Theme.selected)
                                      : down ? Theme.controlFillPressed
@@ -48,11 +51,14 @@ T.ItemDelegate {
     focusPolicy: Qt.NoFocus
     font: Theme.body
 
-    Accessible.role: Accessible.ListItem
+    Accessible.role: focusPolicy === Qt.NoFocus ? Accessible.ListItem : Accessible.Button
     Accessible.name: text
-    Accessible.description: description !== "" ? description : detail
+    Accessible.description: [detail, description].filter(words => words !== "").join(". ")
     Accessible.selectable: true
     Accessible.selected: highlighted
+
+    Keys.onReturnPressed: event => { event.accepted = !inList; if (!inList) clicked() }
+    Keys.onEnterPressed: event => { event.accepted = !inList; if (!inList) clicked() }
 
     contentItem: RowLayout {
         spacing: 12

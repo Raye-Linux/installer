@@ -11,6 +11,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import org.raye.setup
+import org.raye.ui as Ui
 
 import "strings.js" as S
 import "components"
@@ -33,7 +34,16 @@ Rectangle {
     property bool keyboardOn: false
     property bool readerOn: false
     property bool hasKeyboard: false
-    Component.onCompleted: Requests.flags(found => hasKeyboard = found.osk === "1")
+    // Net Install asks for these before Setup opens; a reader that already
+    // talks is not started a second time (that would stop it)
+    Component.onCompleted: Requests.flags(found => {
+        hasKeyboard = found.osk === "1"
+        readerOn = found.reader === "1"
+        if (hasKeyboard && found.start_osk === "1")
+            toggleKeyboard()
+        if (!readerOn && found.start_reader === "1")
+            toggleReader()
+    })
 
     // this bar is there on every page, so it watches the text fields of all
     KeyboardRoom {
@@ -42,6 +52,9 @@ Rectangle {
         onWantedChanged: Requests.send(wanted ? "osk show" : "osk hide")
         onAskedAgain: Requests.send("osk show")
     }
+
+    // and lets Tab go from here into the page above
+    KeyboardPath { step: bar.step }
 
     // Raye's words in English and French; in other languages Calamares'
     // own translated labels (without their & shortcut marks)
@@ -81,6 +94,11 @@ Rectangle {
         default: return t("next")
         }
     }
+    function toggleKeyboard() {
+        keyboardOn = !keyboardOn
+        Requests.send("osk " + (keyboardOn ? "on" : "off"))
+        Requests.write("osk-on", keyboardOn ? "1" : "0") // for the disk page
+    }
     function toggleReader() {
         readerOn = !readerOn
         Requests.send("reader")
@@ -94,11 +112,6 @@ Rectangle {
     }
 
     AbstractButton {
-    function toggleKeyboard() {
-        keyboardOn = !keyboardOn
-        Requests.send("osk " + (keyboardOn ? "on" : "off"))
-        Requests.write("osk-on", keyboardOn ? "1" : "0") // for the disk page
-    }
         id: access
         objectName: "accessButton"
         anchors.left: parent.left
@@ -113,12 +126,22 @@ Rectangle {
         ToolTip.delay: 600
         ToolTip.text: bar.t("accessibility")
         onClicked: {
+            const byKey = visualFocus
             menu.showOver()
             panel.forceActiveFocus()
+            if (byKey)
+                panel.nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
         }
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
         background: Rectangle {
             radius: Theme.radiusControl
             color: access.down ? Theme.controlFillPressed : access.hovered ? Theme.controlFillHover : "transparent"
+            Ui.FocusRing {
+                target: access
+                radius: Theme.radiusControl
+                shown: access.visualFocus
+            }
         }
         // a person in a circle, drawn once
         // The button lays its content out over the whole square, so a bare

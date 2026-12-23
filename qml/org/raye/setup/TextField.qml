@@ -17,6 +17,8 @@ T.TextField {
     property bool compact: false
 
     readonly property bool typing: activeFocus && !readOnly
+    property bool placeholderShown: true
+
     readonly property color fillColor: !enabled ? Theme.controlFillDisabled
                                      : typing ? Theme.inputActive
                                      : hovered ? Theme.controlFillHover : Theme.controlFill
@@ -41,7 +43,6 @@ T.TextField {
     placeholderTextColor: enabled ? Theme.textTertiary : Theme.textDisabled
 
     Accessible.role: Accessible.EditableText
-    Accessible.name: placeholderText
     Accessible.description: error ? errorText : ""
 
     cursorDelegate: Rectangle {
@@ -69,7 +70,7 @@ T.TextField {
         color: control.placeholderTextColor
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
-        visible: control.length === 0 && control.preeditText.length === 0
+        visible: control.placeholderShown && control.length === 0 && control.preeditText.length === 0
         Accessible.ignored: true
     }
 

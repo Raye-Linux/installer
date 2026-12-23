@@ -51,6 +51,25 @@ RayeFrame {
             if (/^[0-9]{6}$/.test(text.trim())) page.kernelCode = text.trim()
         })
     }
+    also: {
+        const lines = []
+        if (config.failed) {
+            lines.push(S.t(lang, S.failureKey(config.failureMessage, config.failureDetails)), config.failureMessage)
+            if (filesWait)
+                lines.push(S.t(lang, "failedFilesWait"))
+            lines.push(S.savedLogText(lang, logState))
+        } else {
+            if (kernelCode !== "")
+                lines.push(S.t(lang, "doneKernelTitle") + ".", S.t(lang, "doneKernelSteps"), kernelCode.split("").join(" "))
+            else
+                lines.push(S.t(lang, "restartIn", [countdownSeconds]))
+            lines.push(Logic.keepResult(keepText, lang))
+            if (desktopResult === "plasma-fallback")
+                lines.push(S.t(lang, "doneDesktopFallback"))
+        }
+        return lines.filter(line => line).join(" ")
+    }
+
     function restart() {
         countdown.running = false
         config.doRestart(true)

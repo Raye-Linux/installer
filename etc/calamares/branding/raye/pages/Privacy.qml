@@ -63,6 +63,7 @@ RayeFrame {
             onText: S.t(page.lang, "on")
             offText: S.t(page.lang, "off")
             Accessible.name: choice.name
+            Accessible.description: checked ? choice.lineOn : choice.lineOff
             onToggled: page.save()
         }
     }

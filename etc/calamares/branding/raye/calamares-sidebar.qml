@@ -12,6 +12,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import org.raye.setup
+import org.raye.ui as Ui
 
 import "strings.js" as S
 import "components"
@@ -126,10 +127,17 @@ Rectangle {
             ToolTip.delay: 600
             ToolTip.text: bar.t("quit")
             onClicked: quitBox.ask()
+            Keys.onReturnPressed: clicked()
+            Keys.onEnterPressed: clicked()
             background: Rectangle {
                 radius: Theme.radiusControl
                 color: close.down ? Qt.alpha("#c42b1c", 0.8) : close.hovered ? "#c42b1c" : "transparent"
                 Behavior on color { ColorAnimation { duration: Theme.durationHover } }
+                Ui.FocusRing {
+                    target: close
+                    radius: Theme.radiusControl
+                    shown: close.visualFocus
+                }
             }
             contentItem: Item {
                 Repeater {
@@ -155,7 +163,8 @@ Rectangle {
 
         function ask() {
             showOver()
-            backButton.forceActiveFocus()
+            backButton.forceActiveFocus(close.visualFocus ? Qt.TabFocusReason : Qt.OtherFocusReason)
+            backButton.Accessible.announce(quitText.text, Accessible.Polite)
         }
         function power(what) {
             Requests.send("power " + what)
@@ -189,6 +198,7 @@ Rectangle {
                     wrapMode: Text.WordWrap
                 }
                 Text {
+                    id: quitText
                     Layout.fillWidth: true
                     text: bar.t(bar.fromDesktop ? "quitTextDesktop" : "quitText")
                     font: Theme.body

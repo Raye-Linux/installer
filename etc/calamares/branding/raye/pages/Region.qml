@@ -144,55 +144,44 @@ RayeFrame {
         }
 
         // the countries
-        ListView {
+        PickList {
             id: countryList
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: page.view === "countries"
-            clip: true
             focus: visible
-            keyNavigationEnabled: true
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: page.title
             model: page.countries(search.text)
             // a list handed to a view is copied: find the country by its code
-            currentIndex: page.country ? model.findIndex(c => c.code === page.country.code) : -1
+            chosenIndex: page.country ? model.findIndex(c => c.code === page.country.code) : -1
 
             function positionAtCountry() {
-                if (currentIndex >= 0)
-                    positionViewAtIndex(currentIndex, ListView.Contain)
+                if (chosenIndex >= 0)
+                    positionViewAtIndex(chosenIndex, ListView.Contain)
             }
 
             delegate: ListRow {
                 required property var modelData
-                required property int index
                 width: ListView.view.width
                 text: modelData.name
                 detail: modelData.zones.length > 1 && highlighted
                         ? Countries.zoneLabel(modelData, page.zone, page.lang) : ""
                 highlighted: page.country !== null && modelData.code === page.country.code
-                onClicked: {
-                    ListView.view.currentIndex = index
-                    page.pick(modelData)
-                }
+                onClicked: page.pick(modelData)
             }
-            Keys.onReturnPressed: if (currentIndex >= 0) page.pick(model[currentIndex])
         }
 
         // the time zones of a country that has several
-        ListView {
+        PickList {
             id: zoneList
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: page.view === "zones" && page.country !== null
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: S.t(page.lang, "timeZone")
             model: page.country ? page.country.zones : []
+            chosenIndex: page.country ? page.country.zones.findIndex(z => z[0] === page.zone) : -1
             header: Text {
                 width: ListView.view.width
                 bottomPadding: 8
@@ -219,14 +208,11 @@ RayeFrame {
             visible: page.view === "manual"
             spacing: 12
 
-            ListView {
+            PickList {
                 id: areas
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                ScrollBar.vertical: ScrollBar {}
-                Accessible.role: Accessible.List
+                lang: page.lang
                 Accessible.name: S.t(page.lang, "zoneArea")
                 model: config.regionModel
                 delegate: ListRow {
@@ -238,13 +224,10 @@ RayeFrame {
                     onClicked: config.regionalZonesModel.region = key
                 }
             }
-            ListView {
+            PickList {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                ScrollBar.vertical: ScrollBar {}
-                Accessible.role: Accessible.List
+                lang: page.lang
                 Accessible.name: S.t(page.lang, "zoneCity")
                 model: config.regionalZonesModel
                 delegate: ListRow {

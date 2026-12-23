@@ -36,6 +36,9 @@ RayeFrame {
         if (!devices.wirelessDeviceAvailable) return S.t(lang, "noWifi")
         return ""
     }
+    also: [online && wifiInUse === "" ? (devices.wiredDeviceAvailable ? S.t(lang, "wiredConnected") + ". " : "")
+                                        + S.t(lang, "online") : "",
+           hint, failed !== "" ? S.t(lang, "couldNotConnect", [failed]) : ""].filter(line => line !== "").join(" ")
     property string asking: ""      // network waiting for its key
     property string failed: ""      // network that refused the key
     property string joining: ""     // network being joined with a key just typed
@@ -147,17 +150,14 @@ RayeFrame {
             wrapMode: Text.WordWrap
         }
 
-        ListView {
+        PickList {
             id: wifi
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: devices.wirelessDeviceAvailable
-            clip: true
             spacing: 2
-            boundsBehavior: Flickable.StopAtBounds
             model: networks
-            ScrollBar.vertical: ScrollBar {}
-            Accessible.role: Accessible.List
+            lang: page.lang
             Accessible.name: "Wi-Fi"
 
             Text {
@@ -216,7 +216,12 @@ RayeFrame {
                     handler.addAndActivateConnection(devicePath, specificPath, key)
                 }
 
+                property Item keyRow: network
+                Accessible.role: Accessible.ListItem
+                Accessible.name: network.Accessible.name
                 ListRow {
+                    id: network
+                    ringed: row.activeFocus
                     width: parent.width
                     text: row.ssid
                     description: row.connected ? S.t(page.lang, "connected")

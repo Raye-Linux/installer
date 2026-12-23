@@ -22,6 +22,14 @@ Item {
 
     property bool activatedInCalamares: false
     readonly property string lang: { activatedInCalamares; return S.current(Qt.locale()) }
+    // the screen reader has nothing to follow here: say each step
+    function tell(words) { heading.Accessible.announce(words, Accessible.Polite) }
+    onStageChanged: if (activatedInCalamares && stage !== "") tell(S.t(lang, stage))
+    Timer {
+        interval: 400
+        running: show.activatedInCalamares
+        onTriggered: show.tell(S.t(show.lang, "installingTitle") + ". " + S.t(show.lang, "installingText"))
+    }
     property int slide: 0
     // "" until a job name in the log says otherwise. It used to start at
     // installDisk, which told anyone whose log could not be read -- wrong
@@ -170,6 +178,7 @@ Item {
             Item { Layout.fillHeight: !show.detailsOpen }
             Text {
                 Layout.fillWidth: true
+                id: heading
                 text: S.t(show.lang, "installingTitle")
                 font: Theme.title
                 color: Theme.textPrimary

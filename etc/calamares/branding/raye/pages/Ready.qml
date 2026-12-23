@@ -43,6 +43,8 @@ RayeFrame {
     property bool detailsOpen: false
     // raye-media-check found the stick damaged: the disk step refuses too
     property bool badStick: false
+    also: [badStick ? S.t(lang, "readyBadStick") : "",
+           loses || (erasing ? S.t(lang, "readyErase") : "")].filter(line => line !== "").join(" ")
 
     readonly property bool erasing: install === "erase"
     readonly property var cards: Summary.cards({
@@ -145,6 +147,8 @@ RayeFrame {
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: ScrollBar {}
 
+            FollowFocus { view: scroller; around: 8 }
+
             ColumnLayout {
                 id: column
                 width: scroller.width
@@ -152,13 +156,22 @@ RayeFrame {
 
                 Repeater {
                     model: page.cards
+                    // a Tab stop each: to be read, and scrolled to by keys
                     delegate: Rectangle {
+                        id: summary
                         required property var modelData
+                        activeFocusOnTab: true
+                        Accessible.role: Accessible.StaticText
+                        Accessible.focusable: true
+                        Accessible.name: modelData.title + ". "
+                                         + modelData.rows.map(row => row.label + ": " + row.value).join(". ")
                         Layout.fillWidth: true
                         implicitHeight: card.implicitHeight + 24
                         radius: Theme.radiusControl
                         color: Theme.controlFill
-                        border.color: Theme.controlStroke
+                        // inside the edge: the list cuts off a ring around it
+                        border.width: activeFocus ? 2 : 1
+                        border.color: activeFocus ? Theme.textPrimary : Theme.controlStroke
                         ColumnLayout {
                             id: card
                             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
@@ -203,7 +216,11 @@ RayeFrame {
                 LinkButton {
                     visible: page.diskDetails !== ""
                     text: S.t(page.lang, page.detailsOpen ? "readyDetailsHide" : "readyDetailsShow")
-                    onClicked: page.detailsOpen = !page.detailsOpen
+                    onClicked: {
+                        page.detailsOpen = !page.detailsOpen
+                        if (page.detailsOpen)
+                            page.tell(page.diskDetails.replace(/<[^>]*>/g, " "))
+                    }
                 }
                 Text {
                     Layout.fillWidth: true
