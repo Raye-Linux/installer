@@ -325,7 +325,8 @@ def write_password_hint(root, username, hint):
     folder = os.path.join(root, "var", "lib", "AccountsService", "users")
     os.makedirs(folder, mode=0o700, exist_ok=True)
     path = os.path.join(folder, username)
-    set_ini(path, "User", "PasswordHint", hint, None)
+    # key files read a lone backslash as the start of an escape
+    set_ini(path, "User", "PasswordHint", hint.replace("\\", "\\\\"), None)
     os.chmod(path, 0o600)
 
 

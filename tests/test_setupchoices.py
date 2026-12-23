@@ -309,6 +309,13 @@ def test_password_hint_goes_to_accountsservice(sc, monkeypatch, tmp_path):
     assert oct(path.stat().st_mode & 0o777) == "0o600"
 
 
+def test_a_backslash_in_the_hint_reads_back_as_typed(sc, tmp_path):
+    root = make_root(tmp_path)
+    sc.write_password_hint(str(root), "ana", "C:\\temp\\new")
+    path = root / "var/lib/AccountsService/users/ana"
+    assert path.read_text() == "[User]\nPasswordHint=C:\\\\temp\\\\new\n"
+
+
 def test_password_hint_keeps_what_accountsservice_had(sc, monkeypatch, tmp_path):
     answers(sc, monkeypatch, tmp_path, password_hint="blue")
     root = make_root(tmp_path)
