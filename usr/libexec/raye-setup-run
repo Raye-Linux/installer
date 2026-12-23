@@ -20,7 +20,8 @@
 #                               desktop, hyprland_offline, keyboard (one
 #                               is plugged in), reader (it talks
 #                               already), start_osk and start_reader (asked
-#                               for in Net Install, access= in choices)
+#                               for in Net Install, access= in choices),
+#                               needs_network (network=required there)
 #   /run/raye-setup/preflight   what raye-preflight found on the disks, then "checked"
 #   /run/raye-setup/cpu         whether the processor runs Raye (raye-cpu-check)
 #   /run/raye-setup/disks.json  what the disk page may offer (raye-disks)
@@ -111,6 +112,7 @@ hyprland_offline() {
             osk | reader) echo "start_$wish=1" ;;
         esac
     done
+    grep -qx 'network=required' "$dir/choices" 2>/dev/null && echo "needs_network=1"
     echo "hyprland_offline=$(hyprland_offline && echo 1 || echo 0)"
     if flag_on && [ -n "$(account_server)" ]; then
         echo "account_preview=1"

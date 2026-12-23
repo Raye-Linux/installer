@@ -79,14 +79,17 @@ Rectangle {
     onStepNameChanged: { diskReady = false; pageReady = false }
     // these pages say it the same way: the last one waits when Raye goes on a
     // disk that can be unplugged
-    readonly property var gatedSteps: ["signin", "questions", "ready"]
+    readonly property var gatedSteps: ["network", "signin", "questions", "ready"]
     property bool pageReady: false
     Timer {
         running: bar.gatedSteps.indexOf(bar.stepName) >= 0
         interval: 200
         repeat: true
         triggeredOnStart: true
-        onTriggered: Requests.read(bar.stepName + "-ready", text => bar.pageReady = text.trim() === "1")
+        onTriggered: Requests.read(bar.stepName + "-ready", text => {
+            // the network page only holds Net Install back
+            bar.pageReady = bar.stepName === "network" ? text.trim() !== "0" : text.trim() === "1"
+        })
     }
 
     function nextText() {
