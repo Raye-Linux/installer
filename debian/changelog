@@ -13,8 +13,13 @@ calamares-settings-raye (3.0.3) resolute; urgency=high
   * Replacing Raye, or keeping its files, reuses its EFI partition.
   * Windows that needs a disk check: Setup says to run it, not to erase.
   * Setup can install again after it was stopped in the middle of the copy.
+  * The first start no longer waits for the Raye kernel.
+  * Security answers are saved whole: the last letter could be missing.
+  * The on-screen keyboard opens with every text field and never covers it.
+  * The keyboard alone goes through every page, and the screen reader reads
+    them; an encrypted disk's password says it needs a real keyboard.
 
- -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 08:30:00 +0000
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 02:25:00 +0000
 
 calamares-settings-raye (3.0.2) resolute; urgency=high
 
