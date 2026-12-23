@@ -35,6 +35,14 @@ Rectangle {
     property bool hasKeyboard: false
     Component.onCompleted: Requests.flags(found => hasKeyboard = found.osk === "1")
 
+    // this bar is there on every page, so it watches the text fields of all
+    KeyboardRoom {
+        active: bar.keyboardOn
+        background: Theme.background
+        onWantedChanged: Requests.send(wanted ? "osk show" : "osk hide")
+        onAskedAgain: Requests.send("osk show")
+    }
+
     // Raye's words in English and French; in other languages Calamares'
     // own translated labels (without their & shortcut marks)
     readonly property bool rayeWords: { step; ViewManager.nextLabel; return S.hasWords(Qt.locale()) }

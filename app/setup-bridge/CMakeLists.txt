@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # C++ QML plugin for org.raye.setup: NDJSON bridge to /usr/libexec/raye-installer-daemon.
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Qml Widgets)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Qml Quick QuickWidgets Widgets)
 
 add_library(rayesetupbridge_core STATIC
     installerdaemonbridge.h
@@ -15,12 +15,18 @@ set_target_properties(rayesetuperrorbox PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_link_libraries(rayesetuperrorbox PUBLIC Qt6::Widgets)
 target_include_directories(rayesetuperrorbox PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
+add_library(rayesetupkeyboardroom STATIC keyboardroom.h keyboardroom.cpp)
+set_target_properties(rayesetupkeyboardroom PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(rayesetupkeyboardroom PUBLIC Qt6::Quick Qt6::QuickWidgets)
+target_include_directories(rayesetupkeyboardroom PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+
 add_library(rayesetupplugin MODULE plugin.cpp)
 set_target_properties(rayesetupplugin PROPERTIES
     OUTPUT_NAME "rayesetupplugin"
     PREFIX "lib"
 )
-target_link_libraries(rayesetupplugin PRIVATE rayesetupbridge_core rayesetuperrorbox Qt6::Core Qt6::Qml)
+target_link_libraries(rayesetupplugin PRIVATE rayesetupbridge_core rayesetuperrorbox rayesetupkeyboardroom
+    Qt6::Core Qt6::Qml)
 
 # Staged under a fixed path inside debian/tmp so debian/raye-paths maps it
 # into usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/raye/setup/librayesetupplugin.so.
@@ -41,4 +47,10 @@ if(BUILD_TESTING)
     target_link_libraries(tst_error_box PRIVATE rayesetuperrorbox Qt6::Test)
     add_test(NAME setup-error-box COMMAND tst_error_box)
     set_tests_properties(setup-error-box PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+    add_executable(tst_keyboard_room tst_keyboard_room.cpp)
+    target_link_libraries(tst_keyboard_room PRIVATE rayesetupkeyboardroom Qt6::Test)
+    add_test(NAME setup-keyboard-room COMMAND tst_keyboard_room)
+    set_tests_properties(setup-keyboard-room PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
 endif()

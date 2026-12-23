@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "errorbox.h"
 #include "installerdaemonbridge.h"
+#include "keyboardroom.h"
 
 #include <QQmlExtensionPlugin>
 #include <qqml.h>
@@ -15,6 +16,7 @@ public:
     {
         qmlRegisterType<InstallerDaemonBridge>(uri, 1, 0, "InstallerDaemonBridge");
         qmlRegisterType<ErrorBox>(uri, 1, 0, "ErrorBox");
+        qmlRegisterType<KeyboardRoom>(uri, 1, 0, "KeyboardRoom");
     }
 };
 
