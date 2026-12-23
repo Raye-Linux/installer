@@ -122,6 +122,11 @@ bool KeyboardPath::eventFilter(QObject *watched, QEvent *event)
     } else if (event->type() == QEvent::KeyPress && watched->isWindowType()) {
         const auto *press = static_cast<QKeyEvent *>(event);
         m_byKey = true;
+        if (press->key() == Qt::Key_S && press->modifiers() == (Qt::MetaModifier | Qt::AltModifier)) {
+            if (!press->isAutoRepeat())
+                Q_EMIT readerAsked();
+            return true;
+        }
         const bool plain = !(press->modifiers() & ~Qt::ShiftModifier);
         const bool back = press->key() == Qt::Key_Backtab
             || (press->key() == Qt::Key_Tab && press->modifiers() & Qt::ShiftModifier);

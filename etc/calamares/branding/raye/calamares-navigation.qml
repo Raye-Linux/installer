@@ -54,7 +54,11 @@ Rectangle {
     }
 
     // and lets Tab go from here into the page above
-    KeyboardPath { step: bar.step }
+    // like Windows: the screen reader comes and goes with Win+Alt+S
+    KeyboardPath {
+        step: bar.step
+        onReaderAsked: bar.toggleReader()
+    }
 
     // Raye's words in English and French; in other languages Calamares'
     // own translated labels (without their & shortcut marks)
@@ -102,13 +106,6 @@ Rectangle {
     function toggleReader() {
         readerOn = !readerOn
         Requests.send("reader")
-    }
-
-    // like Windows: the screen reader comes and goes with Win+Alt+S
-    Shortcut {
-        sequence: "Meta+Alt+S"
-        context: Qt.ApplicationShortcut
-        onActivated: bar.toggleReader()
     }
 
     AbstractButton {
