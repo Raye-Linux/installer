@@ -70,6 +70,6 @@ Depends: qml6-module-org-raye-setup (= ${binary:Version}),
          libkf6config-bin,
          ${shlibs:Depends}, ${misc:Depends}
 Description: Raye Linux welcome after the first sign-in
- Shown once per person after the first sign-in: save the disk recovery
- key, privacy choices, dark or light look and the account picture. After
- an upgrade to a new Raye version it shows what is new.
+ Shown once per person after the first sign-in, on one page in a normal
+ window: the style of the desktop, drivers, updates, apps and the Raye
+ account. What is new in a version is shown by raye-shell.
