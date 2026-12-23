@@ -86,6 +86,7 @@ Item {
             const shown = findByName(page, "keyText")
             verify(shown, "the key is not shown")
             compare(shown.text, root.fakeKey)
+            compare(shown.Accessible.description, "111111, 222222, 333333, 444444, 555555, 666666, 777777, 888888")
             const copy = findByName(page, "copyButton")
             const save = findByName(page, "saveButton")
             verify(copy, "no way to copy the recovery key")
@@ -141,6 +142,53 @@ Item {
             verify(heading.text.indexOf("récupération") >= 0, heading.text)
             page.lang = "en"
             compare(heading.text, englishHeading)
+        }
+
+        // real screens: 1920x1080 and 1366x768, at 100 % and at 150 %, and a
+        // very small one, where the page scrolls
+        function test_everything_has_its_place_data() {
+            const rows = []
+            for (const lang of W.languages())
+                for (const size of [[1920, 1080], [1280, 720], [1366, 768], [911, 512], [640, 360]])
+                    rows.push({ tag: lang + " " + size[0] + "x" + size[1], lang: lang, w: size[0], h: size[1] })
+            return rows
+        }
+        function test_everything_has_its_place(data) {
+            loader.anchors.fill = null
+            loader.width = data.w
+            loader.height = data.h
+            page.lang = data.lang
+            waitForRendering(page)
+            const x = item => item.mapToItem(page, 0, 0).x
+            const y = item => item.mapToItem(page, 0, 0).y
+            const buttons = ["copyButton", "saveButton", "laterButton", "doneButton"].map(name => findByName(page, name))
+            for (const button of buttons) {
+                compare(button.width, buttons[0].width, button.objectName)
+                compare(button.height, buttons[0].height, button.objectName)
+                verify(button.width >= button.implicitWidth, button.objectName + " is cut")
+                verify(x(button) >= 24 && x(button) + button.width <= data.w - 24, button.objectName + " sticks out")
+            }
+            const title = findByName(page, "title")
+            verify(title.contentWidth <= title.width, "the title sticks out")
+            const digits = findByName(page, "keyText")
+            for (let i = 0; i < 4; ++i)
+                compare(digits.positionToRectangle(7 * i).y, digits.positionToRectangle(7 * i + 5).y, "group " + i + " is broken")
+            verify(digits.contentWidth <= digits.width)
+            // nothing of the page under Later and Done
+            const sheet = findByName(page, "keySheet")
+            verify(y(sheet) + sheet.height <= y(buttons[3]))
+            verify(y(buttons[3]) + buttons[3].height <= data.h)
+            const box = findByName(page, "savedCheck")
+            if (data.h > 400)
+                verify(y(box) + box.height <= y(sheet) + sheet.height, "the check box is out of view")
+            page.forceActiveFocus()
+            findByName(page, "copyButton").forceActiveFocus(Qt.TabFocusReason)
+            box.forceActiveFocus(Qt.TabFocusReason)
+            verify(y(box) + box.height <= y(sheet) + sheet.height + 0.5, "the check box cannot be reached")
+        }
+        function cleanup() {
+            loader.anchors.fill = root
+            page.lang = "en"
         }
 
         function test_escape_leaves_it_for_the_next_sign_in() {
