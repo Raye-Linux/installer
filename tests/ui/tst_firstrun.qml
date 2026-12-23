@@ -378,6 +378,21 @@ Item {
             }
         }
 
+        // the names of the two styles are seen without scrolling on 1366x768
+        // at 150 %, and a mark says the page goes on
+        function test_a_low_window_shows_both_styles_whole() {
+            for (const lang of W.languages()) {
+                Theme.language = lang
+                const window = open({ width: 863, height: 400 })
+                waitForRendering(window.contentItem)
+                const footer = findByName(window.contentItem, "footer")
+                const picture = findByName(window.contentItem, "lookWindows10")
+                verify(picture.mapToItem(null, 0, picture.height).y <= footer.mapToItem(null, 0, 0).y, lang)
+                verify(findByName(window.contentItem, "scrollMark").visible)
+                window.destroy()
+            }
+        }
+
         function test_recovery_comes_first() {
             const window = open({ recoveryKey: root.fakeKey })
             const page = findByName(window.contentItem, "welcomePage")

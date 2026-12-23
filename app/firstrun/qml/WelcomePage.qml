@@ -21,7 +21,13 @@ Rectangle {
 
     readonly property int side: width >= 900 ? 48 : 24
     // the height that shows everything without scrolling
-    readonly property real wantedHeight: column.implicitHeight + column.y + footer.height + 16
+    readonly property real wantedHeight: column.implicitHeight + fullPicture - pictureHeight
+                                         + column.y + footer.height + 16
+
+    // the whole screen in the picture, or on a low window only its bottom
+    // part, so the names under the pictures are seen without scrolling
+    readonly property real fullPicture: Math.round((looks.width - looks.spacing) / 2 * 0.625)
+    readonly property real pictureHeight: Math.min(fullPicture, Math.max(120, sheet.height - column.y - looks.y - 44))
 
     // every button of the right column is as wide as the longest text needs
     readonly property real buttonWidth: {
@@ -95,7 +101,7 @@ Rectangle {
                         look: modelData.look
                         text: W.t(Theme.language, modelData.label)
                         width: (looks.width - looks.spacing) / 2
-                        pictureHeight: Math.round(width * 0.625)
+                        pictureHeight: page.pictureHeight
                         checked: page.look === modelData.look
                         onClicked: {
                             page.lookWanted(modelData.look)
@@ -161,6 +167,18 @@ Rectangle {
                 }
             }
         }
+    }
+
+    // how far down the page is, only when it scrolls
+    Rectangle {
+        objectName: "scrollMark"
+        anchors { right: parent.right; rightMargin: 8 }
+        visible: sheet.contentHeight > sheet.height
+        y: sheet.visibleArea.yPosition * sheet.height
+        width: 4
+        height: sheet.visibleArea.heightRatio * sheet.height
+        radius: 2
+        color: Tokens.strokeStrong
     }
 
     // where the page goes on below the window
