@@ -1,3 +1,18 @@
+calamares-settings-raye (4.0.0~dev1) resolute; urgency=medium
+
+  * The welcome after the first sign-in is one page in a normal window: the
+    style of the desktop, drivers, updates, apps and account.
+  * Setup works with the keyboard alone, and a screen reader reads its pages.
+  * Setup says what went wrong when it fails, with one button that helps, and
+    checks the USB stick and the room on the disk first.
+  * Setup installs the Raye kernel itself, so the first start has nothing left
+    to install.
+  * Setup keeps the last letter of a security answer.
+  * Setup can install again after it was stopped in the middle of the copy.
+  * Setup and the welcome speak Russian and Hungarian.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 11:15:23 +0000
+
 calamares-settings-raye (3.0.2) resolute; urgency=high
 
   * Raye 3.0.1: show real grub-install and efibootmgr stderr on failure,
