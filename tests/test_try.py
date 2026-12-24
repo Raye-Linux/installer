@@ -357,3 +357,11 @@ def test_swap_script_answers_prereqs_and_does_nothing(tmp_path):
 def test_caspers_own_script_is_the_one_that_swaps_on():
     # what the replacement is for: if casper stops doing it, drop ours
     assert "swapon" in code_of(CASPER_SWAP)
+
+
+def test_an_installed_raye_can_be_opened_to_rescue_files():
+    """Files hides the partition named "raye", the running system's own. In
+    the live system it is somebody's files, on a stick or inside the PC."""
+    rules = (REPO / "usr/lib/udev/rules.d/90-raye-try.rules").read_text()
+    shown = rules.index('ENV{ID_PART_ENTRY_NAME}=="raye", ENV{UDISKS_IGNORE}="0"')
+    assert rules.index('ENV{boot}!="casper"') < shown < rules.index('SUBSYSTEMS=="usb"')

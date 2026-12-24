@@ -8,6 +8,9 @@ IMPORT{cmdline}="boot"
 ENV{boot}!="casper", GOTO="raye_try_end"
 # raye-preflight's look at a Windows volume, there for a moment
 ENV{DM_NAME}=="raye-look-*", ENV{UDISKS_IGNORE}="1"
+# 90-raye-hide-system.rules hides the disk of the Raye that is running; here
+# it is an installed one somebody may want to rescue files from
+ENV{ID_PART_ENTRY_NAME}=="raye", ENV{UDISKS_IGNORE}="0"
 SUBSYSTEMS=="usb", GOTO="raye_try_end"
 # an encrypted USB drive once it is open
 KERNEL=="dm-*|md*", PROGRAM!="/usr/libexec/raye-disk-guard inside %k", GOTO="raye_try_end"
