@@ -126,13 +126,13 @@ msgstr "Compte Raye"
 
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
-msgid "Windows 11 style"
-msgstr "Style Windows 11"
+msgid "Centered taskbar, round corners"
+msgstr "Barre des tâches centrée, coins arrondis"
 
 #. lookTen
 msgctxt "welcomeWords:lookTen"
-msgid "Windows 10 style"
-msgstr "Style Windows 10"
+msgid "Square tiles, Start on the left"
+msgstr "Vignettes carrées, Démarrer à gauche"
 
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"

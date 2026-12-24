@@ -27,7 +27,9 @@ Rectangle {
     // the whole screen in the picture, or on a low window only its bottom
     // part, so the names under the pictures are seen without scrolling
     readonly property real fullPicture: Math.round((looks.width - looks.spacing) / 2 * 0.625)
-    readonly property real pictureHeight: Math.min(fullPicture, Math.max(120, sheet.height - column.y - looks.y - 44))
+    readonly property real pictureHeight: Math.min(fullPicture, Math.max(120, sheet.height - column.y - looks.y - 24 - wordsHeight))
+    readonly property real wordsHeight: Math.max(styles.count > 0 ? styles.itemAt(0)?.wordsHeight ?? 0 : 0,
+                                                 styles.count > 1 ? styles.itemAt(1)?.wordsHeight ?? 0 : 0)
 
     // every button of the right column is as wide as the longest text needs
     readonly property real buttonWidth: {
@@ -92,14 +94,17 @@ Rectangle {
                 spacing: 24
 
                 Repeater {
+                    id: styles
+                    // the names are the same in every language
                     model: [
-                        { look: "windows11", name: "lookWindows11", label: "lookEleven" },
-                        { look: "windows10", name: "lookWindows10", label: "lookTen" }
+                        { look: "windows11", name: "lookWindows11", title: "Raye", line: "lookEleven" },
+                        { look: "windows10", name: "lookWindows10", title: "Tiles", line: "lookTen" }
                     ]
                     LookPicture {
                         objectName: modelData.name
                         look: modelData.look
-                        text: W.t(Theme.language, modelData.label)
+                        text: modelData.title
+                        line: W.t(Theme.language, modelData.line)
                         width: (looks.width - looks.spacing) / 2
                         pictureHeight: page.pictureHeight
                         checked: page.look === modelData.look

@@ -278,7 +278,14 @@ Item {
             const eleven = findByName(window.contentItem, "lookWindows11")
             const ten = findByName(window.contentItem, "lookWindows10")
             verify(eleven && eleven.visible && ten && ten.visible)
-            // Windows 11 is the default, as on a fresh install
+            // the name first, then the line that helps to choose
+            compare(eleven.text, "Raye")
+            compare(ten.text, "Tiles")
+            for (const card of [eleven, ten]) {
+                const line = findByName(card, "line")
+                verify(line && line.visible && line.text !== "")
+            }
+            // Raye is the default, as on a fresh install
             verify(eleven.checked && !ten.checked)
             // the picture is there, for the mode the desktop is in
             for (const card of [eleven, ten]) {
@@ -318,6 +325,8 @@ Item {
                 ["openAccount", "raye-settings", ["accounts/raye-account"]]
             ]
             for (const place of places) {
+                // the last one is below the edge of this wide window
+                findByName(window.contentItem, "sheet").show(findByName(window.contentItem, place[0]))
                 click(window, place[0])
                 compare(keeper.launched, [place[1], place[2]])
                 verify(window.visible)
@@ -423,6 +432,19 @@ Item {
                 verify(line.mapToItem(null, 0, 0).x + line.width <= button.mapToItem(null, 0, 0).x, name)
                 verify(button.mapToItem(null, 0, 0).x + button.width <= data.w - 24, name)
                 verify(!line.truncated, name)
+            }
+        }
+
+        // the height the window asks for shows every line without scrolling
+        function test_the_wanted_height_shows_everything() {
+            for (const lang of W.languages()) {
+                Theme.language = lang
+                const window = open({ width: 944, height: 400 })
+                waitForRendering(window.contentItem)
+                window.height = findByName(window.contentItem, "welcomePage").wantedHeight
+                const mark = findByName(window.contentItem, "scrollMark")
+                tryCompare(mark, "visible", false, 2000, lang)
+                window.destroy()
             }
         }
 

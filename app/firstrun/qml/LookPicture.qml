@@ -1,5 +1,5 @@
-// One desktop style: a real picture of it, its name, and the round mark of
-// the one in use. Click, Space or Enter picks it.
+// One desktop style: a real picture of it, its name, a line that says how it
+// differs, and the round mark of the one in use. Click, Space or Enter picks it.
 import QtQuick
 import org.raye.ui
 
@@ -7,6 +7,8 @@ AccentButton {
     id: control
 
     property string look
+    property string line
+    readonly property real wordsHeight: label.implicitHeight + 2 + lineText.implicitHeight
     property real pictureHeight: 220
 
     checkable: true
@@ -15,11 +17,12 @@ AccentButton {
     bottomPadding: 0
     leftPadding: 0
     rightPadding: 0
-    implicitHeight: pictureHeight + 8 + label.implicitHeight
+    implicitHeight: pictureHeight + 8 + wordsHeight
     background: null
 
     Accessible.role: Accessible.RadioButton
     Accessible.checkable: true
+    Accessible.description: line
     Accessible.checked: checked
 
     contentItem: Item {
@@ -72,6 +75,15 @@ AccentButton {
             text: control.text
             font: control.font
             color: Tokens.textPrimary
+            wrapMode: Text.WordWrap
+        }
+        Text {
+            id: lineText
+            objectName: "line"
+            anchors { left: label.left; right: parent.right; top: label.bottom; topMargin: 2 }
+            text: control.line
+            font: Tokens.caption
+            color: Tokens.textSecondary
             wrapMode: Text.WordWrap
         }
 

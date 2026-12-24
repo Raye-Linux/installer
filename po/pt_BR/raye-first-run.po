@@ -133,14 +133,14 @@ msgstr "Conta Raye"
 # Machine translation (2026-12), please review.
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
-msgid "Windows 11 style"
-msgstr "Estilo Windows 11"
+msgid "Centered taskbar, round corners"
+msgstr "Barra de tarefas centralizada, cantos arredondados"
 
 # Machine translation (2026-12), please review.
 #. lookTen
 msgctxt "welcomeWords:lookTen"
-msgid "Windows 10 style"
-msgstr "Estilo Windows 10"
+msgid "Square tiles, Start on the left"
+msgstr "Blocos quadrados, Iniciar à esquerda"
 
 # Machine translation (2026-12), please review.
 #. helpDiscord

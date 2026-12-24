@@ -126,13 +126,13 @@ msgstr "Обліковий запис Raye"
 
 #. lookEleven
 msgctxt "welcomeWords:lookEleven"
-msgid "Windows 11 style"
-msgstr "Стиль Windows 11"
+msgid "Centered taskbar, round corners"
+msgstr "Панель завдань по центру, заокруглені кути"
 
 #. lookTen
 msgctxt "welcomeWords:lookTen"
-msgid "Windows 10 style"
-msgstr "Стиль Windows 10"
+msgid "Square tiles, Start on the left"
+msgstr "Квадратні плитки, «Пуск» ліворуч"
 
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
