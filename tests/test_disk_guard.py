@@ -198,3 +198,17 @@ def test_setup_locks_again_after_success_failure_and_crash():
     run = (REPO / "usr/libexec/raye-setup-run").read_text()
     after = run.split("        calamares\n", 1)[1]
     assert after.index("raye-setup-private release") < after.index("raye-disk-guard lock-again") < after.index("/again")
+
+
+def test_setup_started_again_never_shows_the_disks_of_before():
+    """An install cut in the middle has changed the disk: after a crash the
+    page offered to replace a Windows that was already gone."""
+    run = (REPO / "usr/libexec/raye-setup-run").read_text()
+    loop = run[run.index("while :; do\n    sudo -n /usr/libexec/raye-setup-private prepare"):]
+    loop = loop[:loop.index("\ndone\n")]
+    after_the_last_way_out = loop[loop.rindex("&& break"):]
+    assert "read_again" in after_the_last_way_out
+    assert "read_again" in loop[loop.index('if [ -e "$dir/again" ]'):loop.index("continue")]
+    body = run[run.index("read_again() {"):]
+    body = body[:body.index("\n}\n")]
+    assert '"$dir/disks.json"' in body and "read_disks" in body and "check_media" in body

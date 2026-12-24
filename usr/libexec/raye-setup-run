@@ -148,6 +148,13 @@ check_media() {
     checker=$!
 }
 check_media
+# before Setup shows again: the install that was cut may have changed the disk
+read_again() {
+    rm -f "$dir/disks.json"
+    read_disks 9>&- &
+    # the copy stopped the check; a stick found bad stays bad
+    grep -qs '^state=bad' "$dir/media" || check_media
+}
 # not the lock (9) either
 sudo -n /usr/libexec/raye-stick-watch "$dir" 9>&- &
 
@@ -286,10 +293,8 @@ while :; do
     sudo -n /usr/libexec/raye-setup-private release
     sudo -n /usr/libexec/raye-disk-guard lock-again
     if [ -e "$dir/again" ]; then
-        rm -f "$dir/again" "$dir/savelog" "$dir/disks.json"
-        read_disks 9>&- &
-        # the copy stopped the check; a stick found bad stays bad
-        grep -qs '^state=bad' "$dir/media" || check_media
+        rm -f "$dir/again" "$dir/savelog"
+        read_again
         quick=0
         continue
     fi
@@ -300,6 +305,7 @@ while :; do
     fi
     [ "$quick" -ge 2 ] && break
     [ "$desktop" = 1 ] && break
+    read_again
 done
 
 sudo -n /usr/libexec/raye-setup-private clear
