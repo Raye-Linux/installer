@@ -1,3 +1,16 @@
+calamares-settings-raye (4.0.0~dev3) resolute; urgency=medium
+
+  * The welcome calls the two looks Raye and Tiles, with a line under each
+    picture that helps to choose.
+  * Setup cannot write to the PC's disks before you start an install, and
+    locks the disk again afterwards. The live system still shows an installed
+    Raye's disk, so its files can be rescued.
+  * After a crash, Setup reads the disks again instead of showing the old
+    list.
+  * Setup's Russian text speaks of Raye the same way everywhere.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 13:49:42 +0000
+
 calamares-settings-raye (4.0.0~dev2) resolute; urgency=medium
 
   * The page with the recovery key fits small screens, so Done can always be
