@@ -165,6 +165,15 @@ def is_windows(node, run=run_text):
     return code == 0
 
 
+# raye-disk-guard's notes: the disks it closed for writing itself
+GUARD = "/run/raye-disk-guard"
+
+
+def guarded(node):
+    """Read only because Raye runs from the stick: the install opens it."""
+    return os.path.exists(os.path.join(GUARD, os.path.basename(node)))
+
+
 def _mounts(device):
     return [m for m in device.get("mountpoints") or [] if m]
 
@@ -259,7 +268,7 @@ def read_disk(blk, findings, names, run=run_text, look=True):
             "first": int(table.get("firstlba") or 2048),
             "last": int(table.get("lastlba") or last_default),
             "parts": parts, "holders": holders, "live": live, "unreadable": unreadable,
-            "read_only": bool(blk.get("ro")), "where": place.where_is(blk),
+            "read_only": bool(blk.get("ro")) and not guarded(node), "where": place.where_is(blk),
             "name": place.name_of(blk), "serial": place.serial_of(hardware),
             "signature": blk.get("fstype") or "", "hardware": hardware,
             "id": fingerprint(node, size, blk.get("fstype"), run, hardware, blk.get("uuid") or "")}

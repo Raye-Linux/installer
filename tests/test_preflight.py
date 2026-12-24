@@ -43,7 +43,7 @@ NTFS_DISK = "/dev/sda1 vfat ebd0a0a2-b9e5-4433-87c0-68b6b72699c7\n/dev/sda3 ntfs
 ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
 
 
-def run(tmp_path, table, probe=0, uid="0", esp_holds=None, no_probe=False):
+def run(tmp_path, table, probe=0, uid="0", esp_holds=None, no_probe=False, dmsetup=0):
     """raye-preflight with its tools stubbed. Returns its lines."""
     stub = tmp_path / "stub"
     stub.mkdir(exist_ok=True)
@@ -57,6 +57,14 @@ def run(tmp_path, table, probe=0, uid="0", esp_holds=None, no_probe=False):
     write("lsblk", "cat <<'EOF'\n" + table + "EOF\n")
     if not no_probe:
         write("ntfs-3g.probe", f"exit {probe}\n")
+    # the probe looks at a copy in memory: dmsetup makes it, nothing is there
+    log = tmp_path / "calls"
+    write("findmnt", "exit 1\n")
+    write("losetup", 'case $* in *--find*) echo /dev/loop9 ;; esac\n')
+    write("blockdev", "echo 4096\n")
+    write("modprobe", "exit 0\n")
+    write("truncate", "exit 0\n")
+    write("dmsetup", f'echo "$*" >> "{log}"\nexit {dmsetup}\n')
     # the ESP is never really mounted: mktemp hands out a folder of the
     # test, mount fills it in, umount and rmdir do nothing
     fake_esp = tmp_path / "esp"
@@ -72,6 +80,17 @@ def run(tmp_path, table, probe=0, uid="0", esp_holds=None, no_probe=False):
     done = subprocess.run(["sh", str(PREFLIGHT)], capture_output=True, text=True,
                           env={"PATH": f"{stub}:/usr/bin:/bin"})
     return done.returncode, [l for l in done.stdout.splitlines() if l.strip()]
+
+
+def test_windows_is_probed_over_a_copy_so_its_disk_is_never_written(tmp_path):
+    run(tmp_path, NTFS_DISK, probe=0)
+    calls = (tmp_path / "calls").read_text().splitlines()
+    assert "0 4096 snapshot /dev/sda3 /dev/loop9 N 8" in calls[0]
+    assert calls[1].startswith("remove ")
+
+
+def test_a_volume_that_could_not_be_probed_is_not_called_fine(tmp_path):
+    assert run(tmp_path, NTFS_DISK, probe=0, dmsetup=1)[1] == ["ntfs-unknown /dev/sda3"]
 
 
 def test_a_clean_windows_volume_says_nothing(tmp_path):

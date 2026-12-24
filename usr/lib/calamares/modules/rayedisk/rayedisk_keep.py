@@ -484,15 +484,15 @@ def _own_tree(path, owner, failed):
 def mount_argv(node, fstype, where):
     """How to look at another system's volume without changing it.
 
-    ext3/ext4 without replaying the journal, xfs without recovery, btrfs at
-    its top level (every subvolume is a folder there), NTFS through ntfs-3g.
+    ext3/ext4 without replaying the journal, xfs without recovery, btrfs
+    without replaying its log, at its top level (every subvolume is a folder there), NTFS through ntfs-3g.
     """
     if fstype in ("ext3", "ext4"):
         return ["mount", "-t", fstype, "-o", "ro,noload", node, where]
     if fstype == "xfs":
         return ["mount", "-t", "xfs", "-o", "ro,norecovery", node, where]
     if fstype == "btrfs":
-        return ["mount", "-t", "btrfs", "-o", "ro,subvolid=5", node, where]
+        return ["mount", "-t", "btrfs", "-o", "ro,rescue=nologreplay,subvolid=5", node, where]
     if fstype == "ntfs":
         return ["mount", "-t", "ntfs-3g", "-o", "ro", node, where]
     return ["mount", "-t", fstype or "auto", "-o", "ro", node, where]

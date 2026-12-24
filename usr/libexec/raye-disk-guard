@@ -1,0 +1,42 @@
+#!/bin/sh
+# The PC's own disks stay closed for writing while Raye runs from the USB
+# stick, down to the block device: a plain read-only mount still repairs the
+# journal of ext4 and btrfs. 05-raye-disk-guard.rules locks each disk as it
+# appears; Setup opens only the disk it was told to use, when the install
+# starts.
+#
+#   raye-disk-guard lock sda          from udev, whole disks only
+#   raye-disk-guard unlock /dev/sda1  the disk this belongs to
+#
+# /run/raye-disk-guard/NAME says that the lock is ours: a disk that was
+# write-protected before is left alone, and Setup still refuses it.
+# NAME.open says that Setup opened it: udev must not lock it again.
+set -eu
+
+guard=${RAYE_DISK_GUARD_RUN:-/run/raye-disk-guard}
+sys=${RAYE_DISK_GUARD_SYS:-/sys/class/block}
+
+lock() {
+    [ ! -e "$guard/$1.open" ] || return 0
+    [ "$(cat "$sys/$1/ro")" = 0 ] || return 0
+    mkdir -p "$guard"
+    blockdev --setro "/dev/$1"
+    : > "$guard/$1"
+}
+
+unlock() {
+    place=$(readlink -f "$sys/$1")
+    [ ! -e "$place/partition" ] || place=${place%/*}
+    disk=${place##*/}
+    [ -e "$guard/$disk" ] || return 0
+    : > "$guard/$disk.open"
+    blockdev --setrw "/dev/$disk"
+}
+
+[ $# -eq 2 ] || { echo "usage: raye-disk-guard lock|unlock DISK" >&2; exit 2; }
+node=$(readlink -f "$2" 2>/dev/null) || node=$2
+case $1 in
+    lock) lock "${node##*/}" ;;
+    unlock) unlock "${node##*/}" ;;
+    *) echo "usage: raye-disk-guard lock|unlock DISK" >&2; exit 2 ;;
+esac

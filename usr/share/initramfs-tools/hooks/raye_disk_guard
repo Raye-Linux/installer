@@ -1,0 +1,16 @@
+#!/bin/sh
+# The live start file keeps the PC's disks closed for writing while casper
+# looks for the stick. Only in the live image: this leaves with the installer.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case ${1:-} in
+    prereqs) prereqs; exit 0 ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+[ -f "$DESTDIR/scripts/casper-helpers" ] || exit 0
+copy_exec /usr/sbin/blockdev
+copy_file script /usr/libexec/raye-disk-guard
+copy_file rule /usr/lib/udev/rules.d/05-raye-disk-guard.rules
+cat /usr/share/raye/setup/casper-mount >> "$DESTDIR/scripts/casper-helpers"

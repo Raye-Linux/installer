@@ -125,7 +125,7 @@ def test_not_a_linux_system_has_nothing_to_keep(tmp_path):
 def test_read_only_mount_options():
     assert keep.mount_argv("/dev/sda2", "ext4", "/m")[3:5] == ["-o", "ro,noload"]
     assert "ro,norecovery" in keep.mount_argv("/dev/sda3", "xfs", "/m")
-    assert "ro,subvolid=5" in keep.mount_argv("/dev/sda2", "btrfs", "/m")
+    assert "ro,rescue=nologreplay,subvolid=5" in keep.mount_argv("/dev/sda2", "btrfs", "/m")
     assert keep.mount_argv("/dev/sda3", "ntfs", "/m")[:5] == ["mount", "-t", "ntfs-3g", "-o", "ro"]
     for fstype in ("ext2", "ext3", "ext4", "xfs", "btrfs", "ntfs"):
         assert keep.mount_argv("/dev/x", fstype, "/m")[4].startswith("ro")

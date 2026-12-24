@@ -1,0 +1,13 @@
+# Raye started from the USB stick (boot=casper): the PC's own disks can't be
+# written until Setup is told to install on one (raye-disk-guard). USB drives
+# stay writable, the stick itself among them. The live start file carries
+# this rule too: casper opens every partition there to find its files.
+SUBSYSTEM!="block", GOTO="raye_disk_guard_end"
+ACTION!="add", GOTO="raye_disk_guard_end"
+ENV{DEVTYPE}!="disk", GOTO="raye_disk_guard_end"
+KERNEL=="loop*|zram*|ram*|dm-*|md*|sr*|fd*|nbd*", GOTO="raye_disk_guard_end"
+IMPORT{cmdline}="boot"
+ENV{boot}!="casper", GOTO="raye_disk_guard_end"
+SUBSYSTEMS=="usb", GOTO="raye_disk_guard_end"
+RUN+="/usr/libexec/raye-disk-guard lock %k"
+LABEL="raye_disk_guard_end"

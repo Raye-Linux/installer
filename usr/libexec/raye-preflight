@@ -64,6 +64,28 @@ ntfs_finding() {
     esac
 }
 
+# ntfs-3g.probe --readwrite, with what it would write going to memory. The disk
+# is closed for writing (raye-disk-guard), and there the probe quietly falls
+# back to reading, which is not the question. 18 is its "unknown".
+ntfs_probe() {
+    command -v ntfs-3g.probe >/dev/null || return 127
+    findmnt --noheadings --source "$1" >/dev/null && return 16
+    code=18
+    if truncate -s 64M "/run/raye-look.$$" && loop=$(losetup --find --show "/run/raye-look.$$"); then
+        modprobe dm-snapshot
+        size=$(blockdev --getsz "$1")
+        # no udev: dmsetup makes the name itself and takes it away again
+        if DM_DISABLE_UDEV=1 dmsetup create "raye-look-$$" --table "0 $size snapshot $1 $loop N 8"; then
+            ntfs-3g.probe --readwrite "/dev/mapper/raye-look-$$"
+            code=$?
+            DM_DISABLE_UDEV=1 dmsetup remove --retry "raye-look-$$"
+        fi
+        losetup --detach "$loop"
+    fi
+    rm -f "/run/raye-look.$$"
+    return "$code"
+}
+
 lsblk -rnpo PATH,FSTYPE,PARTTYPE | while read -r dev fstype parttype; do
     case "$fstype" in
         BitLocker)
@@ -75,7 +97,7 @@ lsblk -rnpo PATH,FSTYPE,PARTTYPE | while read -r dev fstype parttype; do
         ntfs)
             # read-write: that is the question, since installing next to
             # Windows has to shrink the volume
-            ntfs-3g.probe --readwrite "$dev" >/dev/null 2>&1
+            ntfs_probe "$dev" >/dev/null 2>&1
             finding=$(ntfs_finding "$?")
             [ -n "$finding" ] && echo "$finding $dev"
             ;;

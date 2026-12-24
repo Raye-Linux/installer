@@ -232,16 +232,16 @@ def rule_lines():
     return [l for l in RULE.read_text().splitlines() if l.strip() and not l.startswith("#")]
 
 
-def test_rule_only_acts_when_trying():
+def test_rule_only_acts_on_the_stick():
     lines = rule_lines()
-    assert lines[0] == 'IMPORT{cmdline}="raye.try"'
-    assert lines[1] == 'ENV{raye.try}!="1", GOTO="raye_try_end"'
+    assert lines[1] == 'IMPORT{cmdline}="boot"'
+    assert lines[2] == 'ENV{boot}!="casper", GOTO="raye_try_end"'
     assert lines[-1] == 'LABEL="raye_try_end"'
 
 
 def test_rule_leaves_usb_drives_writable():
     text = "\n".join(rule_lines())
-    assert 'ENV{ID_BUS}=="usb", GOTO="raye_try_end"' in text
+    assert 'SUBSYSTEMS=="usb", GOTO="raye_try_end"' in text
     assert 'SUBSYSTEM!="block", GOTO="raye_try_end"' in text
 
 
@@ -253,6 +253,8 @@ def test_rule_mounts_the_pcs_disks_read_only():
     # a read-only ext3/ext4 mount still replays its journal unless told not to
     for fs in ("EXT3", "EXT4"):
         assert "noload" in sets[f"UDISKS_MOUNT_OPTIONS_{fs}_DEFAULTS"].split(",")
+    assert sets["UDISKS_MOUNT_OPTIONS_BTRFS_DEFAULTS"] == "rescue=nologreplay"
+    assert {"noload", "norecovery", "rescue=nologreplay"} <= set(allow)
 
 
 def test_live_stick_does_not_fetch_updates_into_memory():

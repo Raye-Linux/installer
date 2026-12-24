@@ -34,6 +34,8 @@ from rayedisk_core import Refused, btrfs_info, check_written, ext_info, keep_ste
 
 # Root's alone (raye-setup-private makes it). /run/raye-setup belongs to the
 # live account: a name opened there could be a link to any file root can write.
+# keeps the PC's disks closed for writing until here
+GUARD_TOOL = "/usr/libexec/raye-disk-guard"
 BACKUP_DIR = "/run/raye-setup-root"
 SETTLE_SECONDS = 15
 UMOUNT_TRIES = 10
@@ -137,6 +139,13 @@ class Writer:
         expected = plan.get("hardware") or ""
         if not expected or self.identify(plan["disk"]) != expected:
             raise Refused("disk-changed", plan["disk"])
+
+    def unlock(self, plan):
+        """Opens for writing only what the install was told to use: the disk,
+        and the one that holds a /home it takes over."""
+        home = (plan.get("keep") or {}).get("home")
+        for node in [plan["disk"]] + ([home] if home else []):
+            self.run([GUARD_TOOL, "unlock", node])
 
     def unmount(self, nodes):
         # A partition is mounted or it is swap, and either command says no to
@@ -417,6 +426,7 @@ class Writer:
         disk = plan["disk"]
         private_folder(BACKUP_DIR)
         self.same_disk(plan)
+        self.unlock(plan)
         self.unmount(plan["unmount"])
         write_private(backup_name(disk), self.run(["sfdisk", "--dump", disk], tolerate=True))
         first, second = keep_steps(plan)
@@ -462,6 +472,7 @@ class Writer:
         disk = plan["disk"]
         private_folder(BACKUP_DIR)
         self.same_disk(plan)
+        self.unlock(plan)
         self.unmount(plan["unmount"])
         write_private(backup_name(disk), self.run(["sfdisk", "--dump", disk], tolerate=True))
         self.progress(0.1)

@@ -60,6 +60,10 @@ calamares-settings-raye  usr/share/wayland-sessions/raye-try.desktop
 # Trying Raye: the PC's disks open read-only, and no updates into memory.
 calamares-settings-raye  usr/lib/udev/rules.d/90-raye-try.rules
 calamares-settings-raye  usr/lib/systemd/system/raye-update.service.d/raye-live.conf
+# The PC's disks can't be written before the install starts.
+calamares-settings-raye  usr/libexec/raye-disk-guard
+calamares-settings-raye  usr/lib/udev/rules.d/05-raye-disk-guard.rules
+calamares-settings-raye  usr/share/initramfs-tools/hooks/raye_disk_guard
 calamares-settings-raye  usr/share/initramfs-tools/scripts/casper-bottom/16raye_setup
 # Stands in for casper's 13swap: the stick never turns on the PC's swap.
 calamares-settings-raye  etc/initramfs-tools/scripts/casper-bottom/13swap

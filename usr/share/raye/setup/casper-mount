@@ -1,0 +1,41 @@
+
+# Added by Raye's initramfs hook raye_disk_guard. casper opens every
+# partition it meets to find the stick's files, and a plain read-only mount
+# of a volume that was cut off repairs its journal first: these options
+# leave it as it is. On a locked disk "rw" can only be "ro".
+mount() {
+    raye_type='' raye_ro=0 raye_before='' raye_safe=''
+    for raye_arg; do
+        [ "$raye_before" != -t ] || raye_type=$raye_arg
+        case $raye_arg in
+            /dev/*)
+                raye_node=$(readlink -f "$raye_arg")
+                raye_ro=$(cat "/sys/class/block/${raye_node##*/}/ro" 2>/dev/null) || raye_ro=0
+                ;;
+        esac
+        raye_before=$raye_arg
+    done
+    case $raye_type in
+        ext3|ext4) raye_safe=noload ;;
+        xfs) raye_safe=norecovery ;;
+        btrfs) raye_safe=rescue=nologreplay ;;
+    esac
+    raye_before=''
+    for raye_arg; do
+        shift
+        if [ "$raye_before" = -o ]; then
+            raye_before=''
+            case $raye_ro,$raye_arg, in
+                1,rw,*) raye_arg=ro${raye_arg#rw} ;;
+                1,*,rw,*) raye_arg=$raye_arg,ro ;;
+            esac
+            case ,$raye_arg, in
+                *,ro,*) [ -z "$raye_safe" ] || raye_arg=$raye_arg,$raye_safe ;;
+            esac
+        else
+            raye_before=$raye_arg
+        fi
+        set -- "$@" "$raye_arg"
+    done
+    command mount "$@"
+}
