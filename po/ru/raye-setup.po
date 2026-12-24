@@ -1929,7 +1929,7 @@ msgstr "Обновления устанавливаются, пока вы ра�
 #. doneTitle
 msgctxt "words:doneTitle"
 msgid "Raye is installed"
-msgstr "Raye установлена"
+msgstr "Raye установлен"
 
 # Machine translation (2026-12), please review.
 #. doneText
@@ -1994,7 +1994,7 @@ msgstr "Этот ПК пока не может запустить Raye"
 #. failedUntouched
 msgctxt "words:failedUntouched"
 msgid "Raye isn't installed. Nothing on the disk was changed."
-msgstr "Raye не установлена. На диске ничего не изменено."
+msgstr "Raye не установлен. На диске ничего не изменено."
 
 #. failedPrepare
 msgctxt "words:failedPrepare"
@@ -2004,7 +2004,7 @@ msgstr "Попробуйте ещё раз. Если это повторится
 #. failedStart
 msgctxt "words:failedStart"
 msgid "Raye was copied, but this PC wouldn't be able to start it. Try again. If it happens again, restart from the USB stick and start Setup once more."
-msgstr "Raye скопирована, но этот ПК не сможет её запустить. Попробуйте ещё раз. Если это повторится, перезагрузите ПК с USB-накопителя и начните установку заново."
+msgstr "Raye скопирован, но этот ПК не сможет его запустить. Попробуйте ещё раз. Если это повторится, перезагрузите ПК с USB-накопителя и начните установку заново."
 
 #. failedCode
 msgctxt "words:failedCode"
