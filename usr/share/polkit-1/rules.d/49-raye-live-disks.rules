@@ -1,0 +1,15 @@
+// The USB stick only: opening the PC's own disks in Files to look or to copy
+// files out asks for no password (the live account has none, and nobody
+// knows that). They open read-only: 90-raye-try.rules, raye-disk-guard.
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+         action.id == "org.freedesktop.udisks2.encrypted-unlock-system") &&
+        subject.local && subject.active) {
+        try {
+            polkit.spawn(["/usr/bin/grep", "-qw", "boot=casper", "/proc/cmdline"]);
+            return polkit.Result.YES;
+        } catch (notTheStick) {
+        }
+    }
+    return polkit.Result.NOT_HANDLED;
+});

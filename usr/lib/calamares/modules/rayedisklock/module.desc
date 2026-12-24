@@ -1,0 +1,8 @@
+# Runs last, also after a failure (emergency, like umount before it).
+---
+type:       "job"
+name:       "rayedisklock"
+interface:  "python"
+script:     "main.py"
+emergency:  true
+weight:     1

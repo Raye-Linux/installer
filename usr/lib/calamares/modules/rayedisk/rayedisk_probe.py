@@ -171,7 +171,7 @@ GUARD = "/run/raye-disk-guard"
 
 def guarded(node):
     """Read only because Raye runs from the stick: the install opens it."""
-    return os.path.exists(os.path.join(GUARD, os.path.basename(node)))
+    return os.path.exists(os.path.join(GUARD, os.path.basename(os.path.realpath(node))))
 
 
 def _mounts(device):

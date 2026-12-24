@@ -3,40 +3,100 @@
 # stick, down to the block device: a plain read-only mount still repairs the
 # journal of ext4 and btrfs. 05-raye-disk-guard.rules locks each disk as it
 # appears; Setup opens only the disk it was told to use, when the install
-# starts.
+# starts, and closes it again when the install is over, failed or given up.
 #
-#   raye-disk-guard lock sda          from udev, whole disks only
+#   raye-disk-guard lock sda          from udev, whole disks
+#   raye-disk-guard layer dm-0        from udev: what sits on a locked disk
+#                                     (LUKS, LVM, RAID), which the kernel
+#                                     would let write through the lock
+#   raye-disk-guard inside dm-0       is it on one of the PC's own disks
 #   raye-disk-guard unlock /dev/sda1  the disk this belongs to
+#   raye-disk-guard lock-again        every disk Setup opened
 #
-# /run/raye-disk-guard/NAME says that the lock is ours: a disk that was
-# write-protected before is left alone, and Setup still refuses it.
-# NAME.open says that Setup opened it: udev must not lock it again.
+# /run/raye-disk-guard/NAME holds "locked" or "open". A disk that was
+# write-protected before has none, and Setup still refuses it.
 set -eu
 
 guard=${RAYE_DISK_GUARD_RUN:-/run/raye-disk-guard}
 sys=${RAYE_DISK_GUARD_SYS:-/sys/class/block}
 
+state() { cat "$guard/$1" 2>/dev/null || echo none; }
+
+whole() {
+    place=$(readlink -f "$sys/$1")
+    [ ! -e "$place/partition" ] || place=${place%/*}
+    echo "${place##*/}"
+}
+
+# the disks a layer stands on, however many layers down
+bases() (
+    disk=$(whole "$1")
+    below=0
+    for slave in "$sys/$disk/slaves"/*; do
+        [ -e "$slave" ] || continue
+        below=1
+        bases "${slave##*/}"
+    done
+    [ "$below" = 1 ] || echo "$disk"
+)
+
 lock() {
-    [ ! -e "$guard/$1.open" ] || return 0
+    [ "$(state "$1")" != open ] || return 0
     [ "$(cat "$sys/$1/ro")" = 0 ] || return 0
     mkdir -p "$guard"
     blockdev --setro "/dev/$1"
-    : > "$guard/$1"
+    echo locked > "$guard/$1"
+}
+
+layer() {
+    # raye-preflight's look at a Windows volume writes to memory only
+    case $(cat "$sys/$1/dm/name" 2>/dev/null) in raye-look-*) return 0 ;; esac
+    for base in $(bases "$1"); do
+        [ "$(state "$base")" = locked ] || continue
+        blockdev --setro "/dev/$1"
+        return 0
+    done
+}
+
+inside() {
+    for base in $(bases "$1"); do
+        [ "$(state "$base")" = none ] || return 0
+    done
+    return 1
 }
 
 unlock() {
-    place=$(readlink -f "$sys/$1")
-    [ ! -e "$place/partition" ] || place=${place%/*}
-    disk=${place##*/}
-    [ -e "$guard/$disk" ] || return 0
-    : > "$guard/$disk.open"
+    disk=$(whole "$1")
+    [ "$(state "$disk")" = locked ] || return 0
+    # first the note, so that udev never locks it again behind our back
+    echo open > "$guard/$disk"
     blockdev --setrw "/dev/$disk"
 }
 
-[ $# -eq 2 ] || { echo "usage: raye-disk-guard lock|unlock DISK" >&2; exit 2; }
+lock_again() {
+    for note in "$guard"/*; do
+        [ -e "$note" ] || continue
+        disk=${note##*/}
+        [ "$(state "$disk")" = open ] || continue
+        for node in $(lsblk --noheadings --raw --paths --output PATH "/dev/$disk"); do
+            swapoff "$node" 2>/dev/null || :
+            umount --recursive --all-targets "$node" 2>/dev/null || :
+        done
+        sync
+        blockdev --setro "/dev/$disk"
+        echo locked > "$note"
+    done
+}
+
+usage() { echo "usage: raye-disk-guard lock|layer|inside|unlock DISK, or lock-again" >&2; exit 2; }
+if [ "$*" = lock-again ]; then lock_again; exit 0; fi
+[ $# -eq 2 ] || usage
 node=$(readlink -f "$2" 2>/dev/null) || node=$2
+node=${node##*/}
 case $1 in
-    lock) lock "${node##*/}" ;;
-    unlock) unlock "${node##*/}" ;;
-    *) echo "usage: raye-disk-guard lock|unlock DISK" >&2; exit 2 ;;
+    lock) lock "$node" ;;
+    layer) layer "$node" ;;
+    inside) inside "$node" ;;
+    unlock) unlock "$node" ;;
+    *) usage ;;
 esac

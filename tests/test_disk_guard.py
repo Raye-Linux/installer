@@ -135,3 +135,66 @@ def test_nothing_is_written_before_the_disk_is_open(step):
     body = (REPO / "usr/lib/calamares/modules/rayedisk/rayedisk_apply.py").read_text()
     body = body.split(f"    def {step}(self", 1)[1]
     assert body.index("self.same_disk(plan)") < body.index("self.unlock(plan)") < body.index("self.unmount(")
+
+
+# ------------------------------------------- what sits on top of a disk
+
+def add_layer(pc, name, on, dm_name="luks-x"):
+    """A dm device standing on another one, as /sys shows it."""
+    place = pc / "devices" / name
+    (place / "slaves").mkdir(parents=True)
+    (place / "slaves" / on).symlink_to((pc / "block" / on).resolve())
+    (place / "dm").mkdir()
+    (place / "dm/name").write_text(dm_name + "\n")
+    (pc / "block" / name).symlink_to(place)
+
+
+def test_a_layer_on_a_locked_disk_is_locked_too(pc):
+    """The kernel lets dm write through a read-only disk (measured on
+    2026-12-24: a write to a linear map reached the locked loop device)."""
+    guard(pc, "lock", "sda")
+    add_layer(pc, "dm-0", "sda1")
+    add_layer(pc, "dm-1", "dm-0")
+    assert guard(pc, "layer", "dm-1")[-1] == "--setro /dev/dm-1"
+    guard(pc, "inside", "dm-1")
+
+
+def test_the_volume_an_install_makes_stays_writable(pc):
+    guard(pc, "lock", "sda")
+    guard(pc, "unlock", "/dev/sda")
+    add_layer(pc, "dm-0", "sda1")
+    assert guard(pc, "layer", "dm-0")[-1] == "--setrw /dev/sda"
+
+
+def test_an_encrypted_usb_drive_and_the_look_at_windows_stay_writable(pc):
+    add_layer(pc, "dm-0", "sda1")
+    assert guard(pc, "layer", "dm-0") == []
+    with pytest.raises(subprocess.CalledProcessError):
+        guard(pc, "inside", "dm-0")
+    guard(pc, "lock", "sda")
+    add_layer(pc, "dm-2", "sda1", dm_name="raye-look-12")
+    assert guard(pc, "layer", "dm-2") == ["--setro /dev/sda"]
+
+
+def test_the_disk_is_locked_again_after_setup(pc):
+    for name, says in (("lsblk", "echo /dev/sda; echo /dev/sda1"), ("umount", f'echo "umount $*" >> "{pc}/calls"'),
+                       ("swapoff", ":"), ("sync", ":")):
+        (pc / "stub" / name).write_text("#!/bin/sh\n" + says + "\n")
+        (pc / "stub" / name).chmod(0o755)
+    guard(pc, "lock", "sda")
+    assert guard(pc, "lock-again") == ["--setro /dev/sda"]
+    guard(pc, "unlock", "/dev/sda")
+    calls = guard(pc, "lock-again")
+    assert calls[-2].startswith("umount") and calls[-1] == "--setro /dev/sda"
+    assert (pc / "run/sda").read_text() == "locked\n"
+    assert guard(pc, "unlock", "/dev/sda")[-1] == "--setrw /dev/sda"
+
+
+def test_setup_locks_again_after_success_failure_and_crash():
+    settings = (REPO / "etc/calamares/settings.conf").read_text()
+    assert "  - umount\n  - rayedisklock\n- show:" in settings
+    assert "emergency:  true" in (REPO / "usr/lib/calamares/modules/rayedisklock/module.desc").read_text()
+    assert "emergency: true" in (REPO / "etc/calamares/modules/rayedisklock.conf").read_text()
+    run = (REPO / "usr/libexec/raye-setup-run").read_text()
+    after = run.split("        calamares\n", 1)[1]
+    assert after.index("raye-setup-private release") < after.index("raye-disk-guard lock-again") < after.index("/again")

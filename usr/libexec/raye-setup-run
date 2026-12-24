@@ -282,9 +282,11 @@ while :; do
     sudo -n --preserve-env=DISPLAY,XAUTHORITY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,QT_QPA_PLATFORM,QT_QUICK_BACKEND,QT_ACCESSIBILITY,AT_SPI_BUS_ADDRESS,QML_XHR_ALLOW_FILE_READ,QML_XHR_ALLOW_FILE_WRITE,LANG,LANGUAGE,XCURSOR_THEME,XCURSOR_SIZE \
         calamares
     sudo -n /usr/libexec/raye-setup-private clear
+    # crashed, quit or done: nothing stays open, and the disk is closed again
+    sudo -n /usr/libexec/raye-setup-private release
+    sudo -n /usr/libexec/raye-disk-guard lock-again
     if [ -e "$dir/again" ]; then
         rm -f "$dir/again" "$dir/savelog" "$dir/disks.json"
-        sudo -n /usr/libexec/raye-setup-private release
         read_disks 9>&- &
         # the copy stopped the check; a stick found bad stays bad
         grep -qs '^state=bad' "$dir/media" || check_media

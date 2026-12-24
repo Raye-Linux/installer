@@ -3,11 +3,14 @@
 # stay writable, the stick itself among them. The live start file carries
 # this rule too: casper opens every partition there to find its files.
 SUBSYSTEM!="block", GOTO="raye_disk_guard_end"
-ACTION!="add", GOTO="raye_disk_guard_end"
 ENV{DEVTYPE}!="disk", GOTO="raye_disk_guard_end"
-KERNEL=="loop*|zram*|ram*|dm-*|md*|sr*|fd*|nbd*", GOTO="raye_disk_guard_end"
+KERNEL=="loop*|zram*|ram*|sr*|fd*|nbd*", GOTO="raye_disk_guard_end"
 IMPORT{cmdline}="boot"
 ENV{boot}!="casper", GOTO="raye_disk_guard_end"
+# LUKS, LVM and RAID: known to stand on a disk only once they are set up
+KERNEL=="dm-*|md*", ACTION=="add|change", RUN+="/usr/libexec/raye-disk-guard layer %k"
+KERNEL=="dm-*|md*", GOTO="raye_disk_guard_end"
+ACTION!="add", GOTO="raye_disk_guard_end"
 SUBSYSTEMS=="usb", GOTO="raye_disk_guard_end"
 RUN+="/usr/libexec/raye-disk-guard lock %k"
 LABEL="raye_disk_guard_end"
