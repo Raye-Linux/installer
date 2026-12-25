@@ -287,15 +287,13 @@ RayeFrame {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: S.t(page.lang, "hardwareSummaryLine", [
+                    // the processor's level is in the log (raye-cpu-check)
+                    text: [
                         S.t(page.lang, daemonBridge.uefiMode ? "firmwareUefi" : "firmwareBios"),
-                        daemonBridge.amd64v3Supported
-                            ? S.t(page.lang, "cpuOptimizedReady")
-                            : S.t(page.lang, "cpuLevelLabel", [Math.max(1, daemonBridge.cpuLevel)]),
                         page.probedTargetDiskCount === 1
                             ? S.t(page.lang, "diskCountOne")
                             : S.t(page.lang, "diskCountMany", [page.probedTargetDiskCount])
-                    ])
+                    ].join(" · ")
                     font: Theme.caption
                     color: Theme.textSecondary
                     wrapMode: Text.WordWrap

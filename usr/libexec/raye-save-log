@@ -48,7 +48,7 @@ def volumes(tree):
 
 def report():
     parts = []
-    for name in ("/cdrom/.disk/info", "/run/raye-setup/media"):
+    for name in ("/cdrom/.disk/info", "/run/raye-setup/media", "/run/raye-setup/cpu"):
         try:
             parts.append(f"{name}: {pathlib.Path(name).read_text(errors='replace').strip()}")
         except OSError:

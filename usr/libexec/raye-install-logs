@@ -10,6 +10,7 @@ for f in /root/.cache/calamares/session.log /home/*/.cache/calamares/session.log
 done
 cp /var/log/casper.log "$dir/casper.log" 2>/dev/null
 cp /cdrom/.disk/info "$dir/media-info" 2>/dev/null
+cp /run/raye-setup/cpu "$dir/cpu" 2>/dev/null
 # the old partition table, kept by the rayedisk job in root's own folder
 cp /run/raye-setup-root/disk-before-* "$dir/" 2>/dev/null
 chmod 600 "$dir"/* 2>/dev/null
