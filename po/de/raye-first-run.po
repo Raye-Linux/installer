@@ -142,10 +142,11 @@ msgctxt "welcomeWords:lookTen"
 msgid "Square tiles, Start on the left"
 msgstr "Quadratische Kacheln, Start links"
 
+# Machine translation (2026-12), please review.
 #. lookSeven
 msgctxt "welcomeWords:lookSeven"
 msgid "Glass windows, round Start button"
-msgstr "Fenster aus Glas, runde Start-Schaltfläche"
+msgstr "Fenster in Glasoptik, runde Start-Schaltfläche"
 
 # Machine translation (2026-12), please review.
 #. helpDiscord
