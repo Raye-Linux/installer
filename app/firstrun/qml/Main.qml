@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Dialogs
 import org.raye.setup
+import org.raye.ui
 
 import "words.js" as W
 
@@ -13,6 +14,15 @@ Window {
     property string recoveryKey: ""
     property bool recoveryPending: recoveryKey !== ""
     property string errorKey: ""
+
+    // The recovery key is drawn at night like Setup; the welcome is light or
+    // dark like the desktop behind it.
+    readonly property bool dark: recoveryPending || Tokens._scheme.night
+    Binding {
+        target: Tokens
+        property: "forceMode"
+        value: window.dark ? "night" : "day"
+    }
 
     // The recovery key takes the screen. The welcome is a window like any
     // other, so the desktop behind it shows the style that was picked.

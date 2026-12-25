@@ -277,18 +277,20 @@ Item {
             const window = open()
             const eleven = findByName(window.contentItem, "lookWindows11")
             const ten = findByName(window.contentItem, "lookWindows10")
-            verify(eleven && eleven.visible && ten && ten.visible)
+            const seven = findByName(window.contentItem, "lookWindows7")
+            verify(eleven && eleven.visible && ten && ten.visible && seven && seven.visible)
             // the name first, then the line that helps to choose
             compare(eleven.text, "Raye")
             compare(ten.text, "Tiles")
-            for (const card of [eleven, ten]) {
+            compare(seven.text, "Glass")
+            for (const card of [eleven, ten, seven]) {
                 const line = findByName(card, "line")
                 verify(line && line.visible && line.text !== "")
             }
             // Raye is the default, as on a fresh install
             verify(eleven.checked && !ten.checked)
             // the picture is there, for the mode the desktop is in
-            for (const card of [eleven, ten]) {
+            for (const card of [eleven, ten, seven]) {
                 const picture = findByName(card, "picture")
                 verify(picture, "no picture of the style")
                 tryCompare(picture, "status", Image.Ready)
@@ -302,6 +304,18 @@ Item {
             click(window, "lookWindows11")
             compare(keeper.lookWrites, ["windows10", "windows11"])
             verify(eleven.checked && !ten.checked)
+            click(window, "lookWindows7")
+            compare(keeper.savedLook, "windows7")
+            verify(seven.checked && !eleven.checked)
+        }
+
+        function test_the_recovery_key_is_dark_and_the_welcome_like_the_desktop() {
+            const recovery = open({ recoveryKey: root.fakeKey })
+            compare(Tokens.forceMode, "night")
+            recovery.destroy()
+            const window = open()
+            tryCompare(Tokens, "forceMode", Tokens._scheme.night ? "night" : "day")
+            compare(Tokens.night, Tokens._scheme.night)
         }
 
         function test_a_look_that_cannot_be_saved_says_so() {
@@ -398,7 +412,7 @@ Item {
             const window = open()
             window.requestActivate()
             tryCompare(window, "active", true)
-            const wanted = ["lookWindows11", "lookWindows10", "openDrivers", "openUpdates",
+            const wanted = ["lookWindows11", "lookWindows10", "lookWindows7", "openDrivers", "openUpdates",
                             "openApps", "openAccount", "closeButton"]
             const met = []
             for (let i = 0; i < 14; ++i) {

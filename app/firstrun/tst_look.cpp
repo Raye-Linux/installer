@@ -19,6 +19,7 @@ int main()
     check(knownLook(QStringLiteral("windows10")) == QLatin1String("windows10"), "windows10");
     check(knownLook(QStringLiteral(" Win10 ")) == QLatin1String("windows10"), "alias win10");
     check(knownLook(QStringLiteral("10")) == QLatin1String("windows10"), "alias 10");
+    check(knownLook(QStringLiteral("7")) == QLatin1String("windows7"), "alias 7");
     check(knownLook(QStringLiteral("11")) == QLatin1String("windows11"), "alias 11");
     check(knownLook(QStringLiteral("aqua")).isEmpty(), "unknown is refused for a write");
     check(normalizeLook(QString()) == QLatin1String("windows11"), "no key reads as Windows 11");

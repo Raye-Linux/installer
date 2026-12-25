@@ -134,6 +134,11 @@ msgctxt "welcomeWords:lookTen"
 msgid "Square tiles, Start on the left"
 msgstr "Квадратні плитки, «Пуск» ліворуч"
 
+#. lookSeven
+msgctxt "welcomeWords:lookSeven"
+msgid "Glass windows, round Start button"
+msgstr "Скляні вікна, кругла кнопка «Пуск»"
+
 #. helpDiscord
 msgctxt "welcomeWords:helpDiscord"
 msgid "Join the Raye Discord"
