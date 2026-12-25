@@ -10,12 +10,14 @@
 
 namespace FirstRun {
 
-// "windows11" or "windows10" for a known value or alias, "" otherwise
+// "windows11", "windows10" or "windows7" for a known value or alias, "" otherwise
 inline QString knownLook(const QString &value)
 {
     const QString v = value.trimmed().toLower();
     if (v == QLatin1String("windows10") || v == QLatin1String("10") || v == QLatin1String("win10"))
         return QStringLiteral("windows10");
+    if (v == QLatin1String("windows7") || v == QLatin1String("7") || v == QLatin1String("win7"))
+        return QStringLiteral("windows7");
     if (v == QLatin1String("windows11") || v == QLatin1String("11") || v == QLatin1String("win11"))
         return QStringLiteral("windows11");
     return QString();
