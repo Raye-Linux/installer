@@ -28,6 +28,7 @@ calamares-settings-raye  usr/libexec/raye-media-check
 calamares-settings-raye  usr/libexec/raye-save-log
 calamares-settings-raye  usr/libexec/raye-stick-watch
 calamares-settings-raye  usr/libexec/raye-stick-hold
+calamares-settings-raye  usr/libexec/raye-stick-page
 calamares-settings-raye  usr/libexec/raye-install-logs
 calamares-settings-raye  usr/libexec/raye-setup-kernel
 calamares-settings-raye  usr/libexec/raye-efi-entry

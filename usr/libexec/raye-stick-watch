@@ -15,11 +15,12 @@ blocks=${RAYE_BLOCKS:-/sys/class/block}
 trigger=${RAYE_SYSRQ:-/proc/sysrq-trigger}
 procs=${RAYE_PROC:-/proc}
 hold=${RAYE_HOLD:-/usr/libexec/raye-stick-hold}
+page=${RAYE_PAGE:-/usr/libexec/raye-stick-page}
 
 # Setup started again: the first one still watches
 exec 9>"$dir/stick-lock"
 flock -n 9 || exit 0
-rm -f "$dir/stick" "$dir/stick-restart"
+rm -f "$dir/stick" "$dir/stick-restart" "$dir/stick-page"
 source=$(findmnt -nro SOURCE /cdrom) || exit 0
 name=${source##*/}
 [ -e "$blocks/$name" ] || exit 0
@@ -29,23 +30,31 @@ case $name in sr*|loop*) exit 0 ;; esac
 mkfifo "$dir/stick-wait" 2>/dev/null
 exec 3<>"$dir/stick-wait"
 pause() { read -r -t 1 _ <&3; }
-# is there still a screen to show anything on?
-screen() {
+# does this program run?
+runs() {
     local comm name
     for comm in "$procs"/[0-9]*/comm; do
-        read -r name 2>/dev/null < "$comm" && [ "$name" = kwin_wayland ] && return 0
+        read -r name 2>/dev/null < "$comm" && [ "$name" = "$1" ] && return 0
     done
     return 1
 }
+# is there still something that shows the message?
+screen() { runs kwin_wayland && { [ $setup = 0 ] || runs calamares; }; }
 
 "$hold" "$dir" 3>&- 9>&- &
+"$page" "$dir" 3>&- 9>&- &
 while [ -e "$blocks/$name" ]; do pause; done
+# a desktop whose Setup was closed before is left alone
+setup=0
+runs calamares && setup=1
 echo gone > "$dir/stick"
-# without a screen nobody can press the button, and a black one says nothing
+# Setup or the screen ended without the stick: raye-stick-page says it on the
+# text screen for 30 seconds. If even that is gone, the PC still restarts.
 dark=0
-while [ ! -e "$dir/stick-restart" ] && [ $dark -lt 10 ]; do
+while [ ! -e "$dir/stick-restart" ] && [ $dark -lt 50 ]; do
     pause
-    if screen; then dark=0; else dark=$((dark + 1)); fi
+    if [ $dark -lt 3 ] && screen; then dark=0; else dark=$((dark + 1)); fi
+    [ $dark = 3 ] && echo 1 > "$dir/stick-page"
 done
 echo s > "$trigger"
 pause; pause

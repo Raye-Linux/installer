@@ -36,7 +36,12 @@ Rectangle {
     readonly property bool closable: S.steps[step] !== "installing" && S.steps[step] !== "done"
     // started by raye-install from a desktop rather than the stick's session
     property bool fromDesktop: false
-    Component.onCompleted: Requests.flags(found => fromDesktop = found.desktop === "1")
+    Component.onCompleted: {
+        Requests.flags(found => fromDesktop = found.desktop === "1")
+        Requests.write("stick-language", lang)
+    }
+    // for raye-stick-page, which speaks when Setup can't any more
+    onLangChanged: Requests.write("stick-language", lang)
 
     function t(key, args) { return S.t(lang, key, args) }
 

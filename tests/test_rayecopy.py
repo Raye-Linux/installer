@@ -367,19 +367,21 @@ def test_the_mark_of_an_unfinished_copy_goes_with_the_last_step(tmp_path):
 
 
 # ------------------------------------------------------ the stick taken out
-def stick_watch(tmp_path):
+def stick_watch(tmp_path, setup=True):
     """raye-stick-watch with a stick, a screen and a kernel of its own."""
     blocks, tools, trigger = tmp_path / "block", tmp_path / "tools", tmp_path / "sysrq"
     (blocks / "sdb1").mkdir(parents=True)
     (tmp_path / "proc/7").mkdir(parents=True)
     (tmp_path / "proc/7/comm").write_text("kwin_wayland\n")
+    (tmp_path / "proc/8").mkdir()
+    (tmp_path / "proc/8/comm").write_text("calamares\n" if setup else "bash\n")
     tools.mkdir()
     (tools / "findmnt").write_text("#!/bin/sh\necho /dev/sdb1\n")
     (tools / "findmnt").chmod(0o755)
     trigger.touch()
     watch = subprocess.Popen(["bash", str(REPO / "usr/libexec/raye-stick-watch"), str(tmp_path)], env={
         "PATH": f"{tools}:/usr/bin:/bin", "RAYE_BLOCKS": str(blocks), "RAYE_SYSRQ": str(trigger),
-        "RAYE_PROC": str(tmp_path / "proc"), "RAYE_HOLD": "true"})
+        "RAYE_PROC": str(tmp_path / "proc"), "RAYE_HOLD": "true", "RAYE_PAGE": "true"})
     time.sleep(1.5)
     assert not (tmp_path / "stick").exists()
     # from here on nothing can be started
@@ -402,11 +404,37 @@ def test_a_stick_taken_out_is_said_and_the_restart_needs_no_program(tmp_path):
         watch.kill()
 
 
-def test_without_a_screen_the_pc_restarts_by_itself(tmp_path):
+@pytest.mark.parametrize("gone", ["7", "8"])
+def test_without_a_screen_or_setup_the_text_page_says_it(tmp_path, gone):
+    watch, trigger = stick_watch(tmp_path)
+    try:
+        assert not (tmp_path / "stick-page").exists()
+        (tmp_path / f"proc/{gone}/comm").write_text("bash\n")
+        time.sleep(6)
+        assert (tmp_path / "stick-page").exists()
+        time.sleep(5)
+        assert trigger.read_text() == "", "the person has time to read"
+        (tmp_path / "stick-restart").write_text("1")
+        assert watch.wait(10) == 0
+        assert trigger.read_text() == "b\n"
+    finally:
+        watch.kill()
+
+
+def test_a_desktop_whose_setup_was_closed_is_left_alone(tmp_path):
+    watch, trigger = stick_watch(tmp_path, setup=False)
+    try:
+        time.sleep(6)
+        assert not (tmp_path / "stick-page").exists() and trigger.read_text() == ""
+    finally:
+        watch.kill()
+
+
+def test_without_the_text_page_the_pc_still_restarts(tmp_path):
     watch, trigger = stick_watch(tmp_path)
     try:
         (tmp_path / "proc/7/comm").write_text("bash\n")
-        assert watch.wait(25) == 0
+        assert watch.wait(65) == 0
         assert trigger.read_text() == "b\n"
     finally:
         watch.kill()
