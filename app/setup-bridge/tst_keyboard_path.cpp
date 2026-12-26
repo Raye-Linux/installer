@@ -171,6 +171,19 @@ private slots:
         Q_UNUSED(before);
     }
 
+    void aFieldThePageChoseIsReadyToTypeInAfterAClickToo()
+    {
+        Setup s;
+        build(s, {"disk", "again"}, R"(
+            TextInput { objectName: "field"; y: 40; width: 90; height: 20; activeFocusOnTab: true; focus: true })");
+        QTest::mouseClick(s.window.windowHandle(), Qt::LeftButton, {}, QPoint(900, 790));
+        s.show(1);
+        s.window.activateWindow(); // KWin leaves the focus with the bar that was clicked
+        QTRY_COMPARE(QGuiApplication::focusWindow(), s.pages[1]);
+        s.key(Qt::Key_T);
+        QCOMPARE(s.pages[1]->activeFocusItem()->property("text").toString(), "t");
+    }
+
     void aStopThatGoesAwayHandsTheFocusOn()
     {
         Setup s;

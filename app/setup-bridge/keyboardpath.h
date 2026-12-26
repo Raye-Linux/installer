@@ -18,7 +18,7 @@ class QWidget;
 // the page, so nobody could choose a disk without a mouse.
 //
 // Put it in a bar; `step` says which page is there. A page reached with the
-// keyboard gets the focus.
+// keyboard gets the focus; after a click, only a text field the page chose.
 class KeyboardPath : public QObject, public QQmlParserStatus
 {
     Q_OBJECT
@@ -60,6 +60,7 @@ private:
 
     int m_step = -1;
     bool m_byKey = false;
+    bool m_cameByKey = false; // to the page in front
     int m_looks = 0;
     QTimer m_arrival;
     QTimer m_pick;

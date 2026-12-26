@@ -73,10 +73,9 @@ void KeyboardPath::setStep(int step)
     if (m_step == step)
         return;
     m_step = step;
-    if (m_byKey) {
-        m_looks = 0;
-        m_arrival.start();
-    }
+    m_cameByKey = m_byKey;
+    m_looks = 0;
+    m_arrival.start();
     Q_EMIT stepChanged();
 }
 
@@ -246,10 +245,12 @@ void KeyboardPath::arrive()
         QQuickItem *chosen = part.window->contentItem()->scopedFocusItem();
         while (chosen && chosen->isFocusScope() && chosen->scopedFocusItem())
             chosen = chosen->scopedFocusItem();
-        if (chosen && chosen->activeFocusOnTab() && chosen->isVisible() && chosen->isEnabled()) {
+        const bool ready = chosen && chosen->activeFocusOnTab() && chosen->isVisible() && chosen->isEnabled();
+        // after a click only a text field gets the focus, to type in at once
+        if (ready && (m_cameByKey || chosen->flags().testFlag(QQuickItem::ItemAcceptsInputMethod))) {
             part.window->requestActivate();
-            chosen->forceActiveFocus(Qt::TabFocusReason);
-        } else {
+            chosen->forceActiveFocus(m_cameByKey ? Qt::TabFocusReason : Qt::OtherFocusReason);
+        } else if (m_cameByKey) {
             enter(part, true);
         }
         return;
