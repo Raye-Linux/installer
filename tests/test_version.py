@@ -54,12 +54,25 @@ def test_version_has_the_release_shape():
     assert re.fullmatch(r"\d+(?:\.\d+)+(?: Beta(?: \d+)?)?", VERSION), VERSION
 
 
+def iso_version():
+    """What the sibling iso says, or None when this repo is checked out alone."""
+    source = ROOT.parent / "iso" / "VERSION"
+    return source.read_text() if source.is_file() else None
+
+
+def iso_is_dev():
+    """"4.0 Dev" is what the Dev channel calls itself: only the system's own
+    files say it, and iso/tools/release_name.py leaves the public release in
+    every other repo until release day."""
+    return (iso_version() or "").strip().endswith(" Dev")
+
+
 def release_name():
     """The name iso/release-names gives this release, or None without a
-    sibling iso. Read by iso's own parser (tools/release_name.py), which is
+    sibling iso, or while iso is a Dev version. Read by iso's own parser (tools/release_name.py), which is
     also what wrote branding.desc."""
     tool = ROOT.parent / "iso" / "tools" / "release_name.py"
-    if not tool.is_file():
+    if not tool.is_file() or iso_is_dev():
         return None
     import importlib.util
     spec = importlib.util.spec_from_file_location("release_name", tool)
@@ -140,12 +153,17 @@ def test_mirrors_the_iso_version():
     compares for real there. A lone clone has no sibling: the check says
     so out loud rather than passing in silence.
     """
-    source = ROOT.parent / "iso" / "VERSION"
-    if not source.is_file():
-        print(f"no sibling {source}: cross-check skipped, ./VERSION not compared")
+    source = iso_version()
+    if source is None:
+        print("no sibling iso/VERSION: cross-check skipped, ./VERSION not compared")
         return
-    assert source.read_text() == (ROOT / "VERSION").read_text(), (
-        f"./VERSION is {VERSION!r}, iso/VERSION is {source.read_text().strip()!r}")
+    if iso_is_dev():
+        # the public release stays here, and it is never ahead of Dev
+        ours, dev = ([int(n) for n in v.split()[0].split(".")] for v in (VERSION, source))
+        assert ours <= dev, f"./VERSION is {VERSION!r}, iso/VERSION is {source.strip()!r}"
+        return
+    assert source == (ROOT / "VERSION").read_text(), (
+        f"./VERSION is {VERSION!r}, iso/VERSION is {source.strip()!r}")
 
 
 def test_calamares_loads_this_branding():
