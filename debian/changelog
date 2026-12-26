@@ -1,3 +1,10 @@
+calamares-settings-raye (4.0.0~dev7) resolute; urgency=medium
+
+  * The name fields in Setup are ready to type in after a click on Next.
+  * After Cancel, the disk page still shows which choice counts.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 21:06:19 +0000
+
 calamares-settings-raye (4.0.0~dev6) resolute; urgency=medium
 
   * The text page about the USB stick is shown once, large, and with the right
