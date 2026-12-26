@@ -1,3 +1,10 @@
+calamares-settings-raye (4.0.0~dev6) resolute; urgency=medium
+
+  * The text page about the USB stick is shown once, large, and with the right
+    letters in every language.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 15:30:56 +0000
+
 calamares-settings-raye (4.0.0~dev5) resolute; urgency=medium
 
   * When the USB stick is taken out during Setup, the PC says so on the screen
