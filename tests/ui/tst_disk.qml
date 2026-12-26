@@ -425,6 +425,47 @@ TestCase {
         made.answerQuestion(true)
         verify(card.checked)
     }
+    function test_the_card_that_counts_looks_chosen_data() {
+        const rows = []
+        for (const first of ["erase", "replace"])
+            for (const how of ["mouse", "space", "enter"])
+                rows.push({ tag: first + " first, " + how, first: first === "erase" ? 1 : 0, how: how })
+        return rows
+    }
+    function test_the_card_that_counts_looks_chosen(data) {
+        const made = page([used()])
+        const cards = [find(made, "Replace Windows"), find(made, "Erase this disk")]
+        const use = card => {
+            card.forceActiveFocus(Qt.TabFocusReason)
+            wait(20)
+            if (data.how === "mouse")
+                mouseClick(card)
+            else
+                keyClick(data.how === "space" ? Qt.Key_Space : Qt.Key_Return)
+        }
+        const chosen = () => cards.map(card => card.checked).join(" ")
+        const second = 1 - data.first
+        const only = index => index === 0 ? "true false" : "false true"
+
+        use(cards[data.first])
+        compare(made.asking, data.first)
+        made.answerQuestion(true)
+        compare(chosen(), only(data.first))
+        use(cards[second])
+        compare(made.asking, second)
+        made.answerQuestion(false) // Cancel: the first one still counts
+        compare(made.optionIndex, data.first)
+        compare(chosen(), only(data.first))
+        use(cards[data.first]) // it asks nothing and stays chosen
+        compare(made.asking, -1)
+        compare(chosen(), only(data.first))
+        use(cards[second])
+        made.answerQuestion(true)
+        compare(made.optionIndex, second)
+        compare(chosen(), only(second))
+        made.choose(0) // the disk clicked again: nothing is chosen
+        compare(chosen(), "false false")
+    }
     function test_questions_read_well_in_both_languages() {
         const disk = linuxDisk()
         const unnamed = { mode: "replace", node: "/dev/sda5", fstype: "ext4", bytes: 60 * gib }

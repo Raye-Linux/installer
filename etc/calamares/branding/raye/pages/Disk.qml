@@ -115,7 +115,6 @@ RayeFrame {
 
     function choose(index) {
         diskIndex = index
-        picks.checkState = Qt.Unchecked
         optionIndex = -1
         // an empty disk has nothing to lose and one thing to do
         if (disk && disk.empty && disk.options.length === 1)
@@ -167,8 +166,6 @@ RayeFrame {
         Requests.secret("answer-disk-passphrase", complete && encrypt.checked ? pass.text : "")
     }
     onCompleteChanged: save()
-
-    ButtonGroup { id: picks }
 
     Flickable {
         id: scroller
@@ -281,7 +278,6 @@ RayeFrame {
                     padding: 10
                     checkable: true
                     showRadio: true
-                    ButtonGroup.group: picks
                     checked: index === page.optionIndex
                     title: Logic.title(modelData, page.disk, page.lang)
                     description: Logic.line(modelData, page.disk, page.lang)
