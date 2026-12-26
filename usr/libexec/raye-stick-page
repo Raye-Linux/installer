@@ -113,13 +113,25 @@ class Screen:
 
     def load_font(self, tty):
         if not self.font:
-            return
+            return True
         height, width, count, glyphs, letters = self.font
         glyphs = ctypes.create_string_buffer(glyphs)
         table = ctypes.create_string_buffer(b"".join(struct.pack("=HH", *pair) for pair in letters))
         fcntl.ioctl(tty, KDFONTOP, struct.pack("@5IP", FONT_SET, 0, width, height, count, ctypes.addressof(glyphs)))
         fcntl.ioctl(tty, PIO_UNIMAPCLR, struct.pack("=3H", 0, 0, 0))
         fcntl.ioctl(tty, PIO_UNIMAP, struct.pack("@HP", len(letters), ctypes.addressof(table)))
+        return True
+
+    def clean(self, tty, drawn):
+        """An empty screen with the font, unless it is still the one drawn on; its size, None when the font was refused."""
+        if drawn and attempt(os.get_terminal_size, tty) == drawn:
+            return drawn
+        # the kernel may take the text screen into use at its first letter only,
+        # and that gives it another size and font a moment later
+        attempt(os.write, tty, b" ")
+        loaded = attempt(self.load_font, tty)
+        attempt(os.write, tty, b"\033[2J")
+        return attempt(os.get_terminal_size, tty) if loaded else None
 
     def active(self):
         state = attempt(fcntl.ioctl, self.now, VT_GETSTATE, bytes(6))
@@ -144,17 +156,17 @@ class Screen:
         tty = self.come()
         attempt(fcntl.ioctl, tty, KDSETMODE, GRAPHICS)      # and back: draws all of it again
         attempt(fcntl.ioctl, tty, KDSETMODE, TEXT)
-        attempt(self.load_font, tty)
         attempt(fcntl.ioctl, tty, KDSKBMODE, UNICODE_KEYS)
         attempt(raw_keys, tty)
-        attempt(os.write, tty, b"\033[2J")
+        drawn = None
         end = time.monotonic() + wait
         while (left := end - time.monotonic()) > 0:
             if tty == self.tty and not self.active():
                 attempt(fcntl.ioctl, self.now, VT_ACTIVATE, VT)
-            size = attempt(os.get_terminal_size, tty) or (80, 25)
+            drawn = self.clean(tty, drawn)
+            size = drawn or attempt(os.get_terminal_size, tty) or (80, 25)
             attempt(os.write, tty, page(texts, *size).encode())
-            if select.select([tty], [], [], min(1, left))[0] and attempt(os.read, tty, 64):
+            if select.select([tty], [], [], min(1 if drawn else 0.2, left))[0] and attempt(os.read, tty, 64):
                 return
 
 

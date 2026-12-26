@@ -6,6 +6,7 @@ import importlib.util
 import os
 import pathlib
 import re
+import sys
 
 import pytest
 
@@ -15,7 +16,8 @@ LANGUAGES = {"de": "de", "es": "es", "fr": "fr", "hu": "hu", "it": "it", "pt": "
 
 
 @pytest.fixture
-def script():
+def script(monkeypatch):
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)   # no cache folder among the programs
     loader = importlib.machinery.SourceFileLoader("raye_stick_page", str(PAGE))
     module = importlib.util.module_from_spec(importlib.util.spec_from_loader("raye_stick_page", loader))
     loader.exec_module(module)
@@ -76,3 +78,24 @@ def test_a_dead_watcher_does_not_stop_the_restart(script, tmp_path, monkeypatch)
     kernel = tmp_path / "sysrq"
     script.restart(tmp_path, kernel)
     assert (tmp_path / "stick-restart").read_text() == "1" and kernel.read_text() == "b"
+
+
+def test_a_text_screen_that_changes_under_the_page_is_drawn_again(script, monkeypatch):
+    """The live system's kernel takes the text screen at its first letter: other size, other font."""
+    written, sizes, loads = [], [(160, 50), (80, 25)], iter([OSError, True, True])
+
+    def load_font(tty):
+        result = next(loads)
+        if result is OSError:
+            raise OSError
+        return result
+    screen = script.Screen.__new__(script.Screen)
+    monkeypatch.setattr(screen, "load_font", load_font, raising=False)
+    monkeypatch.setattr(script.os, "write", lambda tty, text: written.append(text))
+    monkeypatch.setattr(script.os, "get_terminal_size", lambda tty: sizes[-1])
+    assert screen.clean(5, None) is None, "refused: tried again at the next round"
+    assert screen.clean(5, None) == (80, 25)
+    written.clear()
+    assert screen.clean(5, (80, 25)) == (80, 25) and written == []
+    sizes.pop()
+    assert screen.clean(5, (80, 25)) == (160, 50) and written[-1] == b"\033[2J"
