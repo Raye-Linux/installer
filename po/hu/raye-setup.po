@@ -1427,8 +1427,8 @@ msgstr "Néhány mappáját nem sikerült áthelyezni. Semmi nem törlődött: m
 # Machine translation (2026-12), please review.
 #. doneDesktopFallback
 msgctxt "words:doneDesktopFallback"
-msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
-msgstr "A Hyprland nem telepíthető, ezért a Raye KDE Plasmával indul."
+msgid "%1 couldn't be installed, so this PC starts with the Raye desktop."
+msgstr "A %1 telepítése nem sikerült, ezért ez a számítógép a Raye asztallal indul."
 
 # Machine translation (2026-12), please review.
 #. deviceTitle
@@ -1694,6 +1694,16 @@ msgctxt "words:desktopStandardLine"
 msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
 msgstr "A KDE Plasma úgy, ahogy a KDE készíti: saját kinézet, tálca és billentyűparancsok, ugyanazon a gyors Raye rendszeren."
 
+#. desktopGnome
+msgctxt "words:desktopGnome"
+msgid "GNOME"
+msgstr ""
+
+#. desktopGnomeLine
+msgctxt "words:desktopGnomeLine"
+msgid "GNOME as the GNOME project makes it: a bar at the top, all your open windows in one view, and its own apps."
+msgstr "A GNOME úgy, ahogy a GNOME projekt készíti: felső sáv, az összes nyitott ablak egy nézetben, és saját alkalmazások."
+
 # Machine translation (2026-12), please review.
 #. desktopKeepRaye
 msgctxt "words:desktopKeepRaye"
@@ -1703,8 +1713,8 @@ msgstr "A Raye asztal is telepítve marad. A bejelentkezési képernyőn váltha
 # Machine translation (2026-12), please review.
 #. desktopDownload
 msgctxt "words:desktopDownload"
-msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
-msgstr "A Raye telepítés közben tölti le a Hyprlandet, ezért maradjon csatlakozva az internethez."
+msgid "Raye downloads %1 while it installs, so stay connected to the internet."
+msgstr "A Raye telepítés közben tölti le a %1 asztalt, ezért maradjon csatlakozva az internethez."
 
 # Machine translation (2026-12), please review.
 #. readyTitle

@@ -1218,8 +1218,8 @@ msgstr "Деякі теки не вдалося перемістити. Нічо
 
 #. doneDesktopFallback
 msgctxt "words:doneDesktopFallback"
-msgid "Hyprland couldn't be installed, so Raye starts with KDE Plasma."
-msgstr "Не вдалося встановити Hyprland, тому Raye запуститься з KDE Plasma."
+msgid "%1 couldn't be installed, so this PC starts with the Raye desktop."
+msgstr "Не вдалося встановити %1, тому цей ПК запуститься зі стільницею Raye."
 
 #. deviceTitle
 msgctxt "words:deviceTitle"
@@ -1442,6 +1442,16 @@ msgctxt "words:desktopStandardLine"
 msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system."
 msgstr "KDE Plasma такою, якою її робить KDE: власний вигляд, панель завдань і комбінації клавіш, на тій самій швидкій системі Raye."
 
+#. desktopGnome
+msgctxt "words:desktopGnome"
+msgid "GNOME"
+msgstr ""
+
+#. desktopGnomeLine
+msgctxt "words:desktopGnomeLine"
+msgid "GNOME as the GNOME project makes it: a bar at the top, all your open windows in one view, and its own apps."
+msgstr "GNOME таким, яким його робить проєкт GNOME: панель угорі, усі відкриті вікна в одному огляді та власні застосунки."
+
 #. desktopKeepRaye
 msgctxt "words:desktopKeepRaye"
 msgid "The Raye desktop stays installed too. You can switch between the two on the sign-in screen."
@@ -1449,8 +1459,8 @@ msgstr "Стільниця Raye також залишиться встановл
 
 #. desktopDownload
 msgctxt "words:desktopDownload"
-msgid "Raye downloads Hyprland while it installs, so stay connected to the internet."
-msgstr "Raye завантажить Hyprland під час встановлення, тож залишайтеся підключеними до інтернету."
+msgid "Raye downloads %1 while it installs, so stay connected to the internet."
+msgstr "Raye завантажить %1 під час встановлення, тож залишайтеся підключеними до інтернету."
 
 #. readyTitle
 msgctxt "words:readyTitle"

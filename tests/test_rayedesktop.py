@@ -97,11 +97,12 @@ class Target:
             if a.startswith("Dir::Etc::SourceList="):
                 inside = a.split("=", 1)[1]
                 self.sources.append((self.root / inside.lstrip("/")).read_text())
-        verb = "install" if "install" in cmd else "update" if "update" in cmd else "other"
+        verb = "download" if "--download-only" in cmd else "install" if "install" in cmd else "update" if "update" in cmd else "other"
         code = self.codes.get(verb, 0)
         if verb == "install" and code == 0 and self.lands:
             # each desktop package brings the session of its own name
-            session = f"/usr/share/wayland-sessions/{cmd[-1]}.desktop"
+            name = "gnome" if cmd[-1] == "raye-gnome" else cmd[-1]
+            session = f"/usr/share/wayland-sessions/{name}.desktop"
             (self.root / session.lstrip("/")).write_text("[Desktop Entry]\nName=Desktop\n")
         return code
 
@@ -132,7 +133,7 @@ def test_hyprland_answer(rd, tmp_path):
     assert rd.read_choice() == "hyprland"
 
 
-@pytest.mark.parametrize("text", ["Hyprland", "gnome", "hyprland; rm -rf /", "", "plasma"])
+@pytest.mark.parametrize("text", ["Hyprland", "GNOME", "raye-gnome", "hyprland; rm -rf /", "", "plasma"])
 def test_anything_else_is_plasma(rd, tmp_path, text):
     answer(tmp_path, text)
     assert rd.read_choice() == "plasma"
@@ -155,7 +156,7 @@ def test_job_name_never_moves_the_progress_line(rd, tmp_path, monkeypatch):
     words = [w for block in re.findall(r"words: \[(.*?)\]", rules, re.S)
              for w in re.findall(r'"([^"]+)"', block)]
     assert len(words) > 20
-    for choice in ("plasma", "hyprland", "plasma-standard"):
+    for choice in ("plasma", "hyprland", "plasma-standard", "gnome"):
         answer(tmp_path, choice)
         for lang in ("en", "fr"):
             monkeypatch.setattr(rd, "read_lang", lambda lang=lang: lang)
@@ -238,10 +239,11 @@ def test_hyprland_from_the_network_without_a_pool(rd, tmp_path, chowns):
     answer(tmp_path, "hyprland")
     target = Target(root)
     run(rd, root, target, pool=tmp_path / "no-pool")
-    assert len(target.calls) == 1
-    install = target.calls[0]
-    assert "install" in install and install[-1] == "raye-hyprland"
-    assert not [a for a in install if a.startswith("Dir::")], "the network install must use the system's sources"
+    download, install = target.calls
+    assert "--download-only" in download and "--no-download" in install
+    for cmd in (download, install):
+        assert "install" in cmd and cmd[-1] == "raye-hyprland" and "--no-remove" in cmd
+        assert not [a for a in cmd if a.startswith("Dir::")], "the network install must use the system's sources"
 
 
 def test_hyprland_becomes_the_session_of_the_new_account(rd, tmp_path, chowns):
@@ -308,9 +310,14 @@ def test_a_failed_install_keeps_kde_and_says_so(rd, tmp_path, chowns, codes):
     run(rd, root, target, pool=make_pool(tmp_path))
     assert not (root / "var/lib/sddm/state.conf").exists()
     assert not (root / "var/lib/AccountsService").exists()
-    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback"
+    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback hyprland"
     if "update" in codes:
         assert len(target.calls) == 1, "installed after the pool could not be read"
+    else:
+        assert target.calls[-2][-3:] == ["dpkg", "--configure", "-a"], "left halfway"
+        assert target.calls[-1][-2:] == ["--fix-broken", "install"], "left halfway"
+        # from the stick as well, not from the network
+        assert any(a.startswith("Dir::Etc::SourceList=") for a in target.calls[-1])
 
 
 def test_a_broken_target_never_stops_the_install(rd, tmp_path, chowns, monkeypatch):
@@ -321,7 +328,7 @@ def test_a_broken_target_never_stops_the_install(rd, tmp_path, chowns, monkeypat
         raise OSError(28, "No space left on device")
     monkeypatch.setattr(rd.os, "makedirs", no_room)
     run(rd, root, Target(root), pool=make_pool(tmp_path))
-    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback"
+    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback hyprland"
 
 
 def test_an_install_that_brings_no_session_keeps_kde(rd, tmp_path, chowns):
@@ -329,7 +336,7 @@ def test_an_install_that_brings_no_session_keeps_kde(rd, tmp_path, chowns):
     answer(tmp_path, "hyprland")
     run(rd, root, Target(root, lands=False), pool=make_pool(tmp_path))
     assert not (root / "var/lib/sddm/state.conf").exists()
-    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback"
+    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback hyprland"
 
 
 def test_a_link_in_place_of_the_state_file_is_refused(rd, tmp_path, chowns):
@@ -367,3 +374,77 @@ def test_no_root_mount_point_does_nothing(rd, tmp_path):
     rd.libcalamares.utils.target_env_call = target
     assert rd.run() is None
     assert target.calls == []
+
+
+# --- GNOME ------------------------------------------------------------------------
+
+LINK = "etc/systemd/system/display-manager.service"
+
+
+def gnome_root(tmp_path, link=None):
+    root = make_root(tmp_path)
+    (root / "usr/bin").mkdir(parents=True)
+    (root / "usr/bin/sddm").write_text("")
+    (root / LINK).parent.mkdir(parents=True)
+    if link:
+        os.symlink(link, root / LINK)
+    answer(tmp_path, "gnome")
+    return root
+
+
+def test_gnome_is_added_and_becomes_the_session(rd, tmp_path, chowns):
+    root = gnome_root(tmp_path, "/usr/lib/systemd/system/sddm.service")
+    (root / "etc/sddm.conf").write_text("[Autologin]\nSession=plasma\n")
+    target = Target(root)
+    run(rd, root, target, pool=tmp_path / "no-pool")
+    assert [cmd[-1] for cmd in target.calls] == ["raye-gnome", "raye-gnome"]
+    assert all("--install-recommends" in cmd and "--no-remove" in cmd for cmd in target.calls)
+    assert ini(root / "var/lib/sddm/state.conf")["Last"]["Session"] == "/usr/share/wayland-sessions/gnome.desktop"
+    assert ini(root / "var/lib/AccountsService/users/ana")["User"]["Session"] == "gnome"
+    assert ini(root / "etc/sddm.conf")["Autologin"]["Session"] == "gnome.desktop"
+    assert not os.path.exists(rd.RESULT)
+    assert (root / "usr/share/wayland-sessions/plasma.desktop").is_file()
+
+
+def test_the_signin_screen_remembers_gnome_for_the_account(rd, tmp_path, chowns):
+    root = gnome_root(tmp_path)
+    run(rd, root, Target(root), pool=tmp_path / "no-pool")
+    folder = root / "var/lib/sddm/.config"
+    assert ini(folder / "raye-signin.conf")["sessions"]["ana"] == "gnome.desktop"
+    # SDDM's own account reads and writes both
+    assert chowns[str(folder)] == (118, 124)
+    assert [o for p, o in chowns.items() if os.path.dirname(p) == str(folder)] == [(118, 124)]
+
+
+def test_the_other_desktops_leave_the_signin_memory_alone(rd, tmp_path, chowns):
+    root = make_root(tmp_path)
+    answer(tmp_path, "hyprland")
+    run(rd, root, Target(root), pool=make_pool(tmp_path))
+    assert not (root / "var/lib/sddm/.config").exists()
+
+
+def test_a_signin_memory_folder_that_is_a_link_is_refused(rd, tmp_path, chowns):
+    root = gnome_root(tmp_path)
+    (tmp_path / "elsewhere").mkdir()
+    os.symlink(tmp_path / "elsewhere", root / "var/lib/sddm/.config")
+    run(rd, root, Target(root), pool=tmp_path / "no-pool")
+    assert not list((tmp_path / "elsewhere").iterdir())
+
+
+def test_a_cut_download_installs_nothing_and_says_gnome(rd, tmp_path, chowns):
+    root = gnome_root(tmp_path, "/usr/lib/systemd/system/sddm.service")
+    target = Target(root, codes={"download": 100})
+    run(rd, root, target, pool=tmp_path / "no-pool")
+    assert len(target.calls) == 1
+    assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback gnome"
+    assert not (root / "var/lib/sddm/state.conf").exists()
+    assert not (root / "var/lib/sddm/.config").exists()
+
+
+@pytest.mark.parametrize("link", [None, "/usr/lib/systemd/system/gdm3.service", "/usr/lib/systemd/system/gdm.service"])
+@pytest.mark.parametrize("codes", [{}, {"install": 100}])
+def test_sddm_stays_the_signin_screen(rd, tmp_path, chowns, link, codes):
+    root = gnome_root(tmp_path, link)
+    run(rd, root, Target(root, codes=codes), pool=tmp_path / "no-pool")
+    assert os.readlink(root / LINK) == "/usr/lib/systemd/system/sddm.service"
+    assert (root / "etc/X11/default-display-manager").read_text() == "/usr/bin/sddm\n"

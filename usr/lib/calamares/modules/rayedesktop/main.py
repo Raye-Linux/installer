@@ -13,6 +13,9 @@
 #    says the PC starts with KDE Plasma (desktop-result).
 #  - KDE Plasma (standard): the same, with raye-plasma-standard, KDE Plasma
 #    as KDE ships it on the same Raye system.
+#  - GNOME: the same, with raye-gnome. Its session is GNOME's own file, it
+#    brings gdm3 (SDDM stays the sign-in screen), and Raye's sign-in screen
+#    offers it first only to an account that is noted as using it.
 #
 # The pool is a flat apt folder (the .debs and their Packages index) at
 # /cdrom/raye/desktops; mount.conf binds /cdrom into the new system, so the
@@ -31,9 +34,9 @@ ANSWERS = "/run/raye-setup"
 CHOICES = "/run/raye-setup/choices"
 RESULT = "/run/raye-setup-root/desktop-result"
 POOL = "/cdrom/raye/desktops"
-# the desktops added to the image's KDE Plasma: their package, whose name
-# is also their session's; set for the one picked, by use()
-DESKTOPS = ("hyprland", "plasma-standard")
+# the desktops added to the image's KDE Plasma, and the session of each
+DESKTOPS = {"hyprland": "raye-hyprland", "plasma-standard": "raye-plasma-standard", "gnome": "gnome"}
+# of the one picked, set by use()
 PACKAGE = "raye-hyprland"
 SESSION_NAME = "raye-hyprland"
 SESSION_FILE = "/usr/share/wayland-sessions/raye-hyprland.desktop"
@@ -41,12 +44,17 @@ SESSION_FILE = "/usr/share/wayland-sessions/raye-hyprland.desktop"
 
 def use(choice):
     global PACKAGE, SESSION_NAME, SESSION_FILE
-    PACKAGE = SESSION_NAME = "raye-" + choice
+    PACKAGE = "raye-" + choice
+    SESSION_NAME = DESKTOPS[choice]
     SESSION_FILE = f"/usr/share/wayland-sessions/{SESSION_NAME}.desktop"
+
+
 # inside the new system, removed when the job ends
 WORK = "/var/tmp/raye-desktop"
 USER_NAME = re.compile(r"[a-z_][a-z0-9_.-]{0,31}")
-NETWORK_TIMEOUT = 1800
+# GNOME is about 240 MB: an hour is enough for a line of 0.6 Mbit/s
+NETWORK_TIMEOUT = 3600
+INSTALL_TIMEOUT = 1800
 POOL_TIMEOUT = 600
 
 NAMES = {
@@ -58,6 +66,10 @@ NAMES = {
                  "de": "Hyprland wird hinzugefügt", "pt_BR": "Adicionando o Hyprland", "it": "Aggiunta di Hyprland", "uk": "Додавання Hyprland",
                  # Machine translation (2026-12), please review.
                  "ru": "Добавление Hyprland", "hu": "Hyprland hozzáadása"},
+    "gnome": {"en": "Adding GNOME", "fr": "Ajout de GNOME", "es": "Agregando GNOME",
+              "de": "GNOME wird hinzugefügt", "pt_BR": "Adicionando o GNOME", "it": "Aggiunta di GNOME", "uk": "Додавання GNOME",
+              # Machine translation (2026-12), please review.
+              "ru": "Добавление GNOME", "hu": "GNOME hozzáadása"},
     "plasma-standard": {"en": "Adding KDE Plasma (standard)", "fr": "Ajout de KDE Plasma (standard)",
                         "es": "Agregando KDE Plasma (estándar)", "de": "KDE Plasma (Standard) wird hinzugefügt",
                         "pt_BR": "Adicionando o KDE Plasma (padrão)", "it": "Aggiunta di KDE Plasma (versione standard)",
@@ -113,6 +125,23 @@ def apt(*args, options=()):
             + [a for o in options for a in ("-o", o)] + list(args))
 
 
+def wanted():
+    """What apt-get is asked. GNOME comes with what it recommends (keyring,
+    input methods), as when Raye Settings adds it. Nothing is ever removed."""
+    recommends = "--install-recommends" if PACKAGE == "raye-gnome" else "--no-install-recommends"
+    return "-y", "--no-remove", recommends, "install", PACKAGE
+
+
+def install(call, *args, options=()):
+    if call(apt(*args, *wanted(), options=options), "", INSTALL_TIMEOUT) == 0:
+        return True
+    # stopped halfway: what is unpacked is set up, and what still misses a
+    # part is taken out again, so the next apt works
+    call(["env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--configure", "-a"], "", INSTALL_TIMEOUT)
+    call(apt("-y", "--no-download", "--fix-broken", "install", options=options), "", INSTALL_TIMEOUT)
+    return False
+
+
 def install_from_pool(root, pool, call):
     """apt in the new system with the pool as its only source."""
     work = os.path.join(root, WORK.lstrip("/"))
@@ -131,14 +160,35 @@ def install_from_pool(root, pool, call):
     try:
         if call(apt("update", options=options), "", POOL_TIMEOUT) != 0:
             return False
-        return call(apt("-y", "--no-install-recommends", "install", PACKAGE, options=options),
-                    "", POOL_TIMEOUT) == 0
+        return install(call, options=options)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
 
 def install_from_network(call):
-    return call(apt("-y", "--no-install-recommends", "install", PACKAGE), "", NETWORK_TIMEOUT) == 0
+    """Everything is downloaded before anything is installed, so a line that
+    is cut leaves the new system as it was."""
+    if call(apt("--download-only", *wanted()), "", NETWORK_TIMEOUT) != 0:
+        return False
+    return install(call, "--no-download")
+
+
+def keep_sddm(root):
+    """gdm3 comes with GNOME and may take the sign-in screen's link: SDDM
+    gets it back, also when raye-gnome, which does this too, did not finish."""
+    link = os.path.join(root, "etc/systemd/system/display-manager.service")
+    target = os.readlink(link) if os.path.islink(link) else ""
+    if os.path.basename(target) not in ("", "gdm.service", "gdm3.service"):
+        return False
+    if not os.path.isfile(os.path.join(root, "usr/bin/sddm")):
+        return False
+    os.makedirs(os.path.dirname(link), exist_ok=True)
+    os.makedirs(os.path.join(root, "etc/X11"), exist_ok=True)
+    atomic_write(os.path.join(root, "etc/X11/default-display-manager"), b"/usr/bin/sddm\n", 0o644)
+    if os.path.lexists(link):
+        os.unlink(link)
+    os.symlink("/usr/lib/systemd/system/sddm.service", link)
+    return True
 
 
 def atomic_write(path, data, mode, owner=None):
@@ -217,6 +267,25 @@ def write_sddm_state(root, username):
                     {"Session": SESSION_FILE, "User": username}, 0o644, sddm[:2])
 
 
+def write_signin_memory(root, username):
+    """Raye's sign-in screen opens GNOME only for an account it remembers
+    using it, in raye-signin.conf of SDDM's home folder."""
+    if SESSION_NAME != "gnome":
+        return False
+    sddm = passwd_entry(root, "sddm")
+    if not sddm or not passwd_entry(root, username):
+        return False
+    home = os.path.join(root, os.path.normpath(sddm[2]).lstrip("/"))
+    folder = os.path.join(home, ".config")
+    if os.path.islink(home) or not os.path.isdir(home) or os.path.islink(folder):
+        return False
+    if not os.path.isdir(folder):
+        os.mkdir(folder, 0o700)
+        os.chown(folder, *sddm[:2])
+    return set_keys(os.path.join(folder, "raye-signin.conf"), "sessions",
+                    {username: os.path.basename(SESSION_FILE)}, 0o600, sddm[:2])
+
+
 def write_accounts_service(root, username):
     if not passwd_entry(root, username):
         return False
@@ -274,11 +343,17 @@ def run():
     except OSError as e:
         libcalamares.utils.warning(f"desktop: {e}")
         ok = False
+    if choice == "gnome":
+        try:
+            if keep_sddm(root):
+                libcalamares.utils.debug("desktop: SDDM is the sign-in screen again")
+        except OSError as e:
+            libcalamares.utils.warning(f"desktop: sign-in screen link: {e}")
     libcalamares.utils.debug(f"desktop: {PACKAGE} from {where}: {'done' if ok else 'failed'}")
 
     if not ok or not os.path.isfile(os.path.join(root, SESSION_FILE.lstrip("/"))):
         libcalamares.utils.warning(f"desktop: {PACKAGE} could not be added, KDE Plasma stays the session")
-        leave_result("plasma-fallback")
+        leave_result(f"plasma-fallback {choice}")
         return None
 
     username = libcalamares.globalstorage.value("username") or ""
@@ -286,6 +361,7 @@ def run():
         libcalamares.utils.warning(f"desktop: odd account name {username!r}, session left as is")
         return None
     for what, write in (("SDDM", lambda: write_sddm_state(root, username)),
+                        ("sign-in screen", lambda: write_signin_memory(root, username)),
                         ("AccountsService", lambda: write_accounts_service(root, username)),
                         ("autologin", lambda: write_autologin_session(root))):
         try:

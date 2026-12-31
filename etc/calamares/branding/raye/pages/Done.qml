@@ -18,6 +18,7 @@ import "../strings.js" as S
 import "../components"
 import "../components/Requests.js" as Requests
 import "../components/DiskLogic.js" as Logic
+import "../components/Summary.js" as Summary
 
 RayeFrame {
     id: page
@@ -40,8 +41,12 @@ RayeFrame {
     // the files to keep wait on their own partition and nowhere else
     property string keepStaged: ""
     readonly property bool filesWait: config.failed && keepStaged !== "" && keepText === ""
-    // "plasma-fallback" when Hyprland could not be added (rayedesktop)
+    // "plasma-fallback NAME" when the desktop picked could not be added (rayedesktop)
     property string desktopResult: ""
+    readonly property string desktopLost: {
+        const words = desktopResult.split(" ")
+        return words[0] === "plasma-fallback" ? S.t(lang, "doneDesktopFallback", [Summary.desktopName(words[1], lang)]) : ""
+    }
     // six digits when the Raye key waits for the blue screen (raye-setup-kernel)
     property string kernelCode: ""
     // "state=saved <stick>", "state=none"...: what raye-save-log answered
@@ -72,8 +77,7 @@ RayeFrame {
             else
                 lines.push(S.t(lang, "restartIn", [countdownSeconds]))
             lines.push(Logic.keepResult(keepText, lang))
-            if (desktopResult === "plasma-fallback")
-                lines.push(S.t(lang, "doneDesktopFallback"))
+            lines.push(desktopLost)
         }
         return lines.filter(line => line).join(" ")
     }
@@ -192,8 +196,8 @@ RayeFrame {
         Text {
             objectName: "desktopLine"
             Layout.fillWidth: true
-            visible: !config.failed && page.desktopResult === "plasma-fallback"
-            text: S.t(page.lang, "doneDesktopFallback")
+            visible: !config.failed && text !== ""
+            text: page.desktopLost
             font: Theme.body
             color: Theme.textSecondary
             wrapMode: Text.WordWrap

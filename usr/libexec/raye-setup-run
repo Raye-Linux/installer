@@ -17,7 +17,7 @@
 #
 # It also leaves for the pages:
 #   /run/raye-setup/flags       key=value: osk, account_preview, account_server,
-#                               desktop, hyprland_offline, keyboard (one
+#                               desktop, hyprland_offline, gnome_offline, keyboard (one
 #                               is plugged in), reader (it talks
 #                               already), start_osk and start_reader (asked
 #                               for in Net Install, access= in choices),
@@ -94,10 +94,10 @@ osk_available() {
         [ -n "$(sed -n 's/^Exec=//p' "$file" | head -1)" ]
 }
 
-# Hyprland travels on the stick as a small apt folder (the rayedesktop job
+# A desktop may travel on the stick in a small apt folder (the rayedesktop job
 # installs it from there); without it the desktop page says it downloads
-hyprland_offline() {
-    grep -qx 'Package: raye-hyprland' "${RAYE_DESKTOP_POOL:-/cdrom/raye/desktops}/Packages" 2>/dev/null
+desktop_offline() {
+    grep -qx "Package: raye-$1" "${RAYE_DESKTOP_POOL:-/cdrom/raye/desktops}/Packages" 2>/dev/null
 }
 
 {
@@ -115,7 +115,8 @@ hyprland_offline() {
     done
     sudo -n /usr/libexec/raye-boot-windows --check >/dev/null 2>&1 && echo "windows_start=1"
     grep -qx 'network=required' "$dir/choices" 2>/dev/null && echo "needs_network=1"
-    echo "hyprland_offline=$(hyprland_offline && echo 1 || echo 0)"
+    echo "hyprland_offline=$(desktop_offline hyprland && echo 1 || echo 0)"
+    echo "gnome_offline=$(desktop_offline gnome && echo 1 || echo 0)"
     if flag_on && [ -n "$(account_server)" ]; then
         echo "account_preview=1"
         echo "account_server=$(account_server)"

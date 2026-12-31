@@ -4,7 +4,7 @@
 // linux-ask (the "Delete ...?" box), linux-shrink, bios, windows-files
 // (Windows made smaller), keep, keep-ask,
 // keep-home, keep-room and keep-picked; for Done.qml keep-done, keep-left and
-// desktop-fallback; for Desktop.qml hyprland and hyprland-online; for
+// desktop-fallback; for Desktop.qml hyprland, hyprland-online and gnome; for
 // Language.qml cpu-old and cpu-too-old.
 import QtQuick
 import QtQuick.Window
@@ -69,7 +69,11 @@ Window {
             if ("keepText" in item && win.scenario === "keep-done")
                 item.keepText = '{"way":"stage","name":"Linux Mint 22","ok":true}'
             if ("desktopResult" in item && win.scenario === "desktop-fallback")
-                item.desktopResult = "plasma-fallback"
+                item.desktopResult = "plasma-fallback gnome"
+            if ("gnomeOffline" in item && win.scenario === "gnome") {
+                item.choice = "gnome"
+                item.gnomeOffline = "0"
+            }
             if ("offline" in item && win.scenario.indexOf("hyprland") === 0) {
                 item.choice = "hyprland"
                 item.offline = win.scenario === "hyprland-online" ? "0" : "1"

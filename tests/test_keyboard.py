@@ -228,7 +228,7 @@ def flags(tmp_path, devices="", access=None, talking=False, network=None):
     if network is not None:
         (tmp_path / "choices").write_text(f"name=pc\nnetwork={network}\n")
     block = "{\n    echo \"osk=" + RUN_TEXT.split("{\n    echo \"osk=", 1)[1].split('} > "$dir/flags"', 1)[0] + "}"
-    stubs = "osk_available() { false; }; hyprland_offline() { false; }; flag_on() { false; }; desktop=0; dir=$1\n"
+    stubs = "osk_available() { false; }; desktop_offline() { false; }; flag_on() { false; }; desktop=0; dir=$1\n"
     out = subprocess.run(["bash", "-uc", stubs + block, "x", str(tmp_path)], capture_output=True, text=True,
                          env={"PATH": f"{tmp_path}:/usr/bin:/bin", "RAYE_INPUT_DEVICES": str(tmp_path / "devices")})
     assert out.returncode == 0, out.stderr

@@ -517,9 +517,46 @@ Item {
             page.offline = "0"
             mouseClick(card(page, "hyprlandCard"))
             const line = findObject(page, "afterLine").text
-            verify(line.indexOf(S.t("fr", "desktopDownload")) >= 0, line)
+            verify(line.indexOf(S.t("fr", "desktopDownload", ["Hyprland"])) >= 0, line)
             page.offline = "1"
-            verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
+            verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload", ["Hyprland"])) < 0)
+        }
+        function test_gnome_says_raye_stays_and_what_is_downloaded() {
+            const page = desktop("fr")
+            verify(shown(page).indexOf(S.t("fr", "desktopGnomeLine")) >= 0)
+            page.gnomeOffline = "0"
+            mouseClick(card(page, "gnomeCard"))
+            compare(page.choice, "gnome")
+            verify(!card(page, "plasmaCard").checked)
+            compare(findObject(page, "afterLine").text,
+                    S.t("fr", "desktopKeepRaye") + " " + S.t("fr", "desktopDownload", ["GNOME"]))
+            page.gnomeOffline = "1"
+            compare(findObject(page, "afterLine").text, S.t("fr", "desktopKeepRaye"))
+        }
+        function test_every_desktop_can_be_reached_at_any_size_data() {
+            const rows = []
+            for (const lang of S.languages)
+                for (const size of [[1024, 640], [1366, 660], [1366, 768], [1920, 960], [1920, 1080]])
+                    rows.push({ tag: lang + " " + size.join("x"), lang: lang, w: size[0], h: size[1] })
+            return rows
+        }
+        function test_every_desktop_can_be_reached_at_any_size(data) {
+            const size = [root.width, root.height]
+            root.width = data.w
+            root.height = data.h
+            const page = desktop(data.lang)
+            page.gnomeOffline = "0"
+            page.pick("gnome")
+            wait(50)
+            const line = findObject(page, "afterLine")
+            const standard = card(page, "standardCard")
+            const bottom = line.mapToItem(page, 0, line.height).y
+            const view = findObject(page, "desktops")
+            const reach = standard.mapToItem(view.contentItem, 0, standard.height).y
+            root.width = size[0]
+            root.height = size[1]
+            verify(bottom <= data.h - 32, "the line ends at " + bottom)
+            verify(reach <= view.contentHeight + 1, "the last desktop cannot be scrolled to")
         }
         function test_picking_standard_plasma_says_raye_stays() {
             const page = desktop("fr")
@@ -529,7 +566,7 @@ Item {
             const line = findObject(page, "afterLine").text
             compare(line, S.t("fr", "desktopKeepRaye"))
             page.offline = "0"
-            verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
+            verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload", ["Hyprland"])) < 0)
             verify(shown(page).indexOf(S.t("fr", "desktopStandardLine")) >= 0)
         }
         function test_the_keyboard_picks_a_desktop_too() {
@@ -547,6 +584,9 @@ Item {
             wait(50)
             verify(shown(loader.item).indexOf("Hyprland") >= 0, "Hyprland picked, not on the summary")
             verify(shown(loader.item).indexOf(S.t("en", "readyDesktop")) >= 0)
+            loader.item.desktop = "gnome"
+            wait(50)
+            verify(shown(loader.item).indexOf("GNOME") >= 0, "GNOME picked, not on the summary")
         }
         function test_done_shows_the_raye_key_code_and_waits() {
             // Secure Boot on: the blue screen after the restart asks for
@@ -620,13 +660,17 @@ Item {
             verify(lazy.active)
             lazy.destroy()
         }
-        function test_done_says_when_hyprland_could_not_be_added() {
+        function test_done_names_the_desktop_that_could_not_be_added_data() {
+            return [{ tag: "hyprland", name: "Hyprland" }, { tag: "gnome", name: "GNOME" },
+                    { tag: "plasma-standard", name: S.t("de", "desktopStandard") }]
+        }
+        function test_done_names_the_desktop_that_could_not_be_added(data) {
             const page = load("Done.qml", "done")
-            page.lang = "en"
-            verify(shown(page).indexOf(S.t("en", "doneDesktopFallback")) < 0)
-            page.desktopResult = "plasma-fallback"
+            page.lang = "de"
+            verify(!findObject(page, "desktopLine").visible)
+            page.desktopResult = "plasma-fallback " + data.tag
             wait(50)
-            verify(shown(page).indexOf(S.t("en", "doneDesktopFallback")) >= 0)
+            verify(shown(page).indexOf(S.t("de", "doneDesktopFallback", [data.name])) >= 0)
         }
 
         // ---- the region page: formats follow the language picked last

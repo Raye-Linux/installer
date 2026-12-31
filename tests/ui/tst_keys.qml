@@ -301,7 +301,7 @@ Item {
                 { tag: "sign-in", file: "SignIn", step: "signin", names: ["usePassword", "usePin"] },
                 { tag: "questions", file: "Questions", step: "questions",
                   names: ["question1", "answer1", "question2", "answer2", "question3", "answer3"] },
-                { tag: "desktop", file: "Desktop", step: "desktop", names: [t("desktopPlasma"), t("desktopHyprland"), t("desktopStandard")] },
+                { tag: "desktop", file: "Desktop", step: "desktop", names: [t("desktopPlasma"), t("desktopHyprland"), t("desktopGnome"), t("desktopStandard")] },
                 { tag: "last page", file: "Done", step: "done", names: [t("restartNow"), t("licences")] }]
         }
         function test_choices_of_the_other_pages(data) {

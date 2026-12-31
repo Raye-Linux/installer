@@ -35,8 +35,13 @@ function countryName(zone, lang) {
 
 // the session the account signs in to, by the name its card carries on the
 // desktop page; Raye unless another was picked
-function desktopName(choice) {
-    return choice === "hyprland" ? "Hyprland" : choice === "plasma-standard" ? "KDE Plasma (standard)" : "Raye"
+function desktopName(choice, lang) {
+    switch (choice) {
+    case "hyprland": return "Hyprland"
+    case "gnome": return "GNOME"
+    case "plasma-standard": return S.t(lang, "desktopStandard")
+    default: return "Raye"
+    }
 }
 
 function row(lang, key, value) {
@@ -62,7 +67,7 @@ function cards(c) {
     const account = [
         row(lang, "readyName", c.fullName || ""),
         row(lang, "readyPcName", c.hostName || ""),
-        row(lang, "readyDesktop", desktopName(c.desktop))
+        row(lang, "readyDesktop", desktopName(c.desktop, lang))
     ]
     const keep = rows => rows.filter(r => r.value !== "")
     return [

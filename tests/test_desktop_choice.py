@@ -21,8 +21,8 @@ def shell_function(name):
     return "\n".join(lines[start:end + 1]) + "\n"
 
 
-def offline(pool):
-    script = shell_function("hyprland_offline") + "hyprland_offline && echo 1 || echo 0\n"
+def offline(pool, name="hyprland"):
+    script = shell_function("desktop_offline") + f"desktop_offline {name} && echo 1 || echo 0\n"
     done = subprocess.run(["bash", "-c", script], capture_output=True, text=True,
                           env={"PATH": "/usr/bin:/bin", "RAYE_DESKTOP_POOL": str(pool)})
     assert done.returncode == 0, done.stderr
@@ -32,6 +32,7 @@ def offline(pool):
 def test_flag_says_offline_when_the_stick_carries_hyprland(tmp_path):
     (tmp_path / "Packages").write_text("Package: hyprland\n\nPackage: raye-hyprland\nVersion: 1\n")
     assert offline(tmp_path) == "1"
+    assert offline(tmp_path, "gnome") == "0"
 
 
 def test_flag_says_online_without_the_pool(tmp_path):
@@ -46,19 +47,20 @@ def test_flag_wants_the_package_itself_not_a_lookalike(tmp_path):
 def test_flag_is_written_for_the_pages():
     block = RUN_TEXT[RUN_TEXT.index('} > "$dir/flags"') - 600:RUN_TEXT.index('} > "$dir/flags"')]
     assert "hyprland_offline=" in block
+    assert "gnome_offline=" in block
 
 
 def test_flag_and_job_look_in_the_same_place():
     conf = (ROOT / "etc/calamares/modules/rayedesktop.conf").read_text()
     pool = re.search(r"^pool: (\S+)$", conf, re.M).group(1)
-    assert f"RAYE_DESKTOP_POOL:-{pool}" in shell_function("hyprland_offline")
+    assert f"RAYE_DESKTOP_POOL:-{pool}" in shell_function("desktop_offline")
 
 
 @pytest.mark.skipif(os.geteuid() != 0, reason="the helper hands its folder to root: it only runs as root")
 def test_a_new_setup_forgets_the_last_desktop_result(tmp_path):
     folder = tmp_path / "root-only"
     subprocess.run([str(HELPER), "prepare", str(folder)], check=True)
-    (folder / "desktop-result").write_text("plasma-fallback\n")
+    (folder / "desktop-result").write_text("plasma-fallback gnome\n")
     subprocess.run([str(HELPER), "prepare", str(folder)], check=True)
     assert not (folder / "desktop-result").exists()
 
