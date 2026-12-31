@@ -1,3 +1,13 @@
+calamares-settings-raye (4.0.4) resolute; urgency=medium
+
+  * "Choose your desktop" offers GNOME. It is downloaded during the install;
+    the Raye desktop stays installed too.
+  * On small screens the desktop page scrolls, and its last line is no longer
+    hidden behind the buttons.
+  * When a desktop can't be added, the last page names that desktop.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 21:45:00 +0000
+
 calamares-settings-raye (4.0.3) resolute; urgency=medium
 
   * The French texts of Setup and of the first start are clearer.
