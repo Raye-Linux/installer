@@ -12,10 +12,10 @@ navigation: qml,bottom
 strings:
     productName:         Raye Linux
     shortProductName:    Raye
-    version:             4.0.1 (Moonbow)
-    shortVersion:        4.0.1 (Moonbow)
-    versionedName:       Raye Linux 4.0.1 (Moonbow)
-    shortVersionedName:  Raye 4.0.1 (Moonbow)
+    version:             4.0.3 (Moonbow)
+    shortVersion:        4.0.3 (Moonbow)
+    versionedName:       Raye Linux 4.0.3 (Moonbow)
+    shortVersionedName:  Raye 4.0.3 (Moonbow)
     bootloaderEntryName: Raye Linux
     productUrl:          https://github.com/Raye-Linux
     supportUrl:          https://github.com/Raye-Linux/handbook
