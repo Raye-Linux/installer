@@ -19,8 +19,8 @@
 #
 # The pool is a flat apt folder (the .debs and their Packages index) at
 # /cdrom/raye/desktops; mount.conf binds /cdrom into the new system, so the
-# same path works from inside it. Runs after `packages`, which has already
-# read the online package lists when the PC is online.
+# same path works from inside it. Without it the online package lists are read
+# here: `packages` leaves them out, because Setup never sets hasInternet.
 
 import gzip
 import os
@@ -167,7 +167,9 @@ def install_from_pool(root, pool, call):
 
 def install_from_network(call):
     """Everything is downloaded before anything is installed, so a line that
-    is cut leaves the new system as it was."""
+    is cut leaves the new system as it was. A list that could not be read
+    does not stop it: the download fails by itself when it was needed."""
+    call(apt("update"), "", NETWORK_TIMEOUT)
     if call(apt("--download-only", *wanted()), "", NETWORK_TIMEOUT) != 0:
         return False
     return install(call, "--no-download")

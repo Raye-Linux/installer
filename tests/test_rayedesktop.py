@@ -239,7 +239,8 @@ def test_hyprland_from_the_network_without_a_pool(rd, tmp_path, chowns):
     answer(tmp_path, "hyprland")
     target = Target(root)
     run(rd, root, target, pool=tmp_path / "no-pool")
-    download, install = target.calls
+    update, download, install = target.calls
+    assert update[-1] == "update" and not [a for a in update if a.startswith("Dir::")]
     assert "--download-only" in download and "--no-download" in install
     for cmd in (download, install):
         assert "install" in cmd and cmd[-1] == "raye-hyprland" and "--no-remove" in cmd
@@ -397,13 +398,21 @@ def test_gnome_is_added_and_becomes_the_session(rd, tmp_path, chowns):
     (root / "etc/sddm.conf").write_text("[Autologin]\nSession=plasma\n")
     target = Target(root)
     run(rd, root, target, pool=tmp_path / "no-pool")
-    assert [cmd[-1] for cmd in target.calls] == ["raye-gnome", "raye-gnome"]
-    assert all("--install-recommends" in cmd and "--no-remove" in cmd for cmd in target.calls)
+    assert [cmd[-1] for cmd in target.calls] == ["update", "raye-gnome", "raye-gnome"]
+    assert all("--install-recommends" in cmd and "--no-remove" in cmd for cmd in target.calls[1:])
     assert ini(root / "var/lib/sddm/state.conf")["Last"]["Session"] == "/usr/share/wayland-sessions/gnome.desktop"
     assert ini(root / "var/lib/AccountsService/users/ana")["User"]["Session"] == "gnome"
     assert ini(root / "etc/sddm.conf")["Autologin"]["Session"] == "gnome.desktop"
     assert not os.path.exists(rd.RESULT)
     assert (root / "usr/share/wayland-sessions/plasma.desktop").is_file()
+
+
+def test_one_list_that_cannot_be_read_does_not_stop_gnome(rd, tmp_path, chowns):
+    root = gnome_root(tmp_path)
+    target = Target(root, codes={"update": 100})
+    run(rd, root, target, pool=tmp_path / "no-pool")
+    assert not os.path.exists(rd.RESULT)
+    assert (root / "usr/share/wayland-sessions/gnome.desktop").is_file()
 
 
 def test_the_signin_screen_remembers_gnome_for_the_account(rd, tmp_path, chowns):
@@ -435,7 +444,7 @@ def test_a_cut_download_installs_nothing_and_says_gnome(rd, tmp_path, chowns):
     root = gnome_root(tmp_path, "/usr/lib/systemd/system/sddm.service")
     target = Target(root, codes={"download": 100})
     run(rd, root, target, pool=tmp_path / "no-pool")
-    assert len(target.calls) == 1
+    assert [cmd[-1] for cmd in target.calls] == ["update", "raye-gnome"]
     assert pathlib.Path(rd.RESULT).read_text().strip() == "plasma-fallback gnome"
     assert not (root / "var/lib/sddm/state.conf").exists()
     assert not (root / "var/lib/sddm/.config").exists()
