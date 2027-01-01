@@ -1,3 +1,10 @@
+calamares-settings-raye (4.0.5) resolute; urgency=medium
+
+  * GNOME is found and installed when it is picked in Setup: the package
+    lists are read before the download.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 03:27:13 +0000
+
 calamares-settings-raye (4.0.4) resolute; urgency=medium
 
   * "Choose your desktop" offers GNOME. It is downloaded during the install;
